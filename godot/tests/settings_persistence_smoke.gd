@@ -18533,6 +18533,40 @@ func _run() -> void:
 	expect(res292y2["branch"] == "no_record" and res292y2["ok"] == false, "292y2 array record")
 	var res292y3: Dictionary = game._crow_additions_plan_v292("bad")
 	expect(res292y3["branch"] == "no_record" and res292y3["ok"] == false, "292y3 string record")
+	var rec293a: Dictionary = {"marker": 1}
+	var res293a: Dictionary = game._fauna_f_plan_v293(rec293a)
+	expect(res293a["branch"] == "fauna_f_recorded" and res293a["ok"] and res293a["result"] and res293a.size() == 7, "293a1 recorded size7")
+	expect(res293a["f_out"]["list"] == [] and res293a["f_out"]["groups"] == [] and res293a["f_out"]["TPL"] == {} and res293a["f_out"]["BAD"] == {}, "293a2 empty lists and shorthand records as data")
+	expect(res293a["f_out"]["started"] == false and res293a["f_out"]["wolvesV14"] == 0 and res293a["f_out"]["stats"] == {}, "293a3 started wolvesV14 stats as data")
+	expect(res293a["declaration_wording"].contains("Fauna F declaration") and res293a["declaration_wording"].contains("TPL") and res293a["declaration_wording"].contains("BAD"), "293a4 wording with shorthand names in words")
+	expect(res293a["f_keys"] == ["list", "groups", "TPL", "BAD", "started", "wolvesV14", "stats"] and res293a["actions"] == ["declaration_wording", "f_out", "f_keys"] and res293a["actions"].size() == 3, "293a5 keys and actions literal order")
+	expect(rec293a.size() == 1 and rec293a["marker"] == 1 and rec293a.has("branch") == false and rec293a.has("actions") == false, "293a6 caller untouched")
+	var rec293b: Dictionary = {"window": true, "document": null, "THREE": {"x": 1}, "scene": INF, "canvas": [1], "LIB": "bad", "S": 5, "F": {"list": [9]}, "PEND": [{"w": 9}], "FAUNA": "bad293", "F36": {"x": 1}, "KB": "bad293kb", "SPD": {"cow": 9}, "SIZE": "bad293size", "GRAZE": [1], "TPL": {"bad": 1}, "WAIT": {"bad": 2}, "BAD": {"bad": 3}, "Q": [1], "f_out": "bad293fout", "err": "bad293err", "err_in": {"bad": 1}}
+	var res293b: Dictionary = game._fauna_f_plan_v293(rec293b)
+	expect(res293b["branch"] == "fauna_f_recorded" and res293b["f_out"]["TPL"] == {} and res293b["f_out"]["BAD"] == {} and res293b["f_out"]["started"] == false and res293b["actions"].size() == 3, "293b1 garbage names recorded same")
+	expect(rec293b["TPL"] == {"bad": 1} and rec293b["BAD"] == {"bad": 3} and rec293b["f_out"] == "bad293fout" and rec293b.has("branch") == false, "293b2 garbage caller untouched")
+	var rec293c: Dictionary = {"marker": 293}
+	var res293c: Dictionary = game._fauna_f_plan_v293(rec293c)
+	res293c["actions"].append("bad293c")
+	res293c["result"] = false
+	res293c["f_out"]["list"].append("bad293c")
+	res293c["f_out"]["started"] = true
+	res293c["f_keys"].append("bad293c")
+	var res293c2: Dictionary = game._fauna_f_plan_v293(rec293c)
+	expect(res293c2["actions"].size() == 3 and res293c2["result"] == true and res293c2["f_out"]["list"] == [] and res293c2["f_out"]["started"] == false and res293c2["f_keys"].size() == 7, "293c1 fresh actions nested values and keys")
+	expect(rec293c["marker"] == 293 and rec293c.has("actions") == false and rec293c.has("f_out") == false, "293c2 caller untouched freshness case")
+	var rec293d: Dictionary = {}
+	var res293d: Dictionary = game._fauna_f_plan_v293(rec293d)
+	expect(res293d["branch"] == "fauna_f_recorded" and res293d["f_out"]["wolvesV14"] == 0 and res293d["f_out"]["stats"] == {} and res293d["f_keys"].size() == 7, "293d1 empty record recorded")
+	var rec293e: Dictionary = {"TPL": {"existing": 1}, "BAD": 5, "F": {"list": [9]}}
+	var res293e: Dictionary = game._fauna_f_plan_v293(rec293e)
+	expect(res293e["branch"] == "fauna_f_recorded" and res293e["f_out"]["TPL"] == {} and res293e["f_out"]["BAD"] == {} and rec293e["TPL"] == {"existing": 1} and rec293e["BAD"] == 5, "293e1 shorthand names never consulted")
+	var res293y1: Dictionary = game._fauna_f_plan_v293(null)
+	expect(res293y1["branch"] == "no_record" and res293y1["ok"] == false and res293y1["result"] == false, "293y1 null record")
+	var res293y2: Dictionary = game._fauna_f_plan_v293([1, 2])
+	expect(res293y2["branch"] == "no_record" and res293y2["ok"] == false, "293y2 array record")
+	var res293y3: Dictionary = game._fauna_f_plan_v293("bad")
+	expect(res293y3["branch"] == "no_record" and res293y3["ok"] == false, "293y3 string record")
 	game.queue_free()
 	for p in [TMP, TMP_BAD, TMP_FIELDS, TMP_FIELDS_BAD, TMP_MARKERS, TMP_MARKERS_BAD, TMP_LOW, TMP_TIER]:
 		var abs_p := ProjectSettings.globalize_path(p)

@@ -30780,6 +30780,37 @@ func _crow_additions_plan_v292(rec292) -> Dictionary:
  out292["actions"] = ["spd_wording", "size_wording", "graze_wording", "crow_out", "spd_crow_out", "size_crow_out", "graze_crow_out"]
  return out292
 
+func _fauna_f_plan_v293(rec293) -> Dictionary:
+ # Fauna F initial record part-002:1295 as caller-record data plan, batch 293.
+ # Preceding bounds: the crow table additions :1294 (batch 292) as the preceding executed bound, the KB normalizer :1293 (batch 291), the F36 model-name table :1290-1292 (batch 290), the v36 section comment :1289 as a bound note, the FAUNA IIFE opening block :1282-1288 (batch 289) and every earlier bound. Following bounds: the H helper :1296, the hash helper :1297, the rngF helper :1298, the lazy-loading section comment :1299, pump2 :1300-1305, fire :1306, need :1307, fixMats :1308-1313 and every later function, never executed here.
+ # Executor decision: the fauna F record alone as one caller-record plan on the single-statement pattern, because it is one literal const declaration on one physical line with no intervening statement; no grouping with the H helper :1296, the hash helper :1297 or the rngF helper :1298 is taken because those are separate declarations with their own substitute decisions.
+ # Binding: no F binding substitute is taken and the declaration step is recorded in words only in declaration_wording, following the wording-only assignment precedents; any F name in the caller record is therefore unconsulted garbage, and the declaration itself is never executed against production values.
+ # Record fields: every field of the literal record is recorded as data in one full dictionary in f_out plus a key list in literal order in f_keys, following the pure record recording pattern; the two empty lists, the false started flag, the zero wolvesV14 value and the empty stats dictionary are recorded as that literal data with no consultation point because nothing in this slice reads them.
+ # Shorthand references: the TPL and BAD field values are the literal shorthand references to the already-defined initial records from the preceding executed bound at :1288 (batch 289), recorded both as data copies of those empty initial records inside f_out and in wording inside declaration_wording; they are never consulted as caller data in this slice, no TPL or BAD substitute is taken, and any TPL or BAD name in the caller record is unconsulted garbage.
+ # Gate and catch handling: the declaration has no typeof test and no try block of its own, so no gate substitute and no err substitute are taken, the failed template stays unreachable on the recorded path, and any err name in the caller record is unconsulted garbage.
+ # No fauna F declaration against production values is executed and no declaration is executed against production state; no production read or write on window, document, THREE, scene, canvas, LIB, S, F, PEND, FAUNA, F36, KB, SPD, SIZE, GRAZE, TPL, WAIT, BAD, Q or any exported name beyond recorded caller data.
+ var failed293: Dictionary = {}
+ failed293["branch"] = "fauna_f_failed"
+ failed293["ok"] = true
+ failed293["result"] = false
+ failed293["declaration_wording"] = null
+ failed293["f_out"] = null
+ failed293["f_keys"] = null
+ failed293["actions"] = []
+ if typeof(rec293) != TYPE_DICTIONARY:
+  var nr293: Dictionary = failed293.duplicate()
+  nr293["ok"] = false
+  nr293["branch"] = "no_record"
+  return nr293
+ var out293: Dictionary = failed293.duplicate()
+ out293["branch"] = "fauna_f_recorded"
+ out293["result"] = true
+ out293["declaration_wording"] = "Fauna F declaration wording only; binding recorded in words only with TPL and BAD shorthand references to the preceding initial records, never executed against production values and no binding substitute taken"
+ out293["f_out"] = {"list": [], "groups": [], "TPL": {}, "BAD": {}, "started": false, "wolvesV14": 0, "stats": {}}
+ out293["f_keys"] = ["list", "groups", "TPL", "BAD", "started", "wolvesV14", "stats"]
+ out293["actions"] = ["declaration_wording", "f_out", "f_keys"]
+ return out293
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
