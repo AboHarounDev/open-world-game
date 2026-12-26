@@ -18600,6 +18600,50 @@ func _run() -> void:
 	expect(res294y2["branch"] == "no_record" and res294y2["ok"] == false, "294y2 array record")
 	var res294y3: Dictionary = game._h_height_plan_v294("bad")
 	expect(res294y3["branch"] == "no_record" and res294y3["ok"] == false, "294y3 string record")
+	var rec295a: Dictionary = {"marker": 1}
+	var res295a: Dictionary = game._hash_plan_v295(rec295a)
+	expect(res295a["branch"] == "hash_recorded" and res295a["ok"] and res295a["result"] and res295a.size() == 19, "295a1 recorded size19")
+	expect(res295a["a_present"] == false and res295a["b_present"] == false and res295a["s_present"] == false and res295a["a_in"] == null and res295a["a_i32_out"] == 0 and res295a["b_i32_out"] == 0 and res295a["s_i32_out"] == 0 and res295a["seed_out"] == 20260927, "295a2 absent arguments convert zero seed literal")
+	expect(res295a["declaration_wording"].contains("hash declaration"), "295a3 declaration wording in words")
+	expect(res295a["actions"] == ["declaration_wording", "a_present", "a_in", "a_i32_out", "b_present", "b_in", "b_i32_out", "s_present", "s_in", "s_i32_out", "seed_out", "h_first_out", "h_second_out", "h_shifted_out", "hash_out"] and res295a["actions"].size() == 15, "295a4 actions literal order")
+	expect(rec295a.size() == 1 and rec295a["marker"] == 1 and rec295a.has("branch") == false and rec295a.has("actions") == false and rec295a.has("a_in") == false, "295a5 caller untouched")
+	expect(res295a["h_first_out"] == 20260927 and res295a["h_second_out"] == 87286742 and res295a["h_shifted_out"] == 87287525 and res295a["hash_out"] == game._hash_v59(0, 0, 0), "295a6 absent zero intermediates")
+	var rec295b: Dictionary = {"a_in": 1, "b_in": 2, "s_in": 3, "window": true, "document": null, "THREE": {"x": 1}, "scene": INF, "canvas": [1], "LIB": {"height": "bad295lib"}, "hash": "bad295hash", "CFG": "bad295cfg", "S": 5, "F": {"list": [9]}, "PEND": [{"w": 9}], "FAUNA": "bad295", "F36": {"x": 1}, "KB": "bad295kb", "SPD": {"cow": 9}, "SIZE": "bad295size", "GRAZE": [1], "TPL": {"bad": 1}, "WAIT": {"bad": 2}, "BAD": {"bad": 3}, "Q": [1], "err": "bad295err", "err_in": {"bad": 1}}
+	var res295b: Dictionary = game._hash_plan_v295(rec295b)
+	expect(res295b["branch"] == "hash_recorded" and res295b["a_present"] and res295b["b_present"] and res295b["s_present"] and res295b["a_in"] == 1 and res295b["b_in"] == 2 and res295b["s_in"] == 3 and res295b["a_i32_out"] == 1 and res295b["b_i32_out"] == 2 and res295b["s_i32_out"] == 3, "295b1 numeric arguments as data")
+	expect(res295b["h_first_out"] == -922106187 and res295b["h_second_out"] == -67235301 and res295b["h_shifted_out"] == -67180059 and res295b["hash_out"] == game._hash_v59(1, 2, 3), "295b2 intermediates and quotient")
+	expect(res295b["hash_out"] == game._hash_v59(1, 2, 3) and res295b["seed_out"] == 20260927 and res295b["actions"].size() == 15, "295b3 proven twin match seed literal despite CFG garbage")
+	expect(rec295b["CFG"] == "bad295cfg" and rec295b["hash"] == "bad295hash" and rec295b["err"] == "bad295err" and rec295b.has("branch") == false and rec295b.has("hash_out") == false, "295b4 garbage caller untouched")
+	var rec295c: Dictionary = {"a_in": 12.9, "b_in": -3.7, "s_in": 10000000000}
+	var res295c: Dictionary = game._hash_plan_v295(rec295c)
+	expect(res295c["a_i32_out"] == 12 and res295c["b_i32_out"] == -3 and res295c["s_i32_out"] == 1410065408, "295c1 float trunc and int wrap conversions")
+	expect(res295c["h_first_out"] == 987117056 and res295c["h_second_out"] == -1040510447 and res295c["h_shifted_out"] == -1040460822 and res295c["hash_out"] == 0.7577488371171057 and res295c["hash_out"] == game._hash_v59(12, -3, 1410065408), "295c2 wrapped intermediates twin match")
+	var res295d: Dictionary = game._hash_plan_v295(rec295b)
+	res295d["actions"].append("bad295d")
+	res295d["result"] = false
+	res295d["hash_out"] = 999.0
+	var res295d2: Dictionary = game._hash_plan_v295(rec295b)
+	expect(res295d2["actions"].size() == 15 and res295d2["result"] == true and res295d2["hash_out"] == game._hash_v59(1, 2, 3), "295d1 fresh actions and quotient")
+	expect(rec295b["a_in"] == 1 and rec295b.has("hash_out") == false and rec295b.has("actions") == false, "295d2 caller untouched freshness case")
+	var rec295e: Dictionary = {}
+	var res295e: Dictionary = game._hash_plan_v295(rec295e)
+	expect(res295e["branch"] == "hash_recorded" and res295e["a_present"] == false and res295e["s_present"] == false and res295e["hash_out"] == game._hash_v59(0, 0, 0), "295e1 empty record recorded")
+	var rec295f: Dictionary = {"a_in": "bad295f", "b_in": 2, "s_in": 3}
+	var res295f: Dictionary = game._hash_plan_v295(rec295f)
+	expect(res295f["branch"] == "hash_failed" and res295f["ok"] and res295f["result"] == false and res295f["a_present"] == true and res295f["b_present"] == null and res295f["a_in"] == null and res295f["hash_out"] == null and res295f["actions"] == [], "295f1 present string argument fails closed at a")
+	var rec295g: Dictionary = {"a_in": 5, "b_in": {"bad": 1}, "s_in": 3}
+	var res295g: Dictionary = game._hash_plan_v295(rec295g)
+	expect(res295g["branch"] == "hash_failed" and res295g["b_present"] == true and res295g["a_present"] == null and res295g["a_i32_out"] == null and res295g["hash_out"] == null, "295g1 present dictionary b fails closed partials discarded")
+	var rec295h: Dictionary = {"a_in": -1, "b_in": 2147483647, "s_in": -2147483648}
+	var res295h: Dictionary = game._hash_plan_v295(rec295h)
+	expect(res295h["a_i32_out"] == -1 and res295h["b_i32_out"] == 2147483647 and res295h["s_i32_out"] == -2147483648 and res295h["h_first_out"] == 817341601 and res295h["h_second_out"] == -219222116 and res295h["h_shifted_out"] == -219275918, "295h1 edge intermediates")
+	expect(res295h["hash_out"] == game._hash_v59(-1, 2147483647, -2147483648), "295h2 edge quotient twin match")
+	var res295y1: Dictionary = game._hash_plan_v295(null)
+	expect(res295y1["branch"] == "no_record" and res295y1["ok"] == false and res295y1["result"] == false, "295y1 null record")
+	var res295y2: Dictionary = game._hash_plan_v295([1, 2])
+	expect(res295y2["branch"] == "no_record" and res295y2["ok"] == false, "295y2 array record")
+	var res295y3: Dictionary = game._hash_plan_v295("bad")
+	expect(res295y3["branch"] == "no_record" and res295y3["ok"] == false, "295y3 string record")
 	game.queue_free()
 	for p in [TMP, TMP_BAD, TMP_FIELDS, TMP_FIELDS_BAD, TMP_MARKERS, TMP_MARKERS_BAD, TMP_LOW, TMP_TIER]:
 		var abs_p := ProjectSettings.globalize_path(p)

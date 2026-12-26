@@ -30869,6 +30869,127 @@ func _h_height_plan_v294(rec294) -> Dictionary:
  out294["actions"] = acts294
  return out294
 
+func _hash_i32_v295(v295):
+ if typeof(v295) == TYPE_INT:
+  return _i32_v59(v295)
+ if typeof(v295) == TYPE_FLOAT:
+  var fv295: float = v295
+  if not is_finite(fv295):
+   return 0
+  var tv295: float = floorf(fv295) if fv295 >= 0.0 else -floorf(-fv295)
+  var mv295: float = fmod(tv295, 4294967296.0)
+  if mv295 != absf(mv295):
+   mv295 += 4294967296.0
+  return _i32_v59(int(mv295))
+ return null
+
+func _hash_plan_v295(rec295) -> Dictionary:
+ # Hash helper part-002:1297 as caller-record data plan, batch 295.
+ # Preceding bounds: the H helper :1296 (batch 294) as the preceding executed bound, the fauna F initial record :1295 (batch 293), the crow table additions :1294 (batch 292), the KB normalizer :1293 (batch 291), the F36 model-name table :1290-1292 (batch 290), the v36 section comment :1289 as a bound note, the FAUNA IIFE opening block :1282-1288 (batch 289) and every earlier bound. Following bounds: the rngF helper :1298, the lazy-loading section comment :1299, pump2 :1300-1305, fire :1306, need :1307, fixMats :1308-1313, fixMats36 :1314-1317, mkTpl :1318 and every later function, never executed here.
+ # Executor decision: the hash helper alone as one caller-record plan on the single-statement pattern, because it is one literal const arrow declaration on one physical line with no intervening statement; no grouping with the rngF helper :1298 is taken because that is a separate declaration with its own substitute decisions.
+ # Binding: no hash binding substitute is taken and the declaration step is recorded in words only in declaration_wording, following the wording-only declaration precedents; any hash name in the caller record is therefore unconsulted garbage, and the declaration itself is never executed against production values. The numeric steps below run only on caller substitutes through the proven thirty-two-bit twins _i32_v59 and _imul32_v59.
+ # Arguments: the three arrow arguments are modelled by the a_in, b_in and s_in caller substitutes, consulted only at their literal Math.imul steps in literal order a, then b, then s. An absent argument follows the literal undefined-to-zero conversion and is recorded with its present flag false, its value null and its converted value 0. A present integer is masked to signed thirty-two-bit by _i32_v59 and a present finite float is truncated toward zero and reduced modulo 4294967296 by _hash_i32_v295, while a present non-finite float converts to 0 exactly as the literal bitwise conversion does. A present non-numeric argument of string, dictionary, array, bool or null shape fails closed at that argument consultation point only, returning the failed template with that present flag true and every other partial discarded, as a documented deviation because the proven integer twin is defined only on numeric receivers and the literal conversion of those shapes is not modelled; a non-numeric shape under any unconsulted name stays unconsulted garbage.
+ # Seed term: no CFG substitute is taken and no production CFG value is read at runtime; the CFG.SEED term is recorded as data in seed_out with the literal value 20260927 from part-000:171, the same literal the proven _hash_v59 twin already uses, and any CFG name in the caller record is unconsulted garbage.
+ # Intermediates: the first combined h value, the second imul h value, the shifted xor h value and the final return quotient are recorded as data in h_first_out, h_second_out, h_shifted_out and hash_out under proven thirty-two-bit integer semantics through _imul32_v59 and _i32_v59, with the second multiply constant 1274126177 applied to h xor (h unsigned-shifted right 13) and the final xor shift right 16 before the unsigned quotient over 4294967296.
+ # Catch handling: the declaration has no try block of its own, so no err substitute is taken and any err name in the caller record is unconsulted garbage; the failed template is reachable only on a present non-numeric argument consultation path. No hash declaration or body against production values is executed and no production read or write on window, document, THREE, scene, canvas, LIB, S, F, PEND, FAUNA, F36, KB, SPD, SIZE, GRAZE, TPL, WAIT, BAD, Q, CFG, hash or any exported name beyond recorded caller data.
+ var failed295: Dictionary = {}
+ failed295["branch"] = "hash_failed"
+ failed295["ok"] = true
+ failed295["result"] = false
+ failed295["declaration_wording"] = null
+ failed295["a_present"] = null
+ failed295["a_in"] = null
+ failed295["a_i32_out"] = null
+ failed295["b_present"] = null
+ failed295["b_in"] = null
+ failed295["b_i32_out"] = null
+ failed295["s_present"] = null
+ failed295["s_in"] = null
+ failed295["s_i32_out"] = null
+ failed295["seed_out"] = null
+ failed295["h_first_out"] = null
+ failed295["h_second_out"] = null
+ failed295["h_shifted_out"] = null
+ failed295["hash_out"] = null
+ failed295["actions"] = []
+ if typeof(rec295) != TYPE_DICTIONARY:
+  var nr295: Dictionary = failed295.duplicate()
+  nr295["ok"] = false
+  nr295["branch"] = "no_record"
+  return nr295
+ var acts295: Array = []
+ var out295: Dictionary = failed295.duplicate()
+ out295["branch"] = "hash_recorded"
+ out295["result"] = true
+ out295["declaration_wording"] = "hash declaration wording only; binding recorded in words only, never executed against production values and no binding substitute taken"
+ acts295.append("declaration_wording")
+ out295["a_present"] = rec295.has("a_in")
+ acts295.append("a_present")
+ var a32_295: int = 0
+ if rec295.has("a_in"):
+  var aval295 = rec295["a_in"]
+  var aconv295 = _hash_i32_v295(aval295)
+  if typeof(aconv295) != TYPE_INT:
+   var fail295a: Dictionary = failed295.duplicate()
+   fail295a["a_present"] = true
+   return fail295a
+  a32_295 = aconv295
+  out295["a_in"] = aval295
+ else:
+  out295["a_in"] = null
+ acts295.append("a_in")
+ out295["a_i32_out"] = a32_295
+ acts295.append("a_i32_out")
+ out295["b_present"] = rec295.has("b_in")
+ acts295.append("b_present")
+ var b32_295: int = 0
+ if rec295.has("b_in"):
+  var bval295 = rec295["b_in"]
+  var bconv295 = _hash_i32_v295(bval295)
+  if typeof(bconv295) != TYPE_INT:
+   var fail295b: Dictionary = failed295.duplicate()
+   fail295b["b_present"] = true
+   return fail295b
+  b32_295 = bconv295
+  out295["b_in"] = bval295
+ else:
+  out295["b_in"] = null
+ acts295.append("b_in")
+ out295["b_i32_out"] = b32_295
+ acts295.append("b_i32_out")
+ out295["s_present"] = rec295.has("s_in")
+ acts295.append("s_present")
+ var s32_295: int = 0
+ if rec295.has("s_in"):
+  var sval295 = rec295["s_in"]
+  var sconv295 = _hash_i32_v295(sval295)
+  if typeof(sconv295) != TYPE_INT:
+   var fail295s: Dictionary = failed295.duplicate()
+   fail295s["s_present"] = true
+   return fail295s
+  s32_295 = sconv295
+  out295["s_in"] = sval295
+ else:
+  out295["s_in"] = null
+ acts295.append("s_in")
+ out295["s_i32_out"] = s32_295
+ acts295.append("s_i32_out")
+ out295["seed_out"] = 20260927
+ acts295.append("seed_out")
+ var hfirst295: int = _i32_v59(_imul32_v59(a32_295, 374761393) ^ _imul32_v59(b32_295, 668265263) ^ _imul32_v59(s32_295, -2048144777) ^ 20260927)
+ out295["h_first_out"] = hfirst295
+ acts295.append("h_first_out")
+ var hsecond295: int = _imul32_v59(_i32_v59(hfirst295 ^ ((hfirst295 & 0xFFFFFFFF) >> 13)), 1274126177)
+ out295["h_second_out"] = hsecond295
+ acts295.append("h_second_out")
+ var hshift295: int = _i32_v59(hsecond295 ^ ((hsecond295 & 0xFFFFFFFF) >> 16))
+ out295["h_shifted_out"] = hshift295
+ acts295.append("h_shifted_out")
+ out295["hash_out"] = float(hshift295 & 0xFFFFFFFF) / 4294967296.0
+ acts295.append("hash_out")
+ out295["actions"] = acts295
+ return out295
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
