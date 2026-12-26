@@ -18644,6 +18644,72 @@ func _run() -> void:
 	expect(res295y2["branch"] == "no_record" and res295y2["ok"] == false, "295y2 array record")
 	var res295y3: Dictionary = game._hash_plan_v295("bad")
 	expect(res295y3["branch"] == "no_record" and res295y3["ok"] == false, "295y3 string record")
+	var rec296a: Dictionary = {"marker": 1}
+	var res296a: Dictionary = game._rngf_plan_v296(rec296a)
+	expect(res296a["branch"] == "rngf_recorded" and res296a["ok"] and res296a["result"] and res296a.size() == 13, "296a1 recorded size13")
+	expect(res296a["seed_present"] == false and res296a["seed_in"] == null and res296a["seed_u32_out"] == 0 and res296a["t_next_out"] == 1831565813, "296a2 absent seed converts zero advanced t literal")
+	expect(res296a["declaration_wording"].contains("rngF declaration"), "296a3 declaration wording in words")
+	expect(res296a["actions"] == ["declaration_wording", "seed_present", "seed_in", "seed_u32_out", "t_next_out", "r_first_out", "r_second_out", "r_xored_out", "rngf_out"] and res296a["actions"].size() == 9, "296a4 actions literal order")
+	expect(rec296a.size() == 1 and rec296a["marker"] == 1 and rec296a.has("branch") == false and rec296a.has("actions") == false and rec296a.has("seed_in") == false, "296a5 caller untouched")
+	expect(res296a["r_first_out"] == -25385473 and res296a["r_second_out"] == -1144235188 and res296a["r_xored_out"] == 1144366260, "296a6 absent zero intermediates")
+	var st296a: Array = [0]
+	var twin296a: float = game._rngf_next_v59(st296a)
+	expect(res296a["rngf_out"] == twin296a and st296a[0] == 1831565813 and st296a[0] == res296a["t_next_out"], "296a7 proven twin match advanced state")
+	var rec296b: Dictionary = {"seed_in": 1, "window": true, "document": null, "THREE": {"x": 1}, "scene": INF, "canvas": [1], "LIB": {"height": "bad296lib"}, "rngF": "bad296rngf", "hash": "bad296hash", "CFG": "bad296cfg", "S": 5, "F": {"list": [9]}, "PEND": [{"w": 9}], "FAUNA": "bad296", "F36": {"x": 1}, "KB": "bad296kb", "SPD": {"cow": 9}, "SIZE": "bad296size", "GRAZE": [1], "TPL": {"bad": 1}, "WAIT": {"bad": 2}, "BAD": {"bad": 3}, "Q": [1], "err": "bad296err", "err_in": {"bad": 1}}
+	var res296b: Dictionary = game._rngf_plan_v296(rec296b)
+	expect(res296b["branch"] == "rngf_recorded" and res296b["seed_present"] and res296b["seed_in"] == 1 and res296b["seed_u32_out"] == 1 and res296b["t_next_out"] == 1831565814, "296b1 numeric seed as data")
+	expect(res296b["r_first_out"] == -1856929952 and res296b["r_second_out"] == -1602054106 and res296b["r_xored_out"] == -1601869594, "296b2 intermediates")
+	var st296b: Array = [1]
+	var twin296b: float = game._rngf_next_v59(st296b)
+	expect(res296b["rngf_out"] == twin296b and st296b[0] == res296b["t_next_out"], "296b3 proven twin match despite garbage")
+	expect(rec296b["CFG"] == "bad296cfg" and rec296b["rngF"] == "bad296rngf" and rec296b["err"] == "bad296err" and rec296b.has("branch") == false and rec296b.has("rngf_out") == false, "296b4 garbage caller untouched")
+	var rec296c: Dictionary = {"seed_in": 12.9}
+	var res296c: Dictionary = game._rngf_plan_v296(rec296c)
+	expect(res296c["seed_in"] == 12.9 and res296c["seed_u32_out"] == 12 and res296c["t_next_out"] == 1831565825, "296c1 float trunc seed conversion")
+	expect(res296c["r_first_out"] == 825366103 and res296c["r_second_out"] == 1204116741 and res296c["r_xored_out"] == 1237673227, "296c2 float seed intermediates")
+	var rec296d: Dictionary = {"seed_in": -3.7}
+	var res296d: Dictionary = game._rngf_plan_v296(rec296d)
+	expect(res296d["seed_u32_out"] == 4294967293 and res296d["t_next_out"] == 1831565810, "296d1 negative float trunc modulo conversion")
+	expect(res296d["r_first_out"] == -1856972628 and res296d["r_second_out"] == -2134646167 and res296d["r_xored_out"] == -2092670023, "296d2 negative float intermediates")
+	var rec296e: Dictionary = {"seed_in": 10000000000}
+	var res296e: Dictionary = game._rngf_plan_v296(rec296e)
+	expect(res296e["seed_u32_out"] == 1410065408 and res296e["t_next_out"] == 3241631221, "296e1 int wrap seed conversion")
+	expect(res296e["r_first_out"] == -1106489769 and res296e["r_second_out"] == -290395979 and res296e["r_xored_out"] == 313620827, "296e2 wrapped intermediates")
+	var rec296f: Dictionary = {"seed_in": INF}
+	var res296f: Dictionary = game._rngf_plan_v296(rec296f)
+	expect(res296f["seed_present"] and res296f["seed_u32_out"] == 0 and res296f["t_next_out"] == 1831565813 and res296f["r_first_out"] == -25385473, "296f1 non-finite seed converts zero")
+	var rec296g: Dictionary = {"seed_in": -1}
+	var res296g: Dictionary = game._rngf_plan_v296(rec296g)
+	expect(res296g["seed_u32_out"] == 4294967295 and res296g["t_next_out"] == 1831565812, "296g1 negative int seed masked")
+	expect(res296g["r_first_out"] == -1856951286 and res296g["r_second_out"] == -489152978 and res296g["r_xored_out"] == -445094350, "296g2 edge intermediates")
+	var st296g: Array = [4294967295]
+	var twin296g: float = game._rngf_next_v59(st296g)
+	expect(res296g["rngf_out"] == twin296g and st296g[0] == res296g["t_next_out"], "296g3 edge quotient twin match")
+	var res296h: Dictionary = game._rngf_plan_v296(rec296b)
+	res296h["actions"].append("bad296h")
+	res296h["result"] = false
+	res296h["rngf_out"] = 999.0
+	var res296h2: Dictionary = game._rngf_plan_v296(rec296b)
+	expect(res296h2["actions"].size() == 9 and res296h2["result"] == true and res296h2["rngf_out"] == res296b["rngf_out"] and res296b["rngf_out"] == twin296b, "296h1 fresh actions and quotient")
+	expect(rec296b["seed_in"] == 1 and rec296b.has("rngf_out") == false and rec296b.has("actions") == false, "296h2 caller untouched freshness case")
+	var rec296i: Dictionary = {}
+	var res296i: Dictionary = game._rngf_plan_v296(rec296i)
+	expect(res296i["branch"] == "rngf_recorded" and res296i["seed_present"] == false and res296i["rngf_out"] == res296a["rngf_out"], "296i1 empty record recorded")
+	var rec296j: Dictionary = {"seed_in": "bad296j"}
+	var res296j: Dictionary = game._rngf_plan_v296(rec296j)
+	expect(res296j["branch"] == "rngf_failed" and res296j["ok"] and res296j["result"] == false and res296j["seed_present"] == true and res296j["seed_in"] == null and res296j["seed_u32_out"] == null and res296j["t_next_out"] == null and res296j["rngf_out"] == null and res296j["actions"] == [], "296j1 present string seed fails closed")
+	var rec296k: Dictionary = {"seed_in": {"bad": 1}}
+	var res296k: Dictionary = game._rngf_plan_v296(rec296k)
+	expect(res296k["branch"] == "rngf_failed" and res296k["seed_present"] == true and res296k["seed_u32_out"] == null and res296k["rngf_out"] == null, "296k1 present dictionary seed fails closed")
+	var rec296l: Dictionary = {"seed_in": null}
+	var res296l: Dictionary = game._rngf_plan_v296(rec296l)
+	expect(res296l["branch"] == "rngf_failed" and res296l["seed_present"] == true and res296l["seed_u32_out"] == null and res296l["rngf_out"] == null, "296l1 present null seed fails closed")
+	var res296y1: Dictionary = game._rngf_plan_v296(null)
+	expect(res296y1["branch"] == "no_record" and res296y1["ok"] == false and res296y1["result"] == false, "296y1 null record")
+	var res296y2: Dictionary = game._rngf_plan_v296([1, 2])
+	expect(res296y2["branch"] == "no_record" and res296y2["ok"] == false, "296y2 array record")
+	var res296y3: Dictionary = game._rngf_plan_v296("bad")
+	expect(res296y3["branch"] == "no_record" and res296y3["ok"] == false, "296y3 string record")
 	game.queue_free()
 	for p in [TMP, TMP_BAD, TMP_FIELDS, TMP_FIELDS_BAD, TMP_MARKERS, TMP_MARKERS_BAD, TMP_LOW, TMP_TIER]:
 		var abs_p := ProjectSettings.globalize_path(p)

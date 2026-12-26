@@ -30990,6 +30990,88 @@ func _hash_plan_v295(rec295) -> Dictionary:
  out295["actions"] = acts295
  return out295
 
+func _rngf_seed_u32_v296(v296):
+ if typeof(v296) == TYPE_INT:
+  return v296 & 0xFFFFFFFF
+ if typeof(v296) == TYPE_FLOAT:
+  var fv296: float = v296
+  if not is_finite(fv296):
+   return 0
+  var tv296: float = floorf(fv296) if fv296 >= 0.0 else -floorf(-fv296)
+  var mv296: float = fmod(tv296, 4294967296.0)
+  if mv296 != absf(mv296):
+   mv296 += 4294967296.0
+  return int(mv296) & 0xFFFFFFFF
+ return null
+
+func _rngf_plan_v296(rec296) -> Dictionary:
+ # RngF helper part-002:1298 as caller-record data plan, batch 296.
+ # Preceding bounds: the hash helper :1297 (batch 295) as the preceding executed bound, the H helper :1296 (batch 294), the fauna F initial record :1295 (batch 293), the crow table additions :1294 (batch 292), the KB normalizer :1293 (batch 291), the F36 model-name table :1290-1292 (batch 290), the v36 section comment :1289 as a bound note, the FAUNA IIFE opening block :1282-1288 (batch 289) and every earlier bound. Following bounds: the lazy-loading section comment :1299, pump2 :1300-1305, fire :1306, need :1307, fixMats :1308-1313, fixMats36 :1314-1317, mkTpl :1318 onward and every later function, never executed here.
+ # Executor decision: the rngF helper alone as one caller-record plan on the single-statement pattern, because it is one literal const arrow declaration on one physical line with no intervening statement; no grouping with the lazy-loading comment :1299 or pump2 :1300-1305 is taken because those are separate statements with their own substitute decisions, and the try blocks inside pump2 belong to that later excluded statement, not to this declaration.
+ # Binding: no rngF binding substitute is taken and the declaration step is recorded in words only in declaration_wording, following the wording-only declaration precedents; any rngF name in the caller record is therefore unconsulted garbage, and the declaration itself is never executed against production values. The numeric steps below run only on the caller substitute through the proven thirty-two-bit twins _i32_v59 and _imul32_v59, cross-checked in tests against the proven _rngf_next_v59 twin without creating any production caller.
+ # Seed argument and state modelling: the single arrow argument is modelled by the seed_in caller substitute, consulted only at the literal unsigned shift conversion step. One advance of the inner generator is modelled: the seed is converted with the literal unsigned conversion to the initial state, then the state advances by the literal 0x6D2B79F5 increment and the advanced masked thirty-two-bit state is recorded as data in t_next_out; multiple successive inner calls are not modelled inside one plan call, and a caller may feed t_next_out back as the next seed_u32_out because the masked advance is bitwise-equivalent to the literal unmasked addition for every following bitwise step. An absent seed follows the literal undefined-to-zero unsigned conversion and is recorded with its present flag false, its value null and its converted value 0. A present integer is masked to unsigned thirty-two-bit by _rngf_seed_u32_v296 and a present finite float is truncated toward zero and reduced modulo 4294967296 by the same helper, implemented floor-based in GDScript because no trunc function exists in this build, while a present non-finite float converts to 0 exactly as the literal unsigned conversion does. A present non-numeric seed of string, dictionary, array, bool or null shape fails closed at that consultation point only, returning the failed template with that present flag true and every other partial discarded, as a documented deviation because the proven integer twin is defined only on numeric receivers and the literal conversion of those shapes is not modelled; a non-numeric shape under any unconsulted name stays unconsulted garbage.
+ # Intermediates: the advanced t value, the first imul r value, the second imul r value, the added-and-xored r value and the final return quotient are recorded as data in t_next_out, r_first_out, r_second_out, r_xored_out and rngf_out under proven thirty-two-bit integer semantics through _imul32_v59 and _i32_v59, with the literal unsigned shifts right 15, 7 and 14, the literal factors 1 and 61, and the final unsigned quotient over 4294967296.
+ # Catch handling: the declaration has no try block of its own, so no err substitute is taken and any err name in the caller record is unconsulted garbage; the failed template is reachable only on a present non-numeric seed consultation path. No rngF declaration, outer body or inner generator body against production values is executed and no production read or write on window, document, THREE, scene, canvas, LIB, S, F, PEND, FAUNA, F36, KB, SPD, SIZE, GRAZE, TPL, WAIT, BAD, Q, CFG, hash, rngF or any exported name beyond recorded caller data.
+ var failed296: Dictionary = {}
+ failed296["branch"] = "rngf_failed"
+ failed296["ok"] = true
+ failed296["result"] = false
+ failed296["declaration_wording"] = null
+ failed296["seed_present"] = null
+ failed296["seed_in"] = null
+ failed296["seed_u32_out"] = null
+ failed296["t_next_out"] = null
+ failed296["r_first_out"] = null
+ failed296["r_second_out"] = null
+ failed296["r_xored_out"] = null
+ failed296["rngf_out"] = null
+ failed296["actions"] = []
+ if typeof(rec296) != TYPE_DICTIONARY:
+  var nr296: Dictionary = failed296.duplicate()
+  nr296["ok"] = false
+  nr296["branch"] = "no_record"
+  return nr296
+ var acts296: Array = []
+ var out296: Dictionary = failed296.duplicate()
+ out296["branch"] = "rngf_recorded"
+ out296["result"] = true
+ out296["declaration_wording"] = "rngF declaration wording only; binding recorded in words only, never executed against production values and no binding substitute taken"
+ acts296.append("declaration_wording")
+ out296["seed_present"] = rec296.has("seed_in")
+ acts296.append("seed_present")
+ var seed32_296: int = 0
+ if rec296.has("seed_in"):
+  var sval296 = rec296["seed_in"]
+  var sconv296 = _rngf_seed_u32_v296(sval296)
+  if typeof(sconv296) != TYPE_INT:
+   var fail296s: Dictionary = failed296.duplicate()
+   fail296s["seed_present"] = true
+   return fail296s
+  seed32_296 = sconv296
+  out296["seed_in"] = sval296
+ else:
+  out296["seed_in"] = null
+ acts296.append("seed_in")
+ out296["seed_u32_out"] = seed32_296
+ acts296.append("seed_u32_out")
+ var tnext296: int = (seed32_296 + 0x6D2B79F5) & 0xFFFFFFFF
+ out296["t_next_out"] = tnext296
+ acts296.append("t_next_out")
+ var ti296: int = _i32_v59(tnext296)
+ var rfirst296: int = _imul32_v59(_i32_v59(ti296 ^ (tnext296 >> 15)), _i32_v59(1 | ti296))
+ out296["r_first_out"] = rfirst296
+ acts296.append("r_first_out")
+ var rsecond296: int = _imul32_v59(_i32_v59(rfirst296 ^ ((rfirst296 & 0xFFFFFFFF) >> 7)), _i32_v59(61 | rfirst296))
+ out296["r_second_out"] = rsecond296
+ acts296.append("r_second_out")
+ var rxored296: int = _i32_v59(rfirst296 ^ _i32_v59(rfirst296 + rsecond296))
+ out296["r_xored_out"] = rxored296
+ acts296.append("r_xored_out")
+ out296["rngf_out"] = float((rxored296 & 0xFFFFFFFF) ^ ((rxored296 & 0xFFFFFFFF) >> 14)) / 4294967296.0
+ acts296.append("rngf_out")
+ out296["actions"] = acts296
+ return out296
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
