@@ -30811,6 +30811,64 @@ func _fauna_f_plan_v293(rec293) -> Dictionary:
  out293["actions"] = ["declaration_wording", "f_out", "f_keys"]
  return out293
 
+func _h_height_plan_v294(rec294) -> Dictionary:
+ # H helper part-002:1296 as caller-record data plan, batch 294.
+ # Preceding bounds: the fauna F initial record :1295 (batch 293) as the preceding executed bound, the crow table additions :1294 (batch 292), the KB normalizer :1293 (batch 291), the F36 model-name table :1290-1292 (batch 290), the v36 section comment :1289 as a bound note, the FAUNA IIFE opening block :1282-1288 (batch 289) and every earlier bound. Following bounds: the hash helper :1297, the rngF helper :1298, the lazy-loading section comment :1299, pump2 :1300-1305, fire :1306, need :1307, fixMats :1308-1313, fixMats36 :1314-1317, mkTpl :1318 and every later function, never executed here.
+ # Executor decision: the H helper alone as one caller-record plan on the single-statement pattern, because it is one literal const arrow declaration on one physical line with no intervening statement; no grouping with the hash helper :1297 or the rngF helper :1298 is taken because those are separate declarations with their own substitute decisions.
+ # Binding: no H binding substitute is taken and the declaration step is recorded in words only in declaration_wording, following the wording-only declaration precedents; any H name in the caller record is therefore unconsulted garbage, and the declaration body itself is never executed against production values.
+ # Arguments: the two arrow arguments are modelled by the x_in and z_in caller substitutes, consulted only at the height-call wording step in literal order, x before z; x_present and z_present record whether each key is present at all, and a present value is recorded as data deep-copied when it is a dictionary or an array, while an absent argument is recorded with its present flag false and its value null at that same consultation point. No finiteness or shape rule is imposed on either argument, because the literal body only passes them through to the height call and inspects neither of them; any present value, numeric or not, is therefore recorded as caller data on the recorded path and no taken path fails closed for argument shape, and a non-numeric shape under any unconsulted name stays unconsulted garbage.
+ # Height call and return: the single body step is recorded in words only in height_wording and its return in words only in return_wording; no LIB substitute is taken at all, no height result is recorded as data, and any LIB, height or height_out name in the caller record is unconsulted garbage.
+ # Catch handling: the declaration has no try block of its own, so no err substitute is taken, the failed template stays unreachable on the recorded path, and any err name in the caller record is unconsulted garbage. No H declaration or body against production values is executed and no declaration is executed against production state; no production read or write on window, document, THREE, scene, canvas, LIB, S, F, PEND, FAUNA, F36, KB, SPD, SIZE, GRAZE, TPL, WAIT, BAD, Q, CFG or any exported name beyond recorded caller data.
+ var failed294: Dictionary = {}
+ failed294["branch"] = "h_failed"
+ failed294["ok"] = true
+ failed294["result"] = false
+ failed294["declaration_wording"] = null
+ failed294["x_present"] = null
+ failed294["x_in"] = null
+ failed294["z_present"] = null
+ failed294["z_in"] = null
+ failed294["height_wording"] = null
+ failed294["return_wording"] = null
+ failed294["actions"] = []
+ if typeof(rec294) != TYPE_DICTIONARY:
+  var nr294: Dictionary = failed294.duplicate()
+  nr294["ok"] = false
+  nr294["branch"] = "no_record"
+  return nr294
+ var acts294: Array = []
+ var out294: Dictionary = failed294.duplicate()
+ out294["branch"] = "h_recorded"
+ out294["result"] = true
+ out294["declaration_wording"] = "H declaration wording only; binding recorded in words only, never executed against production values and no binding substitute taken"
+ acts294.append("declaration_wording")
+ out294["x_present"] = rec294.has("x_in")
+ acts294.append("x_present")
+ var xrec294 = null
+ if rec294.has("x_in"):
+  var xval294 = rec294["x_in"]
+  xrec294 = xval294
+  if typeof(xval294) == TYPE_DICTIONARY or typeof(xval294) == TYPE_ARRAY:
+   xrec294 = xval294.duplicate(true)
+ out294["x_in"] = xrec294
+ acts294.append("x_in")
+ out294["z_present"] = rec294.has("z_in")
+ acts294.append("z_present")
+ var zrec294 = null
+ if rec294.has("z_in"):
+  var zval294 = rec294["z_in"]
+  zrec294 = zval294
+  if typeof(zval294) == TYPE_DICTIONARY or typeof(zval294) == TYPE_ARRAY:
+   zrec294 = zval294.duplicate(true)
+ out294["z_in"] = zrec294
+ acts294.append("z_in")
+ out294["height_wording"] = "LIB.height call wording only; height call recorded in words only, never executed against production values and no LIB substitute taken"
+ acts294.append("height_wording")
+ out294["return_wording"] = "Return wording only; H return of the height result recorded in words only, never executed against production values"
+ acts294.append("return_wording")
+ out294["actions"] = acts294
+ return out294
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and

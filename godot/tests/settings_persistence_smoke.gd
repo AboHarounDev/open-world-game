@@ -18567,6 +18567,39 @@ func _run() -> void:
 	expect(res293y2["branch"] == "no_record" and res293y2["ok"] == false, "293y2 array record")
 	var res293y3: Dictionary = game._fauna_f_plan_v293("bad")
 	expect(res293y3["branch"] == "no_record" and res293y3["ok"] == false, "293y3 string record")
+	var rec294a: Dictionary = {"marker": 1}
+	var res294a: Dictionary = game._h_height_plan_v294(rec294a)
+	expect(res294a["branch"] == "h_recorded" and res294a["ok"] and res294a["result"] and res294a.size() == 11, "294a1 recorded size11")
+	expect(res294a["x_present"] == false and res294a["z_present"] == false and res294a["x_in"] == null and res294a["z_in"] == null, "294a2 absent arguments null")
+	expect(res294a["declaration_wording"].contains("H declaration") and res294a["height_wording"].contains("LIB.height") and res294a["return_wording"].contains("Return wording"), "294a3 wording steps in words")
+	expect(res294a["actions"] == ["declaration_wording", "x_present", "x_in", "z_present", "z_in", "height_wording", "return_wording"] and res294a["actions"].size() == 7, "294a4 actions literal order")
+	expect(rec294a.size() == 1 and rec294a["marker"] == 1 and rec294a.has("branch") == false and rec294a.has("actions") == false and rec294a.has("x_in") == false, "294a5 caller untouched")
+	var rec294b: Dictionary = {"x_in": 12.5, "z_in": -3, "window": true, "document": null, "THREE": {"x": 1}, "scene": INF, "canvas": [1], "LIB": {"height": "bad294lib"}, "H": "bad294h", "height_out": 999, "CFG": "bad294cfg", "S": 5, "F": {"list": [9]}, "PEND": [{"w": 9}], "FAUNA": "bad294", "F36": {"x": 1}, "KB": "bad294kb", "SPD": {"cow": 9}, "SIZE": "bad294size", "GRAZE": [1], "TPL": {"bad": 1}, "WAIT": {"bad": 2}, "BAD": {"bad": 3}, "Q": [1], "x": "bad294x", "z": "bad294z", "err": "bad294err", "err_in": {"bad": 1}}
+	var res294b: Dictionary = game._h_height_plan_v294(rec294b)
+	expect(res294b["branch"] == "h_recorded" and res294b["x_present"] and res294b["z_present"] and res294b["x_in"] == 12.5 and res294b["z_in"] == -3, "294b1 numeric arguments as data")
+	expect(res294b["height_wording"].contains("LIB.height") and res294b["return_wording"].contains("Return wording") and res294b["actions"].size() == 7, "294b2 height and return wording only")
+	expect(rec294b["LIB"] == {"height": "bad294lib"} and rec294b["H"] == "bad294h" and rec294b["height_out"] == 999 and rec294b.has("branch") == false, "294b3 garbage caller untouched")
+	var rec294c: Dictionary = {"x_in": {"v": 1}, "z_in": [1, 2]}
+	var res294c: Dictionary = game._h_height_plan_v294(rec294c)
+	res294c["actions"].append("bad294c")
+	res294c["result"] = false
+	res294c["x_in"]["v"] = 99
+	res294c["z_in"].append(99)
+	var res294c2: Dictionary = game._h_height_plan_v294(rec294c)
+	expect(res294c2["actions"].size() == 7 and res294c2["result"] == true and res294c2["x_in"] == {"v": 1} and res294c2["z_in"] == [1, 2], "294c1 fresh actions and arguments")
+	expect(rec294c["x_in"] == {"v": 1} and rec294c["z_in"] == [1, 2] and rec294c.has("actions") == false, "294c2 caller untouched freshness case")
+	var rec294d: Dictionary = {}
+	var res294d: Dictionary = game._h_height_plan_v294(rec294d)
+	expect(res294d["branch"] == "h_recorded" and res294d["x_present"] == false and res294d["z_present"] == false and res294d["x_in"] == null and res294d["z_in"] == null, "294d1 empty record recorded")
+	var rec294e: Dictionary = {"x_in": "left", "z_in": {"bad": 1}}
+	var res294e: Dictionary = game._h_height_plan_v294(rec294e)
+	expect(res294e["branch"] == "h_recorded" and res294e["x_in"] == "left" and res294e["z_in"] == {"bad": 1} and rec294e["x_in"] == "left", "294e1 non-numeric arguments pass through as data")
+	var res294y1: Dictionary = game._h_height_plan_v294(null)
+	expect(res294y1["branch"] == "no_record" and res294y1["ok"] == false and res294y1["result"] == false, "294y1 null record")
+	var res294y2: Dictionary = game._h_height_plan_v294([1, 2])
+	expect(res294y2["branch"] == "no_record" and res294y2["ok"] == false, "294y2 array record")
+	var res294y3: Dictionary = game._h_height_plan_v294("bad")
+	expect(res294y3["branch"] == "no_record" and res294y3["ok"] == false, "294y3 string record")
 	game.queue_free()
 	for p in [TMP, TMP_BAD, TMP_FIELDS, TMP_FIELDS_BAD, TMP_MARKERS, TMP_MARKERS_BAD, TMP_LOW, TMP_TIER]:
 		var abs_p := ProjectSettings.globalize_path(p)
