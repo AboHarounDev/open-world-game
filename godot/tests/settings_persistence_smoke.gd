@@ -18710,6 +18710,88 @@ func _run() -> void:
 	expect(res296y2["branch"] == "no_record" and res296y2["ok"] == false, "296y2 array record")
 	var res296y3: Dictionary = game._rngf_plan_v296("bad")
 	expect(res296y3["branch"] == "no_record" and res296y3["ok"] == false, "296y3 string record")
+	var rec297a: Dictionary = {"marker": 297}
+	var res297a: Dictionary = game._pump2_plan_v297(rec297a)
+	expect(res297a["branch"] == "pump2_recorded" and res297a["ok"] and res297a["result"] and res297a.size() == 16, "297a1 recorded size16")
+	expect(res297a["active_present"] == false and res297a["active_in"] == null and res297a["active_lt3_out"] == false and res297a["q_present"] == null and res297a["iterations_out"] == null and res297a["active_final_out"] == null, "297a2 absent active stops before queue")
+	expect(res297a["declaration_wording"].contains("pump2 declaration") and res297a["actions"] == ["declaration_wording", "active_present", "active_in", "active_lt3_out", "active_final_out"], "297a3 actions literal order")
+	expect(rec297a.size() == 1 and rec297a["marker"] == 297 and rec297a.has("branch") == false and rec297a.has("iterations_out") == false, "297a4 caller untouched")
+	var rec297b: Dictionary = {"active_in": 3, "q_in": ["wolf"], "window": true, "pump2": "bad297pump2", "loader": "bad297loader", "active": "bad297active"}
+	var res297b: Dictionary = game._pump2_plan_v297(rec297b)
+	expect(res297b["active_lt3_out"] == false and res297b["q_present"] == null and res297b["q_length_out"] == null and res297b["active_final_out"] == 3, "297b1 cap active never consults queue")
+	expect(res297b["actions"].size() == 5 and rec297b["q_in"].size() == 1 and rec297b.has("iterations_out") == false, "297b2 caller queue untouched at cap")
+	var rec297c: Dictionary = {"active_in": 0}
+	var res297c: Dictionary = game._pump2_plan_v297(rec297c)
+	expect(res297c["active_lt3_out"] == true and res297c["q_present"] == false and res297c["q_in"] == null and res297c["q_length_out"] == 0 and res297c["iterations_out"].size() == 0 and res297c["iterations_count_out"] == 0 and res297c["active_final_out"] == 0, "297c1 absent queue empty loop")
+	expect(res297c["loader_present"] == null and res297c["actions"] == ["declaration_wording", "active_present", "active_in", "active_lt3_out", "q_present", "q_in", "q_length_out", "iterations_out", "iterations_count_out", "active_final_out"], "297c2 actions without loader consultation")
+	var rec297d: Dictionary = {"active_in": 0, "q_in": ["cow", "wolf", "deer", "hen"], "loader_present": false, "f36_in": {"cow": "cow36"}, "window": {"x": 1}, "document": null, "THREE": {"x": 1}, "scene": INF, "canvas": [1], "LIB": {"height": "bad297lib"}, "S": 5, "F": {"list": [9]}, "PEND": [{"w": 9}], "FAUNA": "bad297", "F36": {"cow": "bad297f36"}, "KB": "bad297kb", "SPD": {"cow": 9}, "SIZE": "bad297size", "GRAZE": [1], "TPL": {"bad": 1}, "WAIT": {"bad": 2}, "BAD": {"bad": 3}, "Q": [1], "CFG": "bad297cfg", "hash": "bad297hash", "rngF": "bad297rngf", "err": "bad297err", "mkTpl": "bad297mk", "fire": "bad297fire"}
+	var res297d: Dictionary = game._pump2_plan_v297(rec297d)
+	var it297d0: Dictionary = res297d["iterations_out"][0]
+	var it297d1: Dictionary = res297d["iterations_out"][1]
+	var it297d2: Dictionary = res297d["iterations_out"][2]
+	expect(res297d["branch"] == "pump2_recorded" and res297d["iterations_count_out"] == 3 and res297d["active_final_out"] == 3 and res297d["q_length_out"] == 4 and res297d["loader_present"] == false and res297d["f36_present"] == true and res297d["actions"].size() == 12, "297d1 cap three iterations from four keys")
+	expect(it297d0["index"] == 0 and it297d0["k_in"] == "cow" and it297d0["active_before_out"] == 0 and it297d0["active_after_out"] == 1 and it297d0["f36_out"] == "cow36" and it297d0["f36_truthy"] == true and it297d0["url_out"] == "./animals36/cow36-lite.glb", "297d2 first lite url iteration data")
+	expect(it297d0["loader_create_wording"].contains("MeshoptDecoder") and it297d1["loader_create_wording"] == null and it297d2["loader_create_wording"] == null, "297d3 loader creation wording first iteration only")
+	expect(it297d1["k_in"] == "wolf" and it297d1["f36_out"] == null and it297d1["f36_truthy"] == false and it297d1["url_out"] == "./animals/wolf.glb" and it297d1["qreg_present"] == null and it297d1["qload_present"] == null and it297d1["load_choice_out"] == "loader_load", "297d4 base url iteration skips helpers")
+	expect(it297d2["k_in"] == "deer" and it297d2["active_before_out"] == 2 and it297d2["active_after_out"] == 3 and it297d2["url_out"] == "./animals/deer.glb", "297d5 third iteration reaches cap")
+	expect(rec297d["q_in"].size() == 4 and rec297d["q_in"][0] == "cow" and rec297d.has("iterations_out") == false and rec297d.has("branch") == false and rec297d["fire"] == "bad297fire" and rec297d.has("pump2") == false, "297d6 caller untouched despite garbage names")
+	var rec297e: Dictionary = {"active_in": 1, "q_in": ["cow", "wolf", "hen", "pig"], "f36_in": {"cow": "cow36"}, "qreg_present": true, "qreg_err_in": {"bad": 297}, "qload_present": true, "loader_present": true}
+	var res297e: Dictionary = game._pump2_plan_v297(rec297e)
+	var it297e0: Dictionary = res297e["iterations_out"][0]
+	var it297e1: Dictionary = res297e["iterations_out"][1]
+	expect(res297e["iterations_count_out"] == 2 and res297e["active_final_out"] == 3 and res297e["q_length_out"] == 4, "297e1 starting active one allows two iterations")
+	expect(it297e0["qreg_present"] == true and it297e0["qreg_second_url_out"] == "./animals36/cow36.glb" and it297e0["qreg_err_truthy"] == true and it297e0["qreg_catch_wording"].contains("empty catch") and it297e0["qload_present"] == true and it297e0["load_choice_out"] == "qload", "297e2 register and qload helpers on truthy lookup")
+	expect(it297e1["k_in"] == "wolf" and it297e1["qreg_present"] == null and it297e1["qload_present"] == null and it297e1["load_choice_out"] == "loader_load" and it297e1["url_out"] == "./animals/wolf.glb", "297e3 helpers unconsulted on miss iteration")
+	var rec297f: Dictionary = {"active_in": 0, "q_in": ["wolf", "cow"], "outer_err_in": "boom297"}
+	var res297f: Dictionary = game._pump2_plan_v297(rec297f)
+	var it297f0: Dictionary = res297f["iterations_out"][0]
+	var it297f1: Dictionary = res297f["iterations_out"][1]
+	expect(res297f["iterations_count_out"] == 2 and res297f["active_final_out"] == 0 and it297f0["active_before_out"] == 0 and it297f0["active_after_out"] == 1 and it297f0["active_catch_out"] == 0 and it297f0["outer_err_truthy"] == true and it297f0["outer_catch_wording"].contains("outer catch"), "297f1 outer catch decrements recorded active")
+	expect(it297f1["k_in"] == "cow" and it297f1["active_before_out"] == 0 and it297f1["active_after_out"] == 1 and it297f1["url_out"] == "./animals/cow.glb", "297f2 loop continues after catch snapshot")
+	var rec297g: Dictionary = {"active_in": 0, "q_in": ["cow"], "loader_present": true, "f36_in": {"cow": "cow36"}, "qreg_present": true, "qreg_err_in": 0, "qload_present": true}
+	var res297g: Dictionary = game._pump2_plan_v297(rec297g)
+	var it297g0: Dictionary = res297g["iterations_out"][0]
+	expect(res297g["loader_present"] == true and it297g0["loader_create_wording"] == null, "297g1 present loader records no creation")
+	expect(it297g0["qreg_present"] == true and it297g0["qreg_second_url_out"] == "./animals36/cow36.glb" and it297g0["qreg_err_in"] == 0 and it297g0["qreg_err_truthy"] == false and it297g0["qreg_catch_wording"] == null and it297g0["load_choice_out"] == "qload", "297g2 falsy register err records no catch")
+	var rec297h: Dictionary = {"active_in": 2.5, "q_in": ["wolf", "cow"]}
+	var res297h: Dictionary = game._pump2_plan_v297(rec297h)
+	var it297h0: Dictionary = res297h["iterations_out"][0]
+	expect(res297h["active_lt3_out"] == true and res297h["iterations_count_out"] == 1 and it297h0["active_before_out"] == 2.5 and it297h0["active_after_out"] == 3.5 and res297h["active_final_out"] == 3.5, "297h1 float active increment crosses cap")
+	var rec297i: Dictionary = {"active_in": "bad297i"}
+	var res297i: Dictionary = game._pump2_plan_v297(rec297i)
+	expect(res297i["branch"] == "pump2_failed" and res297i["ok"] and res297i["result"] == false and res297i["active_present"] == true and res297i["active_in"] == null and res297i["actions"] == [], "297i1 string active fails closed")
+	var rec297j: Dictionary = {"active_in": INF}
+	var res297j: Dictionary = game._pump2_plan_v297(rec297j)
+	expect(res297j["branch"] == "pump2_failed" and res297j["active_present"] == true and res297j["active_in"] == null, "297j1 non-finite active fails closed")
+	var rec297k: Dictionary = {"active_in": 0, "q_in": "bad297k"}
+	var res297k: Dictionary = game._pump2_plan_v297(rec297k)
+	expect(res297k["branch"] == "pump2_failed" and res297k["q_present"] == true and res297k["q_length_out"] == null and res297k["actions"] == [], "297k1 non-array queue fails closed")
+	var rec297l: Dictionary = {"active_in": 0, "q_in": ["wolf"], "loader_present": "bad297l"}
+	var res297l: Dictionary = game._pump2_plan_v297(rec297l)
+	expect(res297l["branch"] == "pump2_failed" and res297l["loader_present"] == true and res297l["iterations_out"] == null, "297l1 non-bool loader presence fails closed")
+	var rec297m: Dictionary = {"active_in": 0, "q_in": ["wolf"], "f36_in": [1]}
+	var res297m: Dictionary = game._pump2_plan_v297(rec297m)
+	expect(res297m["branch"] == "pump2_failed" and res297m["f36_present"] == true and res297m["iterations_out"] == null, "297m1 non-dictionary table fails closed")
+	var rec297n: Dictionary = {"active_in": 0, "q_in": [5]}
+	var res297n: Dictionary = game._pump2_plan_v297(rec297n)
+	expect(res297n["branch"] == "pump2_failed" and res297n["ok"] and res297n["result"] == false and res297n["actions"] == [], "297n1 numeric key url construction fails closed")
+	var rec297o: Dictionary = {"active_in": 0, "q_in": ["cow"], "f36_in": {"cow": "cow36"}, "qreg_present": 5}
+	var res297o: Dictionary = game._pump2_plan_v297(rec297o)
+	expect(res297o["branch"] == "pump2_failed" and res297o["ok"] and res297o["result"] == false, "297o1 non-bool register presence fails closed")
+	var rec297p: Dictionary = {"active_in": 0, "q_in": ["cow"], "f36_in": {"cow": "cow36"}, "qload_present": "bad297p"}
+	var res297p: Dictionary = game._pump2_plan_v297(rec297p)
+	expect(res297p["branch"] == "pump2_failed" and res297p["ok"] and res297p["result"] == false, "297p1 non-bool qload presence fails closed")
+	var res297q: Dictionary = game._pump2_plan_v297(rec297d)
+	res297q["iterations_out"].append({"bad": 297})
+	res297q["actions"].append("bad297q")
+	var res297q2: Dictionary = game._pump2_plan_v297(rec297d)
+	expect(res297q2["iterations_count_out"] == 3 and res297q2["iterations_out"].size() == 3 and res297q2["actions"].size() == 12 and rec297d["q_in"].size() == 4, "297q1 fresh iterations and actions per call")
+	var res297y1: Dictionary = game._pump2_plan_v297(null)
+	expect(res297y1["branch"] == "no_record" and res297y1["ok"] == false and res297y1["result"] == false, "297y1 null record")
+	var res297y2: Dictionary = game._pump2_plan_v297([1, 2])
+	expect(res297y2["branch"] == "no_record" and res297y2["ok"] == false, "297y2 array record")
+	var res297y3: Dictionary = game._pump2_plan_v297("bad297")
+	expect(res297y3["branch"] == "no_record" and res297y3["ok"] == false, "297y3 string record")
 	game.queue_free()
 	for p in [TMP, TMP_BAD, TMP_FIELDS, TMP_FIELDS_BAD, TMP_MARKERS, TMP_MARKERS_BAD, TMP_LOW, TMP_TIER]:
 		var abs_p := ProjectSettings.globalize_path(p)

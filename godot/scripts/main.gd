@@ -31072,6 +31072,240 @@ func _rngf_plan_v296(rec296) -> Dictionary:
  out296["actions"] = acts296
  return out296
 
+func _pump2_copy_v297(v297):
+ if typeof(v297) == TYPE_DICTIONARY:
+  return (v297 as Dictionary).duplicate(true)
+ if typeof(v297) == TYPE_ARRAY:
+  return (v297 as Array).duplicate(true)
+ return v297
+
+func _pump2_plan_v297(rec297) -> Dictionary:
+ # Pump2 function part-002:1300-1305 as caller-record data plan, batch 297.
+ # Preceding bounds: the lazy-loading section comment :1299 as a bound note, the rngF helper :1298 (batch 296) as the preceding executed bound, the hash helper :1297 (batch 295), the H helper :1296 (batch 294), the fauna F initial record :1295 (batch 293), the crow table additions :1294 (batch 292), the KB normalizer :1293 (batch 291), the F36 model-name table :1290-1292 (batch 290), the v36 section comment :1289 as a bound note, the FAUNA IIFE opening block :1282-1288 (batch 289) and every earlier bound. Following bounds: fire at :1306, need at :1307, fixMats at :1308-1313, fixMats36 at :1314-1317, mkTpl at :1318 onward and every later function, never executed here.
+ # Executor decision: pump2 alone as one caller-record plan on the single-statement pattern, because the while loop, its single try block, the inner qRegister try, the chosen load call and the outer catch form one literal function statement with no seam; no grouping with the lazy-loading comment :1299, the rngF helper :1298 or fire :1306 is taken because those are separate statements with their own substitute decisions. No pump2 binding substitute is taken and the declaration step is recorded in words only in declaration_wording, following the wording-only declaration precedents; any pump2 name in the caller record is therefore unconsulted garbage, and the function body is never executed against production values.
+ # Loop state: active and Q are taken as caller-data substitutes active_in and q_in, never mutated. Consultation order follows the literal while condition: active_in is consulted first with a presence flag for the below-cap-3 compare, and q_in is consulted only when that compare is true, with a presence flag, a deep-copied record and its length recorded as data. An absent active records the compare false and never consults the queue, following literal absence-is-compare-false; an absent queue records an empty loop with length zero, following the batch 280 optional-array pattern. A present active that is non-numeric or non-finite fails closed at the compare consultation only, and a present non-array queue fails closed at the length consultation only, each returning the failed template with only that presence flag true and every other partial discarded, as documented deviations because the compare and length steps are modelled only on numeric and array receivers. The loop then runs synchronously over a snapshot index into the caller queue: each iteration shifts the key at the index in literal order, records the key as data, records the active value before and after the literal increment, and stops entering further iterations once the active value reaches the literal cap 3, because the success and error callbacks that would decrement active are recorded in words only and never invoked by this plan.
+ # Loader branch: loader_present is an optional bool substitute for the absent-loader test, consulted once at the first iteration loader step inside the try; absent or false records the creation wording only on that first iteration, present true records no creation wording, and a non-bool value fails closed at that consultation only as a documented deviation on the batch 279 presence pattern. The GLTFLoader construction and the MeshoptDecoder setting stay wording only, no loader substitute beyond presence is taken, and later iterations record no creation wording because the literal loader then exists.
+ # Key and url steps: the F36 table is taken as the optional dictionary substitute f36_in, consulted once at the first iteration lookup step inside the try with presence flag f36_present; absent records a miss on every iteration, a present non-dictionary fails closed at that consultation only as a documented deviation, and later iterations look the key up in the same snapshot. Only a string key can hit in this model and a miss records f36_out null; f36_truthy records literal JS truthiness through _hp_paint_truthy_v279. The url is recorded as data: the lite animals36 url when the lookup is truthy with a string value, otherwise the literal BASE animals url from part-002:1283 with a string key; a truthy non-string lookup value or a non-string key on the base path fails closed at the url consultation only as a documented deviation because string construction is modelled only on string operands.
+ # Window helpers: qreg_present is an optional bool substitute for the qRegister helper presence, consulted only when the lookup is truthy, following the literal short-circuit order; absent or false records no call wording and no second url, present true records the second animals36 url as data and the call in words only, and a non-bool value fails closed at that consultation only as a documented deviation. No window name beyond these presence flags is consulted and any other window name in the caller record is unconsulted garbage. The inner qRegister catch is modelled with qreg_err_in consulted only when the presence gate is true and after the call wording, on the batch 279 err-gate pattern: qreg_err_truthy records JS truthiness, a truthy value records the empty-catch wording and execution continues to the load call, and the err name stays garbage when the gate is false or never consulted.
+ # Load call and callbacks: qload_present is an optional bool substitute for the qLoad helper presence, consulted only when the lookup is truthy, following the literal short-circuit order; present true records the qload choice and otherwise the loader load choice, and a non-bool value fails closed at that consultation only as a documented deviation. The chosen call itself, its url argument shape, the undefined third argument and both callbacks stay wording only: the success wording records the active decrement, the mkTpl try with its catch marking the key bad and logging in words, the fire call and the pump2 recursion, and the error wording records the active decrement, the bad marking, the logging in words, the fire call and the pump2 recursion; neither callback is invoked, no mkTpl err substitute is taken, and any mkTpl or callback err name is unconsulted garbage. No load argument beyond the recorded url data is taken as a substitute.
+ # Catch handling: the outer try catch at :1305 is modelled with outer_err_in consulted per iteration only after the load-call wording, on the batch 279 err-gate pattern; outer_err_truthy records JS truthiness, a truthy value records the outer catch wording with the active decrement after the increment recorded as data and the loop continuing with the decremented value, and a falsy or absent value records no catch wording. The failed template is reachable only on the documented fail-closed consultation paths above. Arguments are recorded as data only where stated; no pump2, loader creation, loader load, window helper, mkTpl or fire execution against production values occurs and no production read or write on window, document, THREE, scene, canvas, LIB, S, F, PEND, FAUNA, F36, KB, SPD, SIZE, GRAZE, TPL, WAIT, BAD, Q, CFG, hash, rngF, pump2, loader, active or any exported name beyond recorded caller data.
+ var failed297: Dictionary = {}
+ failed297["branch"] = "pump2_failed"
+ failed297["ok"] = true
+ failed297["result"] = false
+ failed297["declaration_wording"] = null
+ failed297["active_present"] = null
+ failed297["active_in"] = null
+ failed297["active_lt3_out"] = null
+ failed297["q_present"] = null
+ failed297["q_in"] = null
+ failed297["q_length_out"] = null
+ failed297["loader_present"] = null
+ failed297["f36_present"] = null
+ failed297["iterations_out"] = null
+ failed297["iterations_count_out"] = null
+ failed297["active_final_out"] = null
+ failed297["actions"] = []
+ if typeof(rec297) != TYPE_DICTIONARY:
+  var nr297: Dictionary = failed297.duplicate()
+  nr297["ok"] = false
+  nr297["branch"] = "no_record"
+  return nr297
+ var rd297: Dictionary = rec297 as Dictionary
+ var out297: Dictionary = failed297.duplicate()
+ out297["branch"] = "pump2_recorded"
+ out297["result"] = true
+ var acts297: Array = []
+ out297["declaration_wording"] = "pump2 declaration wording only; binding recorded in words only, never executed against production values and no binding substitute taken"
+ acts297.append("declaration_wording")
+ var actpres297: bool = rd297.has("active_in")
+ out297["active_present"] = actpres297
+ acts297.append("active_present")
+ var actval297 = null
+ var actnum297 = 0
+ var actlt297: bool = false
+ if actpres297:
+  var araw297 = rd297["active_in"]
+  if typeof(araw297) == TYPE_INT:
+   actnum297 = int(araw297)
+   actval297 = araw297
+  elif typeof(araw297) == TYPE_FLOAT:
+   var af297: float = araw297
+   if not is_finite(af297):
+    var fail297a: Dictionary = failed297.duplicate()
+    fail297a["active_present"] = true
+    return fail297a
+   actnum297 = af297
+   actval297 = araw297
+  else:
+   var fail297b: Dictionary = failed297.duplicate()
+   fail297b["active_present"] = true
+   return fail297b
+  actlt297 = not (actnum297 >= 3)
+ out297["active_in"] = actval297
+ acts297.append("active_in")
+ out297["active_lt3_out"] = actlt297
+ acts297.append("active_lt3_out")
+ if not actlt297:
+  out297["active_final_out"] = actval297
+  acts297.append("active_final_out")
+  out297["actions"] = acts297
+  return out297
+ var qpres297: bool = rd297.has("q_in")
+ var qarr297: Array = []
+ if qpres297:
+  if typeof(rd297["q_in"]) != TYPE_ARRAY:
+   var fail297q: Dictionary = failed297.duplicate()
+   fail297q["q_present"] = true
+   return fail297q
+  qarr297 = rd297["q_in"] as Array
+ out297["q_present"] = qpres297
+ acts297.append("q_present")
+ if qpres297:
+  out297["q_in"] = (qarr297 as Array).duplicate(true)
+ else:
+  out297["q_in"] = null
+ acts297.append("q_in")
+ out297["q_length_out"] = qarr297.size()
+ acts297.append("q_length_out")
+ var loaderpres297 = null
+ var loaderok297: bool = false
+ var loaderchecked297: bool = false
+ var f36pres297 = null
+ var f36table297: Dictionary = {}
+ var f36checked297: bool = false
+ var iters297: Array = []
+ var actcur297 = actnum297
+ var qsize297: int = qarr297.size()
+ var idx297: int = 0
+ while idx297 != qsize297:
+  if actcur297 >= 3:
+   break
+  var it297: Dictionary = {}
+  var k297 = qarr297[idx297]
+  it297["index"] = idx297
+  it297["k_in"] = _pump2_copy_v297(k297)
+  it297["active_before_out"] = actcur297
+  actcur297 = actcur297 + 1
+  it297["active_after_out"] = actcur297
+  if not loaderchecked297:
+   loaderchecked297 = true
+   if rd297.has("loader_present"):
+    if typeof(rd297["loader_present"]) != TYPE_BOOL:
+     var fail297l: Dictionary = failed297.duplicate()
+     fail297l["loader_present"] = true
+     return fail297l
+    loaderok297 = bool(rd297["loader_present"])
+   loaderpres297 = loaderok297
+  var lcreate297 = null
+  if idx297 == 0 and not loaderok297:
+   lcreate297 = "loader creation and MeshoptDecoder setting wording only on the first iteration; GLTFLoader construction never executed"
+  it297["loader_create_wording"] = lcreate297
+  if not f36checked297:
+   f36checked297 = true
+   if rd297.has("f36_in"):
+    if typeof(rd297["f36_in"]) != TYPE_DICTIONARY:
+     var fail297f: Dictionary = failed297.duplicate()
+     fail297f["f36_present"] = true
+     return fail297f
+    f36table297 = rd297["f36_in"] as Dictionary
+    f36pres297 = true
+   else:
+    f36pres297 = false
+  var f36val297 = null
+  if bool(f36pres297) and typeof(k297) == TYPE_STRING and f36table297.has(String(k297)):
+   f36val297 = _pump2_copy_v297(f36table297[String(k297)])
+  it297["f36_out"] = f36val297
+  var f36truthy297: bool = _hp_paint_truthy_v279(f36val297)
+  it297["f36_truthy"] = f36truthy297
+  var url297 = null
+  if f36truthy297:
+   if typeof(f36val297) != TYPE_STRING:
+    return failed297.duplicate()
+   url297 = "./animals36/" + String(f36val297) + "-lite.glb"
+  else:
+   if typeof(k297) != TYPE_STRING:
+    return failed297.duplicate()
+   url297 = "./animals/" + String(k297) + ".glb"
+  it297["url_out"] = url297
+  var qregpres297 = null
+  var qregsecond297 = null
+  var qregcall297 = null
+  var qregerr297 = null
+  var qregtruthy297 = null
+  var qregcatch297 = null
+  if f36truthy297:
+   var qrpres297: bool = false
+   if rd297.has("qreg_present"):
+    if typeof(rd297["qreg_present"]) != TYPE_BOOL:
+     return failed297.duplicate()
+    qrpres297 = bool(rd297["qreg_present"])
+   qregpres297 = qrpres297
+   if qrpres297:
+    qregsecond297 = "./animals36/" + String(f36val297) + ".glb"
+    qregcall297 = "window qRegister call wording only; helper never executed"
+    var qrerr297 = null
+    var qrtruthy297: bool = false
+    if rd297.has("qreg_err_in"):
+     qrerr297 = _pump2_copy_v297(rd297["qreg_err_in"])
+     qrtruthy297 = _hp_paint_truthy_v279(rd297["qreg_err_in"])
+    qregerr297 = qrerr297
+    qregtruthy297 = qrtruthy297
+    if qrtruthy297:
+     qregcatch297 = "inner qRegister catch wording only; empty catch taken and execution continues to the load call"
+  it297["qreg_present"] = qregpres297
+  it297["qreg_second_url_out"] = qregsecond297
+  it297["qreg_call_wording"] = qregcall297
+  it297["qreg_err_in"] = qregerr297
+  it297["qreg_err_truthy"] = qregtruthy297
+  it297["qreg_catch_wording"] = qregcatch297
+  var qloadpres297 = null
+  var choice297: String = "loader_load"
+  if f36truthy297:
+   var qlpres297: bool = false
+   if rd297.has("qload_present"):
+    if typeof(rd297["qload_present"]) != TYPE_BOOL:
+     return failed297.duplicate()
+    qlpres297 = bool(rd297["qload_present"])
+   qloadpres297 = qlpres297
+   if qlpres297:
+    choice297 = "qload"
+  it297["qload_present"] = qloadpres297
+  it297["load_choice_out"] = choice297
+  it297["load_call_wording"] = "chosen load call wording only with recorded url data, undefined third argument wording and success and error callback wording; no load executed and no callback invoked by this plan"
+  it297["success_wording"] = "success callback wording only: active decrement, mkTpl try assigning the template for the key with catch marking the key bad and logging in words, fire call wording and pump2 recursion wording; callback never invoked and mkTpl never executed"
+  it297["error_wording"] = "error callback wording only: active decrement, bad marking for the key, logging in words, fire call wording and pump2 recursion wording; callback never invoked"
+  var oerr297 = null
+  var otruthy297: bool = false
+  if rd297.has("outer_err_in"):
+   oerr297 = _pump2_copy_v297(rd297["outer_err_in"])
+   otruthy297 = _hp_paint_truthy_v279(rd297["outer_err_in"])
+  it297["outer_err_in"] = oerr297
+  it297["outer_err_truthy"] = otruthy297
+  var ocatch297 = null
+  var acatch297 = null
+  if otruthy297:
+   ocatch297 = "outer catch wording only: active decrement recorded as data, bad marking for the key and fire call wording only"
+   actcur297 = actcur297 - 1
+   acatch297 = actcur297
+  it297["outer_catch_wording"] = ocatch297
+  it297["active_catch_out"] = acatch297
+  iters297.append(it297)
+  idx297 = idx297 + 1
+ if loaderchecked297:
+  out297["loader_present"] = loaderpres297
+  acts297.append("loader_present")
+  out297["f36_present"] = f36pres297
+  acts297.append("f36_present")
+ out297["iterations_out"] = iters297
+ acts297.append("iterations_out")
+ out297["iterations_count_out"] = iters297.size()
+ acts297.append("iterations_count_out")
+ out297["active_final_out"] = actcur297
+ acts297.append("active_final_out")
+ out297["actions"] = acts297
+ return out297
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
