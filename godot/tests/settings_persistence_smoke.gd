@@ -18502,6 +18502,37 @@ func _run() -> void:
 	expect(res291y2["branch"] == "no_record" and res291y2["ok"] == false, "291y2 array record")
 	var res291y3: Dictionary = game._kb_normalizer_plan_v291("bad")
 	expect(res291y3["branch"] == "no_record" and res291y3["ok"] == false, "291y3 string record")
+	var rec292a: Dictionary = {"marker": 1}
+	var res292a: Dictionary = game._crow_additions_plan_v292(rec292a)
+	expect(res292a["branch"] == "crow_additions_recorded" and res292a["ok"] and res292a["result"] and res292a.size() == 11, "292a1 recorded size11")
+	expect(res292a["crow_out"] == "crow" and res292a["spd_crow_out"] == 0.3 and res292a["size_crow_out"] == 0.4 and res292a["graze_crow_out"] == "Peck", "292a2 crow values as data")
+	expect(res292a["spd_wording"].contains("SPD crow") and res292a["size_wording"].contains("SIZE crow") and res292a["graze_wording"].contains("GRAZE crow"), "292a3 wording per assignment in words")
+	expect(res292a["actions"] == ["spd_wording", "size_wording", "graze_wording", "crow_out", "spd_crow_out", "size_crow_out", "graze_crow_out"] and res292a["actions"].size() == 7, "292a4 actions literal order size7")
+	expect(rec292a.size() == 1 and rec292a["marker"] == 1 and rec292a.has("branch") == false and rec292a.has("actions") == false, "292a5 caller untouched")
+	var rec292b: Dictionary = {"window": true, "document": null, "THREE": {"x": 1}, "scene": INF, "canvas": [1], "LIB": "bad", "S": 5, "F": {"err": "bad"}, "PEND": [{"w": 9}], "FAUNA": "bad292", "F36": {"crow": "bad"}, "KB": "bad292kb", "SPD": {"crow": 99}, "SIZE": "bad292size", "GRAZE": [1], "spd_in": 5, "size_crow_out": "bad292sizeout", "err_in": {"bad": 1}}
+	var res292b: Dictionary = game._crow_additions_plan_v292(rec292b)
+	expect(res292b["branch"] == "crow_additions_recorded" and res292b["spd_crow_out"] == 0.3 and res292b["size_crow_out"] == 0.4 and res292b["graze_crow_out"] == "Peck" and res292b["actions"].size() == 7, "292b1 garbage names recorded same")
+	expect(rec292b["SPD"] == {"crow": 99} and rec292b["SIZE"] == "bad292size" and rec292b["err_in"] == {"bad": 1} and rec292b.has("branch") == false, "292b2 garbage caller untouched")
+	var rec292c: Dictionary = {"marker": 292}
+	var res292c: Dictionary = game._crow_additions_plan_v292(rec292c)
+	res292c["actions"].append("bad292c")
+	res292c["result"] = false
+	res292c["spd_crow_out"] = 9.9
+	var res292c2: Dictionary = game._crow_additions_plan_v292(rec292c)
+	expect(res292c2["actions"].size() == 7 and res292c2["result"] == true and res292c2["spd_crow_out"] == 0.3, "292c1 fresh actions and values")
+	expect(rec292c["marker"] == 292 and rec292c.has("actions") == false, "292c2 caller untouched freshness case")
+	var rec292d: Dictionary = {}
+	var res292d: Dictionary = game._crow_additions_plan_v292(rec292d)
+	expect(res292d["branch"] == "crow_additions_recorded" and res292d["crow_out"] == "crow" and res292d["graze_crow_out"] == "Peck", "292d1 empty record recorded")
+	var rec292e: Dictionary = {"crow": "existing292e", "SPD": {"crow": 99}}
+	var res292e: Dictionary = game._crow_additions_plan_v292(rec292e)
+	expect(res292e["branch"] == "crow_additions_recorded" and res292e["spd_crow_out"] == 0.3 and rec292e["crow"] == "existing292e", "292e1 existing crow entry never consulted")
+	var res292y1: Dictionary = game._crow_additions_plan_v292(null)
+	expect(res292y1["branch"] == "no_record" and res292y1["ok"] == false and res292y1["result"] == false, "292y1 null record")
+	var res292y2: Dictionary = game._crow_additions_plan_v292([1, 2])
+	expect(res292y2["branch"] == "no_record" and res292y2["ok"] == false, "292y2 array record")
+	var res292y3: Dictionary = game._crow_additions_plan_v292("bad")
+	expect(res292y3["branch"] == "no_record" and res292y3["ok"] == false, "292y3 string record")
 	game.queue_free()
 	for p in [TMP, TMP_BAD, TMP_FIELDS, TMP_FIELDS_BAD, TMP_MARKERS, TMP_MARKERS_BAD, TMP_LOW, TMP_TIER]:
 		var abs_p := ProjectSettings.globalize_path(p)

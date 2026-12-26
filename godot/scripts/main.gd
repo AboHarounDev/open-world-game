@@ -30743,6 +30743,43 @@ func _kb_normalizer_plan_v291(rec291) -> Dictionary:
  out291["actions"] = acts291
  return out291
 
+func _crow_additions_plan_v292(rec292) -> Dictionary:
+ # Crow table additions part-002:1294 as caller-record data plan, batch 292.
+ # Preceding bounds: the KB normalizer :1293 (batch 291) as the preceding executed bound, the F36 model-name table :1290-1292 (batch 290), the v36 section comment :1289 as a bound note, the FAUNA IIFE opening block :1282-1288 (batch 289) and every earlier bound. Following bounds: the fauna F initial record :1295, the H helper :1296, the hash helper :1297, the rngF helper :1298, the lazy-loading section comment and pump2 :1299-1300, fire :1306, need :1307 and every later function, never executed here.
+ # Executor decision: the three crow assignments alone as one caller-record plan, because they sit on one physical line with no intervening statement between them; no split per assignment is taken.
+ # Targets: no SPD, SIZE or GRAZE table substitute and no table-binding substitute is taken, and the three assignment steps are recorded in words only in spd_wording, size_wording and graze_wording, following the wording-only assignment precedents; any SPD, SIZE or GRAZE name in the caller record is therefore unconsulted garbage, and no non-crow entry of any table is ever consulted because no table substitute is taken at all. The crow entry is absent from the three preceding tables literally, and these assignments add it; entry absence is not consulted and cannot fail a taken path.
+ # Values and key: the crow key is recorded both as data in crow_out and in the wording fields, and the three added literal values are recorded as data in spd_crow_out, size_crow_out and graze_crow_out, following the pure literal-value recording pattern.
+ # Catch handling: the three assignments have no try block of their own, so no err substitute is taken, the failed template stays unreachable on the recorded path, and any err name in the caller record is unconsulted garbage. No crow assignment against production values is executed and no assignment is executed against production state; no production read or write on window, document, THREE, scene, canvas, LIB, S, F, PEND, FAUNA, F36, KB, SPD, SIZE, GRAZE or any exported name beyond recorded caller data.
+ var failed292: Dictionary = {}
+ failed292["branch"] = "crow_additions_failed"
+ failed292["ok"] = true
+ failed292["result"] = false
+ failed292["spd_wording"] = null
+ failed292["size_wording"] = null
+ failed292["graze_wording"] = null
+ failed292["crow_out"] = null
+ failed292["spd_crow_out"] = null
+ failed292["size_crow_out"] = null
+ failed292["graze_crow_out"] = null
+ failed292["actions"] = []
+ if typeof(rec292) != TYPE_DICTIONARY:
+  var nr292: Dictionary = failed292.duplicate()
+  nr292["ok"] = false
+  nr292["branch"] = "no_record"
+  return nr292
+ var out292: Dictionary = failed292.duplicate()
+ out292["branch"] = "crow_additions_recorded"
+ out292["result"] = true
+ out292["spd_wording"] = "SPD crow assignment wording only; assignment recorded in words only, never executed against production values and no table substitute taken"
+ out292["size_wording"] = "SIZE crow assignment wording only; assignment recorded in words only, never executed against production values and no table substitute taken"
+ out292["graze_wording"] = "GRAZE crow assignment wording only; assignment recorded in words only, never executed against production values and no table substitute taken"
+ out292["crow_out"] = "crow"
+ out292["spd_crow_out"] = 0.3
+ out292["size_crow_out"] = 0.4
+ out292["graze_crow_out"] = "Peck"
+ out292["actions"] = ["spd_wording", "size_wording", "graze_wording", "crow_out", "spd_crow_out", "size_crow_out", "graze_crow_out"]
+ return out292
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
