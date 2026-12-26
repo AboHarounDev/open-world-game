@@ -18792,6 +18792,74 @@ func _run() -> void:
 	expect(res297y2["branch"] == "no_record" and res297y2["ok"] == false, "297y2 array record")
 	var res297y3: Dictionary = game._pump2_plan_v297("bad297")
 	expect(res297y3["branch"] == "no_record" and res297y3["ok"] == false, "297y3 string record")
+	var rec298a: Dictionary = {"marker": 298}
+	var res298a: Dictionary = game._fire_plan_v298(rec298a)
+	expect(res298a["branch"] == "fire_recorded" and res298a["ok"] and res298a["result"] and res298a.size() == 16, "298a1 recorded size16")
+	expect(res298a["k_present"] == false and res298a["k_in"] == null and res298a["wait_present"] == false and res298a["wait_hit_out"] == false, "298a2 absent key and table recorded")
+	expect(res298a["cbs_in"] == [] and res298a["cbs_length_out"] == 0 and res298a["wait_delete_key_out"] == null and res298a["tpl_present"] == null and res298a["callbacks_out"] == [] and res298a["callbacks_count_out"] == 0, "298a3 empty fallback and no template consultation")
+	expect(res298a["declaration_wording"].contains("fire declaration") and res298a["actions"] == ["declaration_wording", "k_present", "k_in", "wait_present", "wait_hit_out", "cbs_in", "cbs_length_out", "delete_wording", "wait_delete_key_out", "callbacks_out", "callbacks_count_out"], "298a4 actions literal order")
+	expect(rec298a.size() == 1 and rec298a["marker"] == 298 and rec298a.has("callbacks_out") == false, "298a5 caller untouched")
+	var rec298b: Dictionary = {"k_in": "wolf", "wait_in": {"wolf": ["cb298one", "cb298two"]}, "window": true, "document": null, "THREE": {"x": 1}, "scene": INF, "canvas": [1], "LIB": {"height": "bad298lib"}, "S": 5, "F": {"list": [9]}, "PEND": [{"w": 9}], "FAUNA": "bad298", "F36": {"cow": "bad298f36"}, "KB": "bad298kb", "SPD": {"cow": 9}, "SIZE": "bad298size", "GRAZE": [1], "TPL": {"bad": 1}, "WAIT": {"bad": 2}, "BAD": {"bad": 3}, "Q": [1], "CFG": "bad298cfg", "hash": "bad298hash", "rngF": "bad298rngf", "pump2": "bad298pump2", "err": "bad298err", "fire": "bad298fire"}
+	var res298b: Dictionary = game._fire_plan_v298(rec298b)
+	var it298b0: Dictionary = res298b["callbacks_out"][0]
+	var it298b1: Dictionary = res298b["callbacks_out"][1]
+	expect(res298b["wait_hit_out"] == true and res298b["cbs_length_out"] == 2 and res298b["callbacks_count_out"] == 2 and res298b["tpl_present"] == false and res298b["wait_delete_key_out"] == "wolf", "298b1 hit list and delete key data")
+	expect(res298b["actions"].size() == 12 and res298b["cbs_in"] == ["cb298one", "cb298two"], "298b2 actions and callback list data")
+	expect(it298b0["index"] == 0 and it298b0["cb_in"] == "cb298one" and it298b0["tpl_out"] == null and it298b0["call_wording"].contains("never invoked"), "298b3 first callback wording only")
+	expect(it298b1["index"] == 1 and it298b1["cb_in"] == "cb298two" and it298b1["err_in"] == null and it298b1["err_truthy"] == false and it298b1["warn_wording"] == null, "298b4 second callback no catch")
+	expect(rec298b["wait_in"]["wolf"].size() == 2 and rec298b["fire"] == "bad298fire" and rec298b.has("callbacks_out") == false and rec298b.has("branch") == false, "298b5 caller untouched despite garbage names")
+	var rec298c: Dictionary = {"k_in": "cow", "wait_in": {"cow": [{"id": 298}, "cb298two"]}, "tpl_in": {"cow": {"template": 298}}, "err_in": {"code": 7}, "err_msg_in": "boom298"}
+	var res298c: Dictionary = game._fire_plan_v298(rec298c)
+	var it298c0: Dictionary = res298c["callbacks_out"][0]
+	var it298c1: Dictionary = res298c["callbacks_out"][1]
+	expect(it298c0["tpl_out"] == {"template": 298} and it298c0["cb_in"] == {"id": 298}, "298c1 template lookup data")
+	expect(it298c0["err_truthy"] == true and it298c0["err_msg_in"] == "boom298" and it298c0["warn_wording"].contains("warning catch"), "298c2 guarded message on open catch")
+	expect(it298c1["index"] == 1 and it298c1["tpl_out"] == {"template": 298} and it298c1["err_msg_in"] == "boom298", "298c3 snapshot substitutes per iteration")
+	expect(rec298c["wait_in"]["cow"].size() == 2 and rec298c["tpl_in"]["cow"] == {"template": 298}, "298c4 caller tables untouched")
+	var rec298d: Dictionary = {"k_in": "hen", "wait_in": {"hen": ["cb298"]}, "tpl_in": {"hen": 0}, "err_in": 0, "err_msg_in": "hidden298"}
+	var res298d: Dictionary = game._fire_plan_v298(rec298d)
+	var it298d0: Dictionary = res298d["callbacks_out"][0]
+	expect(it298d0["tpl_out"] == null and it298d0["err_truthy"] == false, "298d1 falsy template falls back to null")
+	expect(it298d0["err_msg_in"] == null and it298d0["warn_wording"] == null and rec298d["err_msg_in"] == "hidden298", "298d2 message unconsulted on closed catch")
+	var rec298e: Dictionary = {"k_in": "pig", "wait_in": {"cow": ["cb298"]}}
+	var res298e: Dictionary = game._fire_plan_v298(rec298e)
+	expect(res298e["wait_hit_out"] == false and res298e["cbs_in"] == [] and res298e["callbacks_count_out"] == 0, "298e1 miss records empty fallback")
+	expect(res298e["tpl_present"] == null and res298e["actions"].size() == 11, "298e2 no template consultation without callbacks")
+	var rec298f: Dictionary = {"k_in": "cow", "wait_in": {"cow": null}}
+	var res298f: Dictionary = game._fire_plan_v298(rec298f)
+	expect(res298f["wait_hit_out"] == true and res298f["cbs_in"] == [] and res298f["cbs_length_out"] == 0 and res298f["callbacks_count_out"] == 0, "298f1 falsy stored list records fallback")
+	var rec298g: Dictionary = {"k_in": 5, "wait_in": {"5": ["cb298"]}}
+	var res298g: Dictionary = game._fire_plan_v298(rec298g)
+	expect(res298g["k_in"] == 5 and res298g["wait_hit_out"] == false and res298g["callbacks_count_out"] == 0, "298g1 non-string key records miss")
+	expect(res298g["wait_delete_key_out"] == 5 and rec298g["wait_in"].size() == 1, "298g2 delete key data caller untouched")
+	var rec298h: Dictionary = {"wait_in": {"cow": ["cb298"]}}
+	var res298h: Dictionary = game._fire_plan_v298(rec298h)
+	expect(res298h["k_present"] == false and res298h["k_in"] == null and res298h["wait_hit_out"] == false and res298h["cbs_length_out"] == 0, "298h1 absent key misses present table")
+	var rec298i: Dictionary = {"k_in": "cow", "wait_in": {"cow": ["cb298"]}, "err_in": "boom298i"}
+	var res298i: Dictionary = game._fire_plan_v298(rec298i)
+	var it298i0: Dictionary = res298i["callbacks_out"][0]
+	expect(it298i0["err_truthy"] == true and it298i0["err_msg_in"] == null, "298i1 absent message substitute records null")
+	expect(it298i0["warn_wording"].contains("warning catch"), "298i2 warning wording on open catch")
+	var rec298j: Dictionary = {"k_in": "cow", "wait_in": [1]}
+	var res298j: Dictionary = game._fire_plan_v298(rec298j)
+	expect(res298j["branch"] == "fire_failed" and res298j["ok"] and res298j["result"] == false and res298j["wait_present"] == true and res298j["actions"] == [], "298j1 non-dictionary wait table fails closed")
+	var rec298k: Dictionary = {"k_in": "cow", "wait_in": {"cow": 5}}
+	var res298k: Dictionary = game._fire_plan_v298(rec298k)
+	expect(res298k["branch"] == "fire_failed" and res298k["wait_present"] == true and res298k["wait_hit_out"] == true and res298k["cbs_in"] == null, "298k1 truthy non-array list fails closed")
+	var rec298l: Dictionary = {"k_in": "cow", "wait_in": {"cow": ["cb298"]}, "tpl_in": [1]}
+	var res298l: Dictionary = game._fire_plan_v298(rec298l)
+	expect(res298l["branch"] == "fire_failed" and res298l["tpl_present"] == true and res298l["callbacks_out"] == null, "298l1 non-dictionary tpl table fails closed")
+	var res298m: Dictionary = game._fire_plan_v298(rec298b)
+	res298m["callbacks_out"].append({"bad": 298})
+	res298m["actions"].append("bad298m")
+	var res298m2: Dictionary = game._fire_plan_v298(rec298b)
+	expect(res298m2["callbacks_count_out"] == 2 and res298m2["callbacks_out"].size() == 2 and res298m2["actions"].size() == 12 and rec298b["wait_in"]["wolf"].size() == 2, "298m1 fresh results per call")
+	var res298y1: Dictionary = game._fire_plan_v298(null)
+	expect(res298y1["branch"] == "no_record" and res298y1["ok"] == false and res298y1["result"] == false, "298y1 null record")
+	var res298y2: Dictionary = game._fire_plan_v298([1, 2])
+	expect(res298y2["branch"] == "no_record" and res298y2["ok"] == false, "298y2 array record")
+	var res298y3: Dictionary = game._fire_plan_v298("bad298")
+	expect(res298y3["branch"] == "no_record" and res298y3["ok"] == false, "298y3 string record")
 	game.queue_free()
 	for p in [TMP, TMP_BAD, TMP_FIELDS, TMP_FIELDS_BAD, TMP_MARKERS, TMP_MARKERS_BAD, TMP_LOW, TMP_TIER]:
 		var abs_p := ProjectSettings.globalize_path(p)

@@ -31306,6 +31306,149 @@ func _pump2_plan_v297(rec297) -> Dictionary:
  out297["actions"] = acts297
  return out297
 
+func _fire_copy_v298(v298):
+ if typeof(v298) == TYPE_DICTIONARY:
+  return (v298 as Dictionary).duplicate(true)
+ if typeof(v298) == TYPE_ARRAY:
+  return (v298 as Array).duplicate(true)
+ return v298
+
+func _fire_plan_v298(rec298) -> Dictionary:
+ # Fire function part-002:1306 as caller-record data plan, batch 298.
+ # Preceding bounds: pump2 :1300-1305 (batch 297) as the preceding executed bound, the lazy-loading section comment :1299 as a bound note, the rngF helper :1298 (batch 296), the hash helper :1297 (batch 295), the H helper :1296 (batch 294), the fauna F initial record :1295 (batch 293), the crow table additions :1294 (batch 292), the KB normalizer :1293 (batch 291), the F36 model-name table :1290-1292 (batch 290), the v36 section comment :1289 as a bound note, the FAUNA IIFE opening block :1282-1288 (batch 289) and every earlier bound. Following bounds: need at :1307, fixMats at :1308-1313, fixMats36 at :1314-1317, mkTpl at :1318 onward and every later function, never executed here.
+ # Executor decision: fire alone as one caller-record plan on the single-statement pattern, because the callback-list read, the entry deletion, the callback loop, the invocation try and its warning catch form one literal function statement with no seam; no grouping with pump2 :1300-1305 or need :1307 is taken because those are separate statements with their own substitute decisions. No fire binding substitute is taken and the declaration step is recorded in words only in declaration_wording, following the wording-only declaration precedents; any fire name in the caller record is therefore unconsulted garbage, and the function body is never executed against production values.
+ # Key step: the sole argument is taken as the caller-data substitute k_in, consulted first in literal order with presence flag k_present; a present value is recorded as data deep-copied when dictionary or array, an absent argument records presence false and value null, and no shape rule is imposed because the literal only passes the key to table lookups and the deletion step. Only a string key can hit in a substitute table in this model; a non-string key records a miss while remaining recorded key data, with no fail-closed path taken for key shape.
+ # Waiting-list step: the WAIT table is taken as the optional dictionary substitute wait_in, consulted once after the key with presence flag wait_present; an absent table records a miss and the literal empty-list fallback, a present non-dictionary table fails closed at that consultation only as a documented deviation because the lookup is modelled only on a dictionary receiver, and a string-key hit records the stored value: a falsy stored value records the empty-list fallback exactly as the literal or-fallback does, an array stored value is recorded in full as cbs_in data with its length, and a truthy non-array stored value fails closed at the list consultation only as a documented deviation because the loop is modelled only over an array receiver. Lookup fields wait_hit_out, cbs_in and cbs_length_out record hit, list data and length in literal order, and the caller table and list are never mutated.
+ # Deletion step: the literal deletion of the waiting entry is recorded in words only in delete_wording with the would-be-deleted key recorded as data in wait_delete_key_out, following literal order after the list read and before the loop; no WAIT substitute is consulted beyond the lookup, the caller wait record is never mutated, and no production entry is deleted.
+ # Template step: the TPL table is taken as the optional dictionary substitute tpl_in, consulted once at the first callback iteration with presence flag tpl_present; an absent table records a miss on every iteration, a present non-dictionary table fails closed at that consultation only as a documented deviation, and later iterations look the key up in the same snapshot. The per-iteration template argument is recorded as data in tpl_out: the stored value when the lookup finds a truthy value, otherwise null exactly as the literal or-null fallback does; only a string key can hit in this model.
+ # Callback loop: the loop runs over the full caller callback list in order on a snapshot, recording each callback element as data per index in callbacks_out and recording the invocation step in words only in the per-iteration call_wording; no callback is invoked, no callback substitute beyond its recorded element data is taken, and any element shape is recorded without a shape rule because the literal only calls it inside the try. The loop never stops early in this plan because no callback body runs to change the list.
+ # Catch handling: fire has its own try around the invocation inside the loop, so the caught value is modelled with the err_in substitute consulted per iteration only after the call wording, on the err-gate pattern of batches 279-285 and 297; err_truthy records literal JS truthiness through _hp_paint_truthy_v279, a falsy or absent value records no catch wording, and a truthy value opens the catch. Inside the open catch the guarded message reading follows the literal short-circuit order e-and-message: err_msg_in is consulted only then, recorded as data deep-copied when dictionary or array, and the warning step stays wording only in warn_wording with the log text never copied as produced output and no warning logged; the bare err name stays garbage at every point. The failed template is reachable only on the documented fail-closed consultation paths above.
+ # No fire execution, callback invocation, production WAIT deletion or warning occurs, and no production read or write on window, document, THREE, scene, canvas, LIB, S, F, PEND, FAUNA, F36, KB, SPD, SIZE, GRAZE, TPL, WAIT, BAD, Q, CFG, hash, rngF, pump2, fire or any exported name beyond recorded caller data.
+ var failed298: Dictionary = {}
+ failed298["branch"] = "fire_failed"
+ failed298["ok"] = true
+ failed298["result"] = false
+ failed298["declaration_wording"] = null
+ failed298["k_present"] = null
+ failed298["k_in"] = null
+ failed298["wait_present"] = null
+ failed298["wait_hit_out"] = null
+ failed298["cbs_in"] = null
+ failed298["cbs_length_out"] = null
+ failed298["delete_wording"] = null
+ failed298["wait_delete_key_out"] = null
+ failed298["tpl_present"] = null
+ failed298["callbacks_out"] = null
+ failed298["callbacks_count_out"] = null
+ failed298["actions"] = []
+ if typeof(rec298) != TYPE_DICTIONARY:
+  var nr298: Dictionary = failed298.duplicate()
+  nr298["ok"] = false
+  nr298["branch"] = "no_record"
+  return nr298
+ var rd298: Dictionary = rec298 as Dictionary
+ var out298: Dictionary = failed298.duplicate()
+ out298["branch"] = "fire_recorded"
+ out298["result"] = true
+ var acts298: Array = []
+ out298["declaration_wording"] = "fire declaration wording only; binding recorded in words only, never executed against production values and no binding substitute taken"
+ acts298.append("declaration_wording")
+ var kpres298: bool = rd298.has("k_in")
+ out298["k_present"] = kpres298
+ acts298.append("k_present")
+ var kval298 = null
+ if kpres298:
+  kval298 = _fire_copy_v298(rd298["k_in"])
+ out298["k_in"] = kval298
+ acts298.append("k_in")
+ var waitpres298: bool = false
+ var waithit298: bool = false
+ var cbsarr298: Array = []
+ if rd298.has("wait_in"):
+  if typeof(rd298["wait_in"]) != TYPE_DICTIONARY:
+   var fail298w: Dictionary = failed298.duplicate()
+   fail298w["wait_present"] = true
+   return fail298w
+  waitpres298 = true
+  var waittab298: Dictionary = rd298["wait_in"] as Dictionary
+  if typeof(kval298) == TYPE_STRING and waittab298.has(String(kval298)):
+   waithit298 = true
+   var stored298 = waittab298[String(kval298)]
+   if _hp_paint_truthy_v279(stored298):
+    if typeof(stored298) != TYPE_ARRAY:
+     var fail298c: Dictionary = failed298.duplicate()
+     fail298c["wait_present"] = true
+     fail298c["wait_hit_out"] = true
+     return fail298c
+    cbsarr298 = (stored298 as Array).duplicate(true)
+ out298["wait_present"] = waitpres298
+ acts298.append("wait_present")
+ out298["wait_hit_out"] = waithit298
+ acts298.append("wait_hit_out")
+ out298["cbs_in"] = (cbsarr298 as Array).duplicate(true)
+ acts298.append("cbs_in")
+ out298["cbs_length_out"] = cbsarr298.size()
+ acts298.append("cbs_length_out")
+ out298["delete_wording"] = "waiting entry deletion wording only; caller wait record never mutated and no production entry deleted"
+ acts298.append("delete_wording")
+ out298["wait_delete_key_out"] = _fire_copy_v298(kval298)
+ acts298.append("wait_delete_key_out")
+ var tplpres298 = null
+ var tpltab298: Dictionary = {}
+ var tplchecked298: bool = false
+ var cbsout298: Array = []
+ var cbsize298: int = cbsarr298.size()
+ var idx298: int = 0
+ while idx298 != cbsize298:
+  var it298: Dictionary = {}
+  it298["index"] = idx298
+  it298["cb_in"] = _fire_copy_v298(cbsarr298[idx298])
+  if not tplchecked298:
+   tplchecked298 = true
+   if rd298.has("tpl_in"):
+    if typeof(rd298["tpl_in"]) != TYPE_DICTIONARY:
+     var fail298t: Dictionary = failed298.duplicate()
+     fail298t["tpl_present"] = true
+     return fail298t
+    tpltab298 = rd298["tpl_in"] as Dictionary
+    tplpres298 = true
+   else:
+    tplpres298 = false
+  var tplraw298 = null
+  if bool(tplpres298) and typeof(kval298) == TYPE_STRING and tpltab298.has(String(kval298)):
+   tplraw298 = tpltab298[String(kval298)]
+  if _hp_paint_truthy_v279(tplraw298):
+   it298["tpl_out"] = _fire_copy_v298(tplraw298)
+  else:
+   it298["tpl_out"] = null
+  it298["call_wording"] = "callback invocation wording only with the recorded template data or null; callback never invoked and never executed"
+  var errrec298 = null
+  var errtruthy298: bool = false
+  if rd298.has("err_in"):
+   errrec298 = _fire_copy_v298(rd298["err_in"])
+   errtruthy298 = _hp_paint_truthy_v279(rd298["err_in"])
+  it298["err_in"] = errrec298
+  it298["err_truthy"] = errtruthy298
+  var msgrec298 = null
+  var warn298 = null
+  if errtruthy298:
+   if rd298.has("err_msg_in"):
+    msgrec298 = _fire_copy_v298(rd298["err_msg_in"])
+   warn298 = "warning catch wording only; guarded error message recorded as data, log text stays in words and no warning is logged"
+  it298["err_msg_in"] = msgrec298
+  it298["warn_wording"] = warn298
+  cbsout298.append(it298)
+  idx298 = idx298 + 1
+ if tplchecked298:
+  out298["tpl_present"] = tplpres298
+  acts298.append("tpl_present")
+ out298["callbacks_out"] = cbsout298
+ acts298.append("callbacks_out")
+ out298["callbacks_count_out"] = cbsout298.size()
+ acts298.append("callbacks_count_out")
+ out298["actions"] = acts298
+ return out298
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
