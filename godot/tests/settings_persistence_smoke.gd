@@ -21865,3 +21865,26 @@ func _run() -> void:
 	expect(res341y2["branch"] == "no_record" and res341y2["ok"] == false, "341y2 array record")
 	var res341y3: Dictionary = game._stallgeo_plan_v341("bad341")
 	expect(res341y3["branch"] == "no_record" and res341y3["ok"] == false, "341y3 string record")
+	var rec342a: Dictionary = {"benchGeo": "bad342bench", "basketGeo": "bad342basket", "BX": "bad342bx", "SPH": "bad342sph", "THREE": "bad342three", "Vector2": "bad342vec", "LatheGeometry": "bad342lathe", "mergeC": "bad342merge", "bench_in": "bad342benchin", "basket_in": "bad342basketin"}
+	var res342a: Dictionary = game._benchbasket_plan_v342(rec342a)
+	expect(res342a["branch"] == "benchbasket_recorded" and res342a["ok"] == true and res342a["result"] == true and res342a.size() == 18 and res342a["actions"].size() == 4 and res342a["bad_field_out"] == null, "342a1 full recorded size actions")
+	expect(res342a["bench_bx1_args_out"] == [1.4, 0.42, 0.45, 0, 0, 0] and res342a["bench_bx1_colour_out"] == [0.8, 0.7, 0.54] and res342a["bench_bx2_args_out"] == [1.46, 0.06, 0.5, 0, 0.42, 0] and res342a["bench_bx2_colour_out"] == [0.86, 0.76, 0.6], "342a2 bench literal pairs in order")
+	expect(res342a["basket_profile_out"] == [[0, 0], [0.16, 0], [0.22, 0.06], [0.24, 0.13]] and res342a["basket_lathe_segments_out"] == 9 and res342a["basket_lathe_colour_out"] == [0.62, 0.46, 0.26] and res342a["basket_sph_args_out"] == [0.2, 0, 0.13, 0, 0.4] and res342a["basket_sph_colour_out"] == [0.9, 0.48, 0.12], "342a3 basket literal profile segments colours sph")
+	expect(res342a["declaration_wording"] != null and res342a["bench_wording"] != null and res342a["basket_wording"] != null and res342a["return_wording"] != null, "342a4 wordings present")
+	res342a["bench_bx1_args_out"][0] = 999.0
+	res342a["basket_profile_out"][0][0] = 999.0
+	res342a["basket_sph_args_out"][0] = 999.0
+	var res342a2: Dictionary = game._benchbasket_plan_v342(rec342a)
+	expect(float(res342a2["bench_bx1_args_out"][0]) == 1.4 and float(res342a2["basket_profile_out"][0][0]) == 0.0 and float(res342a2["basket_sph_args_out"][0]) == 0.2 and rec342a["benchGeo"] == "bad342bench" and rec342a["basketGeo"] == "bad342basket" and rec342a["BX"] == "bad342bx" and rec342a["THREE"] == "bad342three" and rec342a["mergeC"] == "bad342merge" and rec342a["bench_in"] == "bad342benchin", "342a5 fresh copies garbage untouched caller unchanged")
+	var res342b1: Dictionary = game._benchbasket_plan_v342({})
+	expect(res342b1["branch"] == "benchbasket_recorded" and res342b1["result"] == true and res342b1["bench_bx2_colour_out"] == [0.86, 0.76, 0.6] and res342b1["basket_lathe_segments_out"] == 9, "342b1 empty record still recorded no substitute consulted")
+	var res342b2: Dictionary = game._benchbasket_plan_v342({"bench_in": {"w": 9}, "basket_in": [1]})
+	expect(res342b2["branch"] == "benchbasket_recorded" and res342b2["bench_bx1_args_out"] == [1.4, 0.42, 0.45, 0, 0, 0] and res342b2["basket_profile_out"] == [[0, 0], [0.16, 0], [0.22, 0.06], [0.24, 0.13]], "342b2 substitute-like keys discarded literal data unchanged")
+	var res342y1: Dictionary = game._benchbasket_plan_v342(null)
+	expect(res342y1["branch"] == "no_record" and res342y1["ok"] == false and res342y1["result"] == false and res342y1.size() == 18, "342y1 null record")
+	var res342y2: Dictionary = game._benchbasket_plan_v342([1, 2])
+	expect(res342y2["branch"] == "no_record" and res342y2["ok"] == false, "342y2 array record")
+	var res342y3: Dictionary = game._benchbasket_plan_v342("bad342")
+	expect(res342y3["branch"] == "no_record" and res342y3["ok"] == false, "342y3 string record")
+	var res342y4: Dictionary = game._benchbasket_plan_v342(342)
+	expect(res342y4["branch"] == "no_record" and res342y4["ok"] == false and res342y4["result"] == false, "342y4 int record")

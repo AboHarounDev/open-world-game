@@ -50939,6 +50939,64 @@ func _stallgeo_plan_v341(rec341) -> Dictionary:
  out341["actions"] = ["declaration_wording", "posts_wording", "counter_wording", "slats_wording", "branch_wording", "return_wording"]
  return out341
 
+func _benchbasket_copy_v342(v342):
+ if typeof(v342) == TYPE_DICTIONARY:
+  return (v342 as Dictionary).duplicate(true)
+ if typeof(v342) == TYPE_ARRAY:
+  return (v342 as Array).duplicate(true)
+ return v342
+func _benchbasket_plan_v342(rec342) -> Dictionary:
+ # benchGeo at part-002:1639 grouped with basketGeo at :1640 as one caller-record data plan, batch 342, slice 234.
+ # Prior bounds: the WD, WD2, CAN, CAN2 and CAN3 tables at :1619 grouped with stallGeo at :1620-1638 (batch 341, slice 233), the BX, SPH, CYL and JAR declarations grouped at :1615-1618 (batch 340, slice 232), mergeC alone at :1611-1614 (batch 339, slice 231), the small geometry tools section comment at :1610 as a bound note, the CROWD_FILL declaration at :1602 grouped with vatMat at :1603-1609 (batch 338, slice 230), vatPaint alone at :1596-1601 (batch 337, slice 229), the blank line at :1595 as a bound note, vatLoad alone at :1585-1594 (batch 336, slice 228), the CW declaration at :1581 grouped with rs20 at :1582 and lin at :1583 and the CLO table at :1584 (batch 335, slice 227), the blank line at :1579 as a bound note, the crowd section comment at :1580 as a bound note, the NB declaration at :1565 grouped with nearBuild at :1566-1578 (batch 334, slice 226), the blank line at :1563 as a bound note, the near-plane section comment at :1564 as a bound note, golden alone at :1554-1562 (batch 333, slice 225), the V20 opener at :1546 grouped with the initial assignments and tables at :1548-1550 and timeFlow at :1551-1553 (batch 332), and every earlier bound preserved. Following bound: the near-static copies section comment at :1641 and everything from DYN at :1642 onward including dyn20 at :1643-1646 and dynTick20 at :1647-1649, never executed here.
+ # Executor decision on grouping, settled before writing: benchGeo at :1639 stays grouped with basketGeo at :1640 as proposed, because the two declarations are adjacent single-line merged-geometry builders with no separator between them, each returning a mergeC call over literal part pairs, on the batch 340 grouped-declarations and batch 334 declaration-with-function precedents. Taking benchGeo alone is declined with this reason recorded before writing: it is the disfavoured alternative in the specification, basketGeo immediately follows on the next physical line with no separator and no intervening reader of benchGeo, and splitting the pair would leave a bare second builder recorded without its adjacent sibling, so the following bound remains the section comment at :1641.
+ # Executor decision on binding substitutes, settled before writing: no substitute is taken for benchGeo, basketGeo, BX, SPH, THREE, Vector2, LatheGeometry, mergeC or any exported name, and every production step stays wording only in literal order; any such name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests. No caller substitute is taken at all, not even an argument substitute, because neither body takes an argument and neither reads any table, so the only record check is the dictionary-record branch itself; every dictionary record, including an empty one, records the same literal data, and every modelling step is on recorded copies only and never modifies the caller record.
+ # benchGeo decision: the two literal part pairs are recorded as data only at their literal points in return order, the first BX argument list 1.4, 0.42, 0.45, 0, 0, 0 with its colour 0.8, 0.7, 0.54, then the second BX argument list 1.46, 0.06, 0.5, 0, 0.42, 0 with its colour 0.86, 0.76, 0.6, each as a fresh copy on the recorded path, while the BX constructions and the mergeC return stay wording only in literal order with no geometry built and no merge run against production values.
+ # basketGeo decision: the four literal profile points 0, 0 then 0.16, 0 then 0.22, 0.06 then 0.24, 0.13 are recorded as data only in literal order, the THREE Vector2 mapping over them stays wording only, the LatheGeometry construction with only its literal nine segments recorded as data and its colour 0.62, 0.46, 0.26 recorded as data, then the SPH argument list 0.2, 0, 0.13, 0, 0.4 with its colour 0.9, 0.48, 0.12 recorded as data, all as fresh copies on the recorded path, while the profile drawing, lathe building and mergeC return stay wording only in literal order with no geometry built and no merge run against production values.
+ # Failed-template decision: with no consulted substitute there is no fail-closed consultation point, so the failed template is kept only as the base copied for the no-record branch, with bad_field_out staying null on the recorded path and empty actions on any failed return through that base, and no err substitute is taken because neither body has a try. No geometry construction, lathe building, Vector2 mapping or merge against production values occurs; no production read or write on benchGeo, basketGeo, BX, SPH, THREE, Vector2, LatheGeometry, mergeC or any exported name beyond recorded literal data occurs, and no profile point, colour, part geometry or merge outcome is invented outside the recorded literal data. The sole documented deviation is none at any consultation point, because no caller value is consulted at all beyond the dictionary-record branch itself.
+ var failed342: Dictionary = {}
+ failed342["branch"] = "benchbasket_failed"
+ failed342["ok"] = true
+ failed342["result"] = false
+ failed342["declaration_wording"] = null
+ failed342["bench_wording"] = null
+ failed342["basket_wording"] = null
+ failed342["return_wording"] = null
+ failed342["bench_bx1_args_out"] = null
+ failed342["bench_bx1_colour_out"] = null
+ failed342["bench_bx2_args_out"] = null
+ failed342["bench_bx2_colour_out"] = null
+ failed342["basket_profile_out"] = null
+ failed342["basket_lathe_segments_out"] = null
+ failed342["basket_lathe_colour_out"] = null
+ failed342["basket_sph_args_out"] = null
+ failed342["basket_sph_colour_out"] = null
+ failed342["bad_field_out"] = null
+ failed342["actions"] = null
+ if typeof(rec342) != TYPE_DICTIONARY:
+  var nr342: Dictionary = failed342.duplicate(true)
+  nr342["ok"] = false
+  nr342["branch"] = "no_record"
+  return nr342
+ var out342: Dictionary = failed342.duplicate(true)
+ out342["branch"] = "benchbasket_recorded"
+ out342["result"] = true
+ out342["declaration_wording"] = "bench and basket declarations wording only; the benchGeo and basketGeo declarations are never bound or called against production values"
+ out342["bench_wording"] = "bench wording only; the two BX part pairs stay in words and no geometry is built against production values"
+ out342["basket_wording"] = "basket wording only; the Vector2 profile mapping, lathe construction and SPH part stay in words and no geometry is built against production values"
+ out342["return_wording"] = "merge returns wording only; both mergeC returns stay in words and no geometry is merged against production values"
+ out342["bench_bx1_args_out"] = _benchbasket_copy_v342([1.4, 0.42, 0.45, 0, 0, 0])
+ out342["bench_bx1_colour_out"] = _benchbasket_copy_v342([0.8, 0.7, 0.54])
+ out342["bench_bx2_args_out"] = _benchbasket_copy_v342([1.46, 0.06, 0.5, 0, 0.42, 0])
+ out342["bench_bx2_colour_out"] = _benchbasket_copy_v342([0.86, 0.76, 0.6])
+ out342["basket_profile_out"] = _benchbasket_copy_v342([[0, 0], [0.16, 0], [0.22, 0.06], [0.24, 0.13]])
+ out342["basket_lathe_segments_out"] = 9
+ out342["basket_lathe_colour_out"] = _benchbasket_copy_v342([0.62, 0.46, 0.26])
+ out342["basket_sph_args_out"] = _benchbasket_copy_v342([0.2, 0, 0.13, 0, 0.4])
+ out342["basket_sph_colour_out"] = _benchbasket_copy_v342([0.9, 0.48, 0.12])
+ out342["bad_field_out"] = null
+ out342["actions"] = ["declaration_wording", "bench_wording", "basket_wording", "return_wording"]
+ return out342
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
