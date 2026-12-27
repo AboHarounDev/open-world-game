@@ -56826,6 +56826,51 @@ func _tick_plan_v349(rec349) -> Dictionary:
  return out349
 
 
+func _window_export_copy_v350(v350):
+ if typeof(v350) == TYPE_DICTIONARY:
+  return (v350 as Dictionary).duplicate(true)
+ if typeof(v350) == TYPE_ARRAY:
+  return (v350 as Array).duplicate(true)
+ return v350
+func _window_export_plan_v350(rec350) -> Dictionary:
+ # window export, return and IIFE closing at part-002:1742 alone as one caller-record data plan, batch 350, slice 242.
+ # Prior bounds: tick alone at :1741 (batch 349, slice 241), crowdUpdate alone at :1739-1740 (batch 348, slice 240), crowdLoad alone at :1736-1738 (batch 347, slice 239), crowdTick alone at :1709-1735 (batch 346, slice 238), the shared scratch declaration at :1699 grouped with stepW at :1700-1708 (batch 345, slice 237), R2D at :1651 grouped with crowdSetup at :1652-1698 (batch 344, slice 236), and every earlier bound preserved. Following bound: the gold-saving section comment at :1743 onward including GOLD20 at :1744, goldSave20 at :1745-1747, the blank at :1748 and the MAP20 section from :1749, never executed here.
+ # Executor decision on grouping, settled before writing: the window export line at :1742 stays alone as proposed, because it is one physical line carrying the export assignment, the ready info call, the return and the IIFE closing with no declaration line bound immediately before it, on the vatPaint-alone batch 337, golden-alone batch 333, crowdTick-alone batch 346, crowdLoad-alone batch 347, crowdUpdate-alone batch 348 and tick-alone batch 349 precedents, and on the separate window.__fx export batch 287 followed by the separate return and IIFE closing batch 288 precedent; grouping with the gold-saving section comment at :1743 and GOLD20 at :1744 onward is declined with this reason recorded before writing as the disfavoured alternative in the specification (weighed against its batch 331 grouped-tail precedent, where the fauna wrapper, export, return and closing formed one contiguous tail block), because the gold-saving block that follows is a separate localStorage persistence section with its own declaration and function that this tail line does not read, so grouping it here would record unrelated persistence material in the export slice, with the following bound remaining the section comment from :1743.
+ # Executor decision on binding substitutes, settled before writing: no substitute is taken for window, V20, tick, ST, golden, nearBuild, NB, CW, console or any exported name, and every production step stays wording only in literal order; any such name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests. No caller substitute is taken at all, not even an exported-binding substitute, because the line takes no argument and reads no caller data: the only record check is the dictionary-record branch itself, every dictionary record including an empty one records the same literal data, and every modelling step is on recorded copies only and never modifies the caller record, on the batch 288 return-and-closing and batch 342 no-substitute precedents and the batch 331 grouped-tail wording treatment of this same export, return and closing shape.
+ # Export record decision: the six exported keys are recorded as data only in literal order tick, ST, golden, nearBuild, NB, CW in export_keys_out as a fresh copy, with no resolved binding value consulted, recorded or invented, on the batch 286 and batch 287 exported-field-names precedents; the shorthand bindings themselves stay wording only in shorthand_wording. The return records the same exported record in words only in return_wording, because the literal return returns that same exported record, with no returned-value substitute taken and no exported record read against production values, on the batch 288 return precedent.
+ # Ready and closing decisions: the ready info call stays wording only in ready_wording with the literal v20 ready tag in words and no formatted ready string recorded beyond that wording field, on the batch 331 warning-wording precedent; the trailing IIFE closing stays wording only in close_wording recording that the V20 block opened in batch 332 closes here in words, with no invocation substitute taken and no enclosing block executed against production values, on the batch 288 closing precedent. There is no try in this line, so no err substitute is taken.
+ # Failed-template decision: with no consulted substitute there is no fail-closed consultation point, so the failed template is kept only as the base copied for the no-record branch, with no presence scalars to preserve, bad_field_out staying null on the recorded path, empty actions on any failed return through that base, and the sole other failure-shaped return is the no_record branch for a non-dictionary caller record, following the batch 342 no-substitute pattern and the batch 348 and batch 349 failed-template shapes. No window assignment, ready info call, return or IIFE closing against production values occurs; no production read or write on window, V20, tick, ST, golden, nearBuild, NB, CW, console or any exported name beyond recorded literal data occurs, and no exported binding value, ready string beyond the wording field or return value is invented outside the recorded data. The sole documented deviation is none at any consultation point, because no caller value is consulted at all beyond the dictionary-record branch itself.
+ var failed350: Dictionary = {}
+ failed350["branch"] = "window_export_failed"
+ failed350["ok"] = true
+ failed350["result"] = false
+ failed350["export_wording"] = null
+ failed350["export_keys_out"] = null
+ failed350["shorthand_wording"] = null
+ failed350["ready_wording"] = null
+ failed350["return_wording"] = null
+ failed350["close_wording"] = null
+ failed350["bad_field_out"] = null
+ failed350["actions"] = []
+ if typeof(rec350) != TYPE_DICTIONARY:
+  var nr350: Dictionary = failed350.duplicate(true)
+  nr350["ok"] = false
+  nr350["branch"] = "no_record"
+  return nr350
+ var out350: Dictionary = failed350.duplicate(true)
+ out350["branch"] = "window_export_recorded"
+ out350["result"] = true
+ out350["export_wording"] = "window export assignment wording only; no assignment to production window executed and no target substitute taken"
+ out350["export_keys_out"] = _window_export_copy_v350(["tick", "ST", "golden", "nearBuild", "NB", "CW"])
+ out350["shorthand_wording"] = "six shorthand exported field names wording only in literal order; no exported binding read or resolved against production values and no binding substitute taken"
+ out350["ready_wording"] = "ready info call wording only with the literal v20 ready tag in words; console.info never executed and no formatted ready string recorded beyond this wording"
+ out350["return_wording"] = "return of the same exported record wording only; no returned-value substitute taken and no exported record read against production values"
+ out350["close_wording"] = "IIFE closing wording only closing the V20 block in words; the V20 IIFE never invoked and no invocation substitute taken"
+ out350["bad_field_out"] = null
+ out350["actions"] = ["export_wording", "shorthand_wording", "ready_wording", "return_wording", "close_wording"]
+ return out350
+
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
