@@ -56871,6 +56871,259 @@ func _window_export_plan_v350(rec350) -> Dictionary:
  return out350
 
 
+func _goldsave_copy_v351(v351):
+ if typeof(v351) == TYPE_DICTIONARY:
+  return (v351 as Dictionary).duplicate(true)
+ if typeof(v351) == TYPE_ARRAY:
+  return (v351 as Array).duplicate(true)
+ return v351
+func _goldsave_is_num_v351(v351) -> bool:
+ if typeof(v351) == TYPE_INT:
+  return true
+ if typeof(v351) == TYPE_FLOAT:
+  return is_finite(v351)
+ return false
+func _goldsave_fail_v351(failed351: Dictionary, pres351: Dictionary) -> Dictionary:
+ var out351f: Dictionary = failed351.duplicate(true)
+ var keys351: Array = ["init_present", "stored_present", "gold_present", "t_present", "dt_present", "last_present"]
+ for k351 in keys351:
+  if pres351.has(k351):
+   out351f[k351] = pres351[k351]
+ out351f["actions"] = []
+ return out351f
+func _goldsave_plan_v351(rec351) -> Dictionary:
+ # GOLD20 declaration at part-002:1744 grouped with goldSave20 at :1745-1747 as one caller-record data plan, batch 351, slice 243.
+ # Prior bounds: the window export, return and IIFE closing alone at :1742 (batch 350, slice 242), tick alone at :1741 (batch 349, slice 241), crowdUpdate alone at :1739-1740 (batch 348, slice 240), crowdLoad alone at :1736-1738 (batch 347, slice 239), crowdTick alone at :1709-1735 (batch 346, slice 238), the shared scratch declaration at :1699 grouped with stepW at :1700-1708 (batch 345, slice 237), R2D at :1651 grouped with crowdSetup at :1652-1698 (batch 344, slice 236), and every earlier bound preserved. The gold-saving section comment at :1743 is a boundary note only. Following bound: the blank line at :1748 and the MAP20 section from :1749 onward including the mapRelief declaration at :1754 and the MAP20 IIFE from :1755, never executed here.
+ # Executor decision on grouping, settled before writing: GOLD20 at :1744 is grouped with goldSave20 at :1745-1747 as proposed, because the declaration binds the gold-persistence record that goldSave20 reads and writes throughout its body with no separator between them, on the NB-declaration-with-nearBuild batch 334, DYN-declaration-with-dyn20 batch 343 and declarations-with-function batch 318 precedents; goldSave20 alone and GOLD20 alone are declined with this reason recorded before writing as the documented alternatives, because either separation would record the declaration without its only reader in this block or the function without the record it reads and writes everywhere, with the following bound restated as the blank line at :1748 and the MAP20 section from :1749 either way on the adopted grouping.
+ # Executor decision on binding substitutes, settled before writing: no substitute is taken for GOLD20, goldSave20, localStorage, addEventListener, ST, String, Math, isFinite or any exported name, and every production step stays wording only in literal order; any such name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349 and batch 331 precedents. The only caller substitutes consulted are init_in, stored_in, gold_in, t_in, dt_in and last_in, each only at its literal consultation point below, flat at the top level of the caller record, and every modelling step is on recorded copies only and never modifies the caller record. No storage read or write, no pagehide listener registration and no goldSave20 execution runs against production values, and no stored gold value, floored result or timer outcome is invented outside the recorded data below.
+ # Initial record decision: the four literal GOLD20 fields init false, t zero, last null and the ow_gold_v20 key are recorded as data only in gold20_initial_out with their keys in literal order in gold20_initial_keys_out as fresh copies at the declaration point, with no consultation point at the declaration itself, on the batch 332, batch 334 and batch 335 initial-record precedents; that declaration literal is not the live entry state, so the live init, timer and last field values are modelled instead by the init_in, t_in and last_in caller substitutes consulted at their literal reads inside goldSave20 below.
+ # Stored-value decision: stored_in modelling the storage getItem result is consulted only inside the one-time init branch, with presence and copy only and no shape rule at that consultation; absence is modelled as the null getItem result for a missing key and a present null is taken literally, so the literal null test records true in both cases and no conversion is consulted then on the literal ternary order. Only for a present non-null stored datum is the literal unary-plus conversion consulted, computed on the caller substitute only through the proven twin _dir_of_coerce_v273 reading this same stored_in field, so a boolean stored datum coerces to one or zero, a finite number or finite decimal string keeps its value, a non-numeric string records the null NaN form with no value, and an array or dictionary datum or a non-finite or overflowing numeric datum fails closed at that conversion point as a documented deviation because the proven twin is defined only on the scalar receivers it lists; the stored datum itself is recorded only as the stored_in caller copy and no separate formatted copy of any stored string is recorded. The finite gate is recorded first and the non-negative gate only when the finite gate opens in literal short-circuit order, with both staying false or null as recorded on the closed paths, and the floored value is recorded as data only when both gates open, with the floor result itself computed on the substitute only.
+ # Gold and last decision: when the stored gate opens, the state gold assignment stays wording only with the floored value recorded as data in gold_effective_out and gold_in is never consulted on that path because the assignment overwrites it before the last assignment reads it; when the stored gate stays closed inside the init branch, gold_in modelling the state gold field is consulted at the last assignment read with presence and copy only and no shape rule, and that consulted datum is the effective gold. The last assignment after the gate stays wording only in both init cases with the effective gold recorded as data in last_after_init_out, and the pagehide listener registration with its inner floored write-back stays wording only inside the init branch with the literal pagehide event name in words and no listener, storage write or floor outcome executed or invented. Outside the init branch, gold_in and last_in are consulted only at the timer-reset comparison in literal order state gold first then last, with presence and copy only and no shape rule, and the strict-inequality outcome is recorded as data on the recorded copies.
+ # Timer and catch decision: dt_in has no passthrough use in this body, so it is consulted only at its first computational use in the timer decrement together with t_in modelling the timer field, receiver first in literal order, each on the present finite numeric receiver rule with absence or a non-numeric or non-finite shape failing closed at that consultation point as a documented deviation, on the batch 349 timer precedent. The decremented value is recorded as data only when finite, the reset gate is recorded as data in not-above-zero negation form, the literal 1 reset value is recorded only on the taken reset path, and the last assignment plus floored write-back inside the reset gate stay wording only with the write-back recorded only when the comparison differs. The outer empty catch stays wording only in catch_wording with no err substitute taken and the inner empty catch inside the listener stays wording only inside listener_wording, on the empty-catch wording precedents, because neither catch reads any caught value in the literal body; there is no explicit return, so the implicit return stays wording only.
+ # Failed-template decision: the failed template keeps only the presence scalars registered to the consultation point with empty actions, and it is reachable solely on the documented closures above (a present non-null stored datum the proven conversion twin does not accept, an absent or non-finite timer receiver at the decrement, an absent or non-finite dt receiver at the decrement, or a non-finite decremented result recorded as the timer receiver closure), each with its bad_field_out recorded; the sole other failure-shaped return is the no_record branch for a non-dictionary caller record. No production read or write on GOLD20, goldSave20, localStorage, addEventListener, ST, String, Math, isFinite or any exported name beyond recorded caller data occurs.
+ var failed351: Dictionary = {}
+ failed351["branch"] = "goldsave_failed"
+ failed351["ok"] = true
+ failed351["result"] = false
+ failed351["declaration_wording"] = null
+ failed351["gold20_initial_out"] = null
+ failed351["gold20_initial_keys_out"] = null
+ failed351["function_wording"] = null
+ failed351["try_wording"] = null
+ failed351["init_present"] = null
+ failed351["init_in"] = null
+ failed351["init_truthy_out"] = null
+ failed351["init_gate_out"] = null
+ failed351["init_assign_wording"] = null
+ failed351["getitem_wording"] = null
+ failed351["stored_present"] = null
+ failed351["stored_in"] = null
+ failed351["stored_null_out"] = null
+ failed351["stored_g_out"] = null
+ failed351["stored_finite_out"] = null
+ failed351["stored_nonneg_out"] = null
+ failed351["stored_gate_out"] = null
+ failed351["stored_floor_out"] = null
+ failed351["gold_assign_wording"] = null
+ failed351["gold_present"] = null
+ failed351["gold_in"] = null
+ failed351["gold_effective_out"] = null
+ failed351["last_assign_init_wording"] = null
+ failed351["last_after_init_out"] = null
+ failed351["listener_wording"] = null
+ failed351["timer_wording"] = null
+ failed351["t_present"] = null
+ failed351["t_in"] = null
+ failed351["dt_present"] = null
+ failed351["dt_in"] = null
+ failed351["timer_after_out"] = null
+ failed351["reset_gate_out"] = null
+ failed351["timer_reset_out"] = null
+ failed351["reset_wording"] = null
+ failed351["last_present"] = null
+ failed351["last_in"] = null
+ failed351["cmp_differs_out"] = null
+ failed351["last_assign_reset_wording"] = null
+ failed351["writeback_wording"] = null
+ failed351["last_after_reset_out"] = null
+ failed351["catch_wording"] = null
+ failed351["return_wording"] = null
+ failed351["bad_field_out"] = null
+ failed351["actions"] = []
+ if typeof(rec351) != TYPE_DICTIONARY:
+  var nr351: Dictionary = failed351.duplicate(true)
+  nr351["ok"] = false
+  nr351["branch"] = "no_record"
+  nr351["actions"] = []
+  return nr351
+ var rd351: Dictionary = rec351 as Dictionary
+ var pres351: Dictionary = {}
+ var out351: Dictionary = failed351.duplicate(true)
+ out351["branch"] = "goldsave_recorded"
+ out351["ok"] = true
+ out351["result"] = true
+ out351["declaration_wording"] = "GOLD20 declaration wording only; the declaration binds its literal record in words and no production record is created"
+ out351["gold20_initial_out"] = {"init": false, "t": 0, "last": null, "K": "ow_gold_v20"}
+ out351["gold20_initial_keys_out"] = _goldsave_copy_v351(["init", "t", "last", "K"])
+ out351["function_wording"] = "goldSave20 declaration wording only; the function declaration is never bound or called against production values"
+ out351["try_wording"] = "try opening wording only in literal order; no production step runs inside it and the empty outer catch stays wording only in catch_wording"
+ var acts351: Array = ["declaration_wording", "function_wording", "try_wording"]
+ var ipres351: bool = false
+ var irec351 = null
+ var itruthy351: bool = false
+ if rd351.has("init_in"):
+  ipres351 = true
+  irec351 = _goldsave_copy_v351(rd351["init_in"])
+  itruthy351 = _hp_paint_truthy_v279(rd351["init_in"])
+ pres351["init_present"] = ipres351
+ out351["init_present"] = ipres351
+ out351["init_in"] = irec351
+ out351["init_truthy_out"] = itruthy351
+ var igate351: bool = not itruthy351
+ out351["init_gate_out"] = igate351
+ var eff351 = null
+ var lastinit351 = null
+ if igate351:
+  out351["init_assign_wording"] = "init flag assignment wording only inside the open init gate in literal order; no production record field is written"
+  acts351.append("init_assign_wording")
+  out351["getitem_wording"] = "storage getItem wording only with the literal ow_gold_v20 key in words; no storage read runs against production values and the stored datum is consulted only here as recorded caller data"
+  acts351.append("getitem_wording")
+  var spres351: bool = false
+  var srec351 = null
+  if rd351.has("stored_in"):
+   spres351 = true
+   srec351 = _goldsave_copy_v351(rd351["stored_in"])
+  pres351["stored_present"] = spres351
+  out351["stored_present"] = spres351
+  out351["stored_in"] = srec351
+  var snull351: bool = false
+  var sg351 = null
+  var shasg351: bool = false
+  if not spres351 or srec351 == null:
+   snull351 = true
+  else:
+   var coerce351: Array = _dir_of_coerce_v273(rd351, "stored_in")
+   if not bool(coerce351[0]):
+    var fail351a: Dictionary = _goldsave_fail_v351(failed351, pres351)
+    fail351a["bad_field_out"] = "stored_in"
+    return fail351a
+   sg351 = coerce351[2]
+   if sg351 != null:
+    shasg351 = true
+  out351["stored_null_out"] = snull351
+  out351["stored_g_out"] = sg351 if shasg351 else null
+  var sfin351: bool = false
+  var snonneg351 = null
+  var sgate351: bool = false
+  var sfloor351 = null
+  if shasg351 and is_finite(float(sg351)):
+   sfin351 = true
+   snonneg351 = float(sg351) >= 0.0
+   sgate351 = snonneg351
+   if sgate351:
+    sfloor351 = floor(float(sg351))
+  out351["stored_finite_out"] = sfin351
+  out351["stored_nonneg_out"] = snonneg351
+  out351["stored_gate_out"] = sgate351
+  out351["stored_floor_out"] = sfloor351
+  if sgate351:
+   out351["gold_assign_wording"] = "state gold assignment wording only inside the open stored gate with the floored value recorded as data only there; no production state field is written and the prior state gold datum is never consulted on this path"
+   acts351.append("gold_assign_wording")
+   eff351 = sfloor351
+  else:
+   var gpres351: bool = false
+   var grec351 = null
+   if rd351.has("gold_in"):
+    gpres351 = true
+    grec351 = _goldsave_copy_v351(rd351["gold_in"])
+   pres351["gold_present"] = gpres351
+   out351["gold_present"] = gpres351
+   out351["gold_in"] = grec351
+   eff351 = grec351
+  out351["gold_effective_out"] = eff351
+  out351["last_assign_init_wording"] = "last assignment wording only inside the init branch after the stored gate segment with the effective gold recorded as data; no production record field is written"
+  acts351.append("last_assign_init_wording")
+  lastinit351 = eff351
+  out351["last_after_init_out"] = eff351
+  out351["listener_wording"] = "pagehide listener registration wording only inside the init branch with the literal pagehide event name in words and its inner try with empty catch and floored write-back wording only; no listener is registered and no storage write runs against production values"
+  acts351.append("listener_wording")
+ out351["timer_wording"] = "timer decrement wording only in literal order after the optional init branch segment; modelled on recorded copies only and no production record field is written"
+ acts351.append("timer_wording")
+ var tpres351: bool = false
+ var trec351 = null
+ if rd351.has("t_in"):
+  tpres351 = true
+  trec351 = _goldsave_copy_v351(rd351["t_in"])
+ pres351["t_present"] = tpres351
+ out351["t_present"] = tpres351
+ out351["t_in"] = trec351
+ if not tpres351 or not _goldsave_is_num_v351(trec351):
+  var fail351b: Dictionary = _goldsave_fail_v351(failed351, pres351)
+  fail351b["bad_field_out"] = "t_in"
+  return fail351b
+ var dpres351: bool = false
+ var drec351 = null
+ if rd351.has("dt_in"):
+  dpres351 = true
+  drec351 = _goldsave_copy_v351(rd351["dt_in"])
+ pres351["dt_present"] = dpres351
+ out351["dt_present"] = dpres351
+ out351["dt_in"] = drec351
+ if not dpres351 or not _goldsave_is_num_v351(drec351):
+  var fail351c: Dictionary = _goldsave_fail_v351(failed351, pres351)
+  fail351c["bad_field_out"] = "dt_in"
+  return fail351c
+ var after351: float = float(trec351) - float(drec351)
+ if not is_finite(after351):
+  var fail351d: Dictionary = _goldsave_fail_v351(failed351, pres351)
+  fail351d["bad_field_out"] = "t_in"
+  return fail351d
+ out351["timer_after_out"] = after351
+ var resetgate351: bool = not (after351 > 0.0)
+ out351["reset_gate_out"] = resetgate351
+ if resetgate351:
+  out351["timer_reset_out"] = 1
+  out351["reset_wording"] = "timer reset wording only inside the open reset gate with the literal 1 value recorded as data only on this taken path; no production record field written"
+  acts351.append("reset_wording")
+  var diff351: bool = false
+  if igate351:
+   diff351 = eff351 != lastinit351
+  else:
+   var gpres351b: bool = false
+   var grec351b = null
+   if rd351.has("gold_in"):
+    gpres351b = true
+    grec351b = _goldsave_copy_v351(rd351["gold_in"])
+   pres351["gold_present"] = gpres351b
+   out351["gold_present"] = gpres351b
+   out351["gold_in"] = grec351b
+   eff351 = grec351b
+   out351["gold_effective_out"] = eff351
+   var lpres351: bool = false
+   var lrec351 = null
+   if rd351.has("last_in"):
+    lpres351 = true
+    lrec351 = _goldsave_copy_v351(rd351["last_in"])
+   pres351["last_present"] = lpres351
+   out351["last_present"] = lpres351
+   out351["last_in"] = lrec351
+   diff351 = grec351b != lrec351
+  out351["cmp_differs_out"] = diff351
+  if diff351:
+   out351["last_assign_reset_wording"] = "last assignment wording only inside the open reset comparison with the effective gold recorded as data only there; no production record field written"
+   acts351.append("last_assign_reset_wording")
+   out351["writeback_wording"] = "floored write-back wording only inside the open reset comparison in literal order with the literal ow_gold_v20 key in words; no storage write runs against production values and no formatted stored string is recorded"
+   acts351.append("writeback_wording")
+   out351["last_after_reset_out"] = eff351
+ out351["catch_wording"] = "empty outer catch wording only; no err substitute is taken, no caught value is read and no production step runs inside the catch"
+ acts351.append("catch_wording")
+ out351["return_wording"] = "implicit return wording only; there is no explicit return in the goldSave20 body and no production state is touched"
+ acts351.append("return_wording")
+ out351["bad_field_out"] = null
+ out351["actions"] = acts351
+ return out351
+
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
