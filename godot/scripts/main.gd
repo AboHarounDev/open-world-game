@@ -59579,6 +59579,75 @@ func _drawterrain_plan_v365(rec365) -> Dictionary:
  out365["actions"] = acts365
  return out365
 
+func _treesopen_copy_v366(v366):
+ if typeof(v366) == TYPE_DICTIONARY:
+  return (v366 as Dictionary).duplicate(true)
+ if typeof(v366) == TYPE_ARRAY:
+  return (v366 as Array).duplicate(true)
+ return v366
+func _treesopen_plan_v366(rec366) -> Dictionary:
+ # Trees section opening alone at part-002:1891-1894 as one caller-record data plan, batch 366, slice 258.
+ # Prior bounds: the terrain drawing helper alone at :1877-1889 (batch 365, slice 257), the world blit helper alone at :1871-1876 (batch 364, slice 256), tileRun alone at :1866-1869 (batch 363, slice 255), tilesTrim alone at :1861-1865 (batch 362, slice 254), tileReq alone at :1856-1860 (batch 361, slice 253), the tile size declarations alone at :1855 (batch 360, slice 252), regionLabels alone at :1831-1853 (batch 359, slice 251), L0Finish alone at :1826-1829 (batch 358, slice 250), L0Start alone at :1822-1825 (batch 357, slice 249), landBox alone at :1815-1821 (batch 356, slice 248), toCanvas alone at :1812 (batch 355, slice 247), terrRun alone at :1779-1811 (batch 354, slice 246), the light constants line at :1776 grouped with terrNew at :1777 and hRow at :1778 (batch 353, slice 245), mapRelief at :1754 grouped with the MAP20 IIFE opening at :1755-1773 (batch 352, slice 244), and every earlier bound preserved. The world canvas section comment at :1870 and the detailed tiles comment at :1854 remain boundary notes only. Following bound: the old tree helper declaration at :1895 onward, never executed here.
+ # Executor decision on grouping, settled before writing: the trees section opening at :1891-1894 stays alone as proposed, because it is one complete declarations block with no declaration line bound immediately before it apart from the already recorded terrain drawing helper at :1877-1889 and the blank line at :1890, on the declarations-alone precedent of batch 360 and the function-alone precedents of batches 358, 359, 361, 362, 363, 364 and 365; grouping with the old tree helper at :1895-1910 is declined with this reason recorded before writing as the documented alternative, because the trees section opening never calls the old tree helper and that helper belongs to the separate old tree candidate step that builds candidates by region, density, height, coast, mountain, bank and model rules, with the following bound remaining the old tree helper declaration at :1895 on the adopted alone scope (the GC and BK declarations at :1911 on the grouped scope).
+ # Executor decision on binding substitutes, settled before writing: no substitute is taken for NKIND, CROWN, oldTree, GC, BK, tdInit, M, LIB, CFG, window, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, Math or any exported name, and every production step stays wording only in literal order; any such name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349, batch 331, batch 360 and batch 350 precedents. No caller substitute is taken at all, because the section opening reads no caller data: the only record check is the dictionary-record branch itself, every dictionary record including an empty one records the same literal data, and every modelling step is on recorded literal data only and never modifies the caller record.
+ # Declaration and computation modelling, settled before writing: the two section comments stay wording only as boundary notes at their literal points, the NKIND mapping with its three literal 0 category datums and its one literal 1 category datum and its four keys in literal order, and the CROWN declaration with its five literal radius values in literal order stay wording with literal data recorded as data only at their literal points, and the two declaration names are recorded as a fresh copy in literal order; no kind lookup, crown radius lookup, in-cell position derivation, margin test, hash density test, dominant region choice, region or weight gate, density or quality derivation, height or coast gate, mountain gate, bank lookup, village proximity test, model pick, exclusion test or candidate record is computed, derived or applied against caller substitutes or production values, and no tree candidate, region choice, density value or model result is invented outside the recorded literal data. The following-bound wording records only that the old tree helper from :1895 onward stays unexecuted in this slice.
+ # Failed-template decision: with no consulted substitute and no documented receiver closure in this declarations-alone scope, there is no fail-closed consultation point, so the failed template is kept only as the base copied for the no-record branch, with no presence scalars to preserve, bad_field_out staying null on the recorded path, empty actions on any failed return through that base, and the sole other failure-shaped return is the no_record branch for a non-dictionary caller record, following the batch 360 no-substitute pattern and the batch 348 and batch 349 failed-template shapes. No kind mapping application, crown radius application, old tree candidate computation, region choice, density computation or model pick against production values occurs, and no production read or write on NKIND, CROWN, oldTree, GC, BK, tdInit, M, LIB, CFG, window, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, Math or any exported name beyond recorded literal data occurs. The sole documented deviation is none at any consultation point, because no caller value is consulted at all beyond the dictionary-record branch itself.
+ var failed366: Dictionary = {}
+ failed366["branch"] = "trees_failed"
+ failed366["ok"] = true
+ failed366["result"] = false
+ failed366["section_comment_wording"] = null
+ failed366["category_comment_wording"] = null
+ failed366["nkind_wording"] = null
+ failed366["maple_kind_out"] = null
+ failed366["willow_kind_out"] = null
+ failed366["oak_kind_out"] = null
+ failed366["pine_kind_out"] = null
+ failed366["nkind_keys_out"] = null
+ failed366["crown_wording"] = null
+ failed366["crown_values_out"] = null
+ failed366["declaration_names_out"] = null
+ failed366["next_wording"] = null
+ failed366["bad_field_out"] = null
+ failed366["actions"] = []
+ if typeof(rec366) != TYPE_DICTIONARY:
+  var nr366: Dictionary = failed366.duplicate(true)
+  nr366["ok"] = false
+  nr366["branch"] = "no_record"
+  return nr366
+ var out366: Dictionary = failed366.duplicate(true)
+ out366["branch"] = "trees_recorded"
+ out366["result"] = true
+ out366["ok"] = true
+ var acts366: Array = []
+ out366["section_comment_wording"] = "trees section comment wording only as boundary note at part-002:1891; the comment is never executed and no following old tree helper runs in this slice"
+ acts366.append("section_comment_wording")
+ out366["category_comment_wording"] = "tree category comment wording only as boundary note at part-002:1892; the comment is never executed and no category lookup is executed in this slice"
+ acts366.append("category_comment_wording")
+ out366["nkind_wording"] = "tree kind declaration wording only at part-002:1893; NKIND is never bound against production values and the literal datums are recorded as data only"
+ acts366.append("nkind_wording")
+ out366["maple_kind_out"] = 0
+ acts366.append("maple_kind_out")
+ out366["willow_kind_out"] = 0
+ acts366.append("willow_kind_out")
+ out366["oak_kind_out"] = 0
+ acts366.append("oak_kind_out")
+ out366["pine_kind_out"] = 1
+ acts366.append("pine_kind_out")
+ out366["nkind_keys_out"] = _treesopen_copy_v366(["maple33", "willow33", "oak33", "pine33"])
+ acts366.append("nkind_keys_out")
+ out366["crown_wording"] = "tree crown declaration wording only at part-002:1894; CROWN is never bound against production values and the five literal radius datums are recorded as data only"
+ acts366.append("crown_wording")
+ out366["crown_values_out"] = _treesopen_copy_v366([3.6, 4.2, 1.5, 3.0, 2.6])
+ acts366.append("crown_values_out")
+ out366["declaration_names_out"] = _treesopen_copy_v366(["NKIND", "CROWN"])
+ acts366.append("declaration_names_out")
+ out366["next_wording"] = "following bound wording only; the old tree helper from part-002:1895 onward stays unexecuted in this slice and no candidate, region, density or model result is built or recorded"
+ acts366.append("next_wording")
+ out366["bad_field_out"] = null
+ out366["actions"] = acts366
+ return out366
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
