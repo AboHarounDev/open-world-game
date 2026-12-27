@@ -49312,6 +49312,346 @@ func _crowd_opening_plan_v335(rec335) -> Dictionary:
  out335["actions"] = ["declaration_wording", "rs20_wording", "lin_wording", "clo_wording"]
  return out335
 
+func _vat_load_copy_v336(v336):
+ if typeof(v336) == TYPE_DICTIONARY:
+  return (v336 as Dictionary).duplicate(true)
+ if typeof(v336) == TYPE_ARRAY:
+  return (v336 as Array).duplicate(true)
+ return v336
+func _vat_load_is_num_v336(v336) -> bool:
+ if typeof(v336) == TYPE_INT:
+  return true
+ if typeof(v336) == TYPE_FLOAT:
+  return is_finite(v336)
+ return false
+func _vat_load_fail_v336(failed336: Dictionary, pres336: Dictionary) -> Dictionary:
+ var out336: Dictionary = failed336.duplicate(true)
+ var keys336: Array = ["url_present", "resp_present", "ok_present", "status_present", "hl_present", "header_present", "nv_present", "ni_present", "nf_present", "lo_present", "hi_present", "clips_present", "idle_list_present", "idle_present"]
+ for k336 in keys336:
+  if pres336.has(k336):
+   out336[k336] = pres336[k336]
+ out336["actions"] = []
+ return out336
+func _vat_load_plan_v336(rec336) -> Dictionary:
+ # vatLoad alone at part-002:1585-1594 as caller-record data plan, batch 336, slice 228.
+ # Preceding bounds: the CW declaration at :1581 grouped with rs20 at :1582 and lin at :1583 and the CLO table at :1584 (batch 335, slice 227), the blank line at :1579 as a bound note, the crowd section comment at :1580 as a bound note, the NB declaration at :1565 grouped with nearBuild at :1566-1578 (batch 334, slice 226), golden alone at :1554-1562 (batch 333, slice 225) with its literal extent through the renderer closing line at :1562, the blank line at :1563 as a bound note, the near-plane section comment at :1564 as a bound note, the V20 IIFE opener at :1546 grouped with the initial assignments and tables at :1548-1550 and timeFlow at :1551-1553 (batch 332), and every earlier bound preserved. Following bound: the blank line at :1595 as a bound note and vatPaint from :1596 onward, never executed here.
+ # Executor decision on grouping, settled before writing: vatLoad alone at :1585-1594 stays as proposed, preferred over grouping with the following vatPaint block, because vatLoad is one complete async function statement with no declaration line bound to it, fetching the VAT buffer, decoding the header record, slicing the typed-array sections, dequantizing the positions and normals into packed arrays, building the two data textures and the base geometry with its bounding sphere and returning the header, geometry and texture record, so the ten lines form one self-contained loader statement and the preceding CW opening block is not read anywhere inside vatLoad.
+ # Executor decision on binding substitutes, settled before writing: no substitute is taken for vatLoad, fetch, DataView, TextDecoder, JSON, Error, the typed array constructors, THREE, document or any exported name, and every production step stays wording only in literal order; any such name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests. The only caller substitutes are url_in modelling the url argument, resp_in modelling the awaited response record with its ok and status fields, hl_in modelling the getUint32 value at byte offset 4 and header_in modelling the parsed header record, each consulted only at its literal point below and never modified, with all modelling on recorded copies only.
+ # Fetch and HTTP decision: url_in is consulted first at the fetch argument with a presence flag and no type rule because the literal passes it to fetch and concatenates it only inside the throw wording; an absent url fails closed at that consultation as a documented deviation. The fetch await itself stays wording only. resp_in is then consulted on a dictionary receiver at the ok read, with an absent response or a present non-dictionary response failing closed there as a documented deviation because the response record is modelled only on a present dictionary receiver. Its ok field is recorded with presence, deep copy and JS truthiness through the proven batch 279 twin, an absent ok recording a falsy test following the literal path. Only on a falsy ok is the status field on the same dictionary consulted, recorded with presence and deep copy and no numeric rule because the literal only concatenates it into the error wording, and the recorded early path vat_early_http returns with the error construction in words only and no later consultation, exactly as the literal throw skips the buffer and every later step; on a truthy ok the status fields stay unconsulted. No err substitute is taken because the literal throw is modelled as this recorded early path, not as a caught error record.
+ # Buffer and header decisions: the array buffer await, the DataView construction, the text decode and the JSON parse all stay wording only, because they read the production fetch result; hl_in records only the resulting header length value, consulted at the getUint32 point with presence and finiteness, an absent or present non-numeric value failing closed there as a documented deviation. header_in records only the parsed header record, consulted next on a dictionary receiver at the first header field read, an absent header or a present non-dictionary header failing closed there. The byte offset start is computed as the literal 8 plus the header length with finiteness checked at the sum.
+ # Section and sizing decisions: the uv, index, quantized position and quantized normal section byte counts are modelled on caller substitutes only as recorded data, in literal order and driven by the header nv, ni and nf fields, each field present finite numeric at its first slice use or failing closed there as a documented deviation, each byte count and each running offset checked for finiteness at its multiplication and addition points, and the two literal 3-byte alignment paddings after the index and quantized position sections are modelled through the truncating integer conversion of the literal bitwise step with the padding recorded as data. The packed position and normal lengths at four times the vertex-count times frame-count product are likewise recorded as data with finiteness checked; no typed array is built and no section of the buffer is sliced, because the buffer itself is a production fetch result kept in words.
+ # Dequantization, texture, position and return decisions: the lo and hi bounds are consulted at their literal binding point on list receivers only, recorded as data with presence, and never consulted element by element, because the dequantization loop stays wording only and no caller texel values are modelled, so no position or normal texel value is computed or recorded; the literal 65535 divisor, the 127 normal divisor, the 127.5 normal scale and offset and the alpha literals 1 and 255 are recorded as data constants exactly as the loop words them. The two RGBA data textures with float and unsigned-byte types, the nearest filtering, disabled mipmaps and needs-update settings, the buffer geometry with its index, position and uv attributes and the bounding sphere computation all stay wording only. The Idle frame index is consulted at its literal point inside the base position loop after the base array length is recorded, through the clips dictionary receiver, the Idle list receiver and its first element, each present finite numeric at that read or failing closed there, and only its base element offset inside the packed position array is recorded as data. The return step records only the literal record keys h, g, tp, tn as data with a fresh copy of the caller header record under header_out, the geometry and texture values staying wording only, because no geometry or texture is built against production values.
+ # No fetch, array buffer read, DataView read, text decode, JSON parse, typed array construction, texture construction, geometry construction or bounding sphere computation against production values occurs; no production read or write on fetch, THREE, document, Error or any exported name beyond recorded caller data occurs, and no header value, texel value, position value or bounding sphere outcome is invented outside the recorded caller substitutes. The failed template keeps only the recorded presence scalars to the consultation point with empty actions, and the sole documented deviations are the receiver, numeric and finite closures at the consultation and calculation points listed above.
+ var failed336: Dictionary = {}
+ failed336["branch"] = "vat_failed"
+ failed336["ok"] = true
+ failed336["result"] = false
+ failed336["declaration_wording"] = null
+ failed336["url_present"] = null
+ failed336["url_in"] = null
+ failed336["fetch_wording"] = null
+ failed336["resp_present"] = null
+ failed336["resp_in"] = null
+ failed336["ok_present"] = null
+ failed336["ok_truthy_out"] = null
+ failed336["status_present"] = null
+ failed336["status_in"] = null
+ failed336["http_throw_wording"] = null
+ failed336["early_http_out"] = null
+ failed336["early_wording"] = null
+ failed336["buffer_wording"] = null
+ failed336["hl_present"] = null
+ failed336["hl_in"] = null
+ failed336["hl_out"] = null
+ failed336["header_wording"] = null
+ failed336["header_present"] = null
+ failed336["header_in"] = null
+ failed336["nv_present"] = null
+ failed336["nv_in"] = null
+ failed336["uv_bytes_out"] = null
+ failed336["uv_wording"] = null
+ failed336["ni_present"] = null
+ failed336["ni_in"] = null
+ failed336["idx_bytes_out"] = null
+ failed336["o_start_out"] = null
+ failed336["o_after_idx_out"] = null
+ failed336["align1_out"] = null
+ failed336["idx_wording"] = null
+ failed336["nf_present"] = null
+ failed336["nf_in"] = null
+ failed336["nvnf_out"] = null
+ failed336["q_bytes_out"] = null
+ failed336["o_after_q_out"] = null
+ failed336["align2_out"] = null
+ failed336["q_wording"] = null
+ failed336["nq_bytes_out"] = null
+ failed336["nq_wording"] = null
+ failed336["n_out"] = null
+ failed336["p_len_out"] = null
+ failed336["nn_len_out"] = null
+ failed336["sizing_wording"] = null
+ failed336["lo_present"] = null
+ failed336["lo_in"] = null
+ failed336["hi_present"] = null
+ failed336["hi_in"] = null
+ failed336["dequant_wording"] = null
+ failed336["dequant_div_out"] = null
+ failed336["normal_div_out"] = null
+ failed336["normal_scale_out"] = null
+ failed336["alpha_p_out"] = null
+ failed336["alpha_nn_out"] = null
+ failed336["texture_wording"] = null
+ failed336["filter_wording"] = null
+ failed336["pos_len_out"] = null
+ failed336["clips_present"] = null
+ failed336["idle_list_present"] = null
+ failed336["idle_present"] = null
+ failed336["idle_in"] = null
+ failed336["idle_base_elem_out"] = null
+ failed336["pos_wording"] = null
+ failed336["geometry_wording"] = null
+ failed336["return_wording"] = null
+ failed336["header_out"] = null
+ failed336["return_keys_out"] = null
+ failed336["actions"] = null
+ if typeof(rec336) != TYPE_DICTIONARY:
+  var nr336: Dictionary = failed336.duplicate(true)
+  nr336["ok"] = false
+  nr336["branch"] = "no_record"
+  return nr336
+ var rd336: Dictionary = rec336 as Dictionary
+ var pres336: Dictionary = {}
+ var urlpres336: bool = rd336.has("url_in")
+ pres336["url_present"] = urlpres336
+ if not urlpres336:
+  return _vat_load_fail_v336(failed336, pres336)
+ var urlraw336 = _vat_load_copy_v336(rd336["url_in"])
+ var resppres336: bool = rd336.has("resp_in")
+ pres336["resp_present"] = resppres336
+ if not resppres336:
+  return _vat_load_fail_v336(failed336, pres336)
+ var respraw336 = _vat_load_copy_v336(rd336["resp_in"])
+ if typeof(respraw336) != TYPE_DICTIONARY:
+  return _vat_load_fail_v336(failed336, pres336)
+ var respd336: Dictionary = respraw336 as Dictionary
+ var okpres336: bool = respd336.has("ok")
+ pres336["ok_present"] = okpres336
+ var okraw336 = _vat_load_copy_v336(respd336["ok"]) if okpres336 else null
+ var oktruth336: bool = okpres336 and _hp_paint_truthy_v279(okraw336)
+ if not oktruth336:
+  var eout336: Dictionary = failed336.duplicate(true)
+  eout336["branch"] = "vat_early_http"
+  eout336["declaration_wording"] = "vatLoad declaration wording only; the async loader declaration is never bound or called against production values"
+  eout336["url_present"] = true
+  eout336["url_in"] = urlraw336
+  eout336["fetch_wording"] = "fetch await wording only; url_in is recorded as data and no fetch is issued against production values"
+  eout336["resp_present"] = true
+  eout336["resp_in"] = respraw336
+  eout336["ok_present"] = okpres336
+  eout336["ok_truthy_out"] = false
+  var statpres336: bool = respd336.has("status")
+  eout336["status_present"] = statpres336
+  if statpres336:
+   eout336["status_in"] = _vat_load_copy_v336(respd336["status"])
+  eout336["http_throw_wording"] = "HTTP throw wording only; the falsy ok gate is evaluated on the caller response substitute, the status field is recorded as data and the Error construction stays in words"
+  eout336["early_http_out"] = true
+  eout336["early_wording"] = "HTTP early path wording only; the error throw is recorded as data and the buffer, header and every later step stay unconsulted exactly as the literal throw skips them"
+  eout336["actions"] = ["declaration_wording", "fetch_wording", "http_throw_wording", "early_wording"]
+  return eout336
+ var hlpres336: bool = rd336.has("hl_in")
+ pres336["hl_present"] = hlpres336
+ if not hlpres336:
+  return _vat_load_fail_v336(failed336, pres336)
+ var hlraw336 = _vat_load_copy_v336(rd336["hl_in"])
+ if not _vat_load_is_num_v336(hlraw336):
+  return _vat_load_fail_v336(failed336, pres336)
+ var hl336: float = float(hlraw336)
+ var ostart336: float = 8.0 + hl336
+ if not is_finite(ostart336):
+  return _vat_load_fail_v336(failed336, pres336)
+ var headpres336: bool = rd336.has("header_in")
+ pres336["header_present"] = headpres336
+ if not headpres336:
+  return _vat_load_fail_v336(failed336, pres336)
+ var headraw336 = _vat_load_copy_v336(rd336["header_in"])
+ if typeof(headraw336) != TYPE_DICTIONARY:
+  return _vat_load_fail_v336(failed336, pres336)
+ var headd336: Dictionary = headraw336 as Dictionary
+ var nvpres336: bool = headd336.has("nv")
+ pres336["nv_present"] = nvpres336
+ if not nvpres336:
+  return _vat_load_fail_v336(failed336, pres336)
+ var nvraw336 = _vat_load_copy_v336(headd336["nv"])
+ if not _vat_load_is_num_v336(nvraw336):
+  return _vat_load_fail_v336(failed336, pres336)
+ var nvf336: float = float(nvraw336)
+ var uvbytes336: float = nvf336 * 8.0
+ if not is_finite(uvbytes336):
+  return _vat_load_fail_v336(failed336, pres336)
+ var nipres336: bool = headd336.has("ni")
+ pres336["ni_present"] = nipres336
+ if not nipres336:
+  return _vat_load_fail_v336(failed336, pres336)
+ var niraw336 = _vat_load_copy_v336(headd336["ni"])
+ if not _vat_load_is_num_v336(niraw336):
+  return _vat_load_fail_v336(failed336, pres336)
+ var nif336: float = float(niraw336)
+ var idxbytes336: float = nif336 * 2.0
+ if not is_finite(idxbytes336):
+  return _vat_load_fail_v336(failed336, pres336)
+ var oafteridxraw336: float = ostart336 + uvbytes336 + idxbytes336
+ if not is_finite(oafteridxraw336):
+  return _vat_load_fail_v336(failed336, pres336)
+ var oafteridx336: float = float(int(oafteridxraw336 + 3.0) & ~3)
+ var align1336: float = oafteridx336 - oafteridxraw336
+ if not is_finite(align1336):
+  return _vat_load_fail_v336(failed336, pres336)
+ var nfpres336: bool = headd336.has("nf")
+ pres336["nf_present"] = nfpres336
+ if not nfpres336:
+  return _vat_load_fail_v336(failed336, pres336)
+ var nfraw336 = _vat_load_copy_v336(headd336["nf"])
+ if not _vat_load_is_num_v336(nfraw336):
+  return _vat_load_fail_v336(failed336, pres336)
+ var nff336: float = float(nfraw336)
+ var nvnf336: float = nvf336 * nff336
+ if not is_finite(nvnf336):
+  return _vat_load_fail_v336(failed336, pres336)
+ var qbytes336: float = nvnf336 * 6.0
+ if not is_finite(qbytes336):
+  return _vat_load_fail_v336(failed336, pres336)
+ var oafterqraw336: float = oafteridx336 + qbytes336
+ if not is_finite(oafterqraw336):
+  return _vat_load_fail_v336(failed336, pres336)
+ var oafterq336: float = float(int(oafterqraw336 + 3.0) & ~3)
+ var align2336: float = oafterq336 - oafterqraw336
+ if not is_finite(align2336):
+  return _vat_load_fail_v336(failed336, pres336)
+ var nqbytes336: float = nvnf336 * 4.0
+ if not is_finite(nqbytes336):
+  return _vat_load_fail_v336(failed336, pres336)
+ var plen336: float = nvnf336 * 4.0
+ if not is_finite(plen336):
+  return _vat_load_fail_v336(failed336, pres336)
+ var nnlen336: float = nvnf336 * 4.0
+ if not is_finite(nnlen336):
+  return _vat_load_fail_v336(failed336, pres336)
+ var lopres336: bool = headd336.has("lo")
+ pres336["lo_present"] = lopres336
+ if not lopres336:
+  return _vat_load_fail_v336(failed336, pres336)
+ var loraw336 = _vat_load_copy_v336(headd336["lo"])
+ if typeof(loraw336) != TYPE_ARRAY:
+  return _vat_load_fail_v336(failed336, pres336)
+ var hipres336: bool = headd336.has("hi")
+ pres336["hi_present"] = hipres336
+ if not hipres336:
+  return _vat_load_fail_v336(failed336, pres336)
+ var hiraw336 = _vat_load_copy_v336(headd336["hi"])
+ if typeof(hiraw336) != TYPE_ARRAY:
+  return _vat_load_fail_v336(failed336, pres336)
+ var poslen336: float = nvf336 * 3.0
+ if not is_finite(poslen336):
+  return _vat_load_fail_v336(failed336, pres336)
+ var clipspres336: bool = headd336.has("clips")
+ pres336["clips_present"] = clipspres336
+ if not clipspres336:
+  return _vat_load_fail_v336(failed336, pres336)
+ var clipsraw336 = _vat_load_copy_v336(headd336["clips"])
+ if typeof(clipsraw336) != TYPE_DICTIONARY:
+  return _vat_load_fail_v336(failed336, pres336)
+ var clipsd336: Dictionary = clipsraw336 as Dictionary
+ var idlelpres336: bool = clipsd336.has("Idle")
+ pres336["idle_list_present"] = idlelpres336
+ if not idlelpres336:
+  return _vat_load_fail_v336(failed336, pres336)
+ var idlerawlist336 = _vat_load_copy_v336(clipsd336["Idle"])
+ if typeof(idlerawlist336) != TYPE_ARRAY:
+  return _vat_load_fail_v336(failed336, pres336)
+ var idlelistarr336: Array = idlerawlist336 as Array
+ var elempres336: bool = idlelistarr336.size() != 0
+ pres336["idle_present"] = elempres336
+ if not elempres336:
+  return _vat_load_fail_v336(failed336, pres336)
+ var idleraw336 = _vat_load_copy_v336(idlelistarr336[0])
+ if not _vat_load_is_num_v336(idleraw336):
+  return _vat_load_fail_v336(failed336, pres336)
+ var idlef336: float = float(idleraw336)
+ var idlebase1336: float = idlef336 * nvf336
+ if not is_finite(idlebase1336):
+  return _vat_load_fail_v336(failed336, pres336)
+ var idlebase336: float = idlebase1336 * 4.0
+ if not is_finite(idlebase336):
+  return _vat_load_fail_v336(failed336, pres336)
+ var out336: Dictionary = failed336.duplicate(true)
+ out336["branch"] = "vat_recorded"
+ out336["result"] = true
+ out336["declaration_wording"] = "vatLoad declaration wording only; the async loader declaration is never bound or called against production values"
+ out336["url_present"] = true
+ out336["url_in"] = urlraw336
+ out336["fetch_wording"] = "fetch await wording only; url_in is recorded as data and no fetch is issued against production values"
+ out336["resp_present"] = true
+ out336["resp_in"] = respraw336
+ out336["ok_present"] = okpres336
+ out336["ok_truthy_out"] = true
+ out336["http_throw_wording"] = "HTTP throw wording only; the falsy ok gate is evaluated on the caller response substitute and no throw occurs on the recorded path and no Error is constructed"
+ out336["buffer_wording"] = "array buffer and DataView wording only; hl_in records the getUint32 value at byte offset 4 and no buffer is read"
+ out336["hl_present"] = true
+ out336["hl_in"] = hlraw336
+ out336["hl_out"] = hl336
+ out336["header_wording"] = "header decode wording only; header_in records the parsed header record and no text decode or JSON parse occurs"
+ out336["header_present"] = true
+ out336["header_in"] = headraw336
+ out336["nv_present"] = true
+ out336["nv_in"] = nvraw336
+ out336["uv_bytes_out"] = uvbytes336
+ out336["uv_wording"] = "uv section wording only; the float section byte count is recorded as data and no typed array is built"
+ out336["ni_present"] = true
+ out336["ni_in"] = niraw336
+ out336["idx_bytes_out"] = idxbytes336
+ out336["o_start_out"] = ostart336
+ out336["o_after_idx_out"] = oafteridx336
+ out336["align1_out"] = align1336
+ out336["idx_wording"] = "index section wording only; the ushort section byte count and the aligned offset after it are recorded as data and no typed array is built"
+ out336["nf_present"] = true
+ out336["nf_in"] = nfraw336
+ out336["nvnf_out"] = nvnf336
+ out336["q_bytes_out"] = qbytes336
+ out336["o_after_q_out"] = oafterq336
+ out336["align2_out"] = align2336
+ out336["q_wording"] = "quantized position section wording only; the ushort section byte count and the aligned offset after it are recorded as data and no typed array is built"
+ out336["nq_bytes_out"] = nqbytes336
+ out336["nq_wording"] = "quantized normal section wording only; the signed byte section byte count is recorded as data and no typed array is built"
+ out336["n_out"] = nvnf336
+ out336["p_len_out"] = plen336
+ out336["nn_len_out"] = nnlen336
+ out336["sizing_wording"] = "packed array sizing wording only; the packed lengths are recorded as data and no packed array is allocated"
+ out336["lo_present"] = true
+ out336["lo_in"] = loraw336
+ out336["hi_present"] = true
+ out336["hi_in"] = hiraw336
+ out336["dequant_wording"] = "dequantization loop wording only; the literal 65535 divisor, the 127 normal divisor, the 127.5 scale and offset and the alpha literals 1 and 255 are recorded as data and no texel value is computed"
+ out336["dequant_div_out"] = 65535.0
+ out336["normal_div_out"] = 127.0
+ out336["normal_scale_out"] = 127.5
+ out336["alpha_p_out"] = 1.0
+ out336["alpha_nn_out"] = 255.0
+ out336["texture_wording"] = "data texture construction wording only; position and normal textures in RGBA format stay in words and no texture covers a production array"
+ out336["filter_wording"] = "texture filter wording only; nearest filtering, disabled mipmaps and the needs-update flag stay in words for both textures"
+ out336["pos_len_out"] = poslen336
+ out336["clips_present"] = true
+ out336["idle_list_present"] = true
+ out336["idle_present"] = true
+ out336["idle_in"] = idleraw336
+ out336["idle_base_elem_out"] = idlebase336
+ out336["pos_wording"] = "base position copy wording only; the Idle frame element offset is recorded as data and no position value is copied"
+ out336["geometry_wording"] = "buffer geometry wording only; index, position and uv attributes and the bounding sphere computation stay in words and no geometry is built"
+ out336["return_wording"] = "return wording only; the header, geometry and two texture record keys are recorded as data, the header copy is recorded as data and the geometry and textures stay wording only"
+ out336["header_out"] = _vat_load_copy_v336(headraw336)
+ out336["return_keys_out"] = ["h", "g", "tp", "tn"]
+ out336["actions"] = ["declaration_wording", "fetch_wording", "http_throw_wording", "buffer_wording", "header_wording", "uv_wording", "idx_wording", "q_wording", "nq_wording", "sizing_wording", "dequant_wording", "texture_wording", "filter_wording", "pos_wording", "geometry_wording", "return_wording"]
+ return out336
+
 
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
