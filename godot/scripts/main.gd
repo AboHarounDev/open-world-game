@@ -32421,6 +32421,554 @@ func _mktpl_plan_v302(rec302) -> Dictionary:
  out302["actions"] = acts302
  return out302
 
+func _inst_copy_v303(v303):
+ if typeof(v303) == TYPE_DICTIONARY:
+  return (v303 as Dictionary).duplicate(true)
+ if typeof(v303) == TYPE_ARRAY:
+  return (v303 as Array).duplicate(true)
+ return v303
+
+func _inst_plan_v303(rec303) -> Dictionary:
+ # Inst function part-002:1329-1335 as caller-record data plan, batch 303.
+ # Preceding bounds: mkTpl :1318-1328 (batch 302) as the preceding executed bound, fixMats36 :1314-1317 (batch 301), fixMats :1308-1313 (batch 300), need :1307 (batch 299), fire :1306 (batch 298), pump2 :1300-1305 (batch 297), the lazy-loading section comment :1299 as a bound note, rngF :1298 (batch 296), hash :1297 (batch 295), H :1296 (batch 294), the fauna F initial record :1295 (batch 293), the crow table additions :1294 (batch 292), KB :1293 (batch 291), the F36 model-name table :1290-1292 (batch 290), the v36 section comment :1289 as a bound note, the FAUNA IIFE opening block :1282-1288 (batch 289) and every earlier bound. Following bounds: play at :1336-1338 onward and every later function, never executed here.
+ # Executor decision: inst alone as one caller-record plan on the single-statement pattern, because the declaration, the template lookup, the clone and traverse, the mixer build, the record build, the side steps and the return form one literal function statement with no seam; no grouping is taken. No inst binding substitute is taken and the declaration step is recorded in words only in declaration_wording, following the wording-only declaration precedents; any inst name in the caller record is therefore unconsulted garbage, and the function body is never executed against production values.
+ # Argument and template steps: k_in is consulted first at the TPL lookup with presence flag k_present and no shape rule at that consultation, because only a string key can hit the table in this model and a miss records a null lookup exactly as batches 297-299 model table lookups. The TPL table is the optional dictionary substitute tpl_in consulted once at that lookup with presence flag tpl_present; a present non-dictionary table fails closed at that consultation only as a documented deviation because the lookup is modelled only on a dictionary receiver, and an absent table or absent key records a miss. The lookup value is recorded as data and its JS truthiness is recorded through _hp_paint_truthy_v279. When that truthiness is false, branch records inst_null with result false and the early null return in words only in return_wording, with every later field never consulted. A truthy non-dictionary template fails closed at the root consultation only as a documented deviation because the root and clips accesses are modelled only on a dictionary receiver. The root field is recorded as data with presence flag root_present and no shape rule, because the skClone call stays wording only.
+ # Clone and mesh steps: the skClone call stays wording only in clone_wording and is never executed. The traverse is modelled over the optional snapshot node list substitute nodes_in consulted after the clone wording with presence flag nodes_present; an absent list records a false presence, a null value, a zero count and zero iterations, and a present non-array list fails closed at that consultation only as a documented deviation. Each snapshot element is modelled only on a dictionary receiver and a non-dictionary element fails closed at its skinned consultation point only as a documented deviation. The isSkinnedMesh field is consulted once per element with presence recorded per iteration, absent records false truthiness, and the first truthy element while no mesh is captured yet is recorded as data in mesh_out; all later elements record a false capture.
+ # Mixer and actions steps: the AnimationMixer construction stays wording only in mixer_wording and is never executed. The clips field of the template dictionary is consulted next with presence flag clips_present; an absent field records a null value, empty keys, empty iterations and an empty actions mapping exactly as an empty iteration, and a present non-dictionary field fails closed at that consultation only as a documented deviation because the clip iteration is modelled only on a dictionary receiver. Each clip name is recorded as data in dictionary order with its clip value recorded as data and its clipAction step wording only in each action record, and the actions mapping records one such record per clip name.
+ # Record steps: x_in and z_in are consulted next as caller data with presence flags and no shape rule, the null current value is recorded as data, and the H and hash helper calls stay wording only in height_wording and face_wording with their arguments recorded as the x and z data and no height or facing value produced. The grp argument is consulted next at the grp field with presence flag grp_present and no shape rule at that consultation. The KB normalisation stays wording only with the normalised key recorded through the caller substitute kb_in consulted at the kb field. The SIZE and SPD tables are optional dictionary substitutes consulted at the sz and ref lookups with presence flags; a present non-dictionary table fails closed at its consultation only as a documented deviation, only a string normalised key can hit in this model, the lookup value and its JS truthiness are recorded as data, and the literal fallbacks 0.8 and 0.4 are recorded as data when the lookup truthiness is false. The sheep-family constant is recorded as data in cref_out for exactly the three literal keys sheep, ram and woolsheep and null otherwise, with no table substitute taken for that internal record.
+ # Home offset steps: the hx subtraction is consulted in literal order with x then grp.x, and the hz subtraction with z then grp.z, each modelled only on present finite numeric operands; an absent or non-finite x or z, an absent or non-dictionary grp, or an absent or non-finite grp coordinate fails closed at that consultation only as a documented deviation, because the subtractions are modelled only on finite numeric receivers and no NaN result is published.
+ # Side and return steps: clone visibility, scene addition, the Idle play call at fade zero, the fauna list push and the group member push stay wording only in literal order, and the instance record is recorded as data in instance_record_out with the clone and mixer recorded null because neither is created, the height and facing and randomised time recorded null because their producers stay wording only, and the v33 comment on the record line staying wording only and never copied as produced output. No inst, skClone, H, hash, KB or play execution against production values occurs, and no production read or write on window, document, THREE, scene, canvas, LIB, S, F, PEND, FAUNA, F36, KB, SPD, SIZE, GRAZE, TPL, WAIT, BAD, Q, CFG, CHARENV, hash, rngF, pump2, fire, need, fixMats, fixMats36, mkTpl, inst, play or any exported name beyond recorded caller data occurs. The failed template retains only the scalar presence, truthiness and count fields recorded up to the consultation point, with actions empty and every record, list and wording field null, as a documented decision following the recent fail-closed patterns.
+ var failed303: Dictionary = {}
+ failed303["branch"] = "inst_failed"
+ failed303["ok"] = true
+ failed303["result"] = false
+ failed303["declaration_wording"] = null
+ failed303["k_present"] = null
+ failed303["k_in"] = null
+ failed303["tpl_present"] = null
+ failed303["tpl_lookup_out"] = null
+ failed303["tpl_truthy_out"] = null
+ failed303["root_present"] = null
+ failed303["root_in"] = null
+ failed303["clone_wording"] = null
+ failed303["nodes_present"] = null
+ failed303["nodes_in"] = null
+ failed303["nodes_count_out"] = null
+ failed303["nodes_iterations_out"] = null
+ failed303["mesh_out"] = null
+ failed303["mixer_wording"] = null
+ failed303["clips_present"] = null
+ failed303["clips_in"] = null
+ failed303["clips_keys_out"] = null
+ failed303["acts_iterations_out"] = null
+ failed303["acts_out"] = null
+ failed303["cur_out"] = null
+ failed303["x_present"] = null
+ failed303["x_in"] = null
+ failed303["z_present"] = null
+ failed303["z_in"] = null
+ failed303["height_wording"] = null
+ failed303["face_wording"] = null
+ failed303["grp_present"] = null
+ failed303["grp_in"] = null
+ failed303["kb_present"] = null
+ failed303["kb_in"] = null
+ failed303["size_present"] = null
+ failed303["size_lookup_out"] = null
+ failed303["size_truthy_out"] = null
+ failed303["sz_out"] = null
+ failed303["spd_present"] = null
+ failed303["spd_lookup_out"] = null
+ failed303["spd_truthy_out"] = null
+ failed303["ref_out"] = null
+ failed303["cref_out"] = null
+ failed303["grp_x_present"] = null
+ failed303["grp_x_in"] = null
+ failed303["hx_out"] = null
+ failed303["grp_z_present"] = null
+ failed303["grp_z_in"] = null
+ failed303["hz_out"] = null
+ failed303["hide_wording"] = null
+ failed303["scene_add_wording"] = null
+ failed303["play_wording"] = null
+ failed303["fauna_push_wording"] = null
+ failed303["group_push_wording"] = null
+ failed303["return_wording"] = null
+ failed303["instance_record_out"] = null
+ failed303["actions"] = []
+ if typeof(rec303) != TYPE_DICTIONARY:
+  var nr303: Dictionary = failed303.duplicate()
+  nr303["ok"] = false
+  nr303["branch"] = "no_record"
+  return nr303
+ var rd303: Dictionary = rec303 as Dictionary
+ var out303: Dictionary = failed303.duplicate()
+ out303["branch"] = "inst_recorded"
+ out303["result"] = true
+ var acts303: Array = []
+ out303["declaration_wording"] = "inst declaration wording only; binding recorded in words only, never executed against production values and no binding substitute taken"
+ acts303.append("declaration_wording")
+ var kpres303: bool = rd303.has("k_in")
+ var kval303 = null
+ if kpres303:
+  kval303 = _inst_copy_v303(rd303["k_in"])
+ out303["k_present"] = kpres303
+ acts303.append("k_present")
+ out303["k_in"] = kval303
+ acts303.append("k_in")
+ var tplpres303: bool = false
+ var tpltable303: Dictionary = {}
+ if rd303.has("tpl_in"):
+  if typeof(rd303["tpl_in"]) != TYPE_DICTIONARY:
+   var fail303t: Dictionary = failed303.duplicate()
+   fail303t["k_present"] = kpres303
+   fail303t["tpl_present"] = true
+   return fail303t
+  tpltable303 = rd303["tpl_in"] as Dictionary
+  tplpres303 = true
+ out303["tpl_present"] = tplpres303
+ acts303.append("tpl_present")
+ var tpllookup303 = null
+ if tplpres303 and typeof(kval303) == TYPE_STRING and tpltable303.has(String(kval303)):
+  tpllookup303 = _inst_copy_v303(tpltable303[String(kval303)])
+ out303["tpl_lookup_out"] = tpllookup303
+ acts303.append("tpl_lookup_out")
+ var tpltruthy303: bool = _hp_paint_truthy_v279(tpllookup303)
+ out303["tpl_truthy_out"] = tpltruthy303
+ acts303.append("tpl_truthy_out")
+ if not tpltruthy303:
+  out303["branch"] = "inst_null"
+  out303["result"] = false
+  out303["return_wording"] = "early null return wording only; a falsy template lookup returns null in words and no production template, clone or instance is consulted"
+  acts303.append("return_wording")
+  out303["actions"] = acts303
+  return out303
+ if typeof(tpllookup303) != TYPE_DICTIONARY:
+  var fail303tpl: Dictionary = failed303.duplicate()
+  fail303tpl["k_present"] = kpres303
+  fail303tpl["tpl_present"] = true
+  fail303tpl["tpl_truthy_out"] = true
+  return fail303tpl
+ var tpldict303: Dictionary = tpllookup303 as Dictionary
+ var rootpres303: bool = tpldict303.has("root")
+ var rootval303 = null
+ if rootpres303:
+  rootval303 = _inst_copy_v303(tpldict303["root"])
+ out303["root_present"] = rootpres303
+ acts303.append("root_present")
+ out303["root_in"] = rootval303
+ acts303.append("root_in")
+ out303["clone_wording"] = "template root clone wording only; the skClone call on the recorded root data is never executed and no production clone is created"
+ acts303.append("clone_wording")
+ var nodespres303: bool = false
+ var nodesarr303: Array = []
+ if rd303.has("nodes_in"):
+  if typeof(rd303["nodes_in"]) != TYPE_ARRAY:
+   var fail303n: Dictionary = failed303.duplicate()
+   fail303n["k_present"] = kpres303
+   fail303n["tpl_present"] = true
+   fail303n["tpl_truthy_out"] = true
+   fail303n["root_present"] = rootpres303
+   fail303n["nodes_present"] = true
+   return fail303n
+  nodesarr303 = rd303["nodes_in"] as Array
+  nodespres303 = true
+ out303["nodes_present"] = nodespres303
+ acts303.append("nodes_present")
+ out303["nodes_in"] = _inst_copy_v303(nodesarr303) if nodespres303 else null
+ acts303.append("nodes_in")
+ out303["nodes_count_out"] = nodesarr303.size()
+ acts303.append("nodes_count_out")
+ var meshval303 = null
+ var niters303: Array = []
+ var nidx303: int = 0
+ while nidx303 != nodesarr303.size():
+  var nelem303 = nodesarr303[nidx303]
+  if typeof(nelem303) != TYPE_DICTIONARY:
+   var fail303e: Dictionary = failed303.duplicate()
+   fail303e["k_present"] = kpres303
+   fail303e["tpl_present"] = true
+   fail303e["tpl_truthy_out"] = true
+   fail303e["root_present"] = rootpres303
+   fail303e["nodes_present"] = true
+   fail303e["nodes_count_out"] = nodesarr303.size()
+   return fail303e
+  var nedict303: Dictionary = nelem303 as Dictionary
+  var nit303: Dictionary = {}
+  nit303["index"] = nidx303
+  nit303["node_in"] = _inst_copy_v303(nedict303)
+  var skpres303: bool = nedict303.has("isSkinnedMesh")
+  nit303["skinned_present"] = skpres303
+  var skval303 = null
+  if skpres303:
+   skval303 = _inst_copy_v303(nedict303["isSkinnedMesh"])
+  nit303["skinned_in"] = skval303
+  var sktruthy303: bool = _hp_paint_truthy_v279(skval303)
+  nit303["skinned_truthy_out"] = sktruthy303
+  var captured303: bool = false
+  if sktruthy303 and meshval303 == null:
+   meshval303 = _inst_copy_v303(nedict303)
+   captured303 = true
+  nit303["captured_out"] = captured303
+  niters303.append(nit303)
+  nidx303 = nidx303 + 1
+ out303["nodes_iterations_out"] = (niters303 as Array).duplicate(true)
+ acts303.append("nodes_iterations_out")
+ out303["mesh_out"] = _inst_copy_v303(meshval303)
+ acts303.append("mesh_out")
+ out303["mixer_wording"] = "animation mixer construction wording only; the mixer over the clone is described in words and no production mixer is created"
+ acts303.append("mixer_wording")
+ var clipspres303: bool = tpldict303.has("clips")
+ if clipspres303 and typeof(tpldict303["clips"]) != TYPE_DICTIONARY:
+  var fail303c: Dictionary = failed303.duplicate()
+  fail303c["k_present"] = kpres303
+  fail303c["tpl_present"] = true
+  fail303c["tpl_truthy_out"] = true
+  fail303c["root_present"] = rootpres303
+  fail303c["nodes_present"] = nodespres303
+  fail303c["nodes_count_out"] = nodesarr303.size()
+  fail303c["clips_present"] = true
+  return fail303c
+ var clipsdict303: Dictionary = {}
+ if clipspres303:
+  clipsdict303 = tpldict303["clips"] as Dictionary
+ out303["clips_present"] = clipspres303
+ acts303.append("clips_present")
+ out303["clips_in"] = _inst_copy_v303(clipsdict303) if clipspres303 else null
+ acts303.append("clips_in")
+ var clipskeys303: Array = clipsdict303.keys()
+ out303["clips_keys_out"] = (clipskeys303 as Array).duplicate(true)
+ acts303.append("clips_keys_out")
+ var actsmap303: Dictionary = {}
+ var actiters303: Array = []
+ var aidx303: int = 0
+ while aidx303 != clipskeys303.size():
+  var aname303: String = String(clipskeys303[aidx303])
+  var aclip303 = _inst_copy_v303(clipsdict303[aname303])
+  var ait303: Dictionary = {}
+  ait303["index"] = aidx303
+  ait303["name_in"] = aname303
+  ait303["clip_in"] = _inst_copy_v303(aclip303)
+  ait303["action_wording"] = "clip action wording only; the mixer clip action for the recorded clip data is never executed and no production action is created"
+  actiters303.append(ait303)
+  var arec303: Dictionary = {}
+  arec303["clip_in"] = _inst_copy_v303(aclip303)
+  arec303["action_wording"] = ait303["action_wording"]
+  actsmap303[aname303] = arec303
+  aidx303 = aidx303 + 1
+ out303["acts_iterations_out"] = (actiters303 as Array).duplicate(true)
+ acts303.append("acts_iterations_out")
+ out303["acts_out"] = _inst_copy_v303(actsmap303)
+ acts303.append("acts_out")
+ out303["cur_out"] = null
+ acts303.append("cur_out")
+ var xpres303: bool = rd303.has("x_in")
+ var xval303 = null
+ if xpres303:
+  xval303 = _inst_copy_v303(rd303["x_in"])
+ out303["x_present"] = xpres303
+ acts303.append("x_present")
+ out303["x_in"] = xval303
+ acts303.append("x_in")
+ var zpres303: bool = rd303.has("z_in")
+ var zval303 = null
+ if zpres303:
+  zval303 = _inst_copy_v303(rd303["z_in"])
+ out303["z_present"] = zpres303
+ acts303.append("z_present")
+ out303["z_in"] = zval303
+ acts303.append("z_in")
+ out303["height_wording"] = "height helper wording only; the H call with the recorded x and z data is never executed and no production height is produced"
+ acts303.append("height_wording")
+ out303["face_wording"] = "hash facing wording only; the hash call with the recorded x and z data scaled by the literal 6.283 is never executed and no production facing value is produced"
+ acts303.append("face_wording")
+ var grppres303: bool = rd303.has("grp_in")
+ var grpval303 = null
+ if grppres303:
+  grpval303 = _inst_copy_v303(rd303["grp_in"])
+ out303["grp_present"] = grppres303
+ acts303.append("grp_present")
+ out303["grp_in"] = grpval303
+ acts303.append("grp_in")
+ var kbpres303: bool = rd303.has("kb_in")
+ var kbval303 = null
+ if kbpres303:
+  kbval303 = _inst_copy_v303(rd303["kb_in"])
+ out303["kb_present"] = kbpres303
+ acts303.append("kb_present")
+ out303["kb_in"] = kbval303
+ acts303.append("kb_in")
+ var sizepres303: bool = false
+ var sizetable303: Dictionary = {}
+ if rd303.has("size_in"):
+  if typeof(rd303["size_in"]) != TYPE_DICTIONARY:
+   var fail303sz: Dictionary = failed303.duplicate()
+   fail303sz["k_present"] = kpres303
+   fail303sz["tpl_present"] = true
+   fail303sz["tpl_truthy_out"] = true
+   fail303sz["root_present"] = rootpres303
+   fail303sz["nodes_present"] = nodespres303
+   fail303sz["nodes_count_out"] = nodesarr303.size()
+   fail303sz["clips_present"] = clipspres303
+   fail303sz["x_present"] = xpres303
+   fail303sz["z_present"] = zpres303
+   fail303sz["grp_present"] = grppres303
+   fail303sz["kb_present"] = kbpres303
+   fail303sz["size_present"] = true
+   return fail303sz
+  sizetable303 = rd303["size_in"] as Dictionary
+  sizepres303 = true
+ out303["size_present"] = sizepres303
+ acts303.append("size_present")
+ var sizelookup303 = null
+ if sizepres303 and typeof(kbval303) == TYPE_STRING and sizetable303.has(String(kbval303)):
+  sizelookup303 = _inst_copy_v303(sizetable303[String(kbval303)])
+ out303["size_lookup_out"] = sizelookup303
+ acts303.append("size_lookup_out")
+ var sizetruthy303: bool = _hp_paint_truthy_v279(sizelookup303)
+ out303["size_truthy_out"] = sizetruthy303
+ acts303.append("size_truthy_out")
+ var szout303 = _inst_copy_v303(sizelookup303) if sizetruthy303 else 0.8
+ out303["sz_out"] = szout303
+ acts303.append("sz_out")
+ var spdpres303: bool = false
+ var spdtable303: Dictionary = {}
+ if rd303.has("spd_in"):
+  if typeof(rd303["spd_in"]) != TYPE_DICTIONARY:
+   var fail303sp: Dictionary = failed303.duplicate()
+   fail303sp["k_present"] = kpres303
+   fail303sp["tpl_present"] = true
+   fail303sp["tpl_truthy_out"] = true
+   fail303sp["root_present"] = rootpres303
+   fail303sp["nodes_present"] = nodespres303
+   fail303sp["nodes_count_out"] = nodesarr303.size()
+   fail303sp["clips_present"] = clipspres303
+   fail303sp["x_present"] = xpres303
+   fail303sp["z_present"] = zpres303
+   fail303sp["grp_present"] = grppres303
+   fail303sp["kb_present"] = kbpres303
+   fail303sp["size_present"] = sizepres303
+   fail303sp["size_truthy_out"] = sizetruthy303
+   fail303sp["spd_present"] = true
+   return fail303sp
+  spdtable303 = rd303["spd_in"] as Dictionary
+  spdpres303 = true
+ out303["spd_present"] = spdpres303
+ acts303.append("spd_present")
+ var spdlookup303 = null
+ if spdpres303 and typeof(kbval303) == TYPE_STRING and spdtable303.has(String(kbval303)):
+  spdlookup303 = _inst_copy_v303(spdtable303[String(kbval303)])
+ out303["spd_lookup_out"] = spdlookup303
+ acts303.append("spd_lookup_out")
+ var spdtruthy303: bool = _hp_paint_truthy_v279(spdlookup303)
+ out303["spd_truthy_out"] = spdtruthy303
+ acts303.append("spd_truthy_out")
+ var refout303 = _inst_copy_v303(spdlookup303) if spdtruthy303 else 0.4
+ out303["ref_out"] = refout303
+ acts303.append("ref_out")
+ var crefout303 = null
+ if typeof(kval303) == TYPE_STRING and (String(kval303) == "sheep" or String(kval303) == "ram" or String(kval303) == "woolsheep"):
+  crefout303 = 1.17
+ out303["cref_out"] = crefout303
+ acts303.append("cref_out")
+ var xnum303: bool = xpres303 and (typeof(xval303) == TYPE_INT or typeof(xval303) == TYPE_FLOAT) and is_finite(float(xval303))
+ if not xnum303:
+  var fail303hx: Dictionary = failed303.duplicate()
+  fail303hx["k_present"] = kpres303
+  fail303hx["tpl_present"] = true
+  fail303hx["tpl_truthy_out"] = true
+  fail303hx["root_present"] = rootpres303
+  fail303hx["nodes_present"] = nodespres303
+  fail303hx["nodes_count_out"] = nodesarr303.size()
+  fail303hx["clips_present"] = clipspres303
+  fail303hx["x_present"] = xpres303
+  fail303hx["z_present"] = zpres303
+  fail303hx["grp_present"] = grppres303
+  fail303hx["kb_present"] = kbpres303
+  fail303hx["size_present"] = sizepres303
+  fail303hx["size_truthy_out"] = sizetruthy303
+  fail303hx["spd_present"] = spdpres303
+  fail303hx["spd_truthy_out"] = spdtruthy303
+  return fail303hx
+ if not grppres303 or typeof(grpval303) != TYPE_DICTIONARY:
+  var fail303hg: Dictionary = failed303.duplicate()
+  fail303hg["k_present"] = kpres303
+  fail303hg["tpl_present"] = true
+  fail303hg["tpl_truthy_out"] = true
+  fail303hg["root_present"] = rootpres303
+  fail303hg["nodes_present"] = nodespres303
+  fail303hg["nodes_count_out"] = nodesarr303.size()
+  fail303hg["clips_present"] = clipspres303
+  fail303hg["x_present"] = xpres303
+  fail303hg["z_present"] = zpres303
+  fail303hg["grp_present"] = grppres303
+  fail303hg["kb_present"] = kbpres303
+  fail303hg["size_present"] = sizepres303
+  fail303hg["size_truthy_out"] = sizetruthy303
+  fail303hg["spd_present"] = spdpres303
+  fail303hg["spd_truthy_out"] = spdtruthy303
+  return fail303hg
+ var grpdict303: Dictionary = grpval303 as Dictionary
+ var gxpres303: bool = grpdict303.has("x")
+ if not gxpres303:
+  var fail303gx: Dictionary = failed303.duplicate()
+  fail303gx["k_present"] = kpres303
+  fail303gx["tpl_present"] = true
+  fail303gx["tpl_truthy_out"] = true
+  fail303gx["root_present"] = rootpres303
+  fail303gx["nodes_present"] = nodespres303
+  fail303gx["nodes_count_out"] = nodesarr303.size()
+  fail303gx["clips_present"] = clipspres303
+  fail303gx["x_present"] = xpres303
+  fail303gx["z_present"] = zpres303
+  fail303gx["grp_present"] = true
+  fail303gx["kb_present"] = kbpres303
+  fail303gx["size_present"] = sizepres303
+  fail303gx["size_truthy_out"] = sizetruthy303
+  fail303gx["spd_present"] = spdpres303
+  fail303gx["spd_truthy_out"] = spdtruthy303
+  fail303gx["grp_x_present"] = false
+  return fail303gx
+ var gxval303 = grpdict303["x"]
+ if not ((typeof(gxval303) == TYPE_INT or typeof(gxval303) == TYPE_FLOAT) and is_finite(float(gxval303))):
+  var fail303gxn: Dictionary = failed303.duplicate()
+  fail303gxn["k_present"] = kpres303
+  fail303gxn["tpl_present"] = true
+  fail303gxn["tpl_truthy_out"] = true
+  fail303gxn["root_present"] = rootpres303
+  fail303gxn["nodes_present"] = nodespres303
+  fail303gxn["nodes_count_out"] = nodesarr303.size()
+  fail303gxn["clips_present"] = clipspres303
+  fail303gxn["x_present"] = xpres303
+  fail303gxn["z_present"] = zpres303
+  fail303gxn["grp_present"] = true
+  fail303gxn["kb_present"] = kbpres303
+  fail303gxn["size_present"] = sizepres303
+  fail303gxn["size_truthy_out"] = sizetruthy303
+  fail303gxn["spd_present"] = spdpres303
+  fail303gxn["spd_truthy_out"] = spdtruthy303
+  fail303gxn["grp_x_present"] = true
+  return fail303gxn
+ out303["grp_x_present"] = true
+ acts303.append("grp_x_present")
+ out303["grp_x_in"] = _inst_copy_v303(gxval303)
+ acts303.append("grp_x_in")
+ var hxout303: float = float(xval303) - float(gxval303)
+ out303["hx_out"] = hxout303
+ acts303.append("hx_out")
+ var znum303: bool = zpres303 and (typeof(zval303) == TYPE_INT or typeof(zval303) == TYPE_FLOAT) and is_finite(float(zval303))
+ if not znum303:
+  var fail303hz: Dictionary = failed303.duplicate()
+  fail303hz["k_present"] = kpres303
+  fail303hz["tpl_present"] = true
+  fail303hz["tpl_truthy_out"] = true
+  fail303hz["root_present"] = rootpres303
+  fail303hz["nodes_present"] = nodespres303
+  fail303hz["nodes_count_out"] = nodesarr303.size()
+  fail303hz["clips_present"] = clipspres303
+  fail303hz["x_present"] = xpres303
+  fail303hz["z_present"] = zpres303
+  fail303hz["grp_present"] = true
+  fail303hz["kb_present"] = kbpres303
+  fail303hz["size_present"] = sizepres303
+  fail303hz["size_truthy_out"] = sizetruthy303
+  fail303hz["spd_present"] = spdpres303
+  fail303hz["spd_truthy_out"] = spdtruthy303
+  fail303hz["grp_x_present"] = true
+  return fail303hz
+ var gzpres303: bool = grpdict303.has("z")
+ if not gzpres303:
+  var fail303gz: Dictionary = failed303.duplicate()
+  fail303gz["k_present"] = kpres303
+  fail303gz["tpl_present"] = true
+  fail303gz["tpl_truthy_out"] = true
+  fail303gz["root_present"] = rootpres303
+  fail303gz["nodes_present"] = nodespres303
+  fail303gz["nodes_count_out"] = nodesarr303.size()
+  fail303gz["clips_present"] = clipspres303
+  fail303gz["x_present"] = xpres303
+  fail303gz["z_present"] = zpres303
+  fail303gz["grp_present"] = true
+  fail303gz["kb_present"] = kbpres303
+  fail303gz["size_present"] = sizepres303
+  fail303gz["size_truthy_out"] = sizetruthy303
+  fail303gz["spd_present"] = spdpres303
+  fail303gz["spd_truthy_out"] = spdtruthy303
+  fail303gz["grp_x_present"] = true
+  fail303gz["grp_z_present"] = false
+  return fail303gz
+ var gzval303 = grpdict303["z"]
+ if not ((typeof(gzval303) == TYPE_INT or typeof(gzval303) == TYPE_FLOAT) and is_finite(float(gzval303))):
+  var fail303gzn: Dictionary = failed303.duplicate()
+  fail303gzn["k_present"] = kpres303
+  fail303gzn["tpl_present"] = true
+  fail303gzn["tpl_truthy_out"] = true
+  fail303gzn["root_present"] = rootpres303
+  fail303gzn["nodes_present"] = nodespres303
+  fail303gzn["nodes_count_out"] = nodesarr303.size()
+  fail303gzn["clips_present"] = clipspres303
+  fail303gzn["x_present"] = xpres303
+  fail303gzn["z_present"] = zpres303
+  fail303gzn["grp_present"] = true
+  fail303gzn["kb_present"] = kbpres303
+  fail303gzn["size_present"] = sizepres303
+  fail303gzn["size_truthy_out"] = sizetruthy303
+  fail303gzn["spd_present"] = spdpres303
+  fail303gzn["spd_truthy_out"] = spdtruthy303
+  fail303gzn["grp_x_present"] = true
+  fail303gzn["grp_z_present"] = true
+  return fail303gzn
+ out303["grp_z_present"] = true
+ acts303.append("grp_z_present")
+ out303["grp_z_in"] = _inst_copy_v303(gzval303)
+ acts303.append("grp_z_in")
+ var hzout303: float = float(zval303) - float(gzval303)
+ out303["hz_out"] = hzout303
+ acts303.append("hz_out")
+ out303["hide_wording"] = "clone hide wording only; setting the clone visibility false is described in words and no production clone is touched"
+ acts303.append("hide_wording")
+ out303["scene_add_wording"] = "scene add wording only; adding the clone to the scene is described in words and no production scene is touched"
+ acts303.append("scene_add_wording")
+ out303["play_wording"] = "Idle play wording only; the play call on the recorded instance at fade zero is described in words and no production action is played"
+ acts303.append("play_wording")
+ out303["fauna_push_wording"] = "fauna list push wording only; pushing the recorded instance onto the fauna list is described in words and no production list is touched"
+ acts303.append("fauna_push_wording")
+ out303["group_push_wording"] = "group member push wording only; pushing the recorded instance onto the group member list is described in words and no production list is touched"
+ acts303.append("group_push_wording")
+ out303["return_wording"] = "instance return wording only; the recorded instance shape is returned as data and no production instance is returned"
+ acts303.append("return_wording")
+ var instrec303: Dictionary = {}
+ instrec303["k"] = _inst_copy_v303(kval303)
+ instrec303["g"] = null
+ instrec303["mesh"] = _inst_copy_v303(meshval303)
+ instrec303["mixer"] = null
+ instrec303["acts"] = _inst_copy_v303(actsmap303)
+ instrec303["cur"] = null
+ instrec303["x"] = _inst_copy_v303(xval303)
+ instrec303["z"] = _inst_copy_v303(zval303)
+ instrec303["y"] = null
+ instrec303["face"] = null
+ instrec303["grp"] = _inst_copy_v303(grpval303)
+ instrec303["state"] = "idle"
+ instrec303["t"] = null
+ instrec303["tx"] = _inst_copy_v303(xval303)
+ instrec303["tz"] = _inst_copy_v303(zval303)
+ instrec303["spd"] = 0
+ instrec303["fleeT"] = 0
+ instrec303["acc"] = 0
+ instrec303["kb"] = _inst_copy_v303(kbval303)
+ instrec303["sz"] = _inst_copy_v303(szout303)
+ instrec303["ref"] = _inst_copy_v303(refout303)
+ instrec303["cref"] = crefout303
+ instrec303["vis"] = false
+ instrec303["d"] = 1e9
+ instrec303["hx"] = hxout303
+ instrec303["hz"] = hzout303
+ out303["instance_record_out"] = instrec303
+ acts303.append("instance_record_out")
+ out303["actions"] = acts303
+ return out303
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and

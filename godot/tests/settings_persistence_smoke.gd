@@ -19175,6 +19175,107 @@ func _run() -> void:
 	expect(res302y2["branch"] == "no_record" and res302y2["ok"] == false, "302y2 array record")
 	var res302y3: Dictionary = game._mktpl_plan_v302("bad302")
 	expect(res302y3["branch"] == "no_record" and res302y3["ok"] == false, "302y3 string record")
+	var rec303a: Dictionary = {"marker": 303}
+	var res303a: Dictionary = game._inst_plan_v303(rec303a)
+	expect(res303a["branch"] == "inst_null" and res303a["ok"] and res303a["result"] == false and res303a.size() == 57, "303a1 absent arguments early null size57")
+	expect(res303a["actions"] == ["declaration_wording", "k_present", "k_in", "tpl_present", "tpl_lookup_out", "tpl_truthy_out", "return_wording"] and res303a["tpl_truthy_out"] == false and res303a["instance_record_out"] == null and res303a["root_present"] == null, "303a2 early null actions literal order")
+	var rec303b: Dictionary = {"k_in": "cow303", "tpl_in": "badtpl303"}
+	var res303b: Dictionary = game._inst_plan_v303(rec303b)
+	expect(res303b["branch"] == "inst_failed" and res303b["tpl_present"] == true and res303b["tpl_truthy_out"] == null and res303b["k_present"] == true and res303b["actions"] == [], "303b1 non-dictionary TPL fails closed")
+	var rec303c: Dictionary = {"k_in": "cow303", "tpl_in": {}}
+	var res303c: Dictionary = game._inst_plan_v303(rec303c)
+	expect(res303c["branch"] == "inst_null" and res303c["tpl_lookup_out"] == null and res303c["tpl_truthy_out"] == false, "303c1 template miss early null")
+	var rec303d: Dictionary = {"k_in": "cow303", "tpl_in": {"cow303": 0}}
+	var res303d: Dictionary = game._inst_plan_v303(rec303d)
+	expect(res303d["branch"] == "inst_null" and res303d["tpl_lookup_out"] == 0 and res303d["tpl_truthy_out"] == false and res303d["instance_record_out"] == null, "303d1 falsy stored template early null")
+	var rec303e: Dictionary = {"k_in": "cow303", "tpl_in": {"cow303": "tplstr303"}}
+	var res303e: Dictionary = game._inst_plan_v303(rec303e)
+	expect(res303e["branch"] == "inst_failed" and res303e["tpl_truthy_out"] == true and res303e["root_present"] == null and res303e["actions"] == [], "303e1 non-dictionary template fails at root")
+	var rec303f: Dictionary = {"k_in": "cow303", "tpl_in": {"cow303": {"root": {"name": "root303f"}, "clips": {"Idle": {"name": "clipIdle303"}, "Walk": {"name": "clipWalk303"}}}}, "nodes_in": [], "x_in": 4, "z_in": -2, "grp_in": {"x": 1, "z": 0.5}, "kb_in": "cow303", "size_in": {}, "spd_in": {"cow303": 2.5}}
+	var res303f: Dictionary = game._inst_plan_v303(rec303f)
+	expect(res303f["branch"] == "inst_recorded" and res303f["ok"] and res303f["result"] == true and res303f["mesh_out"] == null and res303f["clips_keys_out"] == ["Idle", "Walk"] and res303f["acts_out"]["Idle"]["clip_in"]["name"] == "clipIdle303", "303f1 cow success mesh and acts recorded")
+	expect(res303f["sz_out"] == 0.8 and res303f["ref_out"] == 2.5 and res303f["cref_out"] == null and res303f["hx_out"] == 3 and res303f["hz_out"] == -2.5, "303f2 cow size ref cref offsets")
+	expect(res303f["instance_record_out"]["state"] == "idle" and res303f["instance_record_out"]["cur"] == null and res303f["instance_record_out"]["vis"] == false and res303f["instance_record_out"]["d"] == 1e9 and res303f["instance_record_out"]["spd"] == 0 and res303f["instance_record_out"]["fleeT"] == 0 and res303f["instance_record_out"]["acc"] == 0, "303f3 cow instance literal constants")
+	expect(res303f["actions"].size() == 53 and res303f["instance_record_out"]["tx"] == 4 and res303f["instance_record_out"]["tz"] == -2 and res303f["instance_record_out"]["kb"] == "cow303" and res303f["cur_out"] == null, "303f4 cow actions count and targets")
+	var rec303g: Dictionary = {"k_in": "sheep", "tpl_in": {"sheep": {"root": {"name": "root303g"}, "clips": {"Idle": {"name": "clipIdle303g"}, "Run": {"name": "clipRun303g"}}}}, "nodes_in": [{"name": "node303g1", "isSkinnedMesh": false}, {"name": "skin303g", "isSkinnedMesh": true}, {"name": "skin303g2", "isSkinnedMesh": true}], "x_in": 7, "z_in": 8, "grp_in": {"x": 2, "z": 3, "mem": [9]}, "kb_in": "sheep", "size_in": {"sheep": 1.3}, "spd_in": {}, "window": true, "document": null, "THREE": {"x": 1}, "scene": INF, "canvas": [1], "LIB": {"height": "bad303lib"}, "S": 5, "F": {"list": [9]}, "PEND": [{"w": 9}], "FAUNA": "bad303", "F36": {"cow": "bad303f36"}, "KB": "bad303kb", "SPD": {"cow": 9}, "SIZE": "bad303size", "GRAZE": [1], "TPL": {"bad": 1}, "WAIT": {"bad": 2}, "BAD": {"bad": 3}, "Q": [1], "CFG": "bad303cfg", "CHARENV": "bad303charenv", "hash": "bad303hash", "rngF": "bad303rngf", "pump2": "bad303pump2", "fire": "bad303fire", "need": "bad303need", "fixMats": "bad303fixmats", "fixMats36": "bad303fixmats36", "mkTpl": "bad303mktpl", "inst": "bad303inst", "skClone": "bad303skclone", "play": "bad303play", "H": "bad303h"}
+	var res303g: Dictionary = game._inst_plan_v303(rec303g)
+	expect(res303g["mesh_out"]["name"] == "skin303g" and res303g["nodes_iterations_out"][0]["captured_out"] == false and res303g["nodes_iterations_out"][1]["captured_out"] == true and res303g["nodes_iterations_out"][2]["captured_out"] == false, "303g1 first skinned capture in traverse order")
+	expect(res303g["cref_out"] == 1.17 and res303g["sz_out"] == 1.3 and res303g["ref_out"] == 0.4 and res303g["root_in"]["name"] == "root303g" and res303g["clips_keys_out"] == ["Idle", "Run"], "303g2 sheep constant size ref root clips")
+	expect(res303g["instance_record_out"]["mesh"]["name"] == "skin303g" and res303g["instance_record_out"]["k"] == "sheep" and res303g["instance_record_out"]["hx"] == 5 and res303g["instance_record_out"]["hz"] == 5 and res303g["instance_record_out"]["cref"] == 1.17, "303g3 sheep instance record fields")
+	expect(rec303g["inst"] == "bad303inst" and rec303g["skClone"] == "bad303skclone" and rec303g["play"] == "bad303play" and rec303g["grp_in"]["mem"] == [9] and rec303g["tpl_in"]["sheep"]["root"]["name"] == "root303g", "303g4 garbage names and caller untouched")
+	expect(res303g["acts_iterations_out"][1]["name_in"] == "Run" and res303g["acts_out"]["Run"]["clip_in"]["name"] == "clipRun303g" and res303g["height_wording"].contains("height helper wording only") and res303g["face_wording"].contains("hash facing wording only") and res303g["play_wording"].contains("Idle play wording only"), "303g5 acts iterations and helper wording")
+	var rec303h: Dictionary = {"k_in": "cow303", "tpl_in": {"cow303": {"root": {}, "clips": {"Idle": {"name": "c303h"}}}}, "x_in": 1, "z_in": 1, "grp_in": {"x": 0, "z": 0}, "kb_in": "cow303"}
+	var res303h: Dictionary = game._inst_plan_v303(rec303h)
+	expect(res303h["branch"] == "inst_recorded" and res303h["nodes_present"] == false and res303h["nodes_in"] == null and res303h["nodes_count_out"] == 0 and res303h["nodes_iterations_out"] == [] and res303h["mesh_out"] == null, "303h1 absent nodes empty traverse")
+	var rec303i: Dictionary = {"k_in": "cow303", "tpl_in": {"cow303": {"root": {}, "clips": {}}}, "nodes_in": "badnodes303"}
+	var res303i: Dictionary = game._inst_plan_v303(rec303i)
+	expect(res303i["branch"] == "inst_failed" and res303i["nodes_present"] == true and res303i["nodes_count_out"] == null and res303i["root_present"] == true, "303i1 non-array nodes fails closed")
+	var rec303j: Dictionary = {"k_in": "cow303", "tpl_in": {"cow303": {"root": {}, "clips": {}}}, "nodes_in": [42]}
+	var res303j: Dictionary = game._inst_plan_v303(rec303j)
+	expect(res303j["branch"] == "inst_failed" and res303j["nodes_count_out"] == 1 and res303j["nodes_iterations_out"] == null and res303j["mesh_out"] == null, "303j1 non-dictionary node fails closed")
+	var rec303k: Dictionary = {"k_in": "cow303", "tpl_in": {"cow303": {"root": {"name": "r303k"}}}, "nodes_in": [], "x_in": 2, "z_in": 3, "grp_in": {"x": 1, "z": 1}, "kb_in": "cow303"}
+	var res303k: Dictionary = game._inst_plan_v303(rec303k)
+	expect(res303k["branch"] == "inst_recorded" and res303k["clips_present"] == false and res303k["clips_in"] == null and res303k["clips_keys_out"] == [] and res303k["acts_out"] == {}, "303k1 absent clips empty acts")
+	var rec303l: Dictionary = {"k_in": "cow303", "tpl_in": {"cow303": {"root": {}, "clips": [{"name": "Idle"}]}}, "nodes_in": []}
+	var res303l: Dictionary = game._inst_plan_v303(rec303l)
+	expect(res303l["branch"] == "inst_failed" and res303l["clips_present"] == true and res303l["clips_keys_out"] == null and res303l["acts_out"] == null, "303l1 non-dictionary clips fails closed")
+	var rec303m: Dictionary = {"k_in": "cow303", "tpl_in": {"cow303": {"clips": {"Idle": {"name": "c303m"}}}}, "nodes_in": [], "x_in": 1, "z_in": 2, "grp_in": {"x": 1, "z": 2}, "kb_in": "cow303"}
+	var res303m: Dictionary = game._inst_plan_v303(rec303m)
+	expect(res303m["branch"] == "inst_recorded" and res303m["root_present"] == false and res303m["root_in"] == null and res303m["clone_wording"].contains("clone wording only"), "303m1 absent root recorded clone wording")
+	var rec303n: Dictionary = {"k_in": "cow303", "tpl_in": {"cow303": {"root": {}, "clips": {}}}, "nodes_in": [], "z_in": 1, "grp_in": {"x": 1, "z": 1}, "kb_in": "cow303"}
+	var res303n: Dictionary = game._inst_plan_v303(rec303n)
+	expect(res303n["branch"] == "inst_failed" and res303n["x_present"] == false and res303n["grp_x_present"] == null and res303n["hx_out"] == null, "303n1 absent x fails at hx")
+	var rec303o: Dictionary = {"k_in": "cow303", "tpl_in": {"cow303": {"root": {}, "clips": {}}}, "nodes_in": [], "x_in": 1, "z_in": 1, "kb_in": "cow303"}
+	var res303o: Dictionary = game._inst_plan_v303(rec303o)
+	expect(res303o["branch"] == "inst_failed" and res303o["grp_present"] == false and res303o["grp_x_present"] == null and res303o["instance_record_out"] == null, "303o1 absent grp fails at hx")
+	var rec303p: Dictionary = {"k_in": "cow303", "tpl_in": {"cow303": {"root": {}, "clips": {}}}, "nodes_in": [], "x_in": 1, "z_in": 1, "grp_in": "grpstr303", "kb_in": "cow303"}
+	var res303p: Dictionary = game._inst_plan_v303(rec303p)
+	expect(res303p["branch"] == "inst_failed" and res303p["grp_present"] == true and res303p["grp_x_present"] == null and res303p["grp_in"] == null, "303p1 non-dictionary grp fails at hx")
+	var rec303q: Dictionary = {"k_in": "cow303", "tpl_in": {"cow303": {"root": {}, "clips": {}}}, "nodes_in": [], "x_in": 1, "z_in": 1, "grp_in": {"z": 1}, "kb_in": "cow303"}
+	var res303q: Dictionary = game._inst_plan_v303(rec303q)
+	expect(res303q["branch"] == "inst_failed" and res303q["grp_x_present"] == false and res303q["grp_x_in"] == null and res303q["hx_out"] == null, "303q1 absent grp x fails at hx")
+	var rec303r: Dictionary = {"k_in": "cow303", "tpl_in": {"cow303": {"root": {}, "clips": {}}}, "nodes_in": [], "x_in": 1, "z_in": 1, "grp_in": {"x": "badx303", "z": 1}, "kb_in": "cow303"}
+	var res303r: Dictionary = game._inst_plan_v303(rec303r)
+	expect(res303r["branch"] == "inst_failed" and res303r["grp_x_present"] == true and res303r["grp_x_in"] == null and res303r["hz_out"] == null, "303r1 non-numeric grp x fails at hx")
+	var rec303s: Dictionary = {"k_in": "cow303", "tpl_in": {"cow303": {"root": {}, "clips": {}}}, "nodes_in": [], "x_in": 3, "grp_in": {"x": 1, "z": 2}, "kb_in": "cow303"}
+	var res303s: Dictionary = game._inst_plan_v303(rec303s)
+	expect(res303s["branch"] == "inst_failed" and res303s["z_present"] == false and res303s["grp_x_present"] == true and res303s["grp_z_present"] == null and res303s["hz_out"] == null, "303s1 absent z fails at hz")
+	var rec303t: Dictionary = {"k_in": "cow303", "tpl_in": {"cow303": {"root": {}, "clips": {}}}, "nodes_in": [], "x_in": 3, "z_in": 3, "grp_in": {"x": 1, "z": INF}, "kb_in": "cow303"}
+	var res303t: Dictionary = game._inst_plan_v303(rec303t)
+	expect(res303t["branch"] == "inst_failed" and res303t["grp_z_present"] == true and res303t["grp_z_in"] == null and res303t["instance_record_out"] == null, "303t1 non-finite grp z fails at hz")
+	var rec303u: Dictionary = {"k_in": "cow303", "tpl_in": {"cow303": {"root": {}, "clips": {}}}, "nodes_in": [], "x_in": 1, "z_in": 1, "grp_in": {"x": 0, "z": 0}, "kb_in": "cow303", "size_in": "badsize303"}
+	var res303u: Dictionary = game._inst_plan_v303(rec303u)
+	expect(res303u["branch"] == "inst_failed" and res303u["size_present"] == true and res303u["sz_out"] == null and res303u["kb_present"] == true, "303u1 non-dictionary SIZE fails closed")
+	var rec303v: Dictionary = {"k_in": "cow303", "tpl_in": {"cow303": {"root": {}, "clips": {}}}, "nodes_in": [], "x_in": 1, "z_in": 1, "grp_in": {"x": 0, "z": 0}, "kb_in": "cow303", "spd_in": [1]}
+	var res303v: Dictionary = game._inst_plan_v303(rec303v)
+	expect(res303v["branch"] == "inst_failed" and res303v["spd_present"] == true and res303v["ref_out"] == null and res303v["size_truthy_out"] == false, "303v1 non-dictionary SPD fails closed")
+	var rec303w: Dictionary = {"k_in": "cow303", "tpl_in": {"cow303": {"root": {}, "clips": {"Idle": {"name": "c303w"}}}}, "nodes_in": [], "x_in": 1, "z_in": 1, "grp_in": {"x": 0, "z": 0}, "size_in": {"cow303": 9}, "spd_in": {"cow303": 9}}
+	var res303w: Dictionary = game._inst_plan_v303(rec303w)
+	expect(res303w["branch"] == "inst_recorded" and res303w["kb_present"] == false and res303w["kb_in"] == null and res303w["sz_out"] == 0.8 and res303w["ref_out"] == 0.4, "303w1 absent normalised key fallbacks")
+	var rec303x: Dictionary = {"k_in": "cow303", "tpl_in": {"cow303": {"root": {}, "clips": {}}}, "nodes_in": [], "x_in": 1, "z_in": 1, "grp_in": {"x": 0, "z": 0}, "kb_in": 42, "size_in": {"cow303": 9}}
+	var res303x: Dictionary = game._inst_plan_v303(rec303x)
+	expect(res303x["branch"] == "inst_recorded" and res303x["kb_in"] == 42 and res303x["size_lookup_out"] == null and res303x["sz_out"] == 0.8, "303x1 non-string normalised key lookup miss")
+	var rec303y: Dictionary = {"k_in": "cow303", "tpl_in": {"cow303": {"root": {}, "clips": {}}}, "nodes_in": [], "x_in": 1, "z_in": 1, "grp_in": {"x": 0, "z": 0}, "kb_in": "cow303", "size_in": {"cow303": 0}, "spd_in": {"cow303": ""}}
+	var res303y: Dictionary = game._inst_plan_v303(rec303y)
+	expect(res303y["branch"] == "inst_recorded" and res303y["size_truthy_out"] == false and res303y["spd_truthy_out"] == false and res303y["sz_out"] == 0.8 and res303y["ref_out"] == 0.4, "303y1 falsy stored size and speed fallbacks")
+	var rec303z: Dictionary = {"k_in": "ram303", "tpl_in": {"ram303": {"root": {}, "clips": {"Idle": {"name": "c303z"}}}}, "nodes_in": [], "x_in": 1, "z_in": 1, "grp_in": {"x": 0, "z": 0}, "kb_in": "ram303"}
+	var res303z: Dictionary = game._inst_plan_v303(rec303z)
+	expect(res303z["branch"] == "inst_recorded" and res303z["k_in"] == "ram303" and res303z["tpl_truthy_out"] == true, "303z1 ram template recorded")
+	var rec303z2: Dictionary = {"k_in": "ram", "tpl_in": {"ram": {"root": {}, "clips": {}}}, "nodes_in": [], "x_in": 1, "z_in": 1, "grp_in": {"x": 0, "z": 0}, "kb_in": "ram"}
+	var res303z2: Dictionary = game._inst_plan_v303(rec303z2)
+	expect(res303z2["cref_out"] == 1.17 and res303z2["instance_record_out"]["cref"] == 1.17, "303z2 ram sheep family constant")
+	var res303aa1: Dictionary = game._inst_plan_v303(rec303g)
+	res303aa1["instance_record_out"]["acts"]["Idle"]["clip_in"]["name"] = "bad303aa"
+	res303aa1["acts_out"]["Idle"]["clip_in"]["name"] = "bad303aa"
+	var res303aa2: Dictionary = game._inst_plan_v303(rec303g)
+	expect(res303aa2["instance_record_out"]["acts"]["Idle"]["clip_in"]["name"] == "clipIdle303g" and res303aa2["acts_out"]["Idle"]["clip_in"]["name"] == "clipIdle303g", "303aa1 fresh results per call")
+	expect(rec303g["tpl_in"]["sheep"]["clips"]["Idle"]["name"] == "clipIdle303g" and rec303g["nodes_in"][1]["name"] == "skin303g" and rec303g["grp_in"]["x"] == 2, "303aa2 caller inputs untouched")
+	var res303y1: Dictionary = game._inst_plan_v303(null)
+	expect(res303y1["branch"] == "no_record" and res303y1["ok"] == false and res303y1["result"] == false, "303ac1 null record")
+	var res303y2: Dictionary = game._inst_plan_v303([1, 2])
+	expect(res303y2["branch"] == "no_record" and res303y2["ok"] == false, "303ac2 array record")
+	var res303y3: Dictionary = game._inst_plan_v303("bad303")
+	expect(res303y3["branch"] == "no_record" and res303y3["ok"] == false, "303ac3 string record")
 	game.queue_free()
 	for p in [TMP, TMP_BAD, TMP_FIELDS, TMP_FIELDS_BAD, TMP_MARKERS, TMP_MARKERS_BAD, TMP_LOW, TMP_TIER]:
 		var abs_p := ProjectSettings.globalize_path(p)
