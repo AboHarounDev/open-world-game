@@ -19987,3 +19987,70 @@ func _run() -> void:
 	expect(res312o2["branch"] == "no_record" and res312o2["ok"] == false, "312o2 array record")
 	var res312o3: Dictionary = game._fill312_plan_v312("bad312")
 	expect(res312o3["branch"] == "no_record" and res312o3["ok"] == false, "312o3 string record")
+	var rec313a: Dictionary = {"g_in": {"dead": false, "hw": "hw313a", "hunt": "hunt313a", "mem": [{"g": "node313a1", "mixer": "mix313a1"}, {"g": "node313a2"}], "wolves": [{"g": "wnode313"}, {"g": "wnode313b"}]}, "huntidx_in": 2, "flistidx_in": [0, -1], "wolvesidx_in": [1, -1], "groupsidx_in": -1, "killGroup": "bad313kg", "POP": "bad313pop", "HUNTS": "bad313hunts", "WOLVES": "bad313wolves", "F": "bad313F", "scene": "bad313scene", "err": "bad313err"}
+	var res313a: Dictionary = game._killgroup_plan_v313(rec313a)
+	expect(res313a["branch"] == "killgroup_recorded" and res313a["ok"] == true and res313a["result"] == true and res313a.size() == 35, "313a1 recorded full path")
+	expect(res313a["actions"].size() == 30 and res313a["actions"][0] == "declaration_wording" and res313a["actions"][29] == "return_wording", "313a2 actions order")
+	expect(res313a["dead_out"] == true and res313a["hw_after_out"] == null and res313a["hw_remove_wording"] != null and res313a["hw_null_wording"] != null, "313a3 dead and hw")
+	expect(res313a["hunt_idx_in"] == 2 and res313a["hunt_ge0_out"] == true and res313a["hunt_splice_wording"] != null and res313a["groups_idx_in"] == -1 and res313a["groups_ge0_out"] == false and res313a["groups_splice_wording"] == null, "313a4 hunt and groups gates")
+	expect(res313a["mem_records_out"].size() == 2 and res313a["mem_records_out"][0]["pos_out"] == 0 and res313a["mem_records_out"][0]["ag_present"] == true and res313a["mem_records_out"][0]["ag_in"] == "node313a1" and res313a["mem_records_out"][0]["amixer_present"] == true and res313a["mem_records_out"][0]["flist_idx_in"] == 0 and res313a["mem_records_out"][0]["flist_ge0_out"] == true and res313a["mem_records_out"][0]["flist_splice_wording"] != null and res313a["mem_records_out"][0].size() == 12, "313a5 first member")
+	expect(res313a["mem_records_out"][1]["pos_out"] == 1 and res313a["mem_records_out"][1]["amixer_present"] == false and res313a["mem_records_out"][1]["amixer_in"] == null and res313a["mem_records_out"][1]["flist_idx_in"] == -1 and res313a["mem_records_out"][1]["flist_ge0_out"] == false and res313a["mem_records_out"][1]["flist_splice_wording"] == null and res313a["mem_records_out"][1]["remove_wording"] != null, "313a6 second member")
+	expect(res313a["wolf_records_out"].size() == 2 and res313a["wolf_records_out"][0]["wg_in"] == "wnode313" and res313a["wolf_records_out"][0]["wolves_idx_in"] == 1 and res313a["wolf_records_out"][0]["wolves_ge0_out"] == true and res313a["wolf_records_out"][0]["wolves_splice_wording"] != null and res313a["wolf_records_out"][0]["scene_remove_wording"] != null and res313a["wolf_records_out"][0].size() == 8, "313a7 first wolf")
+	expect(res313a["wolf_records_out"][1]["wolves_idx_in"] == -1 and res313a["wolf_records_out"][1]["wolves_ge0_out"] == false and res313a["wolf_records_out"][1]["wolves_splice_wording"] == null and res313a["wolf_records_out"][1]["scene_remove_wording"] != null, "313a8 second wolf")
+	expect(res313a["mem_len_after_out"] == 0 and res313a["wolves_len_after_out"] == 0 and res313a["mem_count_out"] == 2 and res313a["wolves_count_out"] == 2 and rec313a["killGroup"] == "bad313kg" and rec313a["F"] == "bad313F" and rec313a["scene"] == "bad313scene" and rec313a["g_in"]["dead"] == false and rec313a["g_in"]["mem"].size() == 2 and rec313a["g_in"]["wolves"].size() == 2, "313a9 lengths and garbage untouched")
+	var rec313b: Dictionary = {"g_in": {}, "groupsidx_in": 0}
+	var res313b: Dictionary = game._killgroup_plan_v313(rec313b)
+	expect(res313b["branch"] == "killgroup_recorded" and res313b.size() == 35 and res313b["dead_out"] == true and res313b["hw_present"] == false and res313b["hw_in"] == null and res313b["hw_truthy_out"] == false and res313b["hw_after_out"] == null, "313b1 minimal absent fields")
+	expect(res313b["hunt_present"] == false and res313b["hunt_in"] == null and res313b["hunt_truthy_out"] == false and res313b["hunt_idx_in"] == null and res313b["hunt_ge0_out"] == null and res313b["mem_present"] == false and res313b["mem_in"] == null and res313b["mem_records_out"].size() == 0 and res313b["mem_count_out"] == 0 and res313b["wolves_present"] == false and res313b["wolves_in"] == null and res313b["wolf_records_out"].size() == 0 and res313b["wolves_count_out"] == 0, "313b2 empty loops")
+	expect(res313b["groups_idx_in"] == 0 and res313b["groups_ge0_out"] == true and res313b["groups_splice_wording"] != null and res313b["actions"].size() == 26, "313b3 groups and actions")
+	var rec313c: Dictionary = {"g_in": {"hw": 0, "hunt": "", "mem": [], "wolves": []}, "groupsidx_in": 5}
+	var res313c: Dictionary = game._killgroup_plan_v313(rec313c)
+	expect(res313c["hw_present"] == true and res313c["hw_in"] == 0 and res313c["hw_truthy_out"] == false and res313c["hw_remove_wording"] == null and res313c["hw_null_wording"] == null and res313c["hw_after_out"] == 0, "313c1 hw falsy present")
+	expect(res313c["hunt_present"] == true and res313c["hunt_in"] == "" and res313c["hunt_truthy_out"] == false and res313c["hunt_idx_in"] == null and res313c["hunt_ge0_out"] == null and res313c["actions"].size() == 26, "313c2 hunt falsy present")
+	var rec313d: Dictionary = {"groupsidx_in": 0}
+	var res313d: Dictionary = game._killgroup_plan_v313(rec313d)
+	expect(res313d["branch"] == "killgroup_failed" and res313d["ok"] == true and res313d["result"] == false and res313d["g_present"] == false and res313d["dead_out"] == null and res313d["actions"].size() == 0, "313d1 g absent fails")
+	var rec313e: Dictionary = {"g_in": "bad313g", "groupsidx_in": 0}
+	var res313e: Dictionary = game._killgroup_plan_v313(rec313e)
+	expect(res313e["branch"] == "killgroup_failed" and res313e["g_present"] == true and res313e["hw_present"] == null and res313e["dead_out"] == null, "313e1 g non-dict fails")
+	var rec313f: Dictionary = {"g_in": {"hunt": true}, "groupsidx_in": 0}
+	var res313f: Dictionary = game._killgroup_plan_v313(rec313f)
+	expect(res313f["branch"] == "killgroup_failed" and res313f["hunt_truthy_out"] == true and res313f["hunt_idx_in"] == null and res313f["mem_present"] == null, "313f1 huntidx absent fails")
+	var rec313g: Dictionary = {"g_in": {"hunt": true}, "huntidx_in": "x313", "groupsidx_in": 0}
+	var res313g: Dictionary = game._killgroup_plan_v313(rec313g)
+	expect(res313g["branch"] == "killgroup_failed" and res313g["hunt_truthy_out"] == true and res313g["hunt_idx_in"] == null, "313g1 huntidx non-int fails")
+	var rec313h: Dictionary = {"g_in": {"mem": {"a313": 1}}, "groupsidx_in": 0}
+	var res313h: Dictionary = game._killgroup_plan_v313(rec313h)
+	expect(res313h["branch"] == "killgroup_failed" and res313h["mem_present"] == true and res313h["wolves_present"] == null, "313h1 mem non-array fails")
+	var rec313i: Dictionary = {"g_in": {"mem": [42]}, "flistidx_in": [0], "groupsidx_in": 0}
+	var res313i: Dictionary = game._killgroup_plan_v313(rec313i)
+	expect(res313i["branch"] == "killgroup_failed" and res313i["mem_present"] == true and res313i["wolves_present"] == null, "313i1 member non-dict fails")
+	var rec313j: Dictionary = {"g_in": {"mem": [{}]}, "flistidx_in": [], "groupsidx_in": 0}
+	var res313j: Dictionary = game._killgroup_plan_v313(rec313j)
+	expect(res313j["branch"] == "killgroup_failed" and res313j["mem_present"] == true and res313j["wolves_present"] == null, "313j1 flistidx exhausted fails")
+	var rec313k: Dictionary = {"g_in": {"wolves": "bad313wolves"}, "groupsidx_in": 0}
+	var res313k: Dictionary = game._killgroup_plan_v313(rec313k)
+	expect(res313k["branch"] == "killgroup_failed" and res313k["wolves_present"] == true and res313k["groups_idx_in"] == null, "313k1 wolves non-array fails")
+	var rec313l: Dictionary = {"g_in": {"wolves": [42]}, "wolvesidx_in": [0], "groupsidx_in": 0}
+	var res313l: Dictionary = game._killgroup_plan_v313(rec313l)
+	expect(res313l["branch"] == "killgroup_failed" and res313l["wolves_present"] == true and res313l["groups_idx_in"] == null, "313l1 wolf non-dict fails")
+	var rec313m: Dictionary = {"g_in": {"wolves": [{}]}, "groupsidx_in": 0}
+	var res313m: Dictionary = game._killgroup_plan_v313(rec313m)
+	expect(res313m["branch"] == "killgroup_failed" and res313m["wolves_present"] == true, "313m1 wolvesidx absent fails")
+	var rec313n: Dictionary = {"g_in": {}}
+	var res313n: Dictionary = game._killgroup_plan_v313(rec313n)
+	expect(res313n["branch"] == "killgroup_failed" and res313n["mem_present"] == false and res313n["wolves_present"] == false and res313n["groups_idx_in"] == null and res313n["actions"].size() == 0, "313n1 groupsidx absent fails")
+	var rec313o: Dictionary = {"g_in": {"mem": [{"g": {"n313": [1]}, "mixer": {"m313": [2]}}], "wolves": [{"g": {"w313": [3]}}]}, "flistidx_in": [0], "wolvesidx_in": [0], "groupsidx_in": 0}
+	var res313o: Dictionary = game._killgroup_plan_v313(rec313o)
+	res313o["mem_records_out"][0]["a_in"]["g"]["n313"].append(99)
+	res313o["mem_records_out"][0]["ag_in"]["n313"].append(99)
+	res313o["wolf_records_out"][0]["wg_in"]["w313"].append(99)
+	var res313o2: Dictionary = game._killgroup_plan_v313(rec313o)
+	expect(rec313o["g_in"]["mem"][0]["g"]["n313"] == [1] and rec313o["g_in"]["mem"][0]["mixer"]["m313"] == [2] and rec313o["g_in"]["wolves"][0]["g"]["w313"] == [3] and res313o2["mem_records_out"][0]["a_in"]["g"]["n313"] == [1] and res313o2["wolf_records_out"][0]["wg_in"]["w313"] == [3], "313o1 deep copies caller untouched")
+	expect(res313o2["branch"] == "killgroup_recorded" and res313o2["actions"].size() == 26 and res313o2["mem_records_out"][0]["amixer_in"] == {"m313": [2]}, "313o2 fresh second call")
+	var res313p1: Dictionary = game._killgroup_plan_v313(null)
+	expect(res313p1["branch"] == "no_record" and res313p1["ok"] == false and res313p1["result"] == false and res313p1.size() == 35, "313p1 null record")
+	var res313p2: Dictionary = game._killgroup_plan_v313([1, 2])
+	expect(res313p2["branch"] == "no_record" and res313p2["ok"] == false, "313p2 array record")
+	var res313p3: Dictionary = game._killgroup_plan_v313("bad313")
+	expect(res313p3["branch"] == "no_record" and res313p3["ok"] == false, "313p3 string record")

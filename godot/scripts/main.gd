@@ -36645,6 +36645,399 @@ func _fill312_plan_v312(rec312) -> Dictionary:
  acts312.append("return_wording")
  out312["actions"] = acts312
  return out312
+func _killgroup_copy_v313(v313):
+ if typeof(v313) == TYPE_DICTIONARY:
+  return (v313 as Dictionary).duplicate(true)
+ if typeof(v313) == TYPE_ARRAY:
+  return (v313 as Array).duplicate(true)
+ return v313
+func _killgroup_is_int_v313(v313) -> bool:
+ return typeof(v313) == TYPE_INT
+func _killgroup_plan_v313(rec313) -> Dictionary:
+ # KillGroup part-002:1357-1359 as caller-record data plan, batch 313.
+ # Preceding bounds: fill :1354-1356 (batch 312) as the preceding executed bound, group :1353 (batch 311), the groups section comment :1352 as a bound note, solidHit :1349-1351 (batch 310), dry :1348 (batch 309), cityD :1347 (batch 308), vilD :1346 (batch 307), roadD :1344-1345 (batch 306), rgBuild :1341-1343 (batch 305), play :1336-1338 (batch 304), inst :1329-1335 (batch 303), mkTpl :1318-1328 (batch 302), fixMats36 :1314-1317 (batch 301), fixMats :1308-1313 (batch 300), need :1307 (batch 299), fire :1306 (batch 298), pump2 :1300-1305 (batch 297), the lazy-loading section comment :1299 as a bound note, rngF :1298 (batch 296) and every earlier bound. The helper-maps section comment at :1339 and the road grid declaration line at :1340 are bound notes only in this batch. Following bound: the POP declaration at :1360, the village-livestock section comment at :1361 as a bound note, and farmFor from :1362 onward including cityFarm and peacocks after it, never executed here.
+ # Executor decision: killGroup alone as one caller-record plan on the single-statement pattern, because the dead assignment, the hw gate with its remove and null steps, the hunt gate with its index lookup and splice, the mem loop with its three removal steps and list index lookup, the wolves loop with its index lookup and scene removal, the two length clearings and the final groups index lookup form one literal function statement with no seam; no grouping with fill at :1354-1356 (the preceding separate statement), the groups comment at :1352 (a bound note) or POP at :1360 onward (the following separate statement) is taken. No killGroup binding substitute is taken and the declaration step is recorded in words only in declaration_wording, following the wording-only declaration precedents; any killGroup, POP, farmFor, HUNTS, WOLVES, F or scene name in the caller record is therefore unconsulted garbage, and the function body is never executed against production values. No substitute under any exported name is taken either; every record, list, index result and removal call is modelled only through the caller substitutes below.
+ # Argument, dead and hw steps: the group record argument is the caller substitute g_in consulted first at the dead assignment and modelled only on a dictionary receiver, so an absent or present non-dictionary record fails closed at that consultation only as a documented deviation; a present dictionary is recorded as a deep copy in g_in with presence flag and the caller record is never modified. The dead assignment of literal true is recorded as data in dead_out with its wording in dead_wording at the literal first position before the hw and hunt gates, and no production field is written. The hw field is consulted next with presence flag, a deep-copied value and JS truthiness through the proven twin, so an absent hw records false presence, a null value and false truthiness and follows the literal falsy path with no failing path; only on a truthy hw do the removeFromParent and null assignment steps stay wording only in hw_remove_wording and hw_null_wording with hw_after_out recording the literal null as data, otherwise hw_after_out records the unchanged field value as data.
+ # Hunt steps: the hunt field is consulted next with presence flag, deep-copied value and JS truthiness through the proven twin, and an absent or falsy hunt follows the literal falsy path recording no index consultation. Only on a truthy hunt is the HUNTS index lookup modelled by the caller substitute huntidx_in, consulted only at that point and only on a present integer value, so an absent or non-integer substitute fails closed at that consultation only as a documented deviation because the lookup is modelled only with an integer index substitute and is never executed on production values; the at-least-zero gate is recorded as data in hunt_ge0_out and the splice step with its literal index and literal one count stays wording only in hunt_splice_wording when the gate is true, staying null when the gate is false.
+ # Mem steps: the mem field is consulted after the hunt gate with presence flag, so an absent list records an empty loop exactly as the absent-list patterns record no iterations, while a present non-array fails closed at that consultation only as a documented deviation because the loop is modelled only on an array receiver. Each member element is modelled only on a dictionary receiver, so a present non-dictionary element fails closed at its consultation only as a documented deviation; its g and mixer fields are recorded with presence flags and deep copies at their literal first uses with no shape or finiteness rule because they serve only as receivers and arguments of wording-only calls, the three removal steps stay wording only per member in literal order in remove_wording, stop_wording and uncache_wording, and the member list index lookup is modelled by the caller substitute list flistidx_in consulted in member order through a running index, so an absent list, a present non-array list, an exhausted index or a non-integer element fails closed at that consultation only as documented deviations, with the at-least-zero gate recorded as data in flist_ge0_out and the splice wording present only when the gate is true.
+ # Wolves, clearing and final steps: the wolves field follows the same list and element receiver rules, each wolf g field recorded with presence flag and deep copy, the WOLVES index lookup per wolf modelled by the caller substitute list wolvesidx_in through a running index with the same fail-closed rules and gate recorded as data in wolves_ge0_out, its splice wording present only when the gate is true, and the scene removal step staying wording only in scene_remove_wording unconditionally per wolf in literal order after its splice gate. The two length clearings are recorded as data in mem_len_after_out and wolves_len_after_out in literal order after both loops. The final groups index lookup is modelled by the caller substitute groupsidx_in consulted only at that final step, so an absent or non-integer substitute fails closed at that consultation only as a documented deviation, with the at-least-zero gate recorded as data in groups_ge0_out and the splice wording present only when the gate is true. The function has no literal return value, so the closing implicit return stays wording only in return_wording with the recorded path marked true in the result field following the recent recorded-path patterns.
+ # Catch and failure handling: the function has no try block of its own, so no err substitute is taken and any err name in the caller record is unconsulted garbage; the failed template is reachable only on the documented consultation paths above and retains only the scalar presence and truthiness fields recorded up to the consultation point, with actions empty and every record, list, value and wording field null, as a documented decision following the recent fail-closed patterns. No killGroup, POP or farmFor execution against production values occurs, no removeFromParent, stopAllAction, uncacheRoot, splice or scene removal call is executed on production values outside the wording modelling above, and no production read or write on F, groups, HUNTS, WOLVES, scene or any exported name beyond recorded caller data occurs.
+ var failed313: Dictionary = {}
+ failed313["branch"] = "killgroup_failed"
+ failed313["ok"] = true
+ failed313["result"] = false
+ failed313["declaration_wording"] = null
+ failed313["g_present"] = null
+ failed313["g_in"] = null
+ failed313["dead_out"] = null
+ failed313["dead_wording"] = null
+ failed313["hw_present"] = null
+ failed313["hw_in"] = null
+ failed313["hw_truthy_out"] = null
+ failed313["hw_remove_wording"] = null
+ failed313["hw_null_wording"] = null
+ failed313["hw_after_out"] = null
+ failed313["hunt_present"] = null
+ failed313["hunt_in"] = null
+ failed313["hunt_truthy_out"] = null
+ failed313["hunt_idx_in"] = null
+ failed313["hunt_ge0_out"] = null
+ failed313["hunt_splice_wording"] = null
+ failed313["mem_present"] = null
+ failed313["mem_in"] = null
+ failed313["mem_records_out"] = null
+ failed313["mem_count_out"] = null
+ failed313["wolves_present"] = null
+ failed313["wolves_in"] = null
+ failed313["wolf_records_out"] = null
+ failed313["wolves_count_out"] = null
+ failed313["mem_len_after_out"] = null
+ failed313["wolves_len_after_out"] = null
+ failed313["groups_idx_in"] = null
+ failed313["groups_ge0_out"] = null
+ failed313["groups_splice_wording"] = null
+ failed313["return_wording"] = null
+ failed313["actions"] = []
+ if typeof(rec313) != TYPE_DICTIONARY:
+  var nr313: Dictionary = failed313.duplicate(true)
+  nr313["ok"] = false
+  nr313["branch"] = "no_record"
+  return nr313
+ var rd313: Dictionary = rec313 as Dictionary
+ var out313: Dictionary = failed313.duplicate(true)
+ out313["branch"] = "killgroup_recorded"
+ out313["result"] = true
+ var acts313: Array = []
+ var gpres313 = null
+ var hwpres313 = null
+ var hwtruthy313 = null
+ var huntpres313 = null
+ var hunttruthy313 = null
+ var mempres313 = null
+ var wolvespres313 = null
+ out313["declaration_wording"] = "killGroup declaration wording only; binding recorded in words only, never executed against production values and no binding substitute taken"
+ acts313.append("declaration_wording")
+ gpres313 = rd313.has("g_in")
+ if not gpres313:
+  var fail313a: Dictionary = failed313.duplicate(true)
+  fail313a["g_present"] = gpres313
+  return fail313a
+ var graw313 = rd313["g_in"]
+ if typeof(graw313) != TYPE_DICTIONARY:
+  var fail313b: Dictionary = failed313.duplicate(true)
+  fail313b["g_present"] = gpres313
+  return fail313b
+ var grec313: Dictionary = graw313 as Dictionary
+ out313["g_present"] = true
+ acts313.append("g_present")
+ out313["g_in"] = _killgroup_copy_v313(graw313)
+ acts313.append("g_in")
+ out313["dead_wording"] = "dead assignment wording only; the literal true is recorded as data in dead_out and no production record field is written"
+ acts313.append("dead_wording")
+ out313["dead_out"] = true
+ acts313.append("dead_out")
+ hwpres313 = grec313.has("hw")
+ var hwraw313 = null
+ if hwpres313:
+  hwraw313 = _killgroup_copy_v313(grec313["hw"])
+ hwtruthy313 = false
+ if hwpres313:
+  hwtruthy313 = _hp_paint_truthy_v279(hwraw313)
+ out313["hw_present"] = hwpres313
+ acts313.append("hw_present")
+ out313["hw_in"] = hwraw313
+ acts313.append("hw_in")
+ out313["hw_truthy_out"] = hwtruthy313
+ acts313.append("hw_truthy_out")
+ if hwtruthy313:
+  out313["hw_remove_wording"] = "hw removeFromParent wording only; the call is never executed on production values"
+  acts313.append("hw_remove_wording")
+  out313["hw_null_wording"] = "hw null assignment wording only; the literal null is recorded as data in hw_after_out and no production field is written"
+  acts313.append("hw_null_wording")
+  out313["hw_after_out"] = null
+ else:
+  out313["hw_after_out"] = _killgroup_copy_v313(hwraw313)
+ acts313.append("hw_after_out")
+ huntpres313 = grec313.has("hunt")
+ var huntraw313 = null
+ if huntpres313:
+  huntraw313 = _killgroup_copy_v313(grec313["hunt"])
+ hunttruthy313 = false
+ if huntpres313:
+  hunttruthy313 = _hp_paint_truthy_v279(huntraw313)
+ out313["hunt_present"] = huntpres313
+ acts313.append("hunt_present")
+ out313["hunt_in"] = huntraw313
+ acts313.append("hunt_in")
+ out313["hunt_truthy_out"] = hunttruthy313
+ acts313.append("hunt_truthy_out")
+ if hunttruthy313:
+  if not rd313.has("huntidx_in"):
+   var fail313c: Dictionary = failed313.duplicate(true)
+   fail313c["g_present"] = gpres313
+   fail313c["hw_present"] = hwpres313
+   fail313c["hw_truthy_out"] = hwtruthy313
+   fail313c["hunt_present"] = huntpres313
+   fail313c["hunt_truthy_out"] = hunttruthy313
+   return fail313c
+  var huntidxraw313 = rd313["huntidx_in"]
+  if not _killgroup_is_int_v313(huntidxraw313):
+   var fail313d: Dictionary = failed313.duplicate(true)
+   fail313d["g_present"] = gpres313
+   fail313d["hw_present"] = hwpres313
+   fail313d["hw_truthy_out"] = hwtruthy313
+   fail313d["hunt_present"] = huntpres313
+   fail313d["hunt_truthy_out"] = hunttruthy313
+   return fail313d
+  out313["hunt_idx_in"] = huntidxraw313
+  acts313.append("hunt_idx_in")
+  var huntge313: bool = huntidxraw313 >= 0
+  out313["hunt_ge0_out"] = huntge313
+  acts313.append("hunt_ge0_out")
+  if huntge313:
+   out313["hunt_splice_wording"] = "hunt splice wording only; the modelled index and the literal one count are recorded in words only and no production list is modified"
+   acts313.append("hunt_splice_wording")
+ mempres313 = grec313.has("mem")
+ var memraw313 = null
+ var memlist313: Array = []
+ if mempres313:
+  memraw313 = grec313["mem"]
+  if typeof(memraw313) != TYPE_ARRAY:
+   var fail313e: Dictionary = failed313.duplicate(true)
+   fail313e["g_present"] = gpres313
+   fail313e["hw_present"] = hwpres313
+   fail313e["hw_truthy_out"] = hwtruthy313
+   fail313e["hunt_present"] = huntpres313
+   fail313e["hunt_truthy_out"] = hunttruthy313
+   fail313e["mem_present"] = mempres313
+   return fail313e
+  memlist313 = memraw313 as Array
+ out313["mem_present"] = mempres313
+ acts313.append("mem_present")
+ out313["mem_in"] = _killgroup_copy_v313(memraw313)
+ acts313.append("mem_in")
+ var memrecs313: Array = []
+ var flidx313: int = 0
+ for mpos313 in range(memlist313.size()):
+  var elem313 = memlist313[mpos313]
+  if typeof(elem313) != TYPE_DICTIONARY:
+   var fail313f: Dictionary = failed313.duplicate(true)
+   fail313f["g_present"] = gpres313
+   fail313f["hw_present"] = hwpres313
+   fail313f["hw_truthy_out"] = hwtruthy313
+   fail313f["hunt_present"] = huntpres313
+   fail313f["hunt_truthy_out"] = hunttruthy313
+   fail313f["mem_present"] = mempres313
+   return fail313f
+  var edict313: Dictionary = elem313 as Dictionary
+  var mrec313: Dictionary = {}
+  mrec313["pos_out"] = mpos313
+  mrec313["a_in"] = _killgroup_copy_v313(elem313)
+  var agpres313: bool = edict313.has("g")
+  var agraw313 = null
+  if agpres313:
+   agraw313 = _killgroup_copy_v313(edict313["g"])
+  mrec313["ag_present"] = agpres313
+  mrec313["ag_in"] = agraw313
+  var ampres313: bool = edict313.has("mixer")
+  var amraw313 = null
+  if ampres313:
+   amraw313 = _killgroup_copy_v313(edict313["mixer"])
+  mrec313["amixer_present"] = ampres313
+  mrec313["amixer_in"] = amraw313
+  mrec313["remove_wording"] = "member removeFromParent wording only; the call is never executed on production values"
+  mrec313["stop_wording"] = "member stopAllAction wording only; the call is never executed on production values"
+  mrec313["uncache_wording"] = "member uncacheRoot wording only; the member node is recorded as data and the call is never executed on production values"
+  if not rd313.has("flistidx_in"):
+   var fail313g: Dictionary = failed313.duplicate(true)
+   fail313g["g_present"] = gpres313
+   fail313g["hw_present"] = hwpres313
+   fail313g["hw_truthy_out"] = hwtruthy313
+   fail313g["hunt_present"] = huntpres313
+   fail313g["hunt_truthy_out"] = hunttruthy313
+   fail313g["mem_present"] = mempres313
+   return fail313g
+  var flraw313 = rd313["flistidx_in"]
+  if typeof(flraw313) != TYPE_ARRAY:
+   var fail313h: Dictionary = failed313.duplicate(true)
+   fail313h["g_present"] = gpres313
+   fail313h["hw_present"] = hwpres313
+   fail313h["hw_truthy_out"] = hwtruthy313
+   fail313h["hunt_present"] = huntpres313
+   fail313h["hunt_truthy_out"] = hunttruthy313
+   fail313h["mem_present"] = mempres313
+   return fail313h
+  var flarr313: Array = flraw313 as Array
+  if flidx313 >= flarr313.size():
+   var fail313i: Dictionary = failed313.duplicate(true)
+   fail313i["g_present"] = gpres313
+   fail313i["hw_present"] = hwpres313
+   fail313i["hw_truthy_out"] = hwtruthy313
+   fail313i["hunt_present"] = huntpres313
+   fail313i["hunt_truthy_out"] = hunttruthy313
+   fail313i["mem_present"] = mempres313
+   return fail313i
+  var flval313 = flarr313[flidx313]
+  flidx313 += 1
+  if not _killgroup_is_int_v313(flval313):
+   var fail313j: Dictionary = failed313.duplicate(true)
+   fail313j["g_present"] = gpres313
+   fail313j["hw_present"] = hwpres313
+   fail313j["hw_truthy_out"] = hwtruthy313
+   fail313j["hunt_present"] = huntpres313
+   fail313j["hunt_truthy_out"] = hunttruthy313
+   fail313j["mem_present"] = mempres313
+   return fail313j
+  mrec313["flist_idx_in"] = flval313
+  var flge313: bool = flval313 >= 0
+  mrec313["flist_ge0_out"] = flge313
+  if flge313:
+   mrec313["flist_splice_wording"] = "member list splice wording only; the modelled index and the literal one count are recorded in words only and no production list is modified"
+  else:
+   mrec313["flist_splice_wording"] = null
+  memrecs313.append(mrec313)
+ out313["mem_records_out"] = memrecs313
+ acts313.append("mem_records_out")
+ out313["mem_count_out"] = memrecs313.size()
+ acts313.append("mem_count_out")
+ wolvespres313 = grec313.has("wolves")
+ var wolvesraw313 = null
+ var wolveslist313: Array = []
+ if wolvespres313:
+  wolvesraw313 = grec313["wolves"]
+  if typeof(wolvesraw313) != TYPE_ARRAY:
+   var fail313k: Dictionary = failed313.duplicate(true)
+   fail313k["g_present"] = gpres313
+   fail313k["hw_present"] = hwpres313
+   fail313k["hw_truthy_out"] = hwtruthy313
+   fail313k["hunt_present"] = huntpres313
+   fail313k["hunt_truthy_out"] = hunttruthy313
+   fail313k["mem_present"] = mempres313
+   fail313k["wolves_present"] = wolvespres313
+   return fail313k
+  wolveslist313 = wolvesraw313 as Array
+ out313["wolves_present"] = wolvespres313
+ acts313.append("wolves_present")
+ out313["wolves_in"] = _killgroup_copy_v313(wolvesraw313)
+ acts313.append("wolves_in")
+ var wolfrecs313: Array = []
+ var wlidx313: int = 0
+ for wpos313 in range(wolveslist313.size()):
+  var welem313 = wolveslist313[wpos313]
+  if typeof(welem313) != TYPE_DICTIONARY:
+   var fail313l: Dictionary = failed313.duplicate(true)
+   fail313l["g_present"] = gpres313
+   fail313l["hw_present"] = hwpres313
+   fail313l["hw_truthy_out"] = hwtruthy313
+   fail313l["hunt_present"] = huntpres313
+   fail313l["hunt_truthy_out"] = hunttruthy313
+   fail313l["mem_present"] = mempres313
+   fail313l["wolves_present"] = wolvespres313
+   return fail313l
+  var wdict313: Dictionary = welem313 as Dictionary
+  var wrec313: Dictionary = {}
+  wrec313["pos_out"] = wpos313
+  wrec313["w_in"] = _killgroup_copy_v313(welem313)
+  var wgpres313: bool = wdict313.has("g")
+  var wgraw313 = null
+  if wgpres313:
+   wgraw313 = _killgroup_copy_v313(wdict313["g"])
+  wrec313["wg_present"] = wgpres313
+  wrec313["wg_in"] = wgraw313
+  if not rd313.has("wolvesidx_in"):
+   var fail313m: Dictionary = failed313.duplicate(true)
+   fail313m["g_present"] = gpres313
+   fail313m["hw_present"] = hwpres313
+   fail313m["hw_truthy_out"] = hwtruthy313
+   fail313m["hunt_present"] = huntpres313
+   fail313m["hunt_truthy_out"] = hunttruthy313
+   fail313m["mem_present"] = mempres313
+   fail313m["wolves_present"] = wolvespres313
+   return fail313m
+  var wlraw313 = rd313["wolvesidx_in"]
+  if typeof(wlraw313) != TYPE_ARRAY:
+   var fail313n: Dictionary = failed313.duplicate(true)
+   fail313n["g_present"] = gpres313
+   fail313n["hw_present"] = hwpres313
+   fail313n["hw_truthy_out"] = hwtruthy313
+   fail313n["hunt_present"] = huntpres313
+   fail313n["hunt_truthy_out"] = hunttruthy313
+   fail313n["mem_present"] = mempres313
+   fail313n["wolves_present"] = wolvespres313
+   return fail313n
+  var wlarr313: Array = wlraw313 as Array
+  if wlidx313 >= wlarr313.size():
+   var fail313o: Dictionary = failed313.duplicate(true)
+   fail313o["g_present"] = gpres313
+   fail313o["hw_present"] = hwpres313
+   fail313o["hw_truthy_out"] = hwtruthy313
+   fail313o["hunt_present"] = huntpres313
+   fail313o["hunt_truthy_out"] = hunttruthy313
+   fail313o["mem_present"] = mempres313
+   fail313o["wolves_present"] = wolvespres313
+   return fail313o
+  var wlval313 = wlarr313[wlidx313]
+  wlidx313 += 1
+  if not _killgroup_is_int_v313(wlval313):
+   var fail313p: Dictionary = failed313.duplicate(true)
+   fail313p["g_present"] = gpres313
+   fail313p["hw_present"] = hwpres313
+   fail313p["hw_truthy_out"] = hwtruthy313
+   fail313p["hunt_present"] = huntpres313
+   fail313p["hunt_truthy_out"] = hunttruthy313
+   fail313p["mem_present"] = mempres313
+   fail313p["wolves_present"] = wolvespres313
+   return fail313p
+  wrec313["wolves_idx_in"] = wlval313
+  var wlge313: bool = wlval313 >= 0
+  wrec313["wolves_ge0_out"] = wlge313
+  if wlge313:
+   wrec313["wolves_splice_wording"] = "wolves splice wording only; the modelled index and the literal one count are recorded in words only and no production list is modified"
+  else:
+   wrec313["wolves_splice_wording"] = null
+  wrec313["scene_remove_wording"] = "scene remove wording only; the call is never executed on production values"
+  wolfrecs313.append(wrec313)
+ out313["wolf_records_out"] = wolfrecs313
+ acts313.append("wolf_records_out")
+ out313["wolves_count_out"] = wolfrecs313.size()
+ acts313.append("wolves_count_out")
+ out313["mem_len_after_out"] = 0
+ acts313.append("mem_len_after_out")
+ out313["wolves_len_after_out"] = 0
+ acts313.append("wolves_len_after_out")
+ if not rd313.has("groupsidx_in"):
+  var fail313q: Dictionary = failed313.duplicate(true)
+  fail313q["g_present"] = gpres313
+  fail313q["hw_present"] = hwpres313
+  fail313q["hw_truthy_out"] = hwtruthy313
+  fail313q["hunt_present"] = huntpres313
+  fail313q["hunt_truthy_out"] = hunttruthy313
+  fail313q["mem_present"] = mempres313
+  fail313q["wolves_present"] = wolvespres313
+  return fail313q
+ var gidxraw313 = rd313["groupsidx_in"]
+ if not _killgroup_is_int_v313(gidxraw313):
+  var fail313r: Dictionary = failed313.duplicate(true)
+  fail313r["g_present"] = gpres313
+  fail313r["hw_present"] = hwpres313
+  fail313r["hw_truthy_out"] = hwtruthy313
+  fail313r["hunt_present"] = huntpres313
+  fail313r["hunt_truthy_out"] = hunttruthy313
+  fail313r["mem_present"] = mempres313
+  fail313r["wolves_present"] = wolvespres313
+  return fail313r
+ out313["groups_idx_in"] = gidxraw313
+ acts313.append("groups_idx_in")
+ var gge313: bool = gidxraw313 >= 0
+ out313["groups_ge0_out"] = gge313
+ acts313.append("groups_ge0_out")
+ if gge313:
+  out313["groups_splice_wording"] = "groups splice wording only; the modelled index and the literal one count are recorded in words only and no production list is modified"
+  acts313.append("groups_splice_wording")
+ out313["return_wording"] = "return wording only; the killGroup function has no literal return value and no production killGroup result is returned"
+ acts313.append("return_wording")
+ out313["actions"] = acts313
+ return out313
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
