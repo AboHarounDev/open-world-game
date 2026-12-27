@@ -19922,3 +19922,68 @@ func _run() -> void:
 	expect(res311k2["branch"] == "no_record" and res311k2["ok"] == false, "311k2 array record")
 	var res311k3: Dictionary = game._group_plan_v311("bad311")
 	expect(res311k3["branch"] == "no_record" and res311k3["ok"] == false, "311k3 string record")
+	var rec312a: Dictionary = {"g_in": {"dead": false, "rad": 10, "x": 100, "z": 200, "ok": "okfn312", "k2": true}, "kinds_in": ["deer312", "boar312"], "seed_in": 42, "draws_in": [0.0, 0.0], "tpl_in": [{"m": 1}, ""], "okres_in": [true], "solidres_in": [false], "fill": "bad312fill", "need": "bad312need", "rngF": "bad312rng", "inst": "bad312inst", "F": "bad312F", "groups": "bad312gs"}
+	var res312a: Dictionary = game._fill312_plan_v312(rec312a)
+	expect(res312a["branch"] == "fill_recorded" and res312a["ok"] and res312a["result"] == true and res312a.size() == 35, "312a1 recorded size35")
+	expect(res312a["actions"].size() == 31 and res312a["actions"][0] == "declaration_wording" and res312a["actions"][30] == "return_wording" and res312a["rng_wording"] != null, "312a2 actions order")
+	expect(res312a["seed_present"] == true and res312a["seed_in"] == 42 and res312a["i_start_out"] == 0 and res312a["kinds_in"] == ["deer312", "boar312"] and res312a["kinds_out"].size() == 2, "312a3 seed counter kinds")
+	expect(res312a["kinds_out"][0]["index"] == 0 and res312a["kinds_out"][0]["idx_out"] == 0 and res312a["kinds_out"][0]["i_after_out"] == 1 and res312a["kinds_out"][0]["outcome"] == "inst" and res312a["kinds_out"][0]["attempts_out"].size() == 1, "312a4 first kind inst")
+	expect(res312a["kinds_out"][0]["attempts_out"][0]["t"] == 0 and res312a["kinds_out"][0]["attempts_out"][0]["ang_out"] == 0.0 and res312a["kinds_out"][0]["attempts_out"][0]["factor_out"] == 0.25 and res312a["kinds_out"][0]["attempts_out"][0]["rr_out"] == 2.5 and res312a["kinds_out"][0]["attempts_out"][0]["x_out"] == 102.5 and res312a["kinds_out"][0]["attempts_out"][0]["z_out"] == 200.0 and res312a["kinds_out"][0]["attempts_out"][0]["margin_out"] == 0.8 and res312a["kinds_out"][0]["attempts_out"][0]["outcome"] == "inst_return", "312a5 first attempt literal calc inst")
+	expect(res312a["kinds_out"][1]["idx_out"] == 1 and res312a["kinds_out"][1]["i_after_out"] == 2 and res312a["kinds_out"][1]["outcome"] == "callback_return_no_template" and res312a["kinds_out"][1]["attempts_out"] == [] and res312a["kinds_out"][1]["tpl_truthy_out"] == false and res312a["kinds_out"][1]["dead_truthy_out"] == null, "312a6 second kind tpl falsy short circuit")
+	expect(res312a["dead_present"] == true and res312a["dead_in"] == false and res312a["rad_in"] == 10 and res312a["gx_in"] == 100 and res312a["gz_in"] == 200 and res312a["gok_in"] == "okfn312" and res312a["k2_in"] == true and rec312a["fill"] == "bad312fill" and rec312a["F"] == "bad312F", "312a7 g fields once garbage unconsulted")
+	var rec312b: Dictionary = {"g_in": {"dead": false, "rad": 4, "x": 10, "z": 20, "ok": "okb312"}, "kinds_in": ["cat312"], "draws_in": [0.0, 1.0, 0.0, 0.5], "tpl_in": [1], "okres_in": [false, true]}
+	var res312b: Dictionary = game._fill312_plan_v312(rec312b)
+	expect(res312b["branch"] == "fill_recorded" and res312b["seed_present"] == false and res312b["seed_in"] == null and res312b["k2_present"] == false and res312b["k2_in"] == null and res312b["solidres_present"] == null and res312b["solidres_in"] == null, "312b1 absent seed k2 solid never consulted no solid")
+	expect(res312b["kinds_out"][0]["outcome"] == "inst" and res312b["kinds_out"][0]["attempts_out"].size() == 2 and res312b["kinds_out"][0]["attempts_out"][0]["ok_truthy_out"] == false and res312b["kinds_out"][0]["attempts_out"][0]["outcome"] == "continue_attempt" and res312b["kinds_out"][0]["attempts_out"][0]["k2_in"] == null and res312b["kinds_out"][0]["attempts_out"][0]["solidres_in"] == null and res312b["kinds_out"][0]["attempts_out"][0]["margin_out"] == null, "312b2 ok falsy short circuit continue")
+	expect(res312b["kinds_out"][0]["attempts_out"][1]["factor_out"] == 0.25 + 0.7 * 0.5 and res312b["kinds_out"][0]["attempts_out"][1]["rr_out"] == (0.25 + 0.7 * 0.5) * 4.0 and res312b["kinds_out"][0]["attempts_out"][1]["x_out"] == 10.0 + (0.25 + 0.7 * 0.5) * 4.0 and res312b["kinds_out"][0]["attempts_out"][1]["z_out"] == 20.0 and res312b["kinds_out"][0]["attempts_out"][1]["outcome"] == "inst_return" and res312b["kinds_out"][0]["attempts_out"][1]["inst_wording"] != null, "312b3 second attempt k2 absent inst calc")
+	expect(res312b["kinds_out"][0]["attempts_out"][0]["draw2_in"] == 1.0 and res312b["kinds_out"][0]["attempts_out"][0]["ang_out"] == 0.0 and res312b["kinds_out"][0]["attempts_out"][0]["x_out"] == 10.0 + (0.25 + 0.7 * 1.0) * 4.0, "312b4 first attempt calc")
+	var rec312c: Dictionary = {"g_in": {"dead": true}, "kinds_in": ["dog312"], "tpl_in": [1]}
+	var res312c: Dictionary = game._fill312_plan_v312(rec312c)
+	expect(res312c["branch"] == "fill_recorded" and res312c["kinds_out"][0]["outcome"] == "callback_return_dead" and res312c["kinds_out"][0]["attempts_out"] == [] and res312c["kinds_out"][0]["dead_truthy_out"] == true and res312c["kinds_out"][0]["tpl_truthy_out"] == true, "312c1 dead gate no attempts")
+	expect(res312c["g_present"] == true and res312c["dead_present"] == true and res312c["dead_in"] == true and res312c["rad_present"] == null and res312c["draws_present"] == null and res312c["actions"].size() == 15, "312c2 dead only fields consulted")
+	var rec312d: Dictionary = {"kinds_in": ["hen312"], "tpl_in": [false], "seed_in": 7}
+	var res312d: Dictionary = game._fill312_plan_v312(rec312d)
+	expect(res312d["branch"] == "fill_recorded" and res312d["g_present"] == null and res312d["g_in"] == null and res312d["dead_present"] == null and res312d["kinds_out"][0]["outcome"] == "callback_return_no_template" and res312d["kinds_out"][0]["tpl_truthy_out"] == false and res312d["kinds_out"][0]["dead_truthy_out"] == null, "312d1 tpl falsy skips absent g")
+	expect(res312d["kinds_out"][0]["attempts_out"] == [] and res312d["draws_present"] == null and res312d["seed_in"] == 7, "312d2 no attempts no draws")
+	var rec312e: Dictionary = {"g_in": {"dead": false, "rad": 1, "x": 0, "z": 0, "ok": "oke312", "k2": true}, "kinds_in": ["elk312"], "seed_in": 3, "draws_in": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "tpl_in": [{"t": 1}], "okres_in": [true, true, true, true, true, true, true, true, true, true], "solidres_in": [true, true, true, true, true, true, true, true, true, true]}
+	var res312e: Dictionary = game._fill312_plan_v312(rec312e)
+	expect(res312e["kinds_out"][0]["outcome"] == "exhausted" and res312e["kinds_out"][0]["attempts_out"].size() == 10 and res312e["kinds_out"][0]["attempts_out"][9]["t"] == 9 and res312e["kinds_out"][0]["attempts_out"][9]["outcome"] == "continue_attempt" and res312e["kinds_out"][0]["attempts_out"][9]["solid_truthy_out"] == true and res312e["kinds_out"][0]["attempts_out"][9]["margin_out"] == 0.8, "312e1 ten attempts exhausted")
+	expect(res312e["kinds_out"][0]["attempts_out"][0]["x_out"] == 0.25 and res312e["kinds_out"][0]["attempts_out"][0]["z_out"] == 0.0 and res312e["kinds_out"][0]["attempts_out"][0]["rr_out"] == 0.25, "312e2 exhausted calc")
+	var rec312f: Dictionary = {"seed_in": 1}
+	var res312f: Dictionary = game._fill312_plan_v312(rec312f)
+	expect(res312f["branch"] == "fill_recorded" and res312f["kinds_present"] == false and res312f["kinds_in"] == null and res312f["kinds_out"] == [] and res312f["i_start_out"] == 0 and res312f["tpl_present"] == null and res312f["g_present"] == null, "312f1 absent kinds empty loop")
+	var rec312g: Dictionary = {"kinds_in": "bad312kinds", "seed_in": 1}
+	var res312g: Dictionary = game._fill312_plan_v312(rec312g)
+	expect(res312g["branch"] == "fill_failed" and res312g["ok"] and res312g["result"] == false and res312g["seed_present"] == true and res312g["kinds_present"] == true and res312g["kinds_out"] == null and res312g["actions"] == [], "312g1 non array kinds fails at loop")
+	var rec312h: Dictionary = {"kinds_in": ["fox312"], "seed_in": 1}
+	var res312h: Dictionary = game._fill312_plan_v312(rec312h)
+	expect(res312h["branch"] == "fill_failed" and res312h["tpl_present"] == false and res312h["kinds_present"] == true and res312h["g_present"] == null and res312h["kinds_out"] == null and res312h["actions"] == [], "312h1 absent tpl list fails at callback")
+	var rec312i: Dictionary = {"kinds_in": ["fox312"], "tpl_in": [true]}
+	var res312i: Dictionary = game._fill312_plan_v312(rec312i)
+	expect(res312i["branch"] == "fill_failed" and res312i["g_present"] == false and res312i["tpl_present"] == true and res312i["dead_present"] == null and res312i["actions"] == [], "312i1 absent g fails at dead access")
+	var rec312j: Dictionary = {"g_in": {"dead": false, "x": 0, "z": 0, "ok": "okj312"}, "kinds_in": ["jay312"], "draws_in": [0.0, 0.0], "tpl_in": [true], "okres_in": [true]}
+	var res312j: Dictionary = game._fill312_plan_v312(rec312j)
+	expect(res312j["branch"] == "fill_failed" and res312j["rad_present"] == false and res312j["draws_present"] == true and res312j["dead_present"] == true and res312j["gx_present"] == null and res312j["actions"] == [], "312j1 absent rad fails at radius")
+	var rec312k: Dictionary = {"g_in": {"dead": false, "rad": 1, "x": 0, "z": 0, "ok": "okk312", "k2": true}, "kinds_in": ["lion312"], "draws_in": [0.0], "tpl_in": [true], "okres_in": [true], "solidres_in": [true]}
+	var res312k: Dictionary = game._fill312_plan_v312(rec312k)
+	expect(res312k["branch"] == "fill_failed" and res312k["draws_present"] == true and res312k["rad_present"] == null and res312k["gx_present"] == null and res312k["actions"] == [], "312k1 exhausted draws fails at second draw")
+	var rec312l: Dictionary = {"g_in": {"dead": false, "rad": 1, "x": 0, "z": 0, "ok": "okl312", "k2": true}, "kinds_in": ["lynx312"], "draws_in": [0.0, 0.0], "tpl_in": [true], "solidres_in": [true]}
+	var res312l: Dictionary = game._fill312_plan_v312(rec312l)
+	expect(res312l["branch"] == "fill_failed" and res312l["okres_present"] == false and res312l["gok_present"] == true and res312l["gx_present"] == true and res312l["solidres_present"] == null and res312l["actions"] == [], "312l1 absent ok results fails at call")
+	var rec312m: Dictionary = {"g_in": {"dead": false, "rad": 1, "x": 0, "z": 0, "ok": "okm312", "k2": true}, "kinds_in": ["mole312"], "draws_in": [0.0, 0.0], "tpl_in": [true], "okres_in": [true]}
+	var res312m: Dictionary = game._fill312_plan_v312(rec312m)
+	expect(res312m["branch"] == "fill_failed" and res312m["solidres_present"] == false and res312m["k2_present"] == true and res312m["okres_present"] == true and res312m["actions"] == [], "312m1 absent solid results fails at solid call")
+	var rec312n: Dictionary = {"g_in": {"dead": false, "rad": 1, "x": 0, "z": 0, "ok": "okn312", "k2": false, "extra": {"a": [1]}}, "kinds_in": [{"k": [1]}], "seed_in": {"s": [3]}, "draws_in": [0.0, 0.0], "tpl_in": [{"t": [2]}], "okres_in": [true]}
+	var res312n: Dictionary = game._fill312_plan_v312(rec312n)
+	expect(res312n["branch"] == "fill_recorded" and res312n["kinds_out"][0]["kind_in"] == {"k": [1]} and res312n["kinds_out"][0]["tpl_in"] == {"t": [2]} and res312n["kinds_out"][0]["attempts_out"].size() == 1 and res312n["kinds_out"][0]["outcome"] == "inst", "312n1 nested caller data recorded")
+	res312n["kinds_out"][0]["kind_in"]["k"].append(99)
+	res312n["kinds_out"][0]["tpl_in"]["t"].append(99)
+	res312n["g_in"]["extra"]["a"].append(99)
+	var res312n2: Dictionary = game._fill312_plan_v312(rec312n)
+	expect(rec312n["kinds_in"][0]["k"] == [1] and rec312n["tpl_in"][0]["t"] == [2] and rec312n["g_in"]["extra"]["a"] == [1] and res312n2["kinds_out"][0]["kind_in"] == {"k": [1]} and res312n2["kinds_out"][0]["attempts_out"].size() == 1, "312n2 deep copies caller untouched fresh second call")
+	var res312o1: Dictionary = game._fill312_plan_v312(null)
+	expect(res312o1["branch"] == "no_record" and res312o1["ok"] == false and res312o1["result"] == false and res312o1.size() == 35, "312o1 null record")
+	var res312o2: Dictionary = game._fill312_plan_v312([1, 2])
+	expect(res312o2["branch"] == "no_record" and res312o2["ok"] == false, "312o2 array record")
+	var res312o3: Dictionary = game._fill312_plan_v312("bad312")
+	expect(res312o3["branch"] == "no_record" and res312o3["ok"] == false, "312o3 string record")

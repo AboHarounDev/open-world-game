@@ -35740,6 +35740,911 @@ func _group_plan_v311(rec311) -> Dictionary:
  acts311.append("return_wording")
  out311["actions"] = acts311
  return out311
+func _fill312_copy_v312(v312):
+ if typeof(v312) == TYPE_DICTIONARY:
+  return (v312 as Dictionary).duplicate(true)
+ if typeof(v312) == TYPE_ARRAY:
+  return (v312 as Array).duplicate(true)
+ return v312
+func _fill312_is_num_v312(v312) -> bool:
+ if typeof(v312) == TYPE_INT:
+  return true
+ if typeof(v312) == TYPE_FLOAT:
+  return is_finite(v312)
+ return false
+func _fill312_plan_v312(rec312) -> Dictionary:
+ # Fill population part-002:1354-1356 as caller-record data plan, batch 312.
+ # Preceding bounds: group :1353 (batch 311) as the preceding executed bound, the groups section comment :1352 as a bound note, solidHit :1349-1351 (batch 310), dry :1348 (batch 309), cityD :1347 (batch 308), vilD :1346 (batch 307), roadD :1344-1345 (batch 306), rgBuild :1341-1343 (batch 305), play :1336-1338 (batch 304), inst :1329-1335 (batch 303), mkTpl :1318-1328 (batch 302), fixMats36 :1314-1317 (batch 301), fixMats :1308-1313 (batch 300), need :1307 (batch 299), fire :1306 (batch 298), pump2 :1300-1305 (batch 297), the lazy-loading section comment :1299 as a bound note, rngF :1298 (batch 296) and every earlier bound. The helper-maps section comment at :1339 and the road grid declaration line at :1340 are bound notes only in this batch. Following bound: the killGroup function at :1357 and everything from :1357 onward including POP and farmFor, never executed here.
+ # Executor decision: fill alone as one caller-record plan on the single-statement pattern, because the rngF construction, the counter start, the kinds loop with its counter increment and index assignment, the need callback with its two gates, the ten literal attempts, the validity and solid gates, the inst call and the callback return form one literal function statement with no seam; no grouping with the groups comment at :1352, the group function at :1353 or killGroup at :1357 onward is taken, the comment being a section bound note, group being the preceding separate statement and killGroup the following separate statement. No fill binding substitute is taken and the declaration step is recorded in words only in declaration_wording, following the wording-only declaration precedents; any fill, killGroup, need, inst, rngF, solidHit or ok name in the caller record is therefore unconsulted garbage, and the function body is never executed against production values. No F, groups or other exported-name substitute is taken either; every record, list, draw, callback argument, call result and coordinate is modelled only through the caller substitutes below.
+ # Seed, counter and kinds steps: the seed argument is the caller substitute seed_in consulted at the rngF construction step with presence flag seed_present and recorded as data deep-copied when a dictionary or an array, with no shape or finiteness rule because the construction call itself stays wording only in rng_wording and no generator is built; an absent seed records presence false and a null value at that same point. The literal counter start zero is recorded as data in i_start_out. The kinds list is the caller substitute kinds_in consulted at the loop entrance with presence flag kinds_present and modelled only on an array receiver, so a present non-array fails closed at that consultation only as a documented deviation, while an absent list records an empty loop exactly as the absent-list patterns record no iterations. Each kind element is recorded as data with no shape rule because the literal body only passes it to the need and inst wording steps; the condition index is the counter value before its literal post-increment and the incremented counter is recorded per kind.
+ # Callback steps: the need call for each kind stays wording only in the per-kind need_wording and is never executed. The callback template argument is modelled by the caller substitute list tpl_in consulted in kind order through a running index, each element recorded as data with JS truthiness recorded through the proven twin, so an absent list, a present non-array list or an exhausted index fails closed at that consultation only as documented deviations because the callback invocation is modelled only with a template substitute. When the template truthiness is false the callback returns exactly as the literal short-circuit does, with no dead consultation and no attempts. When it is truthy the group record field dead is consulted next, the group record itself being the caller substitute g_in consulted only at this first actual record access and modelled only on a dictionary receiver so an absent or present non-dictionary record fails closed at that consultation only as a documented deviation; an absent dead field records presence false, a null value and false truthiness and follows the literal falsy path, a truthy dead records the callback-return-dead outcome with no attempts, exactly as the literal gate does.
+ # Attempt steps, in literal order per attempt and only on a kind whose callback passes both gates: the first random draw is consumed from the caller substitute list draws_in through a running index across all kinds and attempts, modelled only on a present finite numeric element so an absent list, a present non-array list, an exhausted index or a non-numeric element fails closed at that consultation only as documented deviations; the angle is the first draw times the literal constant 6.283 recorded as data with a non-finite angle failing closed as a documented deviation. The second draw follows, the radius factor is the literal 0.25 plus 0.7 times that draw recorded as data with a non-finite factor failing closed, then the record rad field is consulted on the present finite numeric rule so an absent or present non-numeric or non-finite rad fails closed at that consultation only as a documented deviation, and the radius product is recorded as data with a non-finite product failing closed. The record centre x field is consulted next on the same finite numeric rule only at its first literal use, the cosine of the angle and the x coordinate are computed on caller substitutes only and recorded as data with any non-finite intermediate failing closed, then the record centre z field and the sine coordinate follow on the same rules. Record fields are each consulted once at their first literal use and reused afterwards, exactly as the recent argument-consultation patterns record each substitute once, and the caller record is never modified.
+ # Gate and inst steps: the stored validity field ok is consulted at the first validity call on a truthy receiver only, so an absent or falsy ok field fails closed at that consultation only as a documented deviation because the call is modelled only with a stored truthy validity substitute and never executed; its result on the computed coordinates is the caller substitute list okres_in consulted in attempt order through a running index with JS truthiness recorded through the proven twin, so an absent list, a present non-array list or an exhausted index fails closed at that consultation only as documented deviations. When the validity truthiness is false the literal short-circuit stops there with no k2 consultation, no solid consultation and no inst, and the attempt continues. When it is truthy the record k2 field is consulted next with JS truthiness recorded through the proven twin, an absent k2 recording false presence, a null value and false truthiness exactly as the literal falsy gate does; only when k2 is truthy is the solidHit call modelled, through the caller substitute list solidres_in consulted in attempt order through a running index with JS truthiness recorded and the literal margin 0.8 recorded as data, with an absent list, a present non-array list or an exhausted index failing closed at that consultation only as documented deviations, and the solidHit call itself staying wording only in the attempt record. When the validity result is truthy and the inner k2-and-solid conjunction is false the inst call stays wording only in inst_wording, never executed, the callback returns from its attempt loop for that kind exactly as the literal return does, and the outer kinds loop continues with the next kind; when all ten literal attempts continue the kind outcome is exhausted.
+ # Catch and failure handling: the function has no try block of its own, so no err substitute is taken and any err name in the caller record is unconsulted garbage; the failed template retains only the scalar presence fields recorded up to the consultation point, with actions empty and every record, list, value and wording field null, as a documented decision following the recent fail-closed patterns. No fill, killGroup, POP, farmFor, need, inst, rngF, solidHit or stored ok execution against production values occurs, and no production read or write on F, groups or any exported name beyond recorded caller data occurs.
+ var failed312: Dictionary = {}
+ failed312["branch"] = "fill_failed"
+ failed312["ok"] = true
+ failed312["result"] = false
+ failed312["declaration_wording"] = null
+ failed312["seed_present"] = null
+ failed312["seed_in"] = null
+ failed312["rng_wording"] = null
+ failed312["i_start_out"] = null
+ failed312["kinds_present"] = null
+ failed312["kinds_in"] = null
+ failed312["g_present"] = null
+ failed312["g_in"] = null
+ failed312["dead_present"] = null
+ failed312["dead_in"] = null
+ failed312["rad_present"] = null
+ failed312["rad_in"] = null
+ failed312["gx_present"] = null
+ failed312["gx_in"] = null
+ failed312["gz_present"] = null
+ failed312["gz_in"] = null
+ failed312["gok_present"] = null
+ failed312["gok_in"] = null
+ failed312["draws_present"] = null
+ failed312["draws_in"] = null
+ failed312["tpl_present"] = null
+ failed312["tpl_in"] = null
+ failed312["okres_present"] = null
+ failed312["okres_in"] = null
+ failed312["k2_present"] = null
+ failed312["k2_in"] = null
+ failed312["solidres_present"] = null
+ failed312["solidres_in"] = null
+ failed312["kinds_out"] = null
+ failed312["return_wording"] = null
+ failed312["actions"] = []
+ if typeof(rec312) != TYPE_DICTIONARY:
+  var nr312: Dictionary = failed312.duplicate(true)
+  nr312["ok"] = false
+  nr312["branch"] = "no_record"
+  return nr312
+ var rd312: Dictionary = rec312 as Dictionary
+ var out312: Dictionary = failed312.duplicate(true)
+ out312["branch"] = "fill_recorded"
+ out312["result"] = true
+ var acts312: Array = []
+ var seedpres312 = null
+ var kindspres312 = null
+ var gpres312 = null
+ var deadpres312 = null
+ var radpres312 = null
+ var gxpres312 = null
+ var gzpres312 = null
+ var gokpres312 = null
+ var drawspres312 = null
+ var tplpres312 = null
+ var okrespres312 = null
+ var k2pres312 = null
+ var solidrespres312 = null
+ var seedraw312 = null
+ var deadraw312 = null
+ var radraw312 = null
+ var gxraw312 = null
+ var gzraw312 = null
+ var gokraw312 = null
+ var k2raw312 = null
+ var deadtruthy312: bool = false
+ var k2truthy312: bool = false
+ var radf312: float = 0.0
+ var gxf312: float = 0.0
+ var gzf312: float = 0.0
+ var gdict312: Dictionary = {}
+ var kindslist312: Array = []
+ var tpllist312: Array = []
+ var drawslist312: Array = []
+ var okreslist312: Array = []
+ var solidreslist312: Array = []
+ var tplidx312: int = 0
+ var drawsidx312: int = 0
+ var okresidx312: int = 0
+ var solidresidx312: int = 0
+ var gconsulted312: bool = false
+ var deadconsulted312: bool = false
+ var radconsulted312: bool = false
+ var gxconsulted312: bool = false
+ var gzconsulted312: bool = false
+ var gokconsulted312: bool = false
+ var k2consulted312: bool = false
+ var drawsconsulted312: bool = false
+ var tplconsulted312: bool = false
+ var okresconsulted312: bool = false
+ var solidresconsulted312: bool = false
+ out312["declaration_wording"] = "fill declaration wording only; binding recorded in words only, never executed against production values and no binding substitute taken"
+ acts312.append("declaration_wording")
+ seedpres312 = rd312.has("seed_in")
+ if seedpres312:
+  seedraw312 = _fill312_copy_v312(rd312["seed_in"])
+  out312["seed_present"] = true
+  acts312.append("seed_present")
+  out312["seed_in"] = seedraw312
+  acts312.append("seed_in")
+ else:
+  out312["seed_present"] = false
+  acts312.append("seed_present")
+  out312["seed_in"] = null
+  acts312.append("seed_in")
+ out312["rng_wording"] = "rngF construction wording only; the seed is recorded as caller data and no generator is built and no production rngF call is executed"
+ acts312.append("rng_wording")
+ out312["i_start_out"] = 0
+ acts312.append("i_start_out")
+ kindspres312 = rd312.has("kinds_in")
+ if kindspres312:
+  if typeof(rd312["kinds_in"]) != TYPE_ARRAY:
+   var fail312_1: Dictionary = failed312.duplicate(true)
+   fail312_1["seed_present"] = seedpres312
+   fail312_1["kinds_present"] = kindspres312
+   fail312_1["g_present"] = gpres312
+   fail312_1["dead_present"] = deadpres312
+   fail312_1["rad_present"] = radpres312
+   fail312_1["gx_present"] = gxpres312
+   fail312_1["gz_present"] = gzpres312
+   fail312_1["gok_present"] = gokpres312
+   fail312_1["draws_present"] = drawspres312
+   fail312_1["tpl_present"] = tplpres312
+   fail312_1["okres_present"] = okrespres312
+   fail312_1["k2_present"] = k2pres312
+   fail312_1["solidres_present"] = solidrespres312
+   return fail312_1
+  out312["kinds_present"] = true
+  acts312.append("kinds_present")
+  out312["kinds_in"] = _fill312_copy_v312(rd312["kinds_in"])
+  acts312.append("kinds_in")
+  kindslist312 = rd312["kinds_in"] as Array
+ else:
+  out312["kinds_present"] = false
+  acts312.append("kinds_present")
+  out312["kinds_in"] = null
+  acts312.append("kinds_in")
+ var kindsout312: Array = []
+ var counter312: int = 0
+ for ki312 in range(kindslist312.size()):
+  var krec312: Dictionary = {}
+  krec312["index"] = null
+  krec312["kind_in"] = null
+  krec312["idx_out"] = null
+  krec312["i_after_out"] = null
+  krec312["need_wording"] = null
+  krec312["tpl_in"] = null
+  krec312["tpl_truthy_out"] = null
+  krec312["dead_truthy_out"] = null
+  krec312["attempts_out"] = null
+  krec312["outcome"] = null
+  krec312["index"] = ki312
+  krec312["kind_in"] = _fill312_copy_v312(kindslist312[ki312])
+  krec312["idx_out"] = counter312
+  counter312 += 1
+  krec312["i_after_out"] = counter312
+  krec312["need_wording"] = "need call wording only; the callback step is modelled through the caller template substitute and no production need call is executed"
+  if not tplconsulted312:
+   tplpres312 = rd312.has("tpl_in")
+   if not tplpres312:
+    var fail312_2: Dictionary = failed312.duplicate(true)
+    fail312_2["seed_present"] = seedpres312
+    fail312_2["kinds_present"] = kindspres312
+    fail312_2["g_present"] = gpres312
+    fail312_2["dead_present"] = deadpres312
+    fail312_2["rad_present"] = radpres312
+    fail312_2["gx_present"] = gxpres312
+    fail312_2["gz_present"] = gzpres312
+    fail312_2["gok_present"] = gokpres312
+    fail312_2["draws_present"] = drawspres312
+    fail312_2["tpl_present"] = tplpres312
+    fail312_2["okres_present"] = okrespres312
+    fail312_2["k2_present"] = k2pres312
+    fail312_2["solidres_present"] = solidrespres312
+    return fail312_2
+   if typeof(rd312["tpl_in"]) != TYPE_ARRAY:
+    var fail312_3: Dictionary = failed312.duplicate(true)
+    fail312_3["seed_present"] = seedpres312
+    fail312_3["kinds_present"] = kindspres312
+    fail312_3["g_present"] = gpres312
+    fail312_3["dead_present"] = deadpres312
+    fail312_3["rad_present"] = radpres312
+    fail312_3["gx_present"] = gxpres312
+    fail312_3["gz_present"] = gzpres312
+    fail312_3["gok_present"] = gokpres312
+    fail312_3["draws_present"] = drawspres312
+    fail312_3["tpl_present"] = tplpres312
+    fail312_3["okres_present"] = okrespres312
+    fail312_3["k2_present"] = k2pres312
+    fail312_3["solidres_present"] = solidrespres312
+    return fail312_3
+   out312["tpl_present"] = true
+   acts312.append("tpl_present")
+   out312["tpl_in"] = _fill312_copy_v312(rd312["tpl_in"])
+   acts312.append("tpl_in")
+   tpllist312 = rd312["tpl_in"] as Array
+   tplconsulted312 = true
+  if tplidx312 >= tpllist312.size():
+   var fail312_4: Dictionary = failed312.duplicate(true)
+   fail312_4["seed_present"] = seedpres312
+   fail312_4["kinds_present"] = kindspres312
+   fail312_4["g_present"] = gpres312
+   fail312_4["dead_present"] = deadpres312
+   fail312_4["rad_present"] = radpres312
+   fail312_4["gx_present"] = gxpres312
+   fail312_4["gz_present"] = gzpres312
+   fail312_4["gok_present"] = gokpres312
+   fail312_4["draws_present"] = drawspres312
+   fail312_4["tpl_present"] = tplpres312
+   fail312_4["okres_present"] = okrespres312
+   fail312_4["k2_present"] = k2pres312
+   fail312_4["solidres_present"] = solidrespres312
+   return fail312_4
+  var tplraw312 = tpllist312[tplidx312]
+  tplidx312 += 1
+  var tpltruthy312: bool = _hp_paint_truthy_v279(tplraw312)
+  krec312["tpl_in"] = _fill312_copy_v312(tplraw312)
+  krec312["tpl_truthy_out"] = tpltruthy312
+  krec312["attempts_out"] = []
+  if not tpltruthy312:
+   krec312["outcome"] = "callback_return_no_template"
+   kindsout312.append(krec312)
+   continue
+  if not gconsulted312:
+   gpres312 = rd312.has("g_in")
+   if not gpres312:
+    var fail312_5: Dictionary = failed312.duplicate(true)
+    fail312_5["seed_present"] = seedpres312
+    fail312_5["kinds_present"] = kindspres312
+    fail312_5["g_present"] = gpres312
+    fail312_5["dead_present"] = deadpres312
+    fail312_5["rad_present"] = radpres312
+    fail312_5["gx_present"] = gxpres312
+    fail312_5["gz_present"] = gzpres312
+    fail312_5["gok_present"] = gokpres312
+    fail312_5["draws_present"] = drawspres312
+    fail312_5["tpl_present"] = tplpres312
+    fail312_5["okres_present"] = okrespres312
+    fail312_5["k2_present"] = k2pres312
+    fail312_5["solidres_present"] = solidrespres312
+    return fail312_5
+   var graw312 = rd312["g_in"]
+   if typeof(graw312) != TYPE_DICTIONARY:
+    var fail312_6: Dictionary = failed312.duplicate(true)
+    fail312_6["seed_present"] = seedpres312
+    fail312_6["kinds_present"] = kindspres312
+    fail312_6["g_present"] = gpres312
+    fail312_6["dead_present"] = deadpres312
+    fail312_6["rad_present"] = radpres312
+    fail312_6["gx_present"] = gxpres312
+    fail312_6["gz_present"] = gzpres312
+    fail312_6["gok_present"] = gokpres312
+    fail312_6["draws_present"] = drawspres312
+    fail312_6["tpl_present"] = tplpres312
+    fail312_6["okres_present"] = okrespres312
+    fail312_6["k2_present"] = k2pres312
+    fail312_6["solidres_present"] = solidrespres312
+    return fail312_6
+   out312["g_present"] = true
+   acts312.append("g_present")
+   out312["g_in"] = _fill312_copy_v312(graw312)
+   acts312.append("g_in")
+   gdict312 = graw312 as Dictionary
+   gconsulted312 = true
+  if not deadconsulted312:
+   deadpres312 = gdict312.has("dead")
+   if deadpres312:
+    deadraw312 = _fill312_copy_v312(gdict312["dead"])
+    deadtruthy312 = _hp_paint_truthy_v279(gdict312["dead"])
+    out312["dead_present"] = true
+    acts312.append("dead_present")
+    out312["dead_in"] = deadraw312
+    acts312.append("dead_in")
+   else:
+    out312["dead_present"] = false
+    acts312.append("dead_present")
+    out312["dead_in"] = null
+    acts312.append("dead_in")
+   deadconsulted312 = true
+  krec312["dead_truthy_out"] = deadtruthy312
+  if deadtruthy312:
+   krec312["outcome"] = "callback_return_dead"
+   kindsout312.append(krec312)
+   continue
+  var attempts312: Array = []
+  var kinst312: bool = false
+  for t312 in range(10):
+   var arec312: Dictionary = {}
+   arec312["t"] = null
+   arec312["draw1_in"] = null
+   arec312["draw2_in"] = null
+   arec312["ang_out"] = null
+   arec312["factor_out"] = null
+   arec312["rad_in"] = null
+   arec312["rr_out"] = null
+   arec312["gx_in"] = null
+   arec312["x_out"] = null
+   arec312["gz_in"] = null
+   arec312["z_out"] = null
+   arec312["gok_in"] = null
+   arec312["okres_in"] = null
+   arec312["ok_truthy_out"] = null
+   arec312["k2_in"] = null
+   arec312["k2_truthy_out"] = null
+   arec312["solidres_in"] = null
+   arec312["solid_truthy_out"] = null
+   arec312["margin_out"] = null
+   arec312["inst_wording"] = null
+   arec312["outcome"] = null
+   arec312["t"] = t312
+   if not drawsconsulted312:
+    drawspres312 = rd312.has("draws_in")
+    if not drawspres312:
+     var fail312_7: Dictionary = failed312.duplicate(true)
+     fail312_7["seed_present"] = seedpres312
+     fail312_7["kinds_present"] = kindspres312
+     fail312_7["g_present"] = gpres312
+     fail312_7["dead_present"] = deadpres312
+     fail312_7["rad_present"] = radpres312
+     fail312_7["gx_present"] = gxpres312
+     fail312_7["gz_present"] = gzpres312
+     fail312_7["gok_present"] = gokpres312
+     fail312_7["draws_present"] = drawspres312
+     fail312_7["tpl_present"] = tplpres312
+     fail312_7["okres_present"] = okrespres312
+     fail312_7["k2_present"] = k2pres312
+     fail312_7["solidres_present"] = solidrespres312
+     return fail312_7
+    if typeof(rd312["draws_in"]) != TYPE_ARRAY:
+     var fail312_8: Dictionary = failed312.duplicate(true)
+     fail312_8["seed_present"] = seedpres312
+     fail312_8["kinds_present"] = kindspres312
+     fail312_8["g_present"] = gpres312
+     fail312_8["dead_present"] = deadpres312
+     fail312_8["rad_present"] = radpres312
+     fail312_8["gx_present"] = gxpres312
+     fail312_8["gz_present"] = gzpres312
+     fail312_8["gok_present"] = gokpres312
+     fail312_8["draws_present"] = drawspres312
+     fail312_8["tpl_present"] = tplpres312
+     fail312_8["okres_present"] = okrespres312
+     fail312_8["k2_present"] = k2pres312
+     fail312_8["solidres_present"] = solidrespres312
+     return fail312_8
+    out312["draws_present"] = true
+    acts312.append("draws_present")
+    out312["draws_in"] = _fill312_copy_v312(rd312["draws_in"])
+    acts312.append("draws_in")
+    drawslist312 = rd312["draws_in"] as Array
+    drawsconsulted312 = true
+   if drawsidx312 >= drawslist312.size():
+    var fail312_9: Dictionary = failed312.duplicate(true)
+    fail312_9["seed_present"] = seedpres312
+    fail312_9["kinds_present"] = kindspres312
+    fail312_9["g_present"] = gpres312
+    fail312_9["dead_present"] = deadpres312
+    fail312_9["rad_present"] = radpres312
+    fail312_9["gx_present"] = gxpres312
+    fail312_9["gz_present"] = gzpres312
+    fail312_9["gok_present"] = gokpres312
+    fail312_9["draws_present"] = drawspres312
+    fail312_9["tpl_present"] = tplpres312
+    fail312_9["okres_present"] = okrespres312
+    fail312_9["k2_present"] = k2pres312
+    fail312_9["solidres_present"] = solidrespres312
+    return fail312_9
+   var draw1raw312 = drawslist312[drawsidx312]
+   if not _fill312_is_num_v312(draw1raw312):
+    var fail312_10: Dictionary = failed312.duplicate(true)
+    fail312_10["seed_present"] = seedpres312
+    fail312_10["kinds_present"] = kindspres312
+    fail312_10["g_present"] = gpres312
+    fail312_10["dead_present"] = deadpres312
+    fail312_10["rad_present"] = radpres312
+    fail312_10["gx_present"] = gxpres312
+    fail312_10["gz_present"] = gzpres312
+    fail312_10["gok_present"] = gokpres312
+    fail312_10["draws_present"] = drawspres312
+    fail312_10["tpl_present"] = tplpres312
+    fail312_10["okres_present"] = okrespres312
+    fail312_10["k2_present"] = k2pres312
+    fail312_10["solidres_present"] = solidrespres312
+    return fail312_10
+   drawsidx312 += 1
+   var draw1f312: float = float(draw1raw312)
+   arec312["draw1_in"] = _fill312_copy_v312(draw1raw312)
+   var ang312: float = draw1f312 * 6.283
+   if not is_finite(ang312):
+    var fail312_11: Dictionary = failed312.duplicate(true)
+    fail312_11["seed_present"] = seedpres312
+    fail312_11["kinds_present"] = kindspres312
+    fail312_11["g_present"] = gpres312
+    fail312_11["dead_present"] = deadpres312
+    fail312_11["rad_present"] = radpres312
+    fail312_11["gx_present"] = gxpres312
+    fail312_11["gz_present"] = gzpres312
+    fail312_11["gok_present"] = gokpres312
+    fail312_11["draws_present"] = drawspres312
+    fail312_11["tpl_present"] = tplpres312
+    fail312_11["okres_present"] = okrespres312
+    fail312_11["k2_present"] = k2pres312
+    fail312_11["solidres_present"] = solidrespres312
+    return fail312_11
+   arec312["ang_out"] = ang312
+   if drawsidx312 >= drawslist312.size():
+    var fail312_12: Dictionary = failed312.duplicate(true)
+    fail312_12["seed_present"] = seedpres312
+    fail312_12["kinds_present"] = kindspres312
+    fail312_12["g_present"] = gpres312
+    fail312_12["dead_present"] = deadpres312
+    fail312_12["rad_present"] = radpres312
+    fail312_12["gx_present"] = gxpres312
+    fail312_12["gz_present"] = gzpres312
+    fail312_12["gok_present"] = gokpres312
+    fail312_12["draws_present"] = drawspres312
+    fail312_12["tpl_present"] = tplpres312
+    fail312_12["okres_present"] = okrespres312
+    fail312_12["k2_present"] = k2pres312
+    fail312_12["solidres_present"] = solidrespres312
+    return fail312_12
+   var draw2raw312 = drawslist312[drawsidx312]
+   if not _fill312_is_num_v312(draw2raw312):
+    var fail312_13: Dictionary = failed312.duplicate(true)
+    fail312_13["seed_present"] = seedpres312
+    fail312_13["kinds_present"] = kindspres312
+    fail312_13["g_present"] = gpres312
+    fail312_13["dead_present"] = deadpres312
+    fail312_13["rad_present"] = radpres312
+    fail312_13["gx_present"] = gxpres312
+    fail312_13["gz_present"] = gzpres312
+    fail312_13["gok_present"] = gokpres312
+    fail312_13["draws_present"] = drawspres312
+    fail312_13["tpl_present"] = tplpres312
+    fail312_13["okres_present"] = okrespres312
+    fail312_13["k2_present"] = k2pres312
+    fail312_13["solidres_present"] = solidrespres312
+    return fail312_13
+   drawsidx312 += 1
+   var draw2f312: float = float(draw2raw312)
+   arec312["draw2_in"] = _fill312_copy_v312(draw2raw312)
+   var factor312: float = 0.25 + 0.7 * draw2f312
+   if not is_finite(factor312):
+    var fail312_14: Dictionary = failed312.duplicate(true)
+    fail312_14["seed_present"] = seedpres312
+    fail312_14["kinds_present"] = kindspres312
+    fail312_14["g_present"] = gpres312
+    fail312_14["dead_present"] = deadpres312
+    fail312_14["rad_present"] = radpres312
+    fail312_14["gx_present"] = gxpres312
+    fail312_14["gz_present"] = gzpres312
+    fail312_14["gok_present"] = gokpres312
+    fail312_14["draws_present"] = drawspres312
+    fail312_14["tpl_present"] = tplpres312
+    fail312_14["okres_present"] = okrespres312
+    fail312_14["k2_present"] = k2pres312
+    fail312_14["solidres_present"] = solidrespres312
+    return fail312_14
+   arec312["factor_out"] = factor312
+   if not radconsulted312:
+    radpres312 = gdict312.has("rad")
+    if not radpres312:
+     var fail312_15: Dictionary = failed312.duplicate(true)
+     fail312_15["seed_present"] = seedpres312
+     fail312_15["kinds_present"] = kindspres312
+     fail312_15["g_present"] = gpres312
+     fail312_15["dead_present"] = deadpres312
+     fail312_15["rad_present"] = radpres312
+     fail312_15["gx_present"] = gxpres312
+     fail312_15["gz_present"] = gzpres312
+     fail312_15["gok_present"] = gokpres312
+     fail312_15["draws_present"] = drawspres312
+     fail312_15["tpl_present"] = tplpres312
+     fail312_15["okres_present"] = okrespres312
+     fail312_15["k2_present"] = k2pres312
+     fail312_15["solidres_present"] = solidrespres312
+     return fail312_15
+    radraw312 = _fill312_copy_v312(gdict312["rad"])
+    if not _fill312_is_num_v312(radraw312):
+     var fail312_16: Dictionary = failed312.duplicate(true)
+     fail312_16["seed_present"] = seedpres312
+     fail312_16["kinds_present"] = kindspres312
+     fail312_16["g_present"] = gpres312
+     fail312_16["dead_present"] = deadpres312
+     fail312_16["rad_present"] = radpres312
+     fail312_16["gx_present"] = gxpres312
+     fail312_16["gz_present"] = gzpres312
+     fail312_16["gok_present"] = gokpres312
+     fail312_16["draws_present"] = drawspres312
+     fail312_16["tpl_present"] = tplpres312
+     fail312_16["okres_present"] = okrespres312
+     fail312_16["k2_present"] = k2pres312
+     fail312_16["solidres_present"] = solidrespres312
+     return fail312_16
+    out312["rad_present"] = true
+    acts312.append("rad_present")
+    out312["rad_in"] = radraw312
+    acts312.append("rad_in")
+    radf312 = float(radraw312)
+    radconsulted312 = true
+   arec312["rad_in"] = _fill312_copy_v312(radraw312)
+   var rr312: float = factor312 * radf312
+   if not is_finite(rr312):
+    var fail312_17: Dictionary = failed312.duplicate(true)
+    fail312_17["seed_present"] = seedpres312
+    fail312_17["kinds_present"] = kindspres312
+    fail312_17["g_present"] = gpres312
+    fail312_17["dead_present"] = deadpres312
+    fail312_17["rad_present"] = radpres312
+    fail312_17["gx_present"] = gxpres312
+    fail312_17["gz_present"] = gzpres312
+    fail312_17["gok_present"] = gokpres312
+    fail312_17["draws_present"] = drawspres312
+    fail312_17["tpl_present"] = tplpres312
+    fail312_17["okres_present"] = okrespres312
+    fail312_17["k2_present"] = k2pres312
+    fail312_17["solidres_present"] = solidrespres312
+    return fail312_17
+   arec312["rr_out"] = rr312
+   if not gxconsulted312:
+    gxpres312 = gdict312.has("x")
+    if not gxpres312:
+     var fail312_18: Dictionary = failed312.duplicate(true)
+     fail312_18["seed_present"] = seedpres312
+     fail312_18["kinds_present"] = kindspres312
+     fail312_18["g_present"] = gpres312
+     fail312_18["dead_present"] = deadpres312
+     fail312_18["rad_present"] = radpres312
+     fail312_18["gx_present"] = gxpres312
+     fail312_18["gz_present"] = gzpres312
+     fail312_18["gok_present"] = gokpres312
+     fail312_18["draws_present"] = drawspres312
+     fail312_18["tpl_present"] = tplpres312
+     fail312_18["okres_present"] = okrespres312
+     fail312_18["k2_present"] = k2pres312
+     fail312_18["solidres_present"] = solidrespres312
+     return fail312_18
+    gxraw312 = _fill312_copy_v312(gdict312["x"])
+    if not _fill312_is_num_v312(gxraw312):
+     var fail312_19: Dictionary = failed312.duplicate(true)
+     fail312_19["seed_present"] = seedpres312
+     fail312_19["kinds_present"] = kindspres312
+     fail312_19["g_present"] = gpres312
+     fail312_19["dead_present"] = deadpres312
+     fail312_19["rad_present"] = radpres312
+     fail312_19["gx_present"] = gxpres312
+     fail312_19["gz_present"] = gzpres312
+     fail312_19["gok_present"] = gokpres312
+     fail312_19["draws_present"] = drawspres312
+     fail312_19["tpl_present"] = tplpres312
+     fail312_19["okres_present"] = okrespres312
+     fail312_19["k2_present"] = k2pres312
+     fail312_19["solidres_present"] = solidrespres312
+     return fail312_19
+    out312["gx_present"] = true
+    acts312.append("gx_present")
+    out312["gx_in"] = gxraw312
+    acts312.append("gx_in")
+    gxf312 = float(gxraw312)
+    gxconsulted312 = true
+   arec312["gx_in"] = _fill312_copy_v312(gxraw312)
+   var cos312: float = cos(ang312)
+   if not is_finite(cos312):
+    var fail312_20: Dictionary = failed312.duplicate(true)
+    fail312_20["seed_present"] = seedpres312
+    fail312_20["kinds_present"] = kindspres312
+    fail312_20["g_present"] = gpres312
+    fail312_20["dead_present"] = deadpres312
+    fail312_20["rad_present"] = radpres312
+    fail312_20["gx_present"] = gxpres312
+    fail312_20["gz_present"] = gzpres312
+    fail312_20["gok_present"] = gokpres312
+    fail312_20["draws_present"] = drawspres312
+    fail312_20["tpl_present"] = tplpres312
+    fail312_20["okres_present"] = okrespres312
+    fail312_20["k2_present"] = k2pres312
+    fail312_20["solidres_present"] = solidrespres312
+    return fail312_20
+   var x312: float = gxf312 + cos312 * rr312
+   if not is_finite(x312):
+    var fail312_21: Dictionary = failed312.duplicate(true)
+    fail312_21["seed_present"] = seedpres312
+    fail312_21["kinds_present"] = kindspres312
+    fail312_21["g_present"] = gpres312
+    fail312_21["dead_present"] = deadpres312
+    fail312_21["rad_present"] = radpres312
+    fail312_21["gx_present"] = gxpres312
+    fail312_21["gz_present"] = gzpres312
+    fail312_21["gok_present"] = gokpres312
+    fail312_21["draws_present"] = drawspres312
+    fail312_21["tpl_present"] = tplpres312
+    fail312_21["okres_present"] = okrespres312
+    fail312_21["k2_present"] = k2pres312
+    fail312_21["solidres_present"] = solidrespres312
+    return fail312_21
+   arec312["x_out"] = x312
+   if not gzconsulted312:
+    gzpres312 = gdict312.has("z")
+    if not gzpres312:
+     var fail312_22: Dictionary = failed312.duplicate(true)
+     fail312_22["seed_present"] = seedpres312
+     fail312_22["kinds_present"] = kindspres312
+     fail312_22["g_present"] = gpres312
+     fail312_22["dead_present"] = deadpres312
+     fail312_22["rad_present"] = radpres312
+     fail312_22["gx_present"] = gxpres312
+     fail312_22["gz_present"] = gzpres312
+     fail312_22["gok_present"] = gokpres312
+     fail312_22["draws_present"] = drawspres312
+     fail312_22["tpl_present"] = tplpres312
+     fail312_22["okres_present"] = okrespres312
+     fail312_22["k2_present"] = k2pres312
+     fail312_22["solidres_present"] = solidrespres312
+     return fail312_22
+    gzraw312 = _fill312_copy_v312(gdict312["z"])
+    if not _fill312_is_num_v312(gzraw312):
+     var fail312_23: Dictionary = failed312.duplicate(true)
+     fail312_23["seed_present"] = seedpres312
+     fail312_23["kinds_present"] = kindspres312
+     fail312_23["g_present"] = gpres312
+     fail312_23["dead_present"] = deadpres312
+     fail312_23["rad_present"] = radpres312
+     fail312_23["gx_present"] = gxpres312
+     fail312_23["gz_present"] = gzpres312
+     fail312_23["gok_present"] = gokpres312
+     fail312_23["draws_present"] = drawspres312
+     fail312_23["tpl_present"] = tplpres312
+     fail312_23["okres_present"] = okrespres312
+     fail312_23["k2_present"] = k2pres312
+     fail312_23["solidres_present"] = solidrespres312
+     return fail312_23
+    out312["gz_present"] = true
+    acts312.append("gz_present")
+    out312["gz_in"] = gzraw312
+    acts312.append("gz_in")
+    gzf312 = float(gzraw312)
+    gzconsulted312 = true
+   arec312["gz_in"] = _fill312_copy_v312(gzraw312)
+   var sin312: float = sin(ang312)
+   if not is_finite(sin312):
+    var fail312_24: Dictionary = failed312.duplicate(true)
+    fail312_24["seed_present"] = seedpres312
+    fail312_24["kinds_present"] = kindspres312
+    fail312_24["g_present"] = gpres312
+    fail312_24["dead_present"] = deadpres312
+    fail312_24["rad_present"] = radpres312
+    fail312_24["gx_present"] = gxpres312
+    fail312_24["gz_present"] = gzpres312
+    fail312_24["gok_present"] = gokpres312
+    fail312_24["draws_present"] = drawspres312
+    fail312_24["tpl_present"] = tplpres312
+    fail312_24["okres_present"] = okrespres312
+    fail312_24["k2_present"] = k2pres312
+    fail312_24["solidres_present"] = solidrespres312
+    return fail312_24
+   var z312: float = gzf312 + sin312 * rr312
+   if not is_finite(z312):
+    var fail312_25: Dictionary = failed312.duplicate(true)
+    fail312_25["seed_present"] = seedpres312
+    fail312_25["kinds_present"] = kindspres312
+    fail312_25["g_present"] = gpres312
+    fail312_25["dead_present"] = deadpres312
+    fail312_25["rad_present"] = radpres312
+    fail312_25["gx_present"] = gxpres312
+    fail312_25["gz_present"] = gzpres312
+    fail312_25["gok_present"] = gokpres312
+    fail312_25["draws_present"] = drawspres312
+    fail312_25["tpl_present"] = tplpres312
+    fail312_25["okres_present"] = okrespres312
+    fail312_25["k2_present"] = k2pres312
+    fail312_25["solidres_present"] = solidrespres312
+    return fail312_25
+   arec312["z_out"] = z312
+   if not gokconsulted312:
+    gokpres312 = gdict312.has("ok")
+    if not gokpres312:
+     var fail312_26: Dictionary = failed312.duplicate(true)
+     fail312_26["seed_present"] = seedpres312
+     fail312_26["kinds_present"] = kindspres312
+     fail312_26["g_present"] = gpres312
+     fail312_26["dead_present"] = deadpres312
+     fail312_26["rad_present"] = radpres312
+     fail312_26["gx_present"] = gxpres312
+     fail312_26["gz_present"] = gzpres312
+     fail312_26["gok_present"] = gokpres312
+     fail312_26["draws_present"] = drawspres312
+     fail312_26["tpl_present"] = tplpres312
+     fail312_26["okres_present"] = okrespres312
+     fail312_26["k2_present"] = k2pres312
+     fail312_26["solidres_present"] = solidrespres312
+     return fail312_26
+    if not _hp_paint_truthy_v279(gdict312["ok"]):
+     var fail312_27: Dictionary = failed312.duplicate(true)
+     fail312_27["seed_present"] = seedpres312
+     fail312_27["kinds_present"] = kindspres312
+     fail312_27["g_present"] = gpres312
+     fail312_27["dead_present"] = deadpres312
+     fail312_27["rad_present"] = radpres312
+     fail312_27["gx_present"] = gxpres312
+     fail312_27["gz_present"] = gzpres312
+     fail312_27["gok_present"] = gokpres312
+     fail312_27["draws_present"] = drawspres312
+     fail312_27["tpl_present"] = tplpres312
+     fail312_27["okres_present"] = okrespres312
+     fail312_27["k2_present"] = k2pres312
+     fail312_27["solidres_present"] = solidrespres312
+     return fail312_27
+    gokraw312 = _fill312_copy_v312(gdict312["ok"])
+    out312["gok_present"] = true
+    acts312.append("gok_present")
+    out312["gok_in"] = gokraw312
+    acts312.append("gok_in")
+    gokconsulted312 = true
+   arec312["gok_in"] = _fill312_copy_v312(gokraw312)
+   if not okresconsulted312:
+    okrespres312 = rd312.has("okres_in")
+    if not okrespres312:
+     var fail312_28: Dictionary = failed312.duplicate(true)
+     fail312_28["seed_present"] = seedpres312
+     fail312_28["kinds_present"] = kindspres312
+     fail312_28["g_present"] = gpres312
+     fail312_28["dead_present"] = deadpres312
+     fail312_28["rad_present"] = radpres312
+     fail312_28["gx_present"] = gxpres312
+     fail312_28["gz_present"] = gzpres312
+     fail312_28["gok_present"] = gokpres312
+     fail312_28["draws_present"] = drawspres312
+     fail312_28["tpl_present"] = tplpres312
+     fail312_28["okres_present"] = okrespres312
+     fail312_28["k2_present"] = k2pres312
+     fail312_28["solidres_present"] = solidrespres312
+     return fail312_28
+    if typeof(rd312["okres_in"]) != TYPE_ARRAY:
+     var fail312_29: Dictionary = failed312.duplicate(true)
+     fail312_29["seed_present"] = seedpres312
+     fail312_29["kinds_present"] = kindspres312
+     fail312_29["g_present"] = gpres312
+     fail312_29["dead_present"] = deadpres312
+     fail312_29["rad_present"] = radpres312
+     fail312_29["gx_present"] = gxpres312
+     fail312_29["gz_present"] = gzpres312
+     fail312_29["gok_present"] = gokpres312
+     fail312_29["draws_present"] = drawspres312
+     fail312_29["tpl_present"] = tplpres312
+     fail312_29["okres_present"] = okrespres312
+     fail312_29["k2_present"] = k2pres312
+     fail312_29["solidres_present"] = solidrespres312
+     return fail312_29
+    out312["okres_present"] = true
+    acts312.append("okres_present")
+    out312["okres_in"] = _fill312_copy_v312(rd312["okres_in"])
+    acts312.append("okres_in")
+    okreslist312 = rd312["okres_in"] as Array
+    okresconsulted312 = true
+   if okresidx312 >= okreslist312.size():
+    var fail312_30: Dictionary = failed312.duplicate(true)
+    fail312_30["seed_present"] = seedpres312
+    fail312_30["kinds_present"] = kindspres312
+    fail312_30["g_present"] = gpres312
+    fail312_30["dead_present"] = deadpres312
+    fail312_30["rad_present"] = radpres312
+    fail312_30["gx_present"] = gxpres312
+    fail312_30["gz_present"] = gzpres312
+    fail312_30["gok_present"] = gokpres312
+    fail312_30["draws_present"] = drawspres312
+    fail312_30["tpl_present"] = tplpres312
+    fail312_30["okres_present"] = okrespres312
+    fail312_30["k2_present"] = k2pres312
+    fail312_30["solidres_present"] = solidrespres312
+    return fail312_30
+   var okresraw312 = okreslist312[okresidx312]
+   okresidx312 += 1
+   var oktruthy312: bool = _hp_paint_truthy_v279(okresraw312)
+   arec312["okres_in"] = _fill312_copy_v312(okresraw312)
+   arec312["ok_truthy_out"] = oktruthy312
+   if not oktruthy312:
+    arec312["outcome"] = "continue_attempt"
+    attempts312.append(arec312)
+    continue
+   if not k2consulted312:
+    k2pres312 = gdict312.has("k2")
+    if k2pres312:
+     k2raw312 = _fill312_copy_v312(gdict312["k2"])
+     k2truthy312 = _hp_paint_truthy_v279(gdict312["k2"])
+     out312["k2_present"] = true
+     acts312.append("k2_present")
+     out312["k2_in"] = k2raw312
+     acts312.append("k2_in")
+    else:
+     out312["k2_present"] = false
+     acts312.append("k2_present")
+     out312["k2_in"] = null
+     acts312.append("k2_in")
+    k2consulted312 = true
+   arec312["k2_in"] = _fill312_copy_v312(k2raw312)
+   arec312["k2_truthy_out"] = k2truthy312
+   var inst312: bool = false
+   if not k2truthy312:
+    inst312 = true
+   else:
+    if not solidresconsulted312:
+     solidrespres312 = rd312.has("solidres_in")
+     if not solidrespres312:
+      var fail312_31: Dictionary = failed312.duplicate(true)
+      fail312_31["seed_present"] = seedpres312
+      fail312_31["kinds_present"] = kindspres312
+      fail312_31["g_present"] = gpres312
+      fail312_31["dead_present"] = deadpres312
+      fail312_31["rad_present"] = radpres312
+      fail312_31["gx_present"] = gxpres312
+      fail312_31["gz_present"] = gzpres312
+      fail312_31["gok_present"] = gokpres312
+      fail312_31["draws_present"] = drawspres312
+      fail312_31["tpl_present"] = tplpres312
+      fail312_31["okres_present"] = okrespres312
+      fail312_31["k2_present"] = k2pres312
+      fail312_31["solidres_present"] = solidrespres312
+      return fail312_31
+     if typeof(rd312["solidres_in"]) != TYPE_ARRAY:
+      var fail312_32: Dictionary = failed312.duplicate(true)
+      fail312_32["seed_present"] = seedpres312
+      fail312_32["kinds_present"] = kindspres312
+      fail312_32["g_present"] = gpres312
+      fail312_32["dead_present"] = deadpres312
+      fail312_32["rad_present"] = radpres312
+      fail312_32["gx_present"] = gxpres312
+      fail312_32["gz_present"] = gzpres312
+      fail312_32["gok_present"] = gokpres312
+      fail312_32["draws_present"] = drawspres312
+      fail312_32["tpl_present"] = tplpres312
+      fail312_32["okres_present"] = okrespres312
+      fail312_32["k2_present"] = k2pres312
+      fail312_32["solidres_present"] = solidrespres312
+      return fail312_32
+     out312["solidres_present"] = true
+     acts312.append("solidres_present")
+     out312["solidres_in"] = _fill312_copy_v312(rd312["solidres_in"])
+     acts312.append("solidres_in")
+     solidreslist312 = rd312["solidres_in"] as Array
+     solidresconsulted312 = true
+    if solidresidx312 >= solidreslist312.size():
+     var fail312_33: Dictionary = failed312.duplicate(true)
+     fail312_33["seed_present"] = seedpres312
+     fail312_33["kinds_present"] = kindspres312
+     fail312_33["g_present"] = gpres312
+     fail312_33["dead_present"] = deadpres312
+     fail312_33["rad_present"] = radpres312
+     fail312_33["gx_present"] = gxpres312
+     fail312_33["gz_present"] = gzpres312
+     fail312_33["gok_present"] = gokpres312
+     fail312_33["draws_present"] = drawspres312
+     fail312_33["tpl_present"] = tplpres312
+     fail312_33["okres_present"] = okrespres312
+     fail312_33["k2_present"] = k2pres312
+     fail312_33["solidres_present"] = solidrespres312
+     return fail312_33
+    var solidraw312 = solidreslist312[solidresidx312]
+    solidresidx312 += 1
+    var solidtruthy312: bool = _hp_paint_truthy_v279(solidraw312)
+    arec312["solidres_in"] = _fill312_copy_v312(solidraw312)
+    arec312["solid_truthy_out"] = solidtruthy312
+    arec312["margin_out"] = 0.8
+    if not solidtruthy312:
+     inst312 = true
+   if inst312:
+    arec312["inst_wording"] = "inst call wording only; the instance is not created and no production inst call is executed"
+    arec312["outcome"] = "inst_return"
+    attempts312.append(arec312)
+    kinst312 = true
+    break
+   arec312["outcome"] = "continue_attempt"
+   attempts312.append(arec312)
+  krec312["attempts_out"] = attempts312
+  if kinst312:
+   krec312["outcome"] = "inst"
+  else:
+   krec312["outcome"] = "exhausted"
+  kindsout312.append(krec312)
+ out312["kinds_out"] = kindsout312
+ acts312.append("kinds_out")
+ out312["return_wording"] = "return wording only; the fill function has no literal return value and no production fill result is returned"
+ acts312.append("return_wording")
+ out312["actions"] = acts312
+ return out312
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
