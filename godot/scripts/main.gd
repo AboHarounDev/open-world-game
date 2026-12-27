@@ -59411,6 +59411,174 @@ func _blitworld_plan_v364(rec364) -> Dictionary:
  out364["actions"] = acts364
  return out364
 
+func _drawterrain_copy_v365(v365):
+ if typeof(v365) == TYPE_DICTIONARY:
+  return (v365 as Dictionary).duplicate(true)
+ if typeof(v365) == TYPE_ARRAY:
+  return (v365 as Array).duplicate(true)
+ return v365
+func _drawterrain_plan_v365(rec365) -> Dictionary:
+ # Terrain drawing helper alone at part-002:1877-1889 as one caller-record connected plan, batch 365, slice 257.
+ # Prior bounds: the world blit helper alone at :1871-1876 (batch 364, slice 256), tileRun alone at :1866-1869 (batch 363, slice 255), tilesTrim alone at :1861-1865 (batch 362, slice 254), tileReq alone at :1856-1860 (batch 361, slice 253), the tile size declarations alone at :1855 (batch 360, slice 252), regionLabels alone at :1831-1853 (batch 359, slice 251), L0Finish alone at :1826-1829 (batch 358, slice 250), L0Start alone at :1822-1825 (batch 357, slice 249), landBox alone at :1815-1821 (batch 356, slice 248), toCanvas alone at :1812 (batch 355, slice 247), terrRun alone at :1779-1811 (batch 354, slice 246), the light constants line at :1776 grouped with terrNew at :1777 and hRow at :1778 (batch 353, slice 245), mapRelief at :1754 grouped with the MAP20 IIFE opening at :1755-1773 (batch 352, slice 244), and every earlier bound preserved. The world canvas section comment at :1870 and the detailed tiles comment at :1854 remain boundary notes only. Following bound: the trees section comment from :1891 onward, never executed here.
+ # Executor decision on grouping, settled before writing: the terrain drawing helper at :1877-1889 stays alone as proposed, because it is one complete function declaration with no declaration line bound immediately before it apart from the already recorded world blit helper at :1871-1876, on the function-alone precedents of batches 358, 359, 361, 362, 363 and 364; grouping with the trees section opening at :1891-1894 plus the old tree helper at :1895-1910 is declined with this reason recorded before writing as the documented alternative, because the terrain drawing helper never reads the trees material and that material belongs to the separate trees step that builds old tree candidates by region, density, height, coast, mountain, bank and model rules, with the following bound remaining the trees section comment from :1891 on the adopted alone scope (the GC and BK declarations at :1911 on the grouped scope).
+ # Executor decision on binding substitutes, settled before writing: no substitute is taken for the graphics context as a production name, the view record as a production name, the coarse layer record as a production name, the quick record as a production name, the forest record as a production name, M, MAP20, CFG, window, now, TS, TN, tileReq, tilesTrim, tileRun, blitWorld as a production binding, drawTerrain as a production binding, terrNew, terrRun, toCanvas, bump, landBox, P as a production name, SEA_FILL as a production binding, Math, the light constants or any exported name, and every production step stays wording only in literal order; any such name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349 and batch 331 precedents. The only recorded caller substitutes are ctx_in at the literal fill style step on a dictionary receiver only, view_in at the literal fill rectangle step on a dictionary receiver only, coarse_in at the literal coarse record step, quick_in at the literal quick record step and forest_in at the literal forest record step, the last three by presence and deep copy only, each consulted only at its literal point on recorded copies only and never modifying the caller record.
+ # Argument and view modelling, settled before writing: ctx_in is consulted once at the literal fill style step on a dictionary receiver only, present non-dictionary closing fail-closed at that consultation only as a documented deviation, with no production graphics context read. view_in is consulted once at the literal fill rectangle step by presence and deep copy only on a dictionary receiver only, present non-dictionary closing fail-closed at that consultation only as a documented deviation, with no view field taken out of the recorded copy for computation. coarse_in is consulted once at the literal coarse record step by presence and deep copy only with no shape, ready or finiteness rule. quick_in is consulted once at the literal quick record step by presence and deep copy only with no shape rule. forest_in is consulted once at the literal forest record step by presence and deep copy only with no shape rule.
+ # Computation modelling, settled before writing: the sea fill step with the literal 0 rectangle datum recorded as data only at that point, the smoothing steps with the literal true datum and the literal high datum recorded as data only at that point, the coarse record read and ready gate, the quick gate and its drawImage step, the zoom gate with the literal 0.22 datum and the literal 1.6 datum recorded as data only at that point, the floor tile bounds derivation, the tile count gate with the literal 12 datum recorded as data only at that point, the tile loops with the tile request, ready test and blit steps, and the forest record with its alpha steps with the literal 0.45 datum, the literal 0.7 datum and the literal 1 datum recorded as data only at that point (the 0.5 and 0.25 alpha thresholds stay wording only inside the alpha wording) stay wording only in literal order; no sea fill is executed, no smoothing is enabled, no layer is blitted, no quick image is drawn, no zoom or count gate is evaluated, no tile bound or tile count is derived, no tile is requested or blitted and no forest alpha or forest blit is executed against production values. No production read or write on the graphics context as a production name, the view record as a production name, the coarse, quick or forest records as production names, M, MAP20, CFG, window, now, TS, TN, tileReq, tilesTrim, tileRun, blitWorld as a production binding, drawTerrain as a production binding, terrNew, terrRun, toCanvas, bump, landBox, P as a production name, SEA_FILL as a production binding, Math, the light constants or any exported name beyond recorded caller data occurs, apart from the wording inside the terrain drawing helper itself. The trees section comment from :1891 onward stays unexecuted in this slice.
+ # Failed-template decision: the failed template preserves only the presence and value scalars recorded up to the consultation point with empty actions, reachable solely on the documented receiver closures above (present non-dictionary ctx_in at the fill style step, present non-dictionary view_in at the fill rectangle step), each with its recorded bad_field_out, plus the no_record branch for a non-dictionary caller record, following the batch 348 and batch 349 patterns.
+ var failed365: Dictionary = {}
+ failed365["branch"] = "drawterrain_failed"
+ failed365["ok"] = true
+ failed365["result"] = false
+ failed365["declaration_wording"] = null
+ failed365["ctx_present"] = null
+ failed365["ctx_in"] = null
+ failed365["view_present"] = null
+ failed365["view_in"] = null
+ failed365["sea_wording"] = null
+ failed365["datum0_out"] = null
+ failed365["smooth_wording"] = null
+ failed365["datum_true_out"] = null
+ failed365["datum_quality_out"] = null
+ failed365["coarse_present"] = null
+ failed365["coarse_in"] = null
+ failed365["coarse_wording"] = null
+ failed365["quick_present"] = null
+ failed365["quick_in"] = null
+ failed365["quick_wording"] = null
+ failed365["zoom_wording"] = null
+ failed365["datum_zoom_out"] = null
+ failed365["datum_step_out"] = null
+ failed365["bounds_wording"] = null
+ failed365["count_wording"] = null
+ failed365["datum_count_out"] = null
+ failed365["tile_wording"] = null
+ failed365["forest_present"] = null
+ failed365["forest_in"] = null
+ failed365["forest_wording"] = null
+ failed365["datum_alpha_mid_out"] = null
+ failed365["datum_alpha_low_out"] = null
+ failed365["datum1_out"] = null
+ failed365["path_out"] = null
+ failed365["return_wording"] = null
+ failed365["next_wording"] = null
+ failed365["bad_field_out"] = null
+ failed365["actions"] = []
+ if typeof(rec365) != TYPE_DICTIONARY:
+  var nr365: Dictionary = failed365.duplicate(true)
+  nr365["ok"] = false
+  nr365["branch"] = "no_record"
+  return nr365
+ var rd365: Dictionary = rec365 as Dictionary
+ var out365: Dictionary = failed365.duplicate(true)
+ out365["branch"] = "drawterrain_recorded"
+ out365["result"] = true
+ out365["ok"] = true
+ var acts365: Array = []
+ out365["declaration_wording"] = "terrain drawing helper declaration wording only at part-002:1877-1889; drawTerrain binding is never executed against production values and no binding substitute taken"
+ acts365.append("declaration_wording")
+ var ctxpres365: bool = false
+ var ctxval365 = null
+ if rd365.has("ctx_in"):
+  if typeof(rd365["ctx_in"]) != TYPE_DICTIONARY:
+   var fail365c: Dictionary = failed365.duplicate(true)
+   fail365c["ctx_present"] = true
+   fail365c["bad_field_out"] = "ctx_in"
+   return fail365c
+  ctxpres365 = true
+  ctxval365 = _drawterrain_copy_v365(rd365["ctx_in"])
+ out365["ctx_present"] = ctxpres365
+ acts365.append("ctx_present")
+ out365["ctx_in"] = ctxval365
+ acts365.append("ctx_in")
+ var viewpres365: bool = false
+ var viewval365 = null
+ if rd365.has("view_in"):
+  if typeof(rd365["view_in"]) != TYPE_DICTIONARY:
+   var fail365v: Dictionary = failed365.duplicate(true)
+   fail365v["ctx_present"] = ctxpres365
+   fail365v["ctx_in"] = _drawterrain_copy_v365(ctxval365)
+   fail365v["view_present"] = true
+   fail365v["bad_field_out"] = "view_in"
+   return fail365v
+  viewpres365 = true
+  viewval365 = _drawterrain_copy_v365(rd365["view_in"])
+ out365["view_present"] = viewpres365
+ acts365.append("view_present")
+ out365["view_in"] = viewval365
+ acts365.append("view_in")
+ out365["sea_wording"] = "sea fill wording only at the literal fill style and fill rectangle step; no sea colour is set and no rectangle is filled against production values"
+ acts365.append("sea_wording")
+ out365["datum0_out"] = 0
+ acts365.append("datum0_out")
+ out365["smooth_wording"] = "smoothing wording only at the literal smoothing enable and quality steps; no smoothed drawing state is enabled against production values"
+ acts365.append("smooth_wording")
+ out365["datum_true_out"] = true
+ acts365.append("datum_true_out")
+ out365["datum_quality_out"] = "high"
+ acts365.append("datum_quality_out")
+ var coarsepres365: bool = false
+ var coarseval365 = null
+ if rd365.has("coarse_in"):
+  coarsepres365 = true
+  coarseval365 = _drawterrain_copy_v365(rd365["coarse_in"])
+ out365["coarse_present"] = coarsepres365
+ acts365.append("coarse_present")
+ out365["coarse_in"] = coarseval365
+ acts365.append("coarse_in")
+ out365["coarse_wording"] = "coarse layer wording only at the literal coarse record read and ready gate step; no coarse layer record is read and no blit is executed against production values"
+ acts365.append("coarse_wording")
+ var quickpres365: bool = false
+ var quickval365 = null
+ if rd365.has("quick_in"):
+  quickpres365 = true
+  quickval365 = _drawterrain_copy_v365(rd365["quick_in"])
+ out365["quick_present"] = quickpres365
+ acts365.append("quick_present")
+ out365["quick_in"] = quickval365
+ acts365.append("quick_in")
+ out365["quick_wording"] = "quick layer wording only at the literal quick record gate and drawImage step; no quick image is drawn against production values"
+ acts365.append("quick_wording")
+ out365["zoom_wording"] = "zoom gate wording only at the literal closer zoom and step gate step; no zoom comparison is evaluated against production values"
+ acts365.append("zoom_wording")
+ out365["datum_zoom_out"] = 0.22
+ acts365.append("datum_zoom_out")
+ out365["datum_step_out"] = 1.6
+ acts365.append("datum_step_out")
+ out365["bounds_wording"] = "tile bounds wording only at the literal floor tile bound step; no tile bound is derived against production values"
+ acts365.append("bounds_wording")
+ out365["count_wording"] = "tile count gate wording only at the literal visible tile count step; no tile count is computed against production values"
+ acts365.append("count_wording")
+ out365["datum_count_out"] = 12
+ acts365.append("datum_count_out")
+ out365["tile_wording"] = "tile loop wording only at the literal tile request, ready test and blit steps; no tile is requested and no tile is blitted against production values"
+ acts365.append("tile_wording")
+ var forestpres365: bool = false
+ var forestval365 = null
+ if rd365.has("forest_in"):
+  forestpres365 = true
+  forestval365 = _drawterrain_copy_v365(rd365["forest_in"])
+ out365["forest_present"] = forestpres365
+ acts365.append("forest_present")
+ out365["forest_in"] = forestval365
+ acts365.append("forest_in")
+ out365["forest_wording"] = "forest layer wording only at the literal forest record, alpha ternary and blit steps with the 0.5 and 0.25 alpha thresholds staying wording only; no forest record is read, no alpha is set and no forest blit is executed against production values"
+ acts365.append("forest_wording")
+ out365["datum_alpha_mid_out"] = 0.45
+ acts365.append("datum_alpha_mid_out")
+ out365["datum_alpha_low_out"] = 0.7
+ acts365.append("datum_alpha_low_out")
+ out365["datum1_out"] = 1
+ acts365.append("datum1_out")
+ out365["path_out"] = "drawterrain_wording_path"
+ acts365.append("path_out")
+ out365["return_wording"] = "terrain drawing implicit return wording only at the literal function end step; no production terrain drawing is executed"
+ acts365.append("return_wording")
+ out365["next_wording"] = "following bound wording only; the trees section comment from part-002:1891 onward stays unexecuted in this slice and no tree candidate material is built or recorded"
+ acts365.append("next_wording")
+ out365["bad_field_out"] = null
+ out365["actions"] = acts365
+ return out365
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
