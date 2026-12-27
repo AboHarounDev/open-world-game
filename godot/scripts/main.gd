@@ -56168,6 +56168,140 @@ func _crowdtick_plan_v346(rec346) -> Dictionary:
  return out346
 
 
+func _crowdload_copy_v347(v347):
+ if typeof(v347) == TYPE_DICTIONARY:
+  return (v347 as Dictionary).duplicate(true)
+ if typeof(v347) == TYPE_ARRAY:
+  return (v347 as Array).duplicate(true)
+ return v347
+func _crowdload_fail_v347(failed347: Dictionary, pres347: Dictionary) -> Dictionary:
+ var out347: Dictionary = failed347.duplicate(true)
+ var keys347: Array = ["loading_present", "err_present", "err_msg_present"]
+ for k347 in keys347:
+  if pres347.has(k347):
+   out347[k347] = pres347[k347]
+ out347["actions"] = []
+ return out347
+func _crowdload_plan_v347(rec347) -> Dictionary:
+ # crowdLoad at part-002:1736-1738 alone as one caller-record data plan, batch 347, slice 239.
+ # Prior bounds: crowdTick alone at :1709-1735 (batch 346, slice 238), the shared scratch declaration at :1699 grouped with stepW at :1700-1708 (batch 345, slice 237), R2D at :1651 grouped with crowdSetup at :1652-1698 (batch 344, slice 236), DYN at :1642 grouped with dyn20 at :1643-1646 and dynTick20 at :1647-1649 (batch 343, slice 235), benchGeo at :1639 grouped with basketGeo at :1640 (batch 342, slice 234), and every earlier bound preserved. Following bound: crowdUpdate from :1739 onward, never executed here.
+ # Executor decision on grouping, settled before writing: crowdLoad at :1736-1738 stays alone as proposed, because it is one complete async function declaration with no declaration line bound immediately before it, on the vatPaint-alone batch 337, golden-alone batch 333 and crowdTick-alone batch 346 precedents; grouping with crowdUpdate or any later function is declined with this reason recorded before writing as the disfavoured alternative in the specification, with the following bound remaining crowdUpdate from :1739.
+ # Executor decision on binding substitutes, settled before writing: no substitute is taken for crowdLoad, CW, THREE, Promise, vatLoad, vatPaint, String or console, and every production step stays wording only in literal order; any such name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests. The only caller substitutes consulted are loading_in, err_in and err_msg_in, each only at its literal consultation point below, and every modelling step is on recorded copies only and never modifies the caller record. No crowdLoad execution, texture load, binary load, promise await, paint call, error assignment or console warning runs against production values, and no loaded record, texture, image, error string or return value is invented outside the recorded data below.
+ # Loading-flag decision: loading_in is consulted first at the literal early gate with presence, copy and JS truthiness through the proven twin _hp_paint_truthy_v279, with no shape or finiteness rule because the literal body only tests the flag truthiness; absence records false presence, null value and false truthiness and follows the literal falsy path, and a truthy value is recorded as the early-exit path on the batch 303 precedent with ok true and result false and no later consultation.
+ # Try-opening modelling decision: the flag-set step, the try opening, the texture-loader binding and the texture helper binding stay wording only in literal order, the colour-space assignment inside the helper fulfillment side and the rejection passthrough stay wording only, and the literal anisotropy value 2 is recorded as data with no texture built and no helper invoked.
+ # Await and paint modelling decision: the one combined await over the six literal items stays wording only, with the six literal paths recorded as data only in literal order (four binary crowd paths with the 0 and 1 suffixes, then the two texture paths) and the destructured record and texture names staying in words; the four paint calls stay wording only in literal order, the two male records with the male texture image and the two female records with the female texture image, each with the literal flip flag true recorded as data, and the stores of the four records and two textures into the crowd fields stay wording only, with the two stored shapes recorded as data name lists only and no loaded record, texture or image substituted or recorded.
+ # Catch modelling decision: unlike batch 346, crowdLoad has its own try block, so err_in is consulted once only after the await wording step inside the open catch on the batch 297 and batch 298 pattern, with presence, copy and JS truthiness and no shape rule; absence or a falsy value records that the catch is not entered in this data plan because the loads themselves never execute here and no load outcome is invented outside this recorded substitute, while a truthy value opens the catch at that point and the paint and store fields stay null because those try steps are never reached on that recorded path. Inside the open catch, err_msg_in is consulted only when the err truthiness is true, exactly as the literal guarded read short-circuits, with presence, copy and JS truthiness and no shape rule; the recorded source is the message only when both the err and its message are truthy, and itself otherwise following the literal or-fallback order, the String conversion stays wording only with no formatted error string recorded, and the warning stays wording only with the v20 crowd tag in words and no warning logged.
+ # Failed-template decision: the failed template keeps only the presence scalars registered to the consultation point with empty actions, and it is unreachable on every recorded path because no substitute carries a receiver, shape or numeric rule in this slice: loading_in, err_in and err_msg_in are each consulted only for presence, copy and JS truthiness, and absence in each case resolves to the literal falsy path rather than a failure. The sole failure-shaped return is the no_record branch for a non-dictionary caller record. No production read or write on crowdLoad, CW, THREE, Promise, vatLoad, vatPaint, String, console or any exported name beyond recorded caller data occurs. There is no documented fail-closed deviation in this slice, because no consultation point can fail closed under the rules above.
+ var failed347: Dictionary = {}
+ failed347["branch"] = "crowdload_failed"
+ failed347["ok"] = true
+ failed347["result"] = false
+ failed347["declaration_wording"] = null
+ failed347["loading_present"] = null
+ failed347["loading_in"] = null
+ failed347["loading_truthy_out"] = null
+ failed347["early_return_wording"] = null
+ failed347["flag_wording"] = null
+ failed347["try_wording"] = null
+ failed347["loader_wording"] = null
+ failed347["anisotropy_out"] = null
+ failed347["paths_out"] = null
+ failed347["await_wording"] = null
+ failed347["paint_wording"] = null
+ failed347["flip_out"] = null
+ failed347["store_wording"] = null
+ failed347["v_shape_out"] = null
+ failed347["tex_shape_out"] = null
+ failed347["err_present"] = null
+ failed347["err_in"] = null
+ failed347["err_truthy_out"] = null
+ failed347["catch_assign_wording"] = null
+ failed347["err_msg_present"] = null
+ failed347["err_msg_in"] = null
+ failed347["err_msg_truthy_out"] = null
+ failed347["err_source_out"] = null
+ failed347["string_wording"] = null
+ failed347["warn_wording"] = null
+ failed347["return_wording"] = null
+ failed347["bad_field_out"] = null
+ failed347["actions"] = []
+ if typeof(rec347) != TYPE_DICTIONARY:
+  var nr347: Dictionary = failed347.duplicate(true)
+  nr347["ok"] = false
+  nr347["branch"] = "no_record"
+  nr347["actions"] = []
+  return nr347
+ var rd347: Dictionary = rec347 as Dictionary
+ var pres347: Dictionary = {}
+ var loadpres347: bool = false
+ var loadrec347 = null
+ var loadtruthy347: bool = false
+ if rd347.has("loading_in"):
+  loadpres347 = true
+  loadrec347 = _crowdload_copy_v347(rd347["loading_in"])
+  loadtruthy347 = _hp_paint_truthy_v279(rd347["loading_in"])
+ pres347["loading_present"] = loadpres347
+ var out347: Dictionary = failed347.duplicate(true)
+ out347["branch"] = "crowdload_recorded"
+ out347["ok"] = true
+ out347["result"] = true
+ out347["declaration_wording"] = "crowdLoad async declaration wording only; the crowdLoad function declaration is never bound or called against production values"
+ out347["loading_present"] = loadpres347
+ out347["loading_in"] = loadrec347
+ out347["loading_truthy_out"] = loadtruthy347
+ if loadtruthy347:
+  out347["branch"] = "crowdload_early"
+  out347["result"] = false
+  out347["early_return_wording"] = "early return wording only; the crowdLoad return fires at the loading gate and the flag set, loader binding, await, paint and store steps never run"
+  out347["actions"] = ["declaration_wording", "early_return_wording"]
+  return out347
+ out347["flag_wording"] = "loading flag set true wording only; no production crowd field is written"
+ out347["try_wording"] = "try opening wording only; the load, await, paint and store steps stay inside the try in words and no production step runs"
+ out347["loader_wording"] = "texture loader binding and texture helper binding wording only; the colour-space assignment on the fulfillment side and the rejection passthrough stay in words and no loader or helper is invoked"
+ out347["anisotropy_out"] = 2
+ out347["paths_out"] = ["crowd/male-0.bin", "crowd/male-1.bin", "crowd/female-0.bin", "crowd/female-1.bin", "crowd/crowd-m.webp", "crowd/crowd-f.webp"]
+ out347["await_wording"] = "one combined await over the six literal items wording only in literal order with the destructured record and texture names in words; no binary or texture load runs and no promise is awaited"
+ var errpres347: bool = false
+ var errrec347 = null
+ var errtruthy347: bool = false
+ if rd347.has("err_in"):
+  errpres347 = true
+  errrec347 = _crowdload_copy_v347(rd347["err_in"])
+  errtruthy347 = _hp_paint_truthy_v279(rd347["err_in"])
+ pres347["err_present"] = errpres347
+ out347["err_present"] = errpres347
+ out347["err_in"] = errrec347
+ out347["err_truthy_out"] = errtruthy347
+ if errtruthy347:
+  var msgpres347: bool = false
+  var msgrec347 = null
+  var msgtruthy347: bool = false
+  if rd347.has("err_msg_in"):
+   msgpres347 = true
+   msgrec347 = _crowdload_copy_v347(rd347["err_msg_in"])
+   msgtruthy347 = _hp_paint_truthy_v279(rd347["err_msg_in"])
+  pres347["err_msg_present"] = msgpres347
+  out347["branch"] = "crowdload_catch"
+  out347["result"] = false
+  out347["catch_assign_wording"] = "catch entry and crowd error assignment wording only with the err value consulted only here inside the open catch after the await wording; no production crowd field is written"
+  out347["err_msg_present"] = msgpres347
+  out347["err_msg_in"] = msgrec347
+  out347["err_msg_truthy_out"] = msgtruthy347
+  out347["err_source_out"] = "message" if msgtruthy347 else "itself"
+  out347["string_wording"] = "String conversion of the guarded message-or-caught source wording only; String never executed and no formatted error string recorded"
+  out347["warn_wording"] = "console warning wording only with the v20 crowd tag in words and the guarded source recorded as data; console.warn never executed and no warning logged"
+  out347["return_wording"] = "async implicit return wording only; no crowdLoad return value substitute taken"
+  out347["actions"] = ["declaration_wording", "flag_wording", "try_wording", "loader_wording", "await_wording", "catch_assign_wording", "string_wording", "warn_wording", "return_wording"]
+  return out347
+ out347["paint_wording"] = "four paint calls wording only in literal order, the two male records with the male texture image and the two female records with the female texture image; no paint helper runs against production values"
+ out347["flip_out"] = true
+ out347["store_wording"] = "stores of the four records and the two textures into the crowd fields wording only in literal order; no production crowd field is written"
+ out347["v_shape_out"] = [["m0", "m1"], ["f0", "f1"]]
+ out347["tex_shape_out"] = ["tm", "tf"]
+ out347["return_wording"] = "async implicit return wording only; no crowdLoad return value substitute taken"
+ out347["actions"] = ["declaration_wording", "flag_wording", "try_wording", "loader_wording", "await_wording", "paint_wording", "store_wording", "return_wording"]
+ return out347
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
