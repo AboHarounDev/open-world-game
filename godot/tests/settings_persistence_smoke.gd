@@ -19084,6 +19084,97 @@ func _run() -> void:
 	expect(res301y2["branch"] == "no_record" and res301y2["ok"] == false, "301y2 array record")
 	var res301y3: Dictionary = game._fixmats36_plan_v301("bad301")
 	expect(res301y3["branch"] == "no_record" and res301y3["ok"] == false, "301y3 string record")
+	var rec302a: Dictionary = {"marker": 302}
+	var res302a: Dictionary = game._mktpl_plan_v302(rec302a)
+	expect(res302a["branch"] == "mktpl_failed" and res302a["ok"] and res302a["result"] == false and res302a.size() == 40, "302a1 absent arguments fail closed size40")
+	expect(res302a["k_present"] == false and res302a["f36_present"] == false and res302a["twin_choice_out"] == "fixMats" and res302a["g_present"] == false and res302a["actions"] == [], "302a2 absent g flags twin recorded")
+	var rec302b: Dictionary = {"k_in": "cow302", "f36_in": "bad302f36"}
+	var res302b: Dictionary = game._mktpl_plan_v302(rec302b)
+	expect(res302b["branch"] == "mktpl_failed" and res302b["f36_present"] == true and res302b["twin_choice_out"] == null and res302b["k_present"] == true, "302b1 non-dictionary F36 fails closed")
+	var rec302c: Dictionary = {"k_in": "wolf302x", "f36_in": {}, "g_in": null}
+	var res302c: Dictionary = game._mktpl_plan_v302(rec302c)
+	expect(res302c["branch"] == "mktpl_failed" and res302c["g_present"] == true and res302c["twin_choice_out"] == "fixMats" and res302c["scene_present"] == null, "302c1 present null g fails closed")
+	var rec302d: Dictionary = {"k_in": "cow302", "g_in": [1]}
+	var res302d: Dictionary = game._mktpl_plan_v302(rec302d)
+	expect(res302d["branch"] == "mktpl_failed" and res302d["g_present"] == true and res302d["actions"] == [], "302d1 non-dictionary g fails closed")
+	var rec302e: Dictionary = {"k_in": "cow302", "f36_in": {}, "g_in": {"scene": {"name": "scene302e"}, "animations": []}, "sk_in": null}
+	var res302e: Dictionary = game._mktpl_plan_v302(rec302e)
+	expect(res302e["branch"] == "mktpl_throw" and res302e["ok"] and res302e["result"] == false and res302e["throw_wording"].contains("throw wording only"), "302e1 falsy skinned outcome throw recorded")
+	expect(res302e["sk_present"] == true and res302e["sk_truthy_out"] == false and res302e["animations_present"] == null and res302e["clips_out"] == null, "302e2 throw stops later consultations")
+	expect(res302e["actions"] == ["declaration_wording", "k_present", "k_in", "f36_present", "f36_lookup_out", "f36_truthy_out", "twin_choice_out", "twin_call_wording", "g_present", "g_in", "scene_present", "scene_in", "sk_present", "sk_in", "sk_truthy_out", "throw_wording"], "302e3 throw actions literal order")
+	var rec302f: Dictionary = {"k_in": "cow302", "f36_in": {"cow302": "lite302"}, "g_in": {"scene": {"name": "scene302f"}, "animations": []}}
+	var res302f: Dictionary = game._mktpl_plan_v302(rec302f)
+	expect(res302f["branch"] == "mktpl_throw" and res302f["sk_present"] == false and res302f["twin_choice_out"] == "fixMats36" and res302f["f36_lookup_out"] == "lite302", "302f1 absent skinned outcome throw with F36 twin")
+	var rec302g: Dictionary = {"k_in": "cow302", "f36_in": {"cow302": "cow36lite302"}, "g_in": {"scene": {"name": "scene302"}, "animations": [{"name": "model|Idle", "v": 1}, {"name": "model|Walk", "v": 2}, {"name": "Idle", "v": 3}]}, "sk_in": {"name": "skin302", "material": {"name": "mat302"}}, "window": true, "document": null, "THREE": {"x": 1}, "scene": INF, "canvas": [1], "LIB": {"height": "bad302lib"}, "S": 5, "F": {"list": [9]}, "PEND": [{"w": 9}], "FAUNA": "bad302", "F36": {"cow": "bad302f36"}, "KB": "bad302kb", "SPD": {"cow": 9}, "SIZE": "bad302size", "GRAZE": [1], "TPL": {"bad": 1}, "WAIT": {"bad": 2}, "BAD": {"bad": 3}, "Q": [1], "CFG": "bad302cfg", "CHARENV": "bad302charenv", "hash": "bad302hash", "rngF": "bad302rngf", "pump2": "bad302pump2", "fire": "bad302fire", "need": "bad302need", "fixMats": "bad302fixmats", "fixMats36": "bad302fixmats36", "mkTpl": "bad302mktpl"}
+	var res302g: Dictionary = game._mktpl_plan_v302(rec302g)
+	expect(res302g["branch"] == "mktpl_recorded" and res302g["twin_choice_out"] == "fixMats36" and res302g["f36_lookup_out"] == "cow36lite302" and res302g["scene_in"]["name"] == "scene302", "302g1 normal record twin and lookup recorded")
+	expect(res302g["path_out"] == "normal" and res302g["wolf_prefix_out"] == false and res302g["groups_wording"] == null and res302g["wolf_record_out"] == null and res302g["root_wording"].contains("root group"), "302g2 normal path fields")
+	expect(res302g["clips_keys_out"] == ["Idle", "Walk"] and res302g["clips_out"]["Idle"]["v"] == 3 and res302g["clips_out"]["Walk"]["v"] == 2 and res302g["animations_count_out"] == 3, "302g3 clips mapping last segment duplicate overwrite")
+	expect(res302g["anims_out"].size() == 3 and res302g["anims_out"][2]["name"] == "Idle" and res302g["normal_record_out"]["clips_out"]["Idle"]["v"] == 3 and res302g["actions"].size() == 27, "302g4 normal record anims and actions")
+	expect(rec302g["mkTpl"] == "bad302mktpl" and rec302g["THREE"] == {"x": 1} and rec302g["g_in"]["animations"][0]["v"] == 1 and rec302g["sk_in"]["material"]["name"] == "mat302", "302g5 garbage names and caller untouched")
+	var rec302h: Dictionary = {"k_in": "sheep302", "f36_in": {}, "g_in": {"scene": {}, "animations": [{"name": "Run"}]}, "sk_in": {"material": {}}}
+	var res302h: Dictionary = game._mktpl_plan_v302(rec302h)
+	expect(res302h["twin_choice_out"] == "fixMats" and res302h["clips_keys_out"] == ["Run"] and res302h["wolf_prefix_out"] == false and res302h["f36_lookup_out"] == null, "302h1 F36 miss twin and single segment key")
+	var rec302i: Dictionary = {"k_in": "wolf302", "f36_in": {"wolf302": "wolf36lite"}, "g_in": {"scene": {"name": "wscene302"}, "animations": [{"name": "a|Idle"}, {"name": "a|Howl"}, {"name": "a|Walk"}, {"name": "a|Run"}, {"name": "a|Eat"}, {"name": "a|Death"}, {"name": "a|AttackBite"}]}, "sk_in": {"name": "skinwolf302", "material": {"name": "matwolf302"}}}
+	var res302i: Dictionary = game._mktpl_plan_v302(rec302i)
+	expect(res302i["wolf_prefix_out"] == true and res302i["f36_list_truthy_out"] == true and res302i["w36_truthy_out"] == true and res302i["w36_wording"].contains("F.w36 assignment wording only"), "302i1 wolf F36 list and w36 consultations")
+	expect(res302i["groups_wording"].contains("PI") and res302i["path_out"] == "wolf" and res302i["mat0_present"] == true and res302i["mat0_in"]["name"] == "matwolf302", "302i2 wolf groups wording and mat0")
+	expect(res302i["wolf_clones_out"].size() == 7 and res302i["wolf_clones_out"][0]["target_out"] == "Idle" and res302i["wolf_clones_out"][3]["target_out"] == "Gallop" and res302i["wolf_clones_out"][6]["target_out"] == "Attack", "302i3 wolf clone targets literal order")
+	expect(res302i["wolf_clones_out"][0]["resolved_source_out"] == "Idle" and res302i["wolf_clones_out"][1]["resolved_source_out"] == "Howl" and res302i["wolf_clones_out"][2]["resolved_source_out"] == "Walk" and res302i["wolf_clones_out"][3]["resolved_source_out"] == "Run" and res302i["wolf_clones_out"][4]["resolved_source_out"] == "Eat" and res302i["wolf_clones_out"][5]["resolved_source_out"] == "Death" and res302i["wolf_clones_out"][6]["resolved_source_out"] == "AttackBite", "302i4 wolf multi-source resolution")
+	expect(res302i["wolf_clones_out"][0]["helper_out"] == "al2" and res302i["wolf_clones_out"][6]["helper_out"] == "al2" and res302i["wolf_clones_out"][6]["sources_out"] == ["AttackBite", "Attack", "Run"], "302i5 wolf helper and sources literal")
+	expect(res302i["wolf_record_out"]["wolf"] == true and res302i["wolf_record_out"]["v14_out"] == true and res302i["wolf_record_out"]["clips_out"].size() == 7 and res302i["wolf_record_out"]["mat0_in"]["name"] == "matwolf302" and res302i["root_wording"] == null and res302i["anims_out"] == null and res302i["normal_record_out"] == null and res302i["actions"].size() == 32, "302i6 wolf record shape and actions")
+	var rec302j: Dictionary = {"k_in": "wolf302", "f36_in": {}, "g_in": {"scene": {}, "animations": [{"name": "a|Idle"}, {"name": "a|Run"}]}, "sk_in": {"material": {"name": "mat302j"}}}
+	var res302j: Dictionary = game._mktpl_plan_v302(rec302j)
+	expect(res302j["f36_list_truthy_out"] == false and res302j["w36_truthy_out"] == false and res302j["w36_wording"] == null and res302j["wolf_clones_out"][2]["helper_out"] == "al" and res302j["wolf_clones_out"][2]["resolved_source_out"] == "Run" and res302j["wolf_clones_out"][0]["resolved_source_out"] == "Idle", "302j1 wolf fallback helper sources")
+	expect(res302j["wolf_clones_out"][1]["resolved_source_out"] == "Idle" and res302j["wolf_clones_out"][4]["resolved_source_out"] == "Idle" and res302j["wolf_clones_out"][6]["resolved_source_out"] == "Run" and res302j["wolf_record_out"]["v14_out"] == true and res302j["actions"].size() == 31, "302j2 wolf fallback resolutions and actions")
+	var rec302k: Dictionary = {"k_in": "wolf302", "f36_in": {"wolf302": "wolf36lite"}, "g_in": {"scene": {}, "animations": [{"name": "a|Idle"}]}, "sk_in": {"material": {"name": "mat302k"}}}
+	var res302k: Dictionary = game._mktpl_plan_v302(rec302k)
+	expect(res302k["wolf_clones_out"][1]["resolved_source_out"] == "Idle" and res302k["wolf_clones_out"][2]["resolved_source_out"] == "Idle" and res302k["wolf_clones_out"][3]["resolved_source_out"] == "Idle" and res302k["wolf_clones_out"][6]["resolved_source_out"] == "Idle", "302k1 multi-source fallback to Idle")
+	var rec302l: Dictionary = {"k_in": "wolf302", "f36_in": {}, "g_in": {"scene": {}, "animations": [{"name": "Walk"}]}, "sk_in": {"material": {}}}
+	var res302l: Dictionary = game._mktpl_plan_v302(rec302l)
+	expect(res302l["branch"] == "mktpl_failed" and res302l["wolf_prefix_out"] == true and res302l["f36_list_truthy_out"] == false and res302l["wolf_clones_out"] == null and res302l["actions"] == [], "302l1 unresolved clone fails closed")
+	var rec302m: Dictionary = {"k_in": "cow302", "g_in": {"scene": {}}, "sk_in": {"material": {}}}
+	var res302m: Dictionary = game._mktpl_plan_v302(rec302m)
+	expect(res302m["branch"] == "mktpl_failed" and res302m["animations_present"] == false and res302m["animations_in"] == null and res302m["sk_truthy_out"] == true, "302m1 absent animations fails closed")
+	var rec302n: Dictionary = {"k_in": "cow302", "g_in": {"scene": {}, "animations": "bad302anim"}, "sk_in": {"material": {}}}
+	var res302n: Dictionary = game._mktpl_plan_v302(rec302n)
+	expect(res302n["branch"] == "mktpl_failed" and res302n["animations_present"] == true and res302n["animations_count_out"] == null, "302n1 non-array animations fails closed")
+	var rec302o: Dictionary = {"k_in": "cow302", "g_in": {"scene": {}, "animations": [42]}, "sk_in": {"material": {}}}
+	var res302o: Dictionary = game._mktpl_plan_v302(rec302o)
+	expect(res302o["branch"] == "mktpl_failed" and res302o["animations_count_out"] == 1 and res302o["animations_present"] == true, "302o1 non-dictionary animation fails closed")
+	var rec302p: Dictionary = {"k_in": "cow302", "g_in": {"scene": {}, "animations": [{"x": 1}]}, "sk_in": {"material": {}}}
+	var res302p: Dictionary = game._mktpl_plan_v302(rec302p)
+	expect(res302p["branch"] == "mktpl_failed" and res302p["animations_count_out"] == 1 and res302p["clips_out"] == null, "302p1 absent animation name fails closed")
+	var rec302q: Dictionary = {"k_in": "cow302", "g_in": {"scene": {}, "animations": [{"name": 42}]}, "sk_in": {"material": {}}}
+	var res302q: Dictionary = game._mktpl_plan_v302(rec302q)
+	expect(res302q["branch"] == "mktpl_failed" and res302q["animations_count_out"] == 1, "302q1 non-string animation name fails closed")
+	var rec302r: Dictionary = {"k_in": 42, "f36_in": {}, "g_in": {"scene": {}, "animations": [{"name": "Idle"}]}, "sk_in": {"material": {}}}
+	var res302r: Dictionary = game._mktpl_plan_v302(rec302r)
+	expect(res302r["branch"] == "mktpl_failed" and res302r["k_present"] == true and res302r["k_in"] == null and res302r["wolf_prefix_out"] == null and res302r["clips_out"] == null, "302r1 non-string key fails at prefix test")
+	var rec302s: Dictionary = {"g_in": {"scene": {}, "animations": []}, "sk_in": {"material": {}}}
+	var res302s: Dictionary = game._mktpl_plan_v302(rec302s)
+	expect(res302s["branch"] == "mktpl_failed" and res302s["k_present"] == false and res302s["twin_choice_out"] == "fixMats" and res302s["clips_out"] == null, "302s1 absent key fails at prefix test")
+	var rec302t: Dictionary = {"k_in": "wolf302", "f36_in": {}, "g_in": {"scene": {}, "animations": [{"name": "a|Idle"}]}, "sk_in": "skinstring302"}
+	var res302t: Dictionary = game._mktpl_plan_v302(rec302t)
+	expect(res302t["branch"] == "mktpl_failed" and res302t["wolf_prefix_out"] == true and res302t["w36_truthy_out"] == false and res302t["mat0_present"] == null, "302t1 non-dictionary skinned outcome fails at mat0")
+	var rec302u: Dictionary = {"k_in": "cow302", "g_in": {"scene": {}, "animations": [{"name": "a|Idle", "v": 1}, {"name": "b|Idle", "v": 2}, {"name": "Run", "v": 3}]}, "sk_in": {"material": {}}}
+	var res302u: Dictionary = game._mktpl_plan_v302(rec302u)
+	expect(res302u["clips_keys_out"] == ["Idle", "Run"] and res302u["clips_out"]["Idle"]["v"] == 2 and res302u["clips_iterations_out"][1]["clip_key_out"] == "Idle" and res302u["clips_iterations_out"].size() == 3, "302u1 duplicate clip keys overwrite")
+	var rec302v: Dictionary = {"k_in": "cow302", "g_in": {"scene": {}, "animations": [{"name": "model|"}]}, "sk_in": {"material": {}}}
+	var res302v: Dictionary = game._mktpl_plan_v302(rec302v)
+	expect(res302v["clips_keys_out"] == [""] and res302v["clips_out"][""]["name"] == "model|", "302v1 empty last pipe segment key")
+	var res302w1: Dictionary = game._mktpl_plan_v302(rec302i)
+	res302w1["wolf_clones_out"][0]["resolved_source_out"] = "bad302w"
+	res302w1["wolf_record_out"]["clips_out"][0]["target_out"] = "bad302w"
+	var res302w2: Dictionary = game._mktpl_plan_v302(rec302i)
+	expect(res302w2["wolf_clones_out"][0]["resolved_source_out"] == "Idle" and res302w2["wolf_record_out"]["clips_out"][0]["target_out"] == "Idle" and rec302i["sk_in"]["material"]["name"] == "matwolf302", "302w1 fresh results per call")
+	expect(rec302i["f36_in"]["wolf302"] == "wolf36lite" and rec302i["g_in"]["animations"][0]["name"] == "a|Idle" and rec302i["g_in"]["scene"]["name"] == "wscene302", "302x1 wolf caller inputs untouched")
+	var res302y1: Dictionary = game._mktpl_plan_v302(null)
+	expect(res302y1["branch"] == "no_record" and res302y1["ok"] == false and res302y1["result"] == false, "302y1 null record")
+	var res302y2: Dictionary = game._mktpl_plan_v302([1, 2])
+	expect(res302y2["branch"] == "no_record" and res302y2["ok"] == false, "302y2 array record")
+	var res302y3: Dictionary = game._mktpl_plan_v302("bad302")
+	expect(res302y3["branch"] == "no_record" and res302y3["ok"] == false, "302y3 string record")
 	game.queue_free()
 	for p in [TMP, TMP_BAD, TMP_FIELDS, TMP_FIELDS_BAD, TMP_MARKERS, TMP_MARKERS_BAD, TMP_LOW, TMP_TIER]:
 		var abs_p := ProjectSettings.globalize_path(p)

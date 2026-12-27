@@ -32035,6 +32035,392 @@ func _fixmats36_plan_v301(rec301) -> Dictionary:
  out301["actions"] = acts301
  return out301
 
+func _mktpl_copy_v302(v302):
+ if typeof(v302) == TYPE_DICTIONARY:
+  return (v302 as Dictionary).duplicate(true)
+ if typeof(v302) == TYPE_ARRAY:
+  return (v302 as Array).duplicate(true)
+ return v302
+
+func _mktpl_plan_v302(rec302) -> Dictionary:
+ # MkTpl function part-002:1318-1328 as caller-record data plan, batch 302.
+ # Preceding bounds: fixMats36 :1314-1317 (batch 301) as the preceding executed bound, fixMats :1308-1313 (batch 300), need :1307 (batch 299), fire :1306 (batch 298), pump2 :1300-1305 (batch 297), the lazy-loading section comment :1299 as a bound note, rngF :1298 (batch 296), hash :1297 (batch 295), H :1296 (batch 294), the fauna F initial record :1295 (batch 293), the crow table additions :1294 (batch 292), KB :1293 (batch 291), the F36 model-name table :1290-1292 (batch 290), the v36 section comment :1289 as a bound note, the FAUNA IIFE opening block :1282-1288 (batch 289) and every earlier bound. Following bounds: inst at :1329 onward and every later function, never executed here.
+ # Executor decision: mkTpl alone as one caller-record plan on the single-statement pattern, because the declaration, the twin selection, the falsy throw, the clips build, the wolf branch and both returns form one literal function statement with no seam; no grouping is taken. No mkTpl binding substitute is taken and the declaration step is recorded in words only in declaration_wording, including the wolf-branch comment on the branch line and the v36 comment on the wolf list line staying wording only and never copied as produced output, following the wording-only declaration precedents; any mkTpl name in the caller record is therefore unconsulted garbage, and the function body is never executed against production values.
+ # Argument and twin steps: k_in is consulted first at the F36 lookup with presence flag k_present and no shape rule at that consultation, because only a string key can hit the table in this model and a miss records a null lookup exactly as batches 297-299 model table lookups. The F36 table is the optional dictionary substitute f36_in consulted once at that lookup with presence flag f36_present; a present non-dictionary table fails closed at that consultation only as a documented deviation because the lookup is modelled only on a dictionary receiver, and an absent table or absent key records a miss. The lookup value is recorded as data and its JS truthiness is recorded through _hp_paint_truthy_v279. twin_choice_out records fixMats36 when that truthiness is true and fixMats otherwise as data, and the chosen twin call itself stays wording only in twin_call_wording and is never executed. The g argument is consulted next at the literal scene access with presence flag g_present; an absent g or a present non-dictionary g fails closed at that consultation only as a documented deviation because the scene access is modelled only on a dictionary receiver. The scene field of the g dictionary is recorded as data with its presence flag and no shape rule, because the twin call argument stays wording only. sk_in is the caller-data substitute for the twin outcome, consulted only at the literal falsy throw test with presence flag sk_present, its value recorded as data and its JS truthiness recorded through _hp_paint_truthy_v279, with an absent substitute recording falsy exactly as a null twin outcome follows the literal falsy test; no production mesh is consulted.
+ # Throw step: when the skinned outcome truthiness is false, branch records mktpl_throw with result false and throw_wording records the literal throw in words only, with no GDScript throw raised, no err substitute taken and every later field never consulted; any err name stays garbage at every point.
+ # Clips step: the animations field of the g dictionary is consulted next in literal order with presence flag animations_present; an absent field or a present non-array field fails closed at that consultation only as a documented deviation because the clip iteration is modelled only on an array receiver. Each animation element is modelled only on a dictionary receiver and a non-dictionary element fails closed at its name consultation point only as a documented deviation. The name is consulted once per element with presence flag name_present; an absent name or a present non-string name fails closed at the split consultation point only as a documented deviation because the pipe split is modelled only on a string receiver. The clip key records the last pipe-separated segment as data, the mapping clips_out assigns each animation under that key with later duplicates overwriting earlier ones in literal order, and clips_keys_out keeps first-insertion key order.
+ # Wolf steps: the wolf prefix test is consulted only after the clips build, following literal order, and records begins-with-wolf as data; an absent or non-string k fails closed at that consultation only as a documented deviation because the prefix test is modelled only on a string receiver. On the wolf branch, group construction, the PI rotation and the scene, inner, tilt and wrap nesting stay wording only in groups_wording, with the second scene access staying in that wording and no production group created. The F36 result is consulted again at the wolf list selection with truthiness recorded in f36_list_truthy_out and again at the F.w36 gate with truthiness recorded in w36_truthy_out, in literal order. The single-source and multi-source clone helpers stay wording only in each clone record, with source-name fallback resolution recorded as data from the clips mapping: the first source present in the mapping wins on the multi-source helper, otherwise the Idle clip, and the single-source helper falls back to Idle likewise; where neither a source nor Idle is present the clone step fails closed at that consultation only as a documented deviation because the clone step is modelled only with a resolved clip. The seven target names and both source-name lists are recorded literally as data in literal order, and the F.w36 assignment stays wording only conditioned on the third F36 truthiness consultation.
+ # Return steps: mat0 is consulted only on the wolf return, from the material field of the sk substitute, with presence flag mat0_present; a present non-dictionary sk fails closed at that consultation only as a documented deviation because the material access is modelled only on a dictionary receiver. The wolf record and the normal record are recorded as data shapes in wolf_record_out and normal_record_out with wrap and root group wording only, the wolf record carrying mat0 as data and v14 true and the normal record carrying the clips mapping and the animations list as data; no production group, clone, rename or template return occurs. The failed template retains only the scalar presence, truthiness and choice fields recorded up to the consultation point, with actions empty and every record, list and wording field null, as a documented decision following the recent fail-closed patterns. No mkTpl, fixMats, fixMats36 or clone helper execution against production values occurs, and no production read or write on window, document, THREE, scene, canvas, LIB, S, F, PEND, FAUNA, F36, KB, SPD, SIZE, GRAZE, TPL, WAIT, BAD, Q, CFG, CHARENV, hash, rngF, pump2, fire, need, fixMats, fixMats36, mkTpl or any exported name beyond recorded caller data occurs.
+ var failed302: Dictionary = {}
+ failed302["branch"] = "mktpl_failed"
+ failed302["ok"] = true
+ failed302["result"] = false
+ failed302["declaration_wording"] = null
+ failed302["k_present"] = null
+ failed302["k_in"] = null
+ failed302["f36_present"] = null
+ failed302["f36_lookup_out"] = null
+ failed302["f36_truthy_out"] = null
+ failed302["twin_choice_out"] = null
+ failed302["twin_call_wording"] = null
+ failed302["g_present"] = null
+ failed302["g_in"] = null
+ failed302["scene_present"] = null
+ failed302["scene_in"] = null
+ failed302["sk_present"] = null
+ failed302["sk_in"] = null
+ failed302["sk_truthy_out"] = null
+ failed302["throw_wording"] = null
+ failed302["animations_present"] = null
+ failed302["animations_in"] = null
+ failed302["animations_count_out"] = null
+ failed302["clips_iterations_out"] = null
+ failed302["clips_out"] = null
+ failed302["clips_keys_out"] = null
+ failed302["wolf_prefix_out"] = null
+ failed302["groups_wording"] = null
+ failed302["f36_list_truthy_out"] = null
+ failed302["wolf_clones_out"] = null
+ failed302["w36_truthy_out"] = null
+ failed302["w36_wording"] = null
+ failed302["mat0_present"] = null
+ failed302["mat0_in"] = null
+ failed302["root_wording"] = null
+ failed302["anims_out"] = null
+ failed302["path_out"] = null
+ failed302["return_wording"] = null
+ failed302["wolf_record_out"] = null
+ failed302["normal_record_out"] = null
+ failed302["actions"] = []
+ if typeof(rec302) != TYPE_DICTIONARY:
+  var nr302: Dictionary = failed302.duplicate()
+  nr302["ok"] = false
+  nr302["branch"] = "no_record"
+  return nr302
+ var rd302: Dictionary = rec302 as Dictionary
+ var out302: Dictionary = failed302.duplicate()
+ out302["branch"] = "mktpl_recorded"
+ out302["result"] = true
+ var acts302: Array = []
+ out302["declaration_wording"] = "mkTpl declaration wording only; binding recorded in words only, never executed against production values and no binding substitute taken"
+ acts302.append("declaration_wording")
+ var kpres302: bool = rd302.has("k_in")
+ var kval302 = null
+ if kpres302:
+  kval302 = _mktpl_copy_v302(rd302["k_in"])
+ out302["k_present"] = kpres302
+ acts302.append("k_present")
+ out302["k_in"] = kval302
+ acts302.append("k_in")
+ var f36pres302: bool = false
+ var f36table302: Dictionary = {}
+ if rd302.has("f36_in"):
+  if typeof(rd302["f36_in"]) != TYPE_DICTIONARY:
+   var fail302f: Dictionary = failed302.duplicate()
+   fail302f["k_present"] = kpres302
+   fail302f["f36_present"] = true
+   return fail302f
+  f36table302 = rd302["f36_in"] as Dictionary
+  f36pres302 = true
+ out302["f36_present"] = f36pres302
+ acts302.append("f36_present")
+ var f36lookup302 = null
+ if f36pres302 and typeof(kval302) == TYPE_STRING and f36table302.has(String(kval302)):
+  f36lookup302 = _mktpl_copy_v302(f36table302[String(kval302)])
+ out302["f36_lookup_out"] = f36lookup302
+ acts302.append("f36_lookup_out")
+ var f36truthy302: bool = _hp_paint_truthy_v279(f36lookup302)
+ out302["f36_truthy_out"] = f36truthy302
+ acts302.append("f36_truthy_out")
+ var twin302: String = "fixMats36" if f36truthy302 else "fixMats"
+ out302["twin_choice_out"] = twin302
+ acts302.append("twin_choice_out")
+ out302["twin_call_wording"] = "twin skinned-mesh call wording only; the chosen twin call with the recorded scene data is never executed and no production mesh is returned"
+ acts302.append("twin_call_wording")
+ var gpres302: bool = rd302.has("g_in")
+ if not gpres302:
+  var fail302g: Dictionary = failed302.duplicate()
+  fail302g["k_present"] = kpres302
+  fail302g["f36_present"] = f36pres302
+  fail302g["f36_truthy_out"] = f36truthy302
+  fail302g["twin_choice_out"] = twin302
+  fail302g["g_present"] = false
+  return fail302g
+ if typeof(rd302["g_in"]) != TYPE_DICTIONARY:
+  var fail302g2: Dictionary = failed302.duplicate()
+  fail302g2["k_present"] = kpres302
+  fail302g2["f36_present"] = f36pres302
+  fail302g2["f36_truthy_out"] = f36truthy302
+  fail302g2["twin_choice_out"] = twin302
+  fail302g2["g_present"] = true
+  return fail302g2
+ var gdict302: Dictionary = rd302["g_in"] as Dictionary
+ out302["g_present"] = true
+ acts302.append("g_present")
+ out302["g_in"] = _mktpl_copy_v302(gdict302)
+ acts302.append("g_in")
+ var scenepres302: bool = gdict302.has("scene")
+ var sceneval302 = null
+ if scenepres302:
+  sceneval302 = _mktpl_copy_v302(gdict302["scene"])
+ out302["scene_present"] = scenepres302
+ acts302.append("scene_present")
+ out302["scene_in"] = sceneval302
+ acts302.append("scene_in")
+ var skpres302: bool = rd302.has("sk_in")
+ var skval302 = null
+ var sktruthy302: bool = false
+ if skpres302:
+  skval302 = _mktpl_copy_v302(rd302["sk_in"])
+  sktruthy302 = _hp_paint_truthy_v279(rd302["sk_in"])
+ out302["sk_present"] = skpres302
+ acts302.append("sk_present")
+ out302["sk_in"] = skval302
+ acts302.append("sk_in")
+ out302["sk_truthy_out"] = sktruthy302
+ acts302.append("sk_truthy_out")
+ if not sktruthy302:
+  out302["branch"] = "mktpl_throw"
+  out302["result"] = false
+  out302["throw_wording"] = "falsy skinned outcome throw wording only; the literal no-skin throw is recorded in words, no GDScript throw is raised and no production mesh is consulted"
+  acts302.append("throw_wording")
+  out302["actions"] = acts302
+  return out302
+ var animpres302: bool = gdict302.has("animations")
+ if not animpres302:
+  var fail302a: Dictionary = failed302.duplicate()
+  fail302a["k_present"] = kpres302
+  fail302a["f36_present"] = f36pres302
+  fail302a["f36_truthy_out"] = f36truthy302
+  fail302a["twin_choice_out"] = twin302
+  fail302a["g_present"] = true
+  fail302a["sk_present"] = skpres302
+  fail302a["sk_truthy_out"] = sktruthy302
+  fail302a["animations_present"] = false
+  return fail302a
+ if typeof(gdict302["animations"]) != TYPE_ARRAY:
+  var fail302a2: Dictionary = failed302.duplicate()
+  fail302a2["k_present"] = kpres302
+  fail302a2["f36_present"] = f36pres302
+  fail302a2["f36_truthy_out"] = f36truthy302
+  fail302a2["twin_choice_out"] = twin302
+  fail302a2["g_present"] = true
+  fail302a2["sk_present"] = skpres302
+  fail302a2["sk_truthy_out"] = sktruthy302
+  fail302a2["animations_present"] = true
+  return fail302a2
+ var animarr302: Array = gdict302["animations"] as Array
+ out302["animations_present"] = true
+ acts302.append("animations_present")
+ out302["animations_in"] = (animarr302 as Array).duplicate(true)
+ acts302.append("animations_in")
+ out302["animations_count_out"] = animarr302.size()
+ acts302.append("animations_count_out")
+ var clipsmap302: Dictionary = {}
+ var clipskeys302: Array = []
+ var iters302: Array = []
+ var idx302: int = 0
+ while idx302 != animarr302.size():
+  var elem302 = animarr302[idx302]
+  if typeof(elem302) != TYPE_DICTIONARY:
+   var fail302c: Dictionary = failed302.duplicate()
+   fail302c["k_present"] = kpres302
+   fail302c["f36_present"] = f36pres302
+   fail302c["f36_truthy_out"] = f36truthy302
+   fail302c["twin_choice_out"] = twin302
+   fail302c["g_present"] = true
+   fail302c["sk_present"] = skpres302
+   fail302c["sk_truthy_out"] = sktruthy302
+   fail302c["animations_present"] = true
+   fail302c["animations_count_out"] = animarr302.size()
+   return fail302c
+  var edict302: Dictionary = elem302 as Dictionary
+  var it302: Dictionary = {}
+  it302["index"] = idx302
+  it302["animation_in"] = _mktpl_copy_v302(edict302)
+  var namepres302: bool = edict302.has("name")
+  it302["name_present"] = namepres302
+  if not namepres302:
+   var fail302n: Dictionary = failed302.duplicate()
+   fail302n["k_present"] = kpres302
+   fail302n["f36_present"] = f36pres302
+   fail302n["f36_truthy_out"] = f36truthy302
+   fail302n["twin_choice_out"] = twin302
+   fail302n["g_present"] = true
+   fail302n["sk_present"] = skpres302
+   fail302n["sk_truthy_out"] = sktruthy302
+   fail302n["animations_present"] = true
+   fail302n["animations_count_out"] = animarr302.size()
+   return fail302n
+  var nameval302 = edict302["name"]
+  it302["name_in"] = _mktpl_copy_v302(nameval302)
+  if typeof(nameval302) != TYPE_STRING:
+   var fail302n2: Dictionary = failed302.duplicate()
+   fail302n2["k_present"] = kpres302
+   fail302n2["f36_present"] = f36pres302
+   fail302n2["f36_truthy_out"] = f36truthy302
+   fail302n2["twin_choice_out"] = twin302
+   fail302n2["g_present"] = true
+   fail302n2["sk_present"] = skpres302
+   fail302n2["sk_truthy_out"] = sktruthy302
+   fail302n2["animations_present"] = true
+   fail302n2["animations_count_out"] = animarr302.size()
+   return fail302n2
+  var parts302: PackedStringArray = String(nameval302).split("|")
+  var clipkey302: String = ""
+  if parts302.size() != 0:
+   clipkey302 = String(parts302[parts302.size() - 1])
+  it302["clip_key_out"] = clipkey302
+  if not clipsmap302.has(clipkey302):
+   clipskeys302.append(clipkey302)
+  clipsmap302[clipkey302] = _mktpl_copy_v302(edict302)
+  iters302.append(it302)
+  idx302 = idx302 + 1
+ out302["clips_iterations_out"] = (iters302 as Array).duplicate(true)
+ acts302.append("clips_iterations_out")
+ out302["clips_out"] = _mktpl_copy_v302(clipsmap302)
+ acts302.append("clips_out")
+ out302["clips_keys_out"] = (clipskeys302 as Array).duplicate(true)
+ acts302.append("clips_keys_out")
+ if typeof(kval302) != TYPE_STRING:
+  var fail302w: Dictionary = failed302.duplicate()
+  fail302w["k_present"] = kpres302
+  fail302w["f36_present"] = f36pres302
+  fail302w["f36_truthy_out"] = f36truthy302
+  fail302w["twin_choice_out"] = twin302
+  fail302w["g_present"] = true
+  fail302w["sk_present"] = skpres302
+  fail302w["sk_truthy_out"] = sktruthy302
+  fail302w["animations_present"] = true
+  fail302w["animations_count_out"] = animarr302.size()
+  return fail302w
+ var wolfout302: bool = String(kval302).begins_with("wolf")
+ out302["wolf_prefix_out"] = wolfout302
+ acts302.append("wolf_prefix_out")
+ if wolfout302:
+  out302["groups_wording"] = "wolf group construction wording only; inner tilt and wrap groups, inner PI rotation and scene inner tilt wrap nesting are never executed on production values"
+  acts302.append("groups_wording")
+  var listtruthy302: bool = false
+  if f36pres302 and f36table302.has(String(kval302)):
+   listtruthy302 = _hp_paint_truthy_v279(f36table302[String(kval302)])
+  out302["f36_list_truthy_out"] = listtruthy302
+  acts302.append("f36_list_truthy_out")
+  var targets302: Array = ["Idle", "Idle_2", "Walk", "Gallop", "Eating", "Death", "Attack"]
+  var sources302: Array = []
+  var helper302: String = "al"
+  if listtruthy302:
+   helper302 = "al2"
+   sources302 = [["Idle"], ["Howl", "Idle"], ["Walk", "Run"], ["Run"], ["Eat", "Idle"], ["Death", "Idle"], ["AttackBite", "Attack", "Run"]]
+  else:
+   sources302 = [["Idle"], ["Idle"], ["Run"], ["Run"], ["Idle"], ["Idle"], ["Run"]]
+  var clones302: Array = []
+  var cidx302: int = 0
+  while cidx302 != targets302.size():
+   var srcs302: Array = sources302[cidx302] as Array
+   var resolved302 = null
+   if listtruthy302:
+    var sidx302: int = 0
+    while sidx302 != srcs302.size():
+     var skey302: String = String(srcs302[sidx302])
+     if clipsmap302.has(skey302) and resolved302 == null:
+      resolved302 = skey302
+     sidx302 = sidx302 + 1
+    if resolved302 == null and clipsmap302.has("Idle"):
+     resolved302 = "Idle"
+   else:
+    if clipsmap302.has(String(srcs302[0])):
+     resolved302 = String(srcs302[0])
+    elif clipsmap302.has("Idle"):
+     resolved302 = "Idle"
+   if resolved302 == null:
+    var fail302clone: Dictionary = failed302.duplicate()
+    fail302clone["k_present"] = kpres302
+    fail302clone["f36_present"] = f36pres302
+    fail302clone["f36_truthy_out"] = f36truthy302
+    fail302clone["twin_choice_out"] = twin302
+    fail302clone["g_present"] = true
+    fail302clone["sk_present"] = skpres302
+    fail302clone["sk_truthy_out"] = sktruthy302
+    fail302clone["animations_present"] = true
+    fail302clone["animations_count_out"] = animarr302.size()
+    fail302clone["wolf_prefix_out"] = true
+    fail302clone["f36_list_truthy_out"] = listtruthy302
+    return fail302clone
+   var crec302: Dictionary = {}
+   crec302["index"] = cidx302
+   crec302["target_out"] = String(targets302[cidx302])
+   crec302["helper_out"] = helper302
+   crec302["sources_out"] = (srcs302 as Array).duplicate(true)
+   crec302["resolved_source_out"] = resolved302
+   crec302["clone_wording"] = "clip clone and rename wording only; the resolved source clip is cloned in words and renamed to the target name, no production clip is cloned or renamed"
+   clones302.append(crec302)
+   cidx302 = cidx302 + 1
+  out302["wolf_clones_out"] = (clones302 as Array).duplicate(true)
+  acts302.append("wolf_clones_out")
+  var w36truthy302: bool = false
+  if f36pres302 and f36table302.has(String(kval302)):
+   w36truthy302 = _hp_paint_truthy_v279(f36table302[String(kval302)])
+  out302["w36_truthy_out"] = w36truthy302
+  acts302.append("w36_truthy_out")
+  if w36truthy302:
+   out302["w36_wording"] = "F.w36 assignment wording only when the F36 lookup is truthy; no production F field is assigned"
+   acts302.append("w36_wording")
+  if typeof(skval302) != TYPE_DICTIONARY:
+   var fail302m: Dictionary = failed302.duplicate()
+   fail302m["k_present"] = kpres302
+   fail302m["f36_present"] = f36pres302
+   fail302m["f36_truthy_out"] = f36truthy302
+   fail302m["twin_choice_out"] = twin302
+   fail302m["g_present"] = true
+   fail302m["sk_present"] = skpres302
+   fail302m["sk_truthy_out"] = sktruthy302
+   fail302m["animations_present"] = true
+   fail302m["animations_count_out"] = animarr302.size()
+   fail302m["wolf_prefix_out"] = true
+   fail302m["f36_list_truthy_out"] = listtruthy302
+   fail302m["w36_truthy_out"] = w36truthy302
+   return fail302m
+  var skdict302: Dictionary = skval302 as Dictionary
+  var matpres302: bool = skdict302.has("material")
+  var matval302 = null
+  if matpres302:
+   matval302 = _mktpl_copy_v302(skdict302["material"])
+  out302["mat0_present"] = matpres302
+  acts302.append("mat0_present")
+  out302["mat0_in"] = matval302
+  acts302.append("mat0_in")
+  out302["path_out"] = "wolf"
+  acts302.append("path_out")
+  out302["return_wording"] = "wolf return wording only; the wolf record is recorded as data and no production template is returned"
+  acts302.append("return_wording")
+  var wolfrec302: Dictionary = {}
+  wolfrec302["wolf"] = true
+  wolfrec302["wrap_wording"] = "wrap group wording only; no production group is created"
+  wolfrec302["mat0_present"] = matpres302
+  wolfrec302["mat0_in"] = _mktpl_copy_v302(matval302)
+  wolfrec302["clips_out"] = (clones302 as Array).duplicate(true)
+  wolfrec302["v14_out"] = true
+  out302["wolf_record_out"] = wolfrec302
+  acts302.append("wolf_record_out")
+  out302["actions"] = acts302
+  return out302
+ out302["root_wording"] = "root group construction wording only; a root group holding the recorded scene data is described in words and no production group is created or scene added"
+ acts302.append("root_wording")
+ out302["anims_out"] = (animarr302 as Array).duplicate(true)
+ acts302.append("anims_out")
+ out302["path_out"] = "normal"
+ acts302.append("path_out")
+ out302["return_wording"] = "normal return wording only; root clips and anims are recorded as data and no production template is returned"
+ acts302.append("return_wording")
+ var normrec302: Dictionary = {}
+ normrec302["root_wording"] = out302["root_wording"]
+ normrec302["clips_out"] = _mktpl_copy_v302(clipsmap302)
+ normrec302["anims_out"] = (animarr302 as Array).duplicate(true)
+ out302["normal_record_out"] = normrec302
+ acts302.append("normal_record_out")
+ out302["actions"] = acts302
+ return out302
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
