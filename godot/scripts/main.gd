@@ -57124,6 +57124,108 @@ func _goldsave_plan_v351(rec351) -> Dictionary:
  return out351
 
 
+func _map20_copy_v352(v352):
+ if typeof(v352) == TYPE_DICTIONARY:
+  return (v352 as Dictionary).duplicate(true)
+ if typeof(v352) == TYPE_ARRAY:
+  return (v352 as Array).duplicate(true)
+ return v352
+func _map20_opening_plan_v352(rec352) -> Dictionary:
+ # mapRelief declaration at part-002:1754 grouped with the MAP20 IIFE opening at :1755-1773 as one caller-record data plan, batch 352, slice 244.
+ # Prior bounds: GOLD20 at :1744 grouped with goldSave20 at :1745-1747 (batch 351, slice 243), the window export, return and IIFE closing alone at :1742 (batch 350, slice 242), tick alone at :1741 (batch 349, slice 241), crowdUpdate alone at :1739-1740 (batch 348, slice 240), crowdLoad alone at :1736-1738 (batch 347, slice 239), crowdTick alone at :1709-1735 (batch 346, slice 238), the shared scratch declaration at :1699 grouped with stepW at :1700-1708 (batch 345, slice 237), R2D at :1651 grouped with crowdSetup at :1652-1698 (batch 344, slice 236), and every earlier bound preserved. The blank line at :1748 and the MAP20 section comment at :1749-1753 are boundary notes only. Following bound: the blank line at :1774, the terrain section comment at :1775-1776 and terrNew from :1777 onward, never executed here.
+ # Executor decision on grouping, settled before writing: mapRelief at :1754 is grouped with the MAP20 IIFE opening at :1755-1773 as proposed, because the declaration binds the terrain relief hook directly before the IIFE with no separator between them and later functions inside the IIFE read it, on the declarations-with-function batch 318, NB-declaration-with-nearBuild batch 334 and DYN-declaration-with-dyn20 batch 343 precedents; mapRelief alone and the MAP20 opening alone are declined with this reason recorded before writing as the documented alternatives, because either separation would record the hook without the IIFE that later reads it or the opening tables and helpers without the hook bound immediately before them, with the following bound restated as the blank line at :1774, the terrain comment at :1775-1776 and terrNew from :1777 onward either way on the adopted grouping.
+ # Executor decision on binding substitutes, settled before writing: no substitute is taken for mapRelief, LIB, MAP20, Math, String, document, performance, ImageData, Uint8Array, Map, console, the helper names, the shared record name or any exported name, and every production step stays wording only in literal order; any such name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349 and batch 331 precedents. No caller substitute is consulted in this slice at all, because the whole block is declarations, literal tables, helper definitions, the initial shared record and the fonts try, and nothing in the block reads caller data at the opening point; every modelling step is on recorded copies only and never modifies the caller record. No document, canvas, font-load, LIB height call or MAP20 IIFE execution runs against production values, and no terrain height, hash result, noise value, colour result or version outcome is invented outside the recorded data below.
+ # Tables decision: the TAU and D2R values are computed on the literal PI constant only as data, and every other constant and table value is recorded as data only with no consultation point on the batch 332 and batch 335 table precedents, including the null first entries of the region colour and region name tables and the literal key order recorded in map_keys_out for the shared record; no colour is constructed and no table entry is read against production state.
+ # Helpers decision: the clamp, smoothstep, lerp, Arabic-Indic digit replacement, integer hash and value-noise helpers are kept wording only with their declarations recorded in words and their bodies never executed here, because nothing in this opening block calls any of them, so no consultation point for their arguments exists in this slice and no clamp, smoothstep, hash or noise result is invented; the proven int32 and imul twins of batches 59, 295 and 296 are therefore not consulted in this slice either, on the wording-only declaration precedents.
+ # Shared record decision: the shared MAP20 record is recorded as fresh-copy literal data at the opening point with its twelve literal fields in literal order, the new Map for tiles modelled as an empty dictionary data shape only and the empty lists as fresh empty arrays, with no live map state consulted, on the batch 289, batch 332 and batch 334 initial-record precedents; the warn and bump helper bodies that would read and increment its error and version counters are wording only and are never executed here, so no counter outcome is invented.
+ # Fonts try decision: the document fonts presence test, the font load call with its literal load string recorded as data only, the load-then-bump handler and the empty catch all stay wording only with no err substitute taken, on the empty-catch wording precedents, because the handlers never execute in this data plan and the catch reads no caught value literally; the literal bold font load string is recorded as data only and no font is loaded against production values.
+ # Failed-template decision: with no caller substitute consulted there is no failure-closure point in this slice, so the failed template remains the rule copied to the no_record branch only for a non-dictionary caller record, with bad_field_out null on the recorded path and empty actions in the template, on the benchbasket batch 342 pattern; no production read or write on mapRelief, MAP20, LIB, document or any exported name beyond recorded caller data occurs.
+ var failed352: Dictionary = {}
+ failed352["branch"] = "map20_opening_failed"
+ failed352["ok"] = true
+ failed352["result"] = false
+ failed352["maprelief_wording"] = null
+ failed352["maprelief_args_out"] = null
+ failed352["lib_height_wording"] = null
+ failed352["iife_opening_wording"] = null
+ failed352["tau_out"] = null
+ failed352["d2r_out"] = null
+ failed352["now_wording"] = null
+ failed352["font_out"] = null
+ failed352["paper_out"] = null
+ failed352["rcol_out"] = null
+ failed352["rname_out"] = null
+ failed352["sea_d_out"] = null
+ failed352["sea_s_out"] = null
+ failed352["coast_out"] = null
+ failed352["sand_out"] = null
+ failed352["sea_fill_out"] = null
+ failed352["ink_out"] = null
+ failed352["halo_out"] = null
+ failed352["gold_out"] = null
+ failed352["gold_l_out"] = null
+ failed352["navy_out"] = null
+ failed352["brown_out"] = null
+ failed352["helpers_wording"] = null
+ failed352["map_wording"] = null
+ failed352["map_out"] = null
+ failed352["map_keys_out"] = null
+ failed352["warn_wording"] = null
+ failed352["warn_cap_out"] = null
+ failed352["warn_tag_out"] = null
+ failed352["bump_wording"] = null
+ failed352["fonts_try_wording"] = null
+ failed352["font_load_out"] = null
+ failed352["fonts_catch_wording"] = null
+ failed352["bad_field_out"] = null
+ failed352["actions"] = []
+ if typeof(rec352) != TYPE_DICTIONARY:
+  var nr352: Dictionary = failed352.duplicate(true)
+  nr352["ok"] = false
+  nr352["branch"] = "no_record"
+  nr352["actions"] = []
+  return nr352
+ var out352: Dictionary = failed352.duplicate(true)
+ out352["branch"] = "map20_opening_recorded"
+ out352["ok"] = true
+ out352["result"] = true
+ out352["maprelief_wording"] = "mapRelief declaration wording only; the declaration binds the terrain relief hook in words and no production hook is bound"
+ out352["maprelief_args_out"] = ["x", "z"]
+ out352["lib_height_wording"] = "LIB height call wording only inside the mapRelief arrow body in literal order with its two arguments recorded as data only; the body is never executed and no terrain height is invented"
+ out352["iife_opening_wording"] = "MAP20 IIFE opening wording only; the IIFE body follows only in words in literal order and the IIFE is never invoked against production values"
+ out352["tau_out"] = PI * 2.0
+ out352["d2r_out"] = PI / 180.0
+ out352["now_wording"] = "now helper declaration wording only; the performance now call inside it is never executed and no time value is invented"
+ out352["font_out"] = "\"Noto Naskh Arabic\", Cairo, Tahoma, serif"
+ out352["paper_out"] = [238, 225, 190]
+ out352["rcol_out"] = _map20_copy_v352([null, [170, 181, 114], [233, 205, 142], [238, 242, 240], [206, 144, 106], [138, 128, 121]])
+ out352["rname_out"] = [null, "المنطقة الطبيعية", "المنطقة الصحراوية", "المنطقة الجليدية", "المنطقة الحمراء", "المنطقة السوداء"]
+ out352["sea_d_out"] = [33, 58, 92]
+ out352["sea_s_out"] = [92, 132, 144]
+ out352["coast_out"] = [22, 34, 56]
+ out352["sand_out"] = [228, 210, 164]
+ out352["sea_fill_out"] = "rgb(31,55,88)"
+ out352["ink_out"] = "#16243d"
+ out352["halo_out"] = "rgba(247,238,213,.93)"
+ out352["gold_out"] = "#c8952e"
+ out352["gold_l_out"] = "#f0cf78"
+ out352["navy_out"] = "#0e1b33"
+ out352["brown_out"] = "#5b3816"
+ out352["helpers_wording"] = "clamp, smoothstep, lerp, Arabic-Indic digit replacement, integer hash and value-noise helper declarations wording only in literal order; no helper body is executed here, no caller substitute is consulted for any helper argument and no clamp, smoothstep, hash or noise result is invented"
+ out352["map_wording"] = "shared MAP20 record declaration wording only with the new Map for tiles modelled as an empty dictionary data shape only and the empty lists as fresh empty arrays; no live map state is consulted and no production record is created"
+ out352["map_out"] = _map20_copy_v352({"err": 0, "L0": null, "tiles": {}, "want": [], "city": null, "reg": null, "seaLab": [], "TD": null, "forest": null, "ver": 1, "sprites": null, "spDpr": 0})
+ out352["map_keys_out"] = ["err", "L0", "tiles", "want", "city", "reg", "seaLab", "TD", "forest", "ver", "sprites", "spDpr"]
+ out352["warn_wording"] = "warn helper declaration wording only; its body with the error counter increment and cap test and the console warning call stays wording only and is never executed here"
+ out352["warn_cap_out"] = 8
+ out352["warn_tag_out"] = "[v20 map] "
+ out352["bump_wording"] = "bump helper declaration wording only; its version increment body is never executed here and no version outcome is invented"
+ out352["fonts_try_wording"] = "fonts try opening wording only in literal order; the document fonts presence test and the font load call wording only with the literal load string recorded as data only there, the load-then-bump handler wording only, and no font load runs against production values"
+ out352["font_load_out"] = "700 16px \"Noto Naskh Arabic\""
+ out352["fonts_catch_wording"] = "empty catch wording only; no err substitute is taken, no caught value is read and no production step runs inside the catch"
+ out352["bad_field_out"] = null
+ out352["actions"] = ["maprelief_wording", "lib_height_wording", "iife_opening_wording", "now_wording", "helpers_wording", "map_wording", "warn_wording", "bump_wording", "fonts_try_wording", "fonts_catch_wording"]
+ return out352
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and

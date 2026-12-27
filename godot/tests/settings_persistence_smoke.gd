@@ -22324,3 +22324,30 @@ func _run() -> void:
 	expect(res351y3["branch"] == "no_record" and res351y3["ok"] == false, "351y3 string record")
 	var res351y4: Dictionary = game._goldsave_plan_v351(351)
 	expect(res351y4["branch"] == "no_record" and res351y4["ok"] == false and res351y4["result"] == false, "351y4 int record")
+
+	var rec352a: Dictionary = {"mapRelief": "bad352mr", "LIB": "bad352lib", "MAP20": "bad352map", "Math": "bad352math", "String": "bad352str", "document": "bad352doc", "performance": "bad352perf", "ImageData": "bad352img", "Uint8Array": "bad352u8", "Map": "bad352mapobj", "console": "bad352cons", "cl": "bad352cl", "sst": "bad352sst", "lerp": "bad352lerp", "arD": "bad352ard", "h2": "bad352h2", "vn": "bad352vn", "warn": "bad352warn", "bump": "bad352bump", "M": "bad352m", "err_in": "bad352err"}
+	var res352a: Dictionary = game._map20_opening_plan_v352(rec352a)
+	expect(res352a["branch"] == "map20_opening_recorded" and res352a["ok"] == true and res352a["result"] == true and res352a.size() == 38 and res352a["actions"].size() == 10 and res352a["bad_field_out"] == null, "352a1 full recorded size actions bad null")
+	expect(res352a["actions"] == ["maprelief_wording", "lib_height_wording", "iife_opening_wording", "now_wording", "helpers_wording", "map_wording", "warn_wording", "bump_wording", "fonts_try_wording", "fonts_catch_wording"] and res352a["maprelief_args_out"] == ["x", "z"], "352a2 actions literal order args")
+	expect(res352a["tau_out"] == PI * 2.0 and res352a["d2r_out"] == PI / 180.0 and res352a["font_out"] == "\"Noto Naskh Arabic\", Cairo, Tahoma, serif" and res352a["paper_out"] == [238, 225, 190], "352a3 tau d2r font paper literals")
+	expect(res352a["rcol_out"].size() == 6 and res352a["rcol_out"][0] == null and res352a["rcol_out"][1] == [170, 181, 114] and res352a["rcol_out"][5] == [138, 128, 121] and res352a["rname_out"].size() == 6 and res352a["rname_out"][0] == null and res352a["rname_out"][1] == "المنطقة الطبيعية" and res352a["rname_out"][5] == "المنطقة السوداء", "352a4 region tables null first literals")
+	expect(res352a["sea_d_out"] == [33, 58, 92] and res352a["sea_s_out"] == [92, 132, 144] and res352a["coast_out"] == [22, 34, 56] and res352a["sand_out"] == [228, 210, 164] and res352a["sea_fill_out"] == "rgb(31,55,88)" and res352a["ink_out"] == "#16243d" and res352a["halo_out"] == "rgba(247,238,213,.93)" and res352a["gold_out"] == "#c8952e" and res352a["gold_l_out"] == "#f0cf78" and res352a["navy_out"] == "#0e1b33" and res352a["brown_out"] == "#5b3816", "352a5 sea and ink literal colours")
+	expect(res352a["map_out"] == {"err": 0, "L0": null, "tiles": {}, "want": [], "city": null, "reg": null, "seaLab": [], "TD": null, "forest": null, "ver": 1, "sprites": null, "spDpr": 0} and res352a["map_keys_out"] == ["err", "L0", "tiles", "want", "city", "reg", "seaLab", "TD", "forest", "ver", "sprites", "spDpr"], "352a6 shared record literal data keys")
+	expect(res352a["warn_cap_out"] == 8 and res352a["warn_tag_out"] == "[v20 map] " and res352a["font_load_out"] == "700 16px \"Noto Naskh Arabic\"" and res352a["helpers_wording"] != null and res352a["map_wording"] != null and res352a["warn_wording"] != null and res352a["bump_wording"] != null and res352a["fonts_try_wording"] != null and res352a["fonts_catch_wording"] != null, "352a7 warn bump fonts wording literals")
+	res352a["rcol_out"][1][0] = -1
+	res352a["map_out"]["ver"] = 99
+	res352a["map_out"]["tiles"]["x"] = 1
+	res352a["paper_out"][0] = 0
+	res352a["actions"].append("bad352")
+	var res352a2: Dictionary = game._map20_opening_plan_v352(rec352a)
+	expect(res352a2["rcol_out"][1][0] == 170 and res352a2["map_out"]["ver"] == 1 and res352a2["map_out"]["tiles"] == {} and res352a2["paper_out"][0] == 238 and res352a2["actions"].size() == 10 and rec352a["LIB"] == "bad352lib" and rec352a["document"] == "bad352doc" and rec352a["MAP20"] == "bad352map" and rec352a.has("branch") == false and rec352a.has("actions") == false, "352a8 fresh copies garbage untouched caller unchanged")
+	var res352b: Dictionary = game._map20_opening_plan_v352({})
+	expect(res352b["branch"] == "map20_opening_recorded" and res352b["ok"] == true and res352b["map_out"]["ver"] == 1 and res352b["map_out"]["err"] == 0 and res352b["tau_out"] == PI * 2.0 and res352b["rname_out"][2] == "المنطقة الصحراوية", "352b1 empty record same literal data")
+	var res352y1: Dictionary = game._map20_opening_plan_v352(null)
+	expect(res352y1["branch"] == "no_record" and res352y1["ok"] == false and res352y1["result"] == false and res352y1.size() == 38, "352y1 null record")
+	var res352y2: Dictionary = game._map20_opening_plan_v352([1, 2])
+	expect(res352y2["branch"] == "no_record" and res352y2["ok"] == false, "352y2 array record")
+	var res352y3: Dictionary = game._map20_opening_plan_v352("bad352")
+	expect(res352y3["branch"] == "no_record" and res352y3["ok"] == false, "352y3 string record")
+	var res352y4: Dictionary = game._map20_opening_plan_v352(352)
+	expect(res352y4["branch"] == "no_record" and res352y4["ok"] == false and res352y4["result"] == false, "352y4 int record")
