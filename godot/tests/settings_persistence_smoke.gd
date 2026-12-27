@@ -20783,3 +20783,89 @@ func _run() -> void:
 	expect(res324y2["branch"] == "no_record" and res324y2["ok"] == false, "324y2 array record")
 	var res324y3: Dictionary = game._perch_plan_v324("bad324")
 	expect(res324y3["branch"] == "no_record" and res324y3["ok"] == false, "324y3 string record")
+	var rec325a: Dictionary = {"hunt0_in": [12, 34], "zoner_in": "bad325z", "city_in": "bad325city", "dry_in": "bad325dry", "huntSite": "bad325hs", "F": "bad325f", "CITY": "bad325CITY", "CITY_ZONE_R": "bad325czr", "dry": "bad325drycall", "roadD": "bad325road", "vilD": "bad325vil", "SPAWN": "bad325spawn", "Math": "bad325math", "LIB": "bad325lib"}
+	var res325a: Dictionary = game._hunt_plan_v325(rec325a)
+	expect(res325a["branch"] == "hunt_cached" and res325a["ok"] == true and res325a["result"] == true and res325a.size() == 46 and res325a["hunt0_present"] == true and res325a["hunt0_truthy_out"] == true, "325a1 cached branch")
+	expect(res325a["cached_out"] == [12, 34] and res325a["result_out"] == [12, 34] and res325a["stored_out"] == null and res325a["attempts_out"] == null and res325a["zoner_present"] == null and res325a["drylist_present"] == null, "325a2 cached no later consultation")
+	res325a["cached_out"][0] = 999
+	var res325a2: Dictionary = game._hunt_plan_v325(rec325a)
+	expect(res325a2["cached_out"] == [12, 34] and rec325a["hunt0_in"] == [12, 34] and rec325a["F"] == "bad325f" and rec325a["dry"] == "bad325drycall", "325a3 fresh copy and garbage untouched")
+	var rec325b: Dictionary = {"zoner_in": 100, "city_in": {"x": 0, "z": 0}, "dry_in": [true, true, true, true, true, true, true, true, true], "road_in": [999], "vil_in": [999], "coast_in": [999], "spawn_in": {"x": 10000, "z": 10000}}
+	var res325b: Dictionary = game._hunt_plan_v325(rec325b)
+	var att325b: Dictionary = res325b["attempts_out"][0]
+	expect(res325b["branch"] == "hunt_found" and res325b["result"] == true and res325b["attempts_out"].size() == 1 and att325b["outcome_out"] == "accepted" and att325b["gates_pass_out"] == true, "325b1 found at first candidate")
+	expect(att325b["ri_out"] == 0 and att325b["t_out"] == 0 and att325b["radius_out"] == 240.0 and is_equal_approx(att325b["angle_out"], 0.4) and is_equal_approx(att325b["x_out"], cos(0.4) * 240.0) and is_equal_approx(att325b["z_out"], sin(0.4) * 240.0), "325b2 first point values")
+	expect(att325b["dry_idx_out"] == 0 and att325b["road_below30_out"] == false and att325b["vil_below160_out"] == false and att325b["coast_below70_out"] == false and att325b["spawn_below120_out"] == false and att325b["ring_records_out"].size() == 8, "325b3 gates and ring size")
+	expect(att325b["ring_records_out"][0]["dry_idx_out"] == 1 and att325b["ring_records_out"][7]["dry_idx_out"] == 8 and att325b["ring_records_out"][7]["ok_after_out"] == true and is_equal_approx(att325b["ring_records_out"][0]["ring_angle_out"], 0.0), "325b4 ring dry indexes")
+	expect(is_equal_approx(res325b["radii_out"][0], 240.0) and is_equal_approx(res325b["radii_out"][1], 300.0) and is_equal_approx(res325b["radii_out"][2], 360.0) and res325b["radius_offsets_out"] == [140, 200, 260] and res325b["drylist_in"].size() == 9, "325b5 radii and dry list")
+	expect(is_equal_approx(res325b["stored_out"][0], cos(0.4) * 240.0) and is_equal_approx(res325b["result_out"][1], sin(0.4) * 240.0) and res325b["spawn_present"] == true, "325b6 stored pair")
+	var rec325c: Dictionary = {"zoner_in": 100, "city_in": {"x": 0, "z": 0}, "dry_in": [true, true, true, true, true, true, true, true, true, true], "road_in": [10, 999], "vil_in": [999], "coast_in": [999], "spawn_in": {"x": 10000, "z": 10000}}
+	var res325c: Dictionary = game._hunt_plan_v325(rec325c)
+	var att325c0: Dictionary = res325c["attempts_out"][0]
+	var att325c1: Dictionary = res325c["attempts_out"][1]
+	expect(res325c["attempts_out"].size() == 2 and att325c0["outcome_out"] == "skip_gate" and att325c0["road_below30_out"] == true and att325c0["vil_idx_out"] == null and att325c0["ring_records_out"] == null, "325c1 road gate short circuit")
+	expect(att325c1["t_out"] == 1 and att325c1["outcome_out"] == "accepted" and is_equal_approx(att325c1["angle_out"], 0.5745) and att325c1["dry_idx_out"] == 1, "325c2 accepted at second angle")
+	var rec325d: Dictionary = {"zoner_in": 100, "city_in": {"x": 10, "z": 20}, "dry_in": [true, false, true, true, true, true, true, true, true, true, true], "road_in": [999, 999], "vil_in": [999, 999], "coast_in": [999, 999], "spawn_in": {"x": 10000, "z": 10000}}
+	var res325d: Dictionary = game._hunt_plan_v325(rec325d)
+	var att325d0: Dictionary = res325d["attempts_out"][0]
+	var att325d1: Dictionary = res325d["attempts_out"][1]
+	expect(att325d0["outcome_out"] == "ring_failed" and att325d0["ring_records_out"].size() == 1 and att325d0["ring_records_out"][0]["dry_truthy_out"] == false and att325d0["ring_records_out"][0]["ok_after_out"] == false, "325d1 ring stops at first falsy")
+	expect(att325d1["t_out"] == 1 and att325d1["outcome_out"] == "accepted" and is_equal_approx(att325d1["x_out"], 10.0 + cos(0.5745) * 240.0) and att325d1["ring_records_out"][0]["dry_idx_out"] == 3, "325d2 accepted after ring failure")
+	var dry325e: Array = []
+	for i325e in range(108):
+		dry325e.append(false)
+	var rec325e: Dictionary = {"zoner_in": 100, "city_in": {"x": 0, "z": 0}, "dry_in": dry325e, "road_in": [999], "vil_in": [999], "coast_in": [999], "spawn_in": {"x": 0, "z": 0}}
+	var res325e: Dictionary = game._hunt_plan_v325(rec325e)
+	expect(res325e["branch"] == "hunt_exhausted" and res325e["result"] == false and res325e["attempts_out"].size() == 108 and res325e["stored_out"] == null and res325e["accepted_out"] == null and res325e["result_out"] == null, "325e1 exhausted after 108")
+	expect(res325e["attempts_out"][0]["dry_truthy_out"] == false and res325e["attempts_out"][0]["road_idx_out"] == null and res325e["attempts_out"][107]["ri_out"] == 2 and res325e["attempts_out"][107]["t_out"] == 35 and res325e["attempts_out"][107]["radius_out"] == 360.0, "325e2 dry falsy skips gates to last")
+	expect(res325e["drylist_present"] == true and res325e["roadlist_present"] == null and res325e["spawn_present"] == null, "325e3 later lists unconsulted")
+	var dry325fr: Array = []
+	for i325fr in range(36):
+		dry325fr.append(false)
+	for j325fr in range(9):
+		dry325fr.append(true)
+	var rec325fr: Dictionary = {"zoner_in": 100, "city_in": {"x": 0, "z": 0}, "dry_in": dry325fr, "road_in": [999], "vil_in": [999], "coast_in": [999], "spawn_in": {"x": 10000, "z": 10000}}
+	var res325fr: Dictionary = game._hunt_plan_v325(rec325fr)
+	expect(res325fr["attempts_out"].size() == 37 and res325fr["attempts_out"][36]["ri_out"] == 1 and res325fr["attempts_out"][36]["radius_out"] == 300.0 and res325fr["attempts_out"][36]["outcome_out"] == "accepted", "325fr1 found on second radius")
+	var res325f1: Dictionary = game._hunt_plan_v325({})
+	expect(res325f1["branch"] == "hunt_failed" and res325f1["ok"] == true and res325f1["result"] == false and res325f1["zoner_present"] == false and res325f1["radii_out"] == null and res325f1["actions"] == [], "325f1 fail closed")
+	var res325f2: Dictionary = game._hunt_plan_v325({"zoner_in": "bad325z"})
+	expect(res325f2["branch"] == "hunt_failed" and res325f2["ok"] == true and res325f2["result"] == false and res325f2["zoner_present"] == true and res325f2["zoner_in"] == null and res325f2["actions"] == [], "325f2 fail closed")
+	var res325f3: Dictionary = game._hunt_plan_v325({"zoner_in": 100})
+	expect(res325f3["branch"] == "hunt_failed" and res325f3["ok"] == true and res325f3["result"] == false and res325f3["city_present"] == false and res325f3["cx_present"] == null and res325f3["actions"] == [], "325f3 fail closed")
+	var res325f4: Dictionary = game._hunt_plan_v325({"zoner_in": 100, "city_in": "bad325city"})
+	expect(res325f4["branch"] == "hunt_failed" and res325f4["ok"] == true and res325f4["result"] == false and res325f4["city_present"] == true and res325f4["cx_present"] == null and res325f4["actions"] == [], "325f4 fail closed")
+	var res325f5: Dictionary = game._hunt_plan_v325({"zoner_in": 100, "city_in": {}})
+	expect(res325f5["branch"] == "hunt_failed" and res325f5["ok"] == true and res325f5["result"] == false and res325f5["cx_present"] == false and res325f5["cz_present"] == null and res325f5["actions"] == [], "325f5 fail closed")
+	var res325f6: Dictionary = game._hunt_plan_v325({"zoner_in": 100, "city_in": {"x": "bad325x"}})
+	expect(res325f6["branch"] == "hunt_failed" and res325f6["ok"] == true and res325f6["result"] == false and res325f6["cx_present"] == true and res325f6["cz_present"] == null and res325f6["actions"] == [], "325f6 fail closed")
+	var res325f7: Dictionary = game._hunt_plan_v325({"zoner_in": 100, "city_in": {"x": 0}})
+	expect(res325f7["branch"] == "hunt_failed" and res325f7["ok"] == true and res325f7["result"] == false and res325f7["cz_present"] == false and res325f7["drylist_present"] == null and res325f7["actions"] == [], "325f7 fail closed")
+	var res325f8: Dictionary = game._hunt_plan_v325({"zoner_in": 100, "city_in": {"x": 0, "z": 0}})
+	expect(res325f8["branch"] == "hunt_failed" and res325f8["ok"] == true and res325f8["result"] == false and res325f8["drylist_present"] == false and res325f8["roadlist_present"] == null and res325f8["actions"] == [], "325f8 fail closed")
+	var res325f9: Dictionary = game._hunt_plan_v325({"zoner_in": 100, "city_in": {"x": 0, "z": 0}, "dry_in": []})
+	expect(res325f9["branch"] == "hunt_failed" and res325f9["ok"] == true and res325f9["result"] == false and res325f9["drylist_present"] == true and res325f9["drylist_in"] == null and res325f9["actions"] == [], "325f9 fail closed")
+	var res325f10: Dictionary = game._hunt_plan_v325({"zoner_in": 100, "city_in": {"x": 0, "z": 0}, "dry_in": [true]})
+	expect(res325f10["branch"] == "hunt_failed" and res325f10["ok"] == true and res325f10["result"] == false and res325f10["roadlist_present"] == false and res325f10["villist_present"] == null and res325f10["actions"] == [], "325f10 fail closed")
+	var res325f11: Dictionary = game._hunt_plan_v325({"zoner_in": 100, "city_in": {"x": 0, "z": 0}, "dry_in": [true], "road_in": ["bad325road"]})
+	expect(res325f11["branch"] == "hunt_failed" and res325f11["ok"] == true and res325f11["result"] == false and res325f11["roadlist_present"] == true and res325f11["villist_present"] == null and res325f11["actions"] == [], "325f11 fail closed")
+	var res325f12: Dictionary = game._hunt_plan_v325({"zoner_in": 100, "city_in": {"x": 0, "z": 0}, "dry_in": [true], "road_in": [999]})
+	expect(res325f12["branch"] == "hunt_failed" and res325f12["ok"] == true and res325f12["result"] == false and res325f12["villist_present"] == false and res325f12["coastlist_present"] == null and res325f12["actions"] == [], "325f12 fail closed")
+	var res325f13: Dictionary = game._hunt_plan_v325({"zoner_in": 100, "city_in": {"x": 0, "z": 0}, "dry_in": [true], "road_in": [999], "vil_in": [999], "coast_in": ["bad325coast"]})
+	expect(res325f13["branch"] == "hunt_failed" and res325f13["ok"] == true and res325f13["result"] == false and res325f13["coastlist_present"] == true and res325f13["spawn_present"] == null and res325f13["actions"] == [], "325f13 fail closed")
+	var res325f14: Dictionary = game._hunt_plan_v325({"zoner_in": 100, "city_in": {"x": 0, "z": 0}, "dry_in": [true], "road_in": [999], "vil_in": [999], "coast_in": [999]})
+	expect(res325f14["branch"] == "hunt_failed" and res325f14["ok"] == true and res325f14["result"] == false and res325f14["spawn_present"] == false and res325f14["attempts_out"] == null and res325f14["actions"] == [], "325f14 fail closed")
+	var res325f15: Dictionary = game._hunt_plan_v325({"zoner_in": 100, "city_in": {"x": 0, "z": 0}, "dry_in": [true], "road_in": [999], "vil_in": [999], "coast_in": [999], "spawn_in": {}})
+	expect(res325f15["branch"] == "hunt_failed" and res325f15["ok"] == true and res325f15["result"] == false and res325f15["spawn_present"] == true and res325f15["sx_present"] == false and res325f15["actions"] == [], "325f15 fail closed")
+	var res325f16: Dictionary = game._hunt_plan_v325({"zoner_in": 100, "city_in": {"x": 0, "z": 0}, "dry_in": [true], "road_in": [999], "vil_in": [999], "coast_in": [999], "spawn_in": {"x": 0}})
+	expect(res325f16["branch"] == "hunt_failed" and res325f16["ok"] == true and res325f16["result"] == false and res325f16["sx_present"] == true and res325f16["sz_present"] == false and res325f16["actions"] == [], "325f16 fail closed")
+	var res325f17: Dictionary = game._hunt_plan_v325({"zoner_in": 100, "city_in": {"x": 0, "z": 0}, "dry_in": [true], "road_in": [999], "vil_in": [999], "coast_in": [999], "spawn_in": {"x": 10000, "z": 10000}})
+	expect(res325f17["branch"] == "hunt_failed" and res325f17["ok"] == true and res325f17["result"] == false and res325f17["drylist_present"] == true and res325f17["attempts_out"] == null and res325f17["actions"] == [], "325f17 fail closed")
+	var res325f18: Dictionary = game._hunt_plan_v325({"zoner_in": 100, "city_in": {"x": 0, "z": 0}, "dry_in": [true], "road_in": [999], "vil_in": [999], "coast_in": [999], "spawn_in": {"x": "bad325sx", "z": 0}})
+	expect(res325f18["branch"] == "hunt_failed" and res325f18["ok"] == true and res325f18["result"] == false and res325f18["sx_present"] == true and res325f18["sz_present"] == null and res325f18["actions"] == [], "325f18 fail closed")
+	var res325y1: Dictionary = game._hunt_plan_v325(null)
+	expect(res325y1["branch"] == "no_record" and res325y1["ok"] == false and res325y1["result"] == false and res325y1.size() == 46, "325y1 null record")
+	var res325y2: Dictionary = game._hunt_plan_v325([1, 2])
+	expect(res325y2["branch"] == "no_record" and res325y2["ok"] == false, "325y2 array record")
+	var res325y3: Dictionary = game._hunt_plan_v325("bad325")
+	expect(res325y3["branch"] == "no_record" and res325y3["ok"] == false, "325y3 string record")

@@ -43073,6 +43073,515 @@ func _perch_plan_v324(rec324) -> Dictionary:
  out324["actions"] = acts324
  return out324
 
+func _hunt_copy_v325(v325):
+ if typeof(v325) == TYPE_DICTIONARY:
+  return (v325 as Dictionary).duplicate(true)
+ if typeof(v325) == TYPE_ARRAY:
+  return (v325 as Array).duplicate(true)
+ return v325
+func _hunt_is_num_v325(v325) -> bool:
+ if typeof(v325) == TYPE_INT:
+  return true
+ if typeof(v325) == TYPE_FLOAT:
+  return is_finite(v325)
+ return false
+func _hunt_fail_v325(failed325: Dictionary, pres325: Dictionary) -> Dictionary:
+ var out325: Dictionary = failed325.duplicate(true)
+ var keys325: Array = ["hunt0_present", "zoner_present", "city_present", "cx_present", "cz_present", "drylist_present", "roadlist_present", "villist_present", "coastlist_present", "spawn_present", "sx_present", "sz_present"]
+ for k325 in keys325:
+  if pres325.has(k325):
+   out325[k325] = pres325[k325]
+ return out325
+func _hunt_next_v325(st325: Dictionary, rd325: Dictionary, key325: String) -> Array:
+ if not st325["ready"]:
+  if not rd325.has(key325):
+   return [false, null, -1, false]
+  var praw325 = rd325[key325]
+  if typeof(praw325) != TYPE_ARRAY:
+   return [false, null, -1, true]
+  st325["list"] = (praw325 as Array).duplicate(true)
+  st325["ready"] = true
+ if st325["idx"] >= st325["list"].size():
+  return [false, null, -1, true]
+ var i325: int = st325["idx"]
+ st325["idx"] = i325 + 1
+ return [true, _hunt_copy_v325(st325["list"][i325]), i325, true]
+func _hunt_plan_v325(rec325) -> Dictionary:
+ # huntSite part-002:1464-1468 as caller-record data plan, batch 325: huntSite alone as one caller plan on the modern single-function pattern, preferred over any grouping with spawnHunt that follows, because huntSite is one complete function with no declaration line bound to it and no separator problem.
+ # Preceding bounds: perchThink :1456-1463 (batch 324) as the preceding executed bound, the HROOT, HUNTS, HMOD and hReq declarations :1444 with the RC36 and V36 declarations :1445 and crows :1446-1455 (batch 323), the blank line :1442 as a bound note, the v36 crows and hunt section comment :1443 as a bound note, manage :1429-1441 with the spT, visT and live declarations :1428 (batch 322), wolfTick :1422-1426 (batch 321), and every earlier bound. Following bound: spawnHunt :1469-1475, then huntTick :1476-1485, the behaviour section comment :1486, the TAU and angD declarations :1487, and think from :1488 onward, never executed here.
+ # Executor decision: no binding substitute is taken for huntSite, F, CITY, CITY_ZONE_R, dry, roadD, vilD, LIB.coastDist, SPAWN, Math or any exported name, and every such production step stays wording only in declaration_wording, the per-call dry, road, village, coast, spawn-distance and ring call wordings, store_wording, exhaust_wording and return_wording; any such name in the caller record is therefore unconsulted garbage, and the literal body and every predicate call are never executed against production values. The only caller substitutes taken are hunt0_in for the stored hunt0 field, zoner_in for CITY_ZONE_R, city_in for the CITY record, spawn_in for the SPAWN record, dry_in as the single running dry list shared by the candidate and ring calls, and road_in, vil_in and coast_in as single running numeric result lists, each consulted in literal order. The caller record is never mutated; every modelled list and record starts as a deep copy and every result is fresh.
+ # Cache step: hunt0_in is consulted first with presence flag, deep copy and JS truthiness through the proven twin; an absent hunt0 records false presence with a null value and a false test following the scan path literally, and a truthy hunt0 takes the recorded cached return on the batch 303 precedent with the cached value recorded as data and no later consultation at all. Zone step: zoner_in is consulted at the radii array on a present finite numeric receiver or failing closed there only as a documented deviation, the three radii CITY_ZONE_R plus the literal 140, 200 and 260 offsets are computed on caller substitutes only with any non-finite radius failing closed, and the offsets and radii are recorded as data. City step: city_in is consulted at the first city-centre read on a dictionary receiver only, then its x and z fields in literal order each on a present finite numeric receiver or failing closed at the first point computation only as documented deviations, and both centre values are reused for every attempt exactly as the literal C binding does.
+ # Candidate steps: for each radius in literal order and each of the 36 angles starting at 0.4 stepping by t times the literal 0.1745, the angle, cosine, sine and the point from the city centre are computed on caller substitutes only with any non-finite intermediate failing closed. The five gates then run in literal short-circuit order per attempt with every unconsulted gate field null exactly as the literal continue condition leaves it: the dry list result under JS truthiness, then the road result tested against the literal 30 bound in not-below form, then the village result against 160, then the coast result against 70, each numeric result on a present finite element of its running list or failing closed at that consultation only as a documented deviation, and finally the hypot distance to SPAWN against the literal 120 bound, with the spawn record consulted once at that first gate in literal order, its x field first with the first difference computed and checked before its z field is consulted, and the differences, sum of squares and root computed on caller substitutes only with any non-finite intermediate failing closed. A failed gate records skip_gate with no ring consultation.
+ # Ring and outcome steps: only on a passed gate set does the ring test run, recording each of the eight ring points at the literal radius 22 from the candidate at angles k times the literal 0.785 in literal order with the next dry list result under JS truthiness, stopping at the first falsy dry result exactly as the literal ok flag does and leaving later ring points unrecorded; a falsy ring records ring_failed and the scan continues. A fully passing ring records the candidate point pair as the stored and returned pair and ends the scan as the recorded found path, while a fully exhausted scan records the stored null and the null return as the recorded exhausted path on the batch 303 precedent. The failed template retains only the presence scalars recorded up to the consultation point, with actions empty and every value, list, record and wording field null, as a documented decision following the recent fail-closed patterns; no err substitute is taken because the literal body has no try block. The documented deviations are exactly the fail-closed receiver, list and finite-rule closures named above, each closing only at its own consultation point; no other semantic deviation from the literal source is recorded.
+ var failed325: Dictionary = {}
+ failed325["branch"] = "hunt_failed"
+ failed325["ok"] = true
+ failed325["result"] = false
+ failed325["declaration_wording"] = null
+ failed325["hunt0_present"] = null
+ failed325["hunt0_in"] = null
+ failed325["hunt0_truthy_out"] = null
+ failed325["cached_out"] = null
+ failed325["zoner_present"] = null
+ failed325["zoner_in"] = null
+ failed325["radii_out"] = null
+ failed325["radius_offsets_out"] = null
+ failed325["city_present"] = null
+ failed325["city_in"] = null
+ failed325["cx_present"] = null
+ failed325["cx_in"] = null
+ failed325["cz_present"] = null
+ failed325["cz_in"] = null
+ failed325["drylist_present"] = null
+ failed325["drylist_in"] = null
+ failed325["roadlist_present"] = null
+ failed325["roadlist_in"] = null
+ failed325["villist_present"] = null
+ failed325["villist_in"] = null
+ failed325["coastlist_present"] = null
+ failed325["coastlist_in"] = null
+ failed325["dry_call_wording"] = null
+ failed325["road_call_wording"] = null
+ failed325["vil_call_wording"] = null
+ failed325["coast_call_wording"] = null
+ failed325["spawn_dist_wording"] = null
+ failed325["ring_call_wording"] = null
+ failed325["spawn_present"] = null
+ failed325["spawn_in"] = null
+ failed325["sx_present"] = null
+ failed325["sx_in"] = null
+ failed325["sz_present"] = null
+ failed325["sz_in"] = null
+ failed325["attempts_out"] = null
+ failed325["accepted_out"] = null
+ failed325["stored_out"] = null
+ failed325["result_out"] = null
+ failed325["store_wording"] = null
+ failed325["exhaust_wording"] = null
+ failed325["return_wording"] = null
+ failed325["actions"] = []
+ if typeof(rec325) != TYPE_DICTIONARY:
+  var nr325: Dictionary = failed325.duplicate(true)
+  nr325["ok"] = false
+  nr325["branch"] = "no_record"
+  return nr325
+ var rd325: Dictionary = rec325 as Dictionary
+ var out325: Dictionary = failed325.duplicate(true)
+ out325["branch"] = "hunt_recorded"
+ out325["result"] = true
+ var acts325: Array = []
+ var pres325: Dictionary = {}
+ var dryst325: Dictionary = {"ready": false, "idx": 0, "list": []}
+ var roadst325: Dictionary = {"ready": false, "idx": 0, "list": []}
+ var vilst325: Dictionary = {"ready": false, "idx": 0, "list": []}
+ var coastst325: Dictionary = {"ready": false, "idx": 0, "list": []}
+ var drymarked325: bool = false
+ var roadmarked325: bool = false
+ var vilmarked325: bool = false
+ var coastmarked325: bool = false
+ var spawnready325: bool = false
+ var sxf325: float = 0.0
+ var szf325: float = 0.0
+ out325["declaration_wording"] = "huntSite declaration wording only; the literal body, the dry, road, village, coast and spawn-distance calls and the ring dry calls are never executed against production values and no binding substitute is taken for huntSite, F, CITY, CITY_ZONE_R, dry, roadD, vilD, LIB.coastDist, SPAWN or Math"
+ acts325.append("declaration_wording")
+ var hpres325: bool = rd325.has("hunt0_in")
+ pres325["hunt0_present"] = hpres325
+ out325["hunt0_present"] = hpres325
+ acts325.append("hunt0_present")
+ var htruth325: bool = false
+ var hraw325 = null
+ if hpres325:
+  hraw325 = _hunt_copy_v325(rd325["hunt0_in"])
+  out325["hunt0_in"] = _hunt_copy_v325(hraw325)
+  acts325.append("hunt0_in")
+  htruth325 = _hp_paint_truthy_v279(hraw325)
+ out325["hunt0_truthy_out"] = htruth325
+ acts325.append("hunt0_truthy_out")
+ if htruth325:
+  out325["branch"] = "hunt_cached"
+  out325["cached_out"] = _hunt_copy_v325(hraw325)
+  acts325.append("cached_out")
+  out325["result_out"] = _hunt_copy_v325(hraw325)
+  acts325.append("result_out")
+  out325["return_wording"] = "recorded cached return wording only; the literal stored hunt0 return is recorded as data and no production value is returned and no later consultation occurs"
+  acts325.append("return_wording")
+  out325["actions"] = acts325
+  return out325
+ var zpres325: bool = rd325.has("zoner_in")
+ pres325["zoner_present"] = zpres325
+ if not zpres325:
+  out325["zoner_present"] = false
+  return _hunt_fail_v325(failed325, pres325)
+ out325["zoner_present"] = true
+ acts325.append("zoner_present")
+ var zraw325 = _hunt_copy_v325(rd325["zoner_in"])
+ out325["zoner_in"] = _hunt_copy_v325(zraw325)
+ acts325.append("zoner_in")
+ if not _hunt_is_num_v325(zraw325):
+  return _hunt_fail_v325(failed325, pres325)
+ var zonerf325: float = float(zraw325)
+ var radii325: Array = [zonerf325 + 140.0, zonerf325 + 200.0, zonerf325 + 260.0]
+ for rv325 in radii325:
+  if not is_finite(float(rv325)):
+   return _hunt_fail_v325(failed325, pres325)
+ out325["radii_out"] = radii325.duplicate(true)
+ acts325.append("radii_out")
+ out325["radius_offsets_out"] = [140, 200, 260]
+ acts325.append("radius_offsets_out")
+ var cpres325: bool = rd325.has("city_in")
+ pres325["city_present"] = cpres325
+ if not cpres325:
+  out325["city_present"] = false
+  return _hunt_fail_v325(failed325, pres325)
+ var craw325 = rd325["city_in"]
+ out325["city_present"] = true
+ acts325.append("city_present")
+ if typeof(craw325) != TYPE_DICTIONARY:
+  return _hunt_fail_v325(failed325, pres325)
+ var citycopy325: Dictionary = (craw325 as Dictionary).duplicate(true)
+ out325["city_in"] = citycopy325.duplicate(true)
+ acts325.append("city_in")
+ var cxpres325: bool = citycopy325.has("x")
+ pres325["cx_present"] = cxpres325
+ out325["cx_present"] = cxpres325
+ acts325.append("cx_present")
+ if not cxpres325:
+  return _hunt_fail_v325(failed325, pres325)
+ var cxraw325 = _hunt_copy_v325(citycopy325["x"])
+ out325["cx_in"] = _hunt_copy_v325(cxraw325)
+ acts325.append("cx_in")
+ if not _hunt_is_num_v325(cxraw325):
+  return _hunt_fail_v325(failed325, pres325)
+ var cxf325: float = float(cxraw325)
+ var czpres325: bool = citycopy325.has("z")
+ pres325["cz_present"] = czpres325
+ out325["cz_present"] = czpres325
+ acts325.append("cz_present")
+ if not czpres325:
+  return _hunt_fail_v325(failed325, pres325)
+ var czraw325 = _hunt_copy_v325(citycopy325["z"])
+ out325["cz_in"] = _hunt_copy_v325(czraw325)
+ acts325.append("cz_in")
+ if not _hunt_is_num_v325(czraw325):
+  return _hunt_fail_v325(failed325, pres325)
+ var czf325: float = float(czraw325)
+ var attempts325: Array = []
+ var accepted325 = null
+ var found325: bool = false
+ for ri325 in range(3):
+  if found325:
+   break
+  var rad325: float = radii325[ri325]
+  for t325 in range(36):
+   var a325: Dictionary = {}
+   a325["ri_out"] = null
+   a325["t_out"] = null
+   a325["radius_out"] = null
+   a325["angle_out"] = null
+   a325["cos_out"] = null
+   a325["sin_out"] = null
+   a325["x_out"] = null
+   a325["z_out"] = null
+   a325["dry_idx_out"] = null
+   a325["dry_in"] = null
+   a325["dry_truthy_out"] = null
+   a325["road_idx_out"] = null
+   a325["road_in"] = null
+   a325["road_below30_out"] = null
+   a325["vil_idx_out"] = null
+   a325["vil_in"] = null
+   a325["vil_below160_out"] = null
+   a325["coast_idx_out"] = null
+   a325["coast_in"] = null
+   a325["coast_below70_out"] = null
+   a325["spawn_dx_out"] = null
+   a325["spawn_dz_out"] = null
+   a325["spawn_sumsq_out"] = null
+   a325["spawn_dist_out"] = null
+   a325["spawn_below120_out"] = null
+   a325["gates_pass_out"] = null
+   a325["outcome_out"] = null
+   a325["ring_records_out"] = null
+   a325["ri_out"] = ri325
+   a325["t_out"] = t325
+   a325["radius_out"] = rad325
+   var ang325: float = 0.4 + float(t325) * 0.1745
+   if not is_finite(ang325):
+    return _hunt_fail_v325(failed325, pres325)
+   var cos325: float = cos(ang325)
+   var sin325: float = sin(ang325)
+   if not is_finite(cos325) or not is_finite(sin325):
+    return _hunt_fail_v325(failed325, pres325)
+   var x325: float = cxf325 + cos325 * rad325
+   if not is_finite(x325):
+    return _hunt_fail_v325(failed325, pres325)
+   var z325: float = czf325 + sin325 * rad325
+   if not is_finite(z325):
+    return _hunt_fail_v325(failed325, pres325)
+   a325["angle_out"] = ang325
+   a325["cos_out"] = cos325
+   a325["sin_out"] = sin325
+   a325["x_out"] = x325
+   a325["z_out"] = z325
+   if out325["dry_call_wording"] == null:
+    out325["dry_call_wording"] = "dry call wording only; the literal dry candidate predicate is never executed against production values and its caller-list result is recorded as data"
+    acts325.append("dry_call_wording")
+   var dres325: Array = _hunt_next_v325(dryst325, rd325, "dry_in")
+   if not drymarked325:
+    drymarked325 = true
+    out325["drylist_present"] = dres325[3]
+    pres325["drylist_present"] = dres325[3]
+    acts325.append("drylist_present")
+    if dryst325["ready"]:
+     out325["drylist_in"] = (dryst325["list"] as Array).duplicate(true)
+     acts325.append("drylist_in")
+   if not dres325[0]:
+    return _hunt_fail_v325(failed325, pres325)
+   a325["dry_idx_out"] = dres325[2]
+   a325["dry_in"] = _hunt_copy_v325(dres325[1])
+   var dtruth325: bool = _hp_paint_truthy_v279(dres325[1])
+   a325["dry_truthy_out"] = dtruth325
+   if not dtruth325:
+    a325["gates_pass_out"] = false
+    a325["outcome_out"] = "skip_gate"
+    attempts325.append(a325)
+    continue
+   if out325["road_call_wording"] == null:
+    out325["road_call_wording"] = "roadD call wording only; the literal road distance call is never executed against production values and its caller-list result is recorded as data"
+    acts325.append("road_call_wording")
+   var roadres325: Array = _hunt_next_v325(roadst325, rd325, "road_in")
+   if not roadmarked325:
+    roadmarked325 = true
+    out325["roadlist_present"] = roadres325[3]
+    pres325["roadlist_present"] = roadres325[3]
+    acts325.append("roadlist_present")
+    if roadst325["ready"]:
+     out325["roadlist_in"] = (roadst325["list"] as Array).duplicate(true)
+     acts325.append("roadlist_in")
+   if not roadres325[0]:
+    return _hunt_fail_v325(failed325, pres325)
+   if not _hunt_is_num_v325(roadres325[1]):
+    return _hunt_fail_v325(failed325, pres325)
+   var roadf325: float = float(roadres325[1])
+   a325["road_idx_out"] = roadres325[2]
+   a325["road_in"] = _hunt_copy_v325(roadres325[1])
+   var roadbelow325: bool = not (roadf325 >= 30.0)
+   a325["road_below30_out"] = roadbelow325
+   if roadbelow325:
+    a325["gates_pass_out"] = false
+    a325["outcome_out"] = "skip_gate"
+    attempts325.append(a325)
+    continue
+   if out325["vil_call_wording"] == null:
+    out325["vil_call_wording"] = "vilD call wording only; the literal village distance call is never executed against production values and its caller-list result is recorded as data"
+    acts325.append("vil_call_wording")
+   var vilres325: Array = _hunt_next_v325(vilst325, rd325, "vil_in")
+   if not vilmarked325:
+    vilmarked325 = true
+    out325["villist_present"] = vilres325[3]
+    pres325["villist_present"] = vilres325[3]
+    acts325.append("villist_present")
+    if vilst325["ready"]:
+     out325["villist_in"] = (vilst325["list"] as Array).duplicate(true)
+     acts325.append("villist_in")
+   if not vilres325[0]:
+    return _hunt_fail_v325(failed325, pres325)
+   if not _hunt_is_num_v325(vilres325[1]):
+    return _hunt_fail_v325(failed325, pres325)
+   var vilf325: float = float(vilres325[1])
+   a325["vil_idx_out"] = vilres325[2]
+   a325["vil_in"] = _hunt_copy_v325(vilres325[1])
+   var vilbelow325: bool = not (vilf325 >= 160.0)
+   a325["vil_below160_out"] = vilbelow325
+   if vilbelow325:
+    a325["gates_pass_out"] = false
+    a325["outcome_out"] = "skip_gate"
+    attempts325.append(a325)
+    continue
+   if out325["coast_call_wording"] == null:
+    out325["coast_call_wording"] = "coastDist call wording only; the literal LIB.coastDist call is never executed against production values and its caller-list result is recorded as data"
+    acts325.append("coast_call_wording")
+   var coastres325: Array = _hunt_next_v325(coastst325, rd325, "coast_in")
+   if not coastmarked325:
+    coastmarked325 = true
+    out325["coastlist_present"] = coastres325[3]
+    pres325["coastlist_present"] = coastres325[3]
+    acts325.append("coastlist_present")
+    if coastst325["ready"]:
+     out325["coastlist_in"] = (coastst325["list"] as Array).duplicate(true)
+     acts325.append("coastlist_in")
+   if not coastres325[0]:
+    return _hunt_fail_v325(failed325, pres325)
+   if not _hunt_is_num_v325(coastres325[1]):
+    return _hunt_fail_v325(failed325, pres325)
+   var coastf325: float = float(coastres325[1])
+   a325["coast_idx_out"] = coastres325[2]
+   a325["coast_in"] = _hunt_copy_v325(coastres325[1])
+   var coastbelow325: bool = not (coastf325 >= 70.0)
+   a325["coast_below70_out"] = coastbelow325
+   if coastbelow325:
+    a325["gates_pass_out"] = false
+    a325["outcome_out"] = "skip_gate"
+    attempts325.append(a325)
+    continue
+   var sdx325: float = 0.0
+   if spawnready325:
+    sdx325 = x325 - sxf325
+    if not is_finite(sdx325):
+     return _hunt_fail_v325(failed325, pres325)
+   else:
+    if out325["spawn_dist_wording"] == null:
+     out325["spawn_dist_wording"] = "spawn distance wording only; the literal Math.hypot distance to SPAWN is computed on caller substitutes only as data and no production SPAWN value is read"
+     acts325.append("spawn_dist_wording")
+    var spres325: bool = rd325.has("spawn_in")
+    pres325["spawn_present"] = spres325
+    out325["spawn_present"] = spres325
+    acts325.append("spawn_present")
+    if not spres325:
+     return _hunt_fail_v325(failed325, pres325)
+    var sraw325 = rd325["spawn_in"]
+    if typeof(sraw325) != TYPE_DICTIONARY:
+     return _hunt_fail_v325(failed325, pres325)
+    var spawncopy325: Dictionary = (sraw325 as Dictionary).duplicate(true)
+    out325["spawn_in"] = spawncopy325.duplicate(true)
+    acts325.append("spawn_in")
+    var sxpres325: bool = spawncopy325.has("x")
+    pres325["sx_present"] = sxpres325
+    out325["sx_present"] = sxpres325
+    acts325.append("sx_present")
+    if not sxpres325:
+     return _hunt_fail_v325(failed325, pres325)
+    var sxraw325 = _hunt_copy_v325(spawncopy325["x"])
+    out325["sx_in"] = _hunt_copy_v325(sxraw325)
+    acts325.append("sx_in")
+    if not _hunt_is_num_v325(sxraw325):
+     return _hunt_fail_v325(failed325, pres325)
+    sxf325 = float(sxraw325)
+    sdx325 = x325 - sxf325
+    if not is_finite(sdx325):
+     return _hunt_fail_v325(failed325, pres325)
+    var szpres325: bool = spawncopy325.has("z")
+    pres325["sz_present"] = szpres325
+    out325["sz_present"] = szpres325
+    acts325.append("sz_present")
+    if not szpres325:
+     return _hunt_fail_v325(failed325, pres325)
+    var szraw325 = _hunt_copy_v325(spawncopy325["z"])
+    out325["sz_in"] = _hunt_copy_v325(szraw325)
+    acts325.append("sz_in")
+    if not _hunt_is_num_v325(szraw325):
+     return _hunt_fail_v325(failed325, pres325)
+    szf325 = float(szraw325)
+    spawnready325 = true
+   a325["spawn_dx_out"] = sdx325
+   var sdz325: float = z325 - szf325
+   if not is_finite(sdz325):
+    return _hunt_fail_v325(failed325, pres325)
+   a325["spawn_dz_out"] = sdz325
+   var ssq325: float = sdx325 * sdx325 + sdz325 * sdz325
+   if not is_finite(ssq325):
+    return _hunt_fail_v325(failed325, pres325)
+   a325["spawn_sumsq_out"] = ssq325
+   var sdist325: float = sqrt(ssq325)
+   if not is_finite(sdist325):
+    return _hunt_fail_v325(failed325, pres325)
+   a325["spawn_dist_out"] = sdist325
+   var sb325: bool = not (sdist325 >= 120.0)
+   a325["spawn_below120_out"] = sb325
+   if sb325:
+    a325["gates_pass_out"] = false
+    a325["outcome_out"] = "skip_gate"
+    attempts325.append(a325)
+    continue
+   a325["gates_pass_out"] = true
+   var ring325: Array = []
+   var ok325: bool = true
+   for k325 in range(8):
+    if not ok325:
+     break
+    var r325: Dictionary = {}
+    r325["k_out"] = null
+    r325["ring_angle_out"] = null
+    r325["ring_cos_out"] = null
+    r325["ring_sin_out"] = null
+    r325["ring_x_out"] = null
+    r325["ring_z_out"] = null
+    r325["dry_idx_out"] = null
+    r325["dry_in"] = null
+    r325["dry_truthy_out"] = null
+    r325["ok_after_out"] = null
+    r325["k_out"] = k325
+    var rang325: float = float(k325) * 0.785
+    if not is_finite(rang325):
+     return _hunt_fail_v325(failed325, pres325)
+    var rcos325: float = cos(rang325)
+    var rsin325: float = sin(rang325)
+    if not is_finite(rcos325) or not is_finite(rsin325):
+     return _hunt_fail_v325(failed325, pres325)
+    var rx325: float = x325 + rcos325 * 22.0
+    if not is_finite(rx325):
+     return _hunt_fail_v325(failed325, pres325)
+    var rz325: float = z325 + rsin325 * 22.0
+    if not is_finite(rz325):
+     return _hunt_fail_v325(failed325, pres325)
+    r325["ring_angle_out"] = rang325
+    r325["ring_cos_out"] = rcos325
+    r325["ring_sin_out"] = rsin325
+    r325["ring_x_out"] = rx325
+    r325["ring_z_out"] = rz325
+    if out325["ring_call_wording"] == null:
+     out325["ring_call_wording"] = "ring dry call wording only; the literal dry ring predicate is never executed against production values and its caller-list results are recorded as data"
+     acts325.append("ring_call_wording")
+    var rdres325: Array = _hunt_next_v325(dryst325, rd325, "dry_in")
+    if not rdres325[0]:
+     return _hunt_fail_v325(failed325, pres325)
+    r325["dry_idx_out"] = rdres325[2]
+    r325["dry_in"] = _hunt_copy_v325(rdres325[1])
+    var rdtruth325: bool = _hp_paint_truthy_v279(rdres325[1])
+    r325["dry_truthy_out"] = rdtruth325
+    ok325 = rdtruth325
+    r325["ok_after_out"] = ok325
+    ring325.append(r325)
+   a325["ring_records_out"] = ring325
+   if not ok325:
+    a325["outcome_out"] = "ring_failed"
+    attempts325.append(a325)
+    continue
+   a325["outcome_out"] = "accepted"
+   attempts325.append(a325)
+   accepted325 = [x325, z325]
+   found325 = true
+   break
+ out325["attempts_out"] = attempts325
+ acts325.append("attempts_out")
+ if found325:
+  out325["branch"] = "hunt_found"
+  out325["accepted_out"] = (accepted325 as Array).duplicate(true)
+  acts325.append("accepted_out")
+  out325["stored_out"] = (accepted325 as Array).duplicate(true)
+  acts325.append("stored_out")
+  out325["result_out"] = (accepted325 as Array).duplicate(true)
+  acts325.append("result_out")
+  out325["store_wording"] = "recorded store wording only; the literal hunt0 pair assignment and return are recorded as data and no production field is written"
+  acts325.append("store_wording")
+  out325["return_wording"] = "recorded found return wording only; the literal return of the stored hunt0 pair is recorded as data and no production value is returned"
+  acts325.append("return_wording")
+ else:
+  out325["branch"] = "hunt_exhausted"
+  out325["result"] = false
+  out325["accepted_out"] = null
+  acts325.append("accepted_out")
+  out325["stored_out"] = null
+  acts325.append("stored_out")
+  out325["result_out"] = null
+  acts325.append("result_out")
+  out325["exhaust_wording"] = "recorded exhaustion wording only; the literal null hunt0 assignment and null return are recorded as data and no production field is written"
+  acts325.append("exhaust_wording")
+  out325["return_wording"] = "recorded exhausted return wording only; the literal null return is recorded as data and no production value is returned"
+  acts325.append("return_wording")
+ out325["actions"] = acts325
+ return out325
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
