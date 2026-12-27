@@ -56302,6 +56302,301 @@ func _crowdload_plan_v347(rec347) -> Dictionary:
  out347["actions"] = ["declaration_wording", "flag_wording", "try_wording", "loader_wording", "await_wording", "paint_wording", "store_wording", "return_wording"]
  return out347
 
+
+func _crowdupdate_copy_v348(v348):
+ if typeof(v348) == TYPE_DICTIONARY:
+  return (v348 as Dictionary).duplicate(true)
+ if typeof(v348) == TYPE_ARRAY:
+  return (v348 as Array).duplicate(true)
+ return v348
+func _crowdupdate_fail_v348(failed348: Dictionary, pres348: Dictionary) -> Dictionary:
+ var out348: Dictionary = failed348.duplicate(true)
+ var keys348: Array = ["city_present", "live_present", "v18_present", "nav18_present", "cw_v_present", "cw_err_present", "stored_same_present", "cw_ok_present", "cw_failed_present", "err_present", "dt_present"]
+ for k348 in keys348:
+  if pres348.has(k348):
+   out348[k348] = pres348[k348]
+ out348["actions"] = []
+ return out348
+func _crowdupdate_plan_v348(rec348) -> Dictionary:
+ # crowdUpdate at part-002:1739-1740 alone as one caller-record data plan, batch 348, slice 240.
+ # Prior bounds: crowdLoad alone at :1736-1738 (batch 347, slice 239), crowdTick alone at :1709-1735 (batch 346, slice 238), the shared scratch declaration at :1699 grouped with stepW at :1700-1708 (batch 345, slice 237), R2D at :1651 grouped with crowdSetup at :1652-1698 (batch 344, slice 236), DYN at :1642 grouped with dyn20 at :1643-1646 and dynTick20 at :1647-1649 (batch 343, slice 235), and every earlier bound preserved. Following bound: tick from :1741 onward, never executed here.
+ # Executor decision on grouping, settled before writing: crowdUpdate at :1739-1740 stays alone as proposed, because it is one complete function declaration with no declaration line bound immediately before it, on the vatPaint-alone batch 337, golden-alone batch 333, crowdTick-alone batch 346 and crowdLoad-alone batch 347 precedents; grouping with tick or any later function is declined with this reason recorded before writing as the disfavoured alternative in the specification, with the following bound remaining tick from :1741.
+ # Executor decision on binding substitutes, settled before writing: no substitute is taken for crowdUpdate, CITYV, CW, crowdLoad, crowdSetup, crowdTick or console, and every production step stays wording only in literal order; any such name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests. The only caller substitutes consulted are city_in, live_in, v18_in, nav18_in, cw_v_in, cw_err_in, stored_same_in, cw_ok_in, cw_failed_in, err_in and dt_in, each only at its literal consultation point below, flat at the top level of the caller record, and every modelling step is on recorded copies only and never modifies the caller record. No crowdUpdate execution, crowdLoad call, crowdSetup call, crowdTick call or console warning runs against production values, and no loaded record, setup outcome, error string or return value is invented outside the recorded data below.
+ # City and live decision: city_in is consulted first at the typeof guard with presence, copy and JS truthiness through the proven twin _hp_paint_truthy_v279; absence or a falsy city value follows the literal falsy live path into the recorded early exit, and live_in is consulted only when the city value is truthy, then the live value is modelled on a dictionary receiver only so a present truthy non-dictionary city value fails closed at the live read as a documented deviation. The live record is then modelled on a dictionary receiver only at the v18 read with the same documented fail-closed deviation. The three early gates fire in literal short-circuit order (live, then v18 only when live is truthy, then nav18 only when v18 is truthy), each absent or falsy value taking the one recorded early-exit path on the batch 303 precedent with ok true and result false and no later consultation; v18_in and nav18_in themselves carry presence, copy and JS truthiness only with no shape or finiteness rule because the literal body only tests those fields truthiness. The typeof guard step, the live resolution step and the early return stay wording only.
+ # Not-loaded decision: cw_v_in modelling CW.V is consulted next with presence, copy and JS truthiness and no shape or finiteness rule; absence or a falsy value enters the not-loaded branch, where cw_err_in modelling CW.err is consulted with the same presence, copy and JS truthiness rule, the load-helper call stays wording only in literal order solely on the falsy-error path, and the return stays wording only on either path, recorded as the not-loaded branch with result false and no later consultation.
+ # Setup-gate decision: stored_same_in is a caller-recorded strict-identity gate substitute for the stored-record test against the current live record, consulted once with presence, copy and JS truthiness and recorded as data only, with no record comparison executed or invented in this plan. The combined setup gate follows the literal order and short-circuit: the stored-not-same component is true exactly when the recorded identity gate is falsy, and the cw_ok_in ready flag modelling CW.ok is consulted with presence, copy and JS truthiness only when that first component is falsy, so a truthy first component leaves every ready-flag field null exactly as the literal short-circuit leaves it; setup_gate_out records the disjunction as data. Inside an open setup gate, the already-failed gate re-records the same already-consulted identity datum with no second consultation invented, and cw_failed_in modelling CW.failed is consulted with presence, copy and JS truthiness only when the identity datum is truthy, exactly as the literal second operand short-circuits; when both hold the return is the recorded already-failed path on the batch 303 precedent with result false. Otherwise the ready-flag-false assignment and the setup-helper call with the current live record stay wording only in literal order.
+ # Catch decision: unlike batch 346, crowdUpdate has its own try block around the setup call, so err_in is consulted once only after the setup wording step inside the open catch on the batch 297 and batch 298 pattern, with presence, copy and JS truthiness and no shape rule; absence or a falsy value records that the try completes without a catch because the setup call itself never executes here and no setup outcome is invented outside this recorded substitute, while a truthy value opens the catch at that point and the raw caught value is recorded as data only there. The failed-flag assignment, the stored-record assignment and the warning with the literal v20 setup tag in words and the raw caught value stay wording only in literal order with no message field consulted anywhere in this body and no formatted error string recorded, and the catch return stays wording only.
+ # Tick and dt decision: the tick-helper call stays wording only in literal order, and dt_in is consulted only at that call step on the recorded path and on the closed-gate path, with presence and copy only and no truthiness, shape or finiteness rule because the literal body only passes dt through, on the batch 281 and batch 294 passthrough precedents; on every early, not-loaded, already-failed and catch path the dt fields stay null because the tick call is never reached literally.
+ # Failed-template decision: the failed template keeps only the presence scalars registered to the consultation point with empty actions, and it is reachable solely on the two documented dictionary-receiver closures above (a present truthy non-dictionary city value at the live read, recorded with bad_field_out city_in, and a present truthy non-dictionary live value at the v18 read, recorded with bad_field_out live_in); the sole other failure-shaped return is the no_record branch for a non-dictionary caller record. No production read or write on crowdUpdate, CITYV, CW, crowdLoad, crowdSetup, crowdTick, console or any exported name beyond recorded caller data occurs.
+ var failed348: Dictionary = {}
+ failed348["branch"] = "crowdupdate_failed"
+ failed348["ok"] = true
+ failed348["result"] = false
+ failed348["declaration_wording"] = null
+ failed348["city_present"] = null
+ failed348["city_in"] = null
+ failed348["city_truthy_out"] = null
+ failed348["live_present"] = null
+ failed348["live_in"] = null
+ failed348["live_truthy_out"] = null
+ failed348["v18_present"] = null
+ failed348["v18_in"] = null
+ failed348["v18_truthy_out"] = null
+ failed348["nav18_present"] = null
+ failed348["nav18_in"] = null
+ failed348["nav18_truthy_out"] = null
+ failed348["early_return_wording"] = null
+ failed348["cw_v_present"] = null
+ failed348["cw_v_in"] = null
+ failed348["cw_v_truthy_out"] = null
+ failed348["cw_err_present"] = null
+ failed348["cw_err_in"] = null
+ failed348["cw_err_truthy_out"] = null
+ failed348["load_wording"] = null
+ failed348["notloaded_return_wording"] = null
+ failed348["stored_same_present"] = null
+ failed348["stored_same_in"] = null
+ failed348["stored_same_truthy_out"] = null
+ failed348["cw_ok_present"] = null
+ failed348["cw_ok_in"] = null
+ failed348["cw_ok_truthy_out"] = null
+ failed348["setup_gate_out"] = null
+ failed348["failed_gate_same_out"] = null
+ failed348["cw_failed_present"] = null
+ failed348["cw_failed_in"] = null
+ failed348["cw_failed_truthy_out"] = null
+ failed348["failed_return_wording"] = null
+ failed348["okfalse_wording"] = null
+ failed348["setup_wording"] = null
+ failed348["err_present"] = null
+ failed348["err_in"] = null
+ failed348["err_truthy_out"] = null
+ failed348["catch_wording"] = null
+ failed348["warn_wording"] = null
+ failed348["tick_wording"] = null
+ failed348["dt_present"] = null
+ failed348["dt_in"] = null
+ failed348["return_wording"] = null
+ failed348["bad_field_out"] = null
+ failed348["actions"] = []
+ if typeof(rec348) != TYPE_DICTIONARY:
+  var nr348: Dictionary = failed348.duplicate(true)
+  nr348["ok"] = false
+  nr348["branch"] = "no_record"
+  nr348["actions"] = []
+  return nr348
+ var rd348: Dictionary = rec348 as Dictionary
+ var pres348: Dictionary = {}
+ var citypres348: bool = false
+ var cityrec348 = null
+ var citytruthy348: bool = false
+ if rd348.has("city_in"):
+  citypres348 = true
+  cityrec348 = _crowdupdate_copy_v348(rd348["city_in"])
+  citytruthy348 = _hp_paint_truthy_v279(rd348["city_in"])
+ pres348["city_present"] = citypres348
+ var out348: Dictionary = failed348.duplicate(true)
+ out348["branch"] = "crowdupdate_recorded"
+ out348["ok"] = true
+ out348["result"] = true
+ out348["declaration_wording"] = "crowdUpdate declaration wording only; the crowdUpdate function declaration is never bound or called against production values and the typeof city guard and live resolution stay in words"
+ out348["city_present"] = citypres348
+ out348["city_in"] = cityrec348
+ out348["city_truthy_out"] = citytruthy348
+ if citytruthy348:
+  if typeof(cityrec348) != TYPE_DICTIONARY:
+   var fail348a: Dictionary = _crowdupdate_fail_v348(failed348, pres348)
+   fail348a["bad_field_out"] = "city_in"
+   return fail348a
+  var livepres348: bool = false
+  var liverec348 = null
+  var livettruthy348: bool = false
+  if rd348.has("live_in"):
+   livepres348 = true
+   liverec348 = _crowdupdate_copy_v348(rd348["live_in"])
+   livettruthy348 = _hp_paint_truthy_v279(rd348["live_in"])
+  pres348["live_present"] = livepres348
+  out348["live_present"] = livepres348
+  out348["live_in"] = liverec348
+  out348["live_truthy_out"] = livettruthy348
+  if not livettruthy348:
+   out348["branch"] = "crowdupdate_early"
+   out348["result"] = false
+   out348["early_return_wording"] = "early return wording only; the crowdUpdate return fires at the live gate and the loaded, setup and tick steps never run"
+   out348["actions"] = ["declaration_wording", "early_return_wording"]
+   return out348
+  if typeof(liverec348) != TYPE_DICTIONARY:
+   var fail348b: Dictionary = _crowdupdate_fail_v348(failed348, pres348)
+   fail348b["bad_field_out"] = "live_in"
+   return fail348b
+  var v18pres348: bool = false
+  var v18rec348 = null
+  var v18truthy348: bool = false
+  if rd348.has("v18_in"):
+   v18pres348 = true
+   v18rec348 = _crowdupdate_copy_v348(rd348["v18_in"])
+   v18truthy348 = _hp_paint_truthy_v279(rd348["v18_in"])
+  pres348["v18_present"] = v18pres348
+  out348["v18_present"] = v18pres348
+  out348["v18_in"] = v18rec348
+  out348["v18_truthy_out"] = v18truthy348
+  if not v18truthy348:
+   out348["branch"] = "crowdupdate_early"
+   out348["result"] = false
+   out348["early_return_wording"] = "early return wording only; the crowdUpdate return fires at the v18 gate and the loaded, setup and tick steps never run"
+   out348["actions"] = ["declaration_wording", "early_return_wording"]
+   return out348
+  var navpres348: bool = false
+  var navrec348 = null
+  var navtruthy348: bool = false
+  if rd348.has("nav18_in"):
+   navpres348 = true
+   navrec348 = _crowdupdate_copy_v348(rd348["nav18_in"])
+   navtruthy348 = _hp_paint_truthy_v279(rd348["nav18_in"])
+  pres348["nav18_present"] = navpres348
+  out348["nav18_present"] = navpres348
+  out348["nav18_in"] = navrec348
+  out348["nav18_truthy_out"] = navtruthy348
+  if not navtruthy348:
+   out348["branch"] = "crowdupdate_early"
+   out348["result"] = false
+   out348["early_return_wording"] = "early return wording only; the crowdUpdate return fires at the nav18 gate and the loaded, setup and tick steps never run"
+   out348["actions"] = ["declaration_wording", "early_return_wording"]
+   return out348
+ else:
+  out348["branch"] = "crowdupdate_early"
+  out348["result"] = false
+  out348["early_return_wording"] = "early return wording only; the crowdUpdate return fires at the city live gate and the loaded, setup and tick steps never run"
+  out348["actions"] = ["declaration_wording", "early_return_wording"]
+  return out348
+ var cwpres348: bool = false
+ var cwrec348 = null
+ var cwtruthy348: bool = false
+ if rd348.has("cw_v_in"):
+  cwpres348 = true
+  cwrec348 = _crowdupdate_copy_v348(rd348["cw_v_in"])
+  cwtruthy348 = _hp_paint_truthy_v279(rd348["cw_v_in"])
+ pres348["cw_v_present"] = cwpres348
+ out348["cw_v_present"] = cwpres348
+ out348["cw_v_in"] = cwrec348
+ out348["cw_v_truthy_out"] = cwtruthy348
+ if not cwtruthy348:
+  var ewpres348: bool = false
+  var ewrec348 = null
+  var ewtruthy348: bool = false
+  if rd348.has("cw_err_in"):
+   ewpres348 = true
+   ewrec348 = _crowdupdate_copy_v348(rd348["cw_err_in"])
+   ewtruthy348 = _hp_paint_truthy_v279(rd348["cw_err_in"])
+  pres348["cw_err_present"] = ewpres348
+  out348["branch"] = "crowdupdate_notloaded"
+  out348["result"] = false
+  out348["cw_err_present"] = ewpres348
+  out348["cw_err_in"] = ewrec348
+  out348["cw_err_truthy_out"] = ewtruthy348
+  var acts348nl: Array = ["declaration_wording"]
+  if not ewtruthy348:
+   out348["load_wording"] = "load helper call wording only on the falsy-error path; no load helper runs against production values"
+   acts348nl.append("load_wording")
+  out348["notloaded_return_wording"] = "not-loaded return wording only; the crowdUpdate return fires in either case and the setup and tick steps never run"
+  acts348nl.append("notloaded_return_wording")
+  out348["actions"] = acts348nl
+  return out348
+ var samepres348: bool = false
+ var samerec348 = null
+ var samettruthy348: bool = false
+ if rd348.has("stored_same_in"):
+  samepres348 = true
+  samerec348 = _crowdupdate_copy_v348(rd348["stored_same_in"])
+  samettruthy348 = _hp_paint_truthy_v279(rd348["stored_same_in"])
+ pres348["stored_same_present"] = samepres348
+ out348["stored_same_present"] = samepres348
+ out348["stored_same_in"] = samerec348
+ out348["stored_same_truthy_out"] = samettruthy348
+ var setupgate348: bool = false
+ if not samettruthy348:
+  setupgate348 = true
+ else:
+  var okpres348: bool = false
+  var okrec348 = null
+  var oktruthy348: bool = false
+  if rd348.has("cw_ok_in"):
+   okpres348 = true
+   okrec348 = _crowdupdate_copy_v348(rd348["cw_ok_in"])
+   oktruthy348 = _hp_paint_truthy_v279(rd348["cw_ok_in"])
+  pres348["cw_ok_present"] = okpres348
+  out348["cw_ok_present"] = okpres348
+  out348["cw_ok_in"] = okrec348
+  out348["cw_ok_truthy_out"] = oktruthy348
+  if not oktruthy348:
+   setupgate348 = true
+ out348["setup_gate_out"] = setupgate348
+ if setupgate348:
+  out348["failed_gate_same_out"] = samettruthy348
+  if samettruthy348:
+   var fpres348: bool = false
+   var frec348 = null
+   var ftruthy348: bool = false
+   if rd348.has("cw_failed_in"):
+    fpres348 = true
+    frec348 = _crowdupdate_copy_v348(rd348["cw_failed_in"])
+    ftruthy348 = _hp_paint_truthy_v279(rd348["cw_failed_in"])
+   pres348["cw_failed_present"] = fpres348
+   out348["cw_failed_present"] = fpres348
+   out348["cw_failed_in"] = frec348
+   out348["cw_failed_truthy_out"] = ftruthy348
+   if ftruthy348:
+    out348["branch"] = "crowdupdate_already_failed"
+    out348["result"] = false
+    out348["failed_return_wording"] = "already-failed return wording only; the crowdUpdate return fires at the stored-record and failed-flag gate and the setup and tick steps never run"
+    out348["actions"] = ["declaration_wording", "failed_return_wording"]
+    return out348
+  out348["okfalse_wording"] = "ready flag set false wording only; no production crowd field is written"
+  out348["setup_wording"] = "setup helper call with the current live record wording only in literal order inside the try; no setup helper runs against production values"
+  var epres348: bool = false
+  var erec348 = null
+  var etruthy348: bool = false
+  if rd348.has("err_in"):
+   epres348 = true
+   erec348 = _crowdupdate_copy_v348(rd348["err_in"])
+   etruthy348 = _hp_paint_truthy_v279(rd348["err_in"])
+  pres348["err_present"] = epres348
+  out348["err_present"] = epres348
+  out348["err_in"] = erec348
+  out348["err_truthy_out"] = etruthy348
+  if etruthy348:
+   out348["branch"] = "crowdupdate_catch"
+   out348["result"] = false
+   out348["catch_wording"] = "catch entry with the failed-flag assignment and the stored-record assignment wording only with the err value consulted only here inside the open catch after the setup wording; no production crowd field is written"
+   out348["warn_wording"] = "console warning wording only with the literal v20 setup tag in words and the raw caught value recorded as data; console.warn never executed and no warning logged"
+   out348["return_wording"] = "implicit return wording only; the crowdUpdate return fires inside the catch and no crowdTick call runs on that path"
+   out348["actions"] = ["declaration_wording", "okfalse_wording", "setup_wording", "catch_wording", "warn_wording", "return_wording"]
+   return out348
+  var dtpres348a: bool = false
+  var dtrec348a = null
+  if rd348.has("dt_in"):
+   dtpres348a = true
+   dtrec348a = _crowdupdate_copy_v348(rd348["dt_in"])
+  pres348["dt_present"] = dtpres348a
+  out348["tick_wording"] = "tick helper call wording only in literal order with dt passed through as recorded data; no tick helper runs against production values"
+  out348["dt_present"] = dtpres348a
+  out348["dt_in"] = dtrec348a
+  out348["return_wording"] = "implicit return wording only; the crowdUpdate return stays in words and no production crowd state is touched"
+  out348["actions"] = ["declaration_wording", "okfalse_wording", "setup_wording", "tick_wording", "return_wording"]
+  return out348
+ var dtpres348b: bool = false
+ var dtrec348b = null
+ if rd348.has("dt_in"):
+  dtpres348b = true
+  dtrec348b = _crowdupdate_copy_v348(rd348["dt_in"])
+ pres348["dt_present"] = dtpres348b
+ out348["tick_wording"] = "tick helper call wording only in literal order with dt passed through as recorded data; no tick helper runs against production values"
+ out348["dt_present"] = dtpres348b
+ out348["dt_in"] = dtrec348b
+ out348["return_wording"] = "implicit return wording only; the crowdUpdate return stays in words and no production crowd state is touched"
+ out348["actions"] = ["declaration_wording", "tick_wording", "return_wording"]
+ return out348
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
