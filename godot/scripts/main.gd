@@ -31846,6 +31846,195 @@ func _fixmats_plan_v300(rec300) -> Dictionary:
  out300["actions"] = acts300
  return out300
 
+func _fixmats36_copy_v301(v301):
+ if typeof(v301) == TYPE_DICTIONARY:
+  return (v301 as Dictionary).duplicate(true)
+ if typeof(v301) == TYPE_ARRAY:
+  return (v301 as Array).duplicate(true)
+ return v301
+
+func _fixmats36_plan_v301(rec301) -> Dictionary:
+ # FixMats36 function part-002:1314-1317 as caller-record data plan, batch 301.
+ # Preceding bounds: fixMats :1308-1313 (batch 300) as the preceding executed bound, need :1307 (batch 299), fire :1306 (batch 298), pump2 :1300-1305 (batch 297), the lazy-loading section comment :1299 as a bound note, rngF :1298 (batch 296), hash :1297 (batch 295), H :1296 (batch 294), the fauna F initial record :1295 (batch 293), the crow table additions :1294 (batch 292), KB :1293 (batch 291), the F36 model-name table :1290-1292 (batch 290), the v36 section comment :1289 as a bound note, the FAUNA IIFE opening block :1282-1288 (batch 289) and every earlier bound. Following bounds: mkTpl at :1318-1328, inst at :1329 onward and every later function, never executed here.
+ # Executor decision: fixMats36 alone as one caller-record plan on the single-statement pattern, because the declaration, the traverse callback body and the return form one literal function statement with no seam; no grouping with its twin fixMats :1308-1313 (batch 300) is taken because that separate statement builds a new standard material per material, unlike the in-place per-material environment step here with its own short-circuit condition decisions. No fixMats36 binding substitute is taken and the declaration step is recorded in words only in declaration_wording, including the inline v36 comment on the declaration line staying wording only and never copied as produced output, following the wording-only declaration precedents; any fixMats36 name in the caller record is therefore unconsulted garbage, and the function body is never executed against production values.
+ # Root and traverse steps: the root argument is taken as the caller-data substitute root_in, consulted at the literal traverse step with presence flag root_present. An absent root or a present non-dictionary root fails closed at that consultation only as a documented deviation because the traverse step is modelled only on a dictionary receiver, returning the failed template with the root presence flag recorded and every other partial discarded. A present dictionary root is recorded as data deep-copied when needed, and the traverse step itself stays wording only in traverse_wording; the visited nodes are modelled by the optional array substitute nodes_in as a snapshot list taken in order. An absent node list records presence false, value null and count zero following the optional-array pattern, and a present non-array node list fails closed at its consultation only as a documented deviation because the snapshot iteration is modelled only on an array receiver.
+ # Node steps: each snapshot node element is modelled only on a dictionary receiver and a non-dictionary element fails closed at its isMesh consultation point only as a documented deviation. The isMesh test records JS truthiness through _hp_paint_truthy_v279, with an absent field recording false, and a non-mesh node consults nothing further, recording null for every later per-node field exactly as the literal early return does. A mesh node records the three flag assignments in words only, then consults isSkinnedMesh with JS truthiness, and captures the first skinned mesh only when its test is truthy and no mesh has been captured yet, in literal order.
+ # Material steps: the node material is normalized to a list as recorded data, the array itself when the material field is an array and a one-element list holding the material value or null when the field is absent otherwise. Each material element is modelled only on a dictionary receiver and a non-dictionary element, including the null placeholder for an absent material field, fails closed at its transparent consultation point only as a documented deviation. Per material, the transparent test is consulted first in literal short-circuit order and records JS truthiness through _hp_paint_truthy_v279, with an absent field recording false; only when that test is falsy is the envMap test consulted, recording JS truthiness with an absent field recording false; only when both prior tests are falsy is the envMapIntensity presence test consulted, recording dictionary presence as data regardless of any stored value. Where a prior consulted test is truthy, every later test records null exactly as the literal short-circuit stops consulting it, and gate_out records false. Only when all three tests pass does gate_out record true, the in-place environment assignment and the envMapIntensity assignment stay wording only, and envmap_intensity_out record the literal 0.3 as data; CHARENV is never read and no production material field is ever assigned. There is no new material, no assignment back, no disposal and no material list replacement in this function, unlike its fixMats twin.
+ # Return step: return_wording records the final return in words only after the snapshot loop, and sk_out records the captured first skinned mesh node data or null exactly as the literal return does, present only through recorded node data and never a production mesh. There is no try in fixMats36, so no err substitute is taken and any err name stays garbage at every point; the failed template is reachable only on the documented fail-closed consultation paths above. No fixMats36 execution, traverse, flag assignment or material environment assignment against production values occurs, and no production read or write on window, document, THREE, scene, canvas, LIB, S, F, PEND, FAUNA, F36, KB, SPD, SIZE, GRAZE, TPL, WAIT, BAD, Q, CFG, CHARENV, hash, rngF, pump2, fire, need, fixMats, fixMats36 or any exported name beyond recorded caller data occurs.
+ var failed301: Dictionary = {}
+ failed301["branch"] = "fixmats36_failed"
+ failed301["ok"] = true
+ failed301["result"] = false
+ failed301["declaration_wording"] = null
+ failed301["root_present"] = null
+ failed301["root_in"] = null
+ failed301["traverse_wording"] = null
+ failed301["nodes_present"] = null
+ failed301["nodes_in"] = null
+ failed301["nodes_count_out"] = null
+ failed301["iterations_out"] = null
+ failed301["mesh_count_out"] = null
+ failed301["return_wording"] = null
+ failed301["sk_out"] = null
+ failed301["actions"] = []
+ if typeof(rec301) != TYPE_DICTIONARY:
+  var nr301: Dictionary = failed301.duplicate()
+  nr301["ok"] = false
+  nr301["branch"] = "no_record"
+  return nr301
+ var rd301: Dictionary = rec301 as Dictionary
+ var out301: Dictionary = failed301.duplicate()
+ out301["branch"] = "fixmats36_recorded"
+ out301["result"] = true
+ var acts301: Array = []
+ out301["declaration_wording"] = "fixMats36 declaration wording only; binding recorded in words only, never executed against production values and no binding substitute taken"
+ acts301.append("declaration_wording")
+ var rootpres301: bool = rd301.has("root_in")
+ if not rootpres301:
+  var fail301r: Dictionary = failed301.duplicate()
+  fail301r["root_present"] = false
+  return fail301r
+ if typeof(rd301["root_in"]) != TYPE_DICTIONARY:
+  var fail301r2: Dictionary = failed301.duplicate()
+  fail301r2["root_present"] = true
+  return fail301r2
+ out301["root_present"] = true
+ acts301.append("root_present")
+ out301["root_in"] = _fixmats36_copy_v301(rd301["root_in"])
+ acts301.append("root_in")
+ out301["traverse_wording"] = "root traverse wording only; the traverse step and every node visit stay in words and no production root is traversed"
+ acts301.append("traverse_wording")
+ var nodespres301: bool = false
+ var nodesarr301: Array = []
+ if rd301.has("nodes_in"):
+  if typeof(rd301["nodes_in"]) != TYPE_ARRAY:
+   var fail301s: Dictionary = failed301.duplicate()
+   fail301s["root_present"] = true
+   fail301s["nodes_present"] = true
+   return fail301s
+  nodespres301 = true
+  nodesarr301 = rd301["nodes_in"] as Array
+ out301["nodes_present"] = nodespres301
+ acts301.append("nodes_present")
+ if nodespres301:
+  out301["nodes_in"] = (nodesarr301 as Array).duplicate(true)
+ else:
+  out301["nodes_in"] = null
+ acts301.append("nodes_in")
+ out301["nodes_count_out"] = nodesarr301.size()
+ acts301.append("nodes_count_out")
+ var iters301: Array = []
+ var meshcount301: int = 0
+ var skcaptured301: bool = false
+ var skval301 = null
+ var idx301: int = 0
+ while idx301 != nodesarr301.size():
+  var nd301 = nodesarr301[idx301]
+  if typeof(nd301) != TYPE_DICTIONARY:
+   var fail301n: Dictionary = failed301.duplicate()
+   fail301n["root_present"] = true
+   fail301n["nodes_present"] = true
+   return fail301n
+  var nodedict301: Dictionary = nd301 as Dictionary
+  var it301: Dictionary = {}
+  it301["index"] = idx301
+  it301["node_in"] = _fixmats36_copy_v301(nodedict301)
+  var ismesh301: bool = false
+  if nodedict301.has("isMesh"):
+   ismesh301 = _hp_paint_truthy_v279(nodedict301["isMesh"])
+  it301["is_mesh_out"] = ismesh301
+  if not ismesh301:
+   it301["flags_wording"] = null
+   it301["is_skinned_out"] = null
+   it301["sk_captured_out"] = null
+   it301["material_is_array_out"] = null
+   it301["materials_in"] = null
+   it301["material_outcomes_out"] = null
+  else:
+   meshcount301 = meshcount301 + 1
+   it301["flags_wording"] = "node flag assignments wording only; frustumCulled false and castShadow true and receiveShadow false are never assigned on a production node"
+   var isskin301: bool = false
+   if nodedict301.has("isSkinnedMesh"):
+    isskin301 = _hp_paint_truthy_v279(nodedict301["isSkinnedMesh"])
+   it301["is_skinned_out"] = isskin301
+   var cap301: bool = false
+   if isskin301 and not skcaptured301:
+    cap301 = true
+    skcaptured301 = true
+    skval301 = _fixmats36_copy_v301(nodedict301)
+   it301["sk_captured_out"] = cap301
+   var matpresent301: bool = nodedict301.has("material")
+   var matraw301 = null
+   if matpresent301:
+    matraw301 = nodedict301["material"]
+   var isarr301: bool = matpresent301 and typeof(matraw301) == TYPE_ARRAY
+   it301["material_is_array_out"] = isarr301
+   var ms301: Array = []
+   if isarr301:
+    ms301 = (matraw301 as Array).duplicate(true)
+   else:
+    var single301 = null
+    if matpresent301:
+     single301 = _fixmats36_copy_v301(matraw301)
+    ms301.append(single301)
+   it301["materials_in"] = (ms301 as Array).duplicate(true)
+   var outcomes301: Array = []
+   var midx301: int = 0
+   while midx301 != ms301.size():
+    var m301 = ms301[midx301]
+    if typeof(m301) != TYPE_DICTIONARY:
+     var fail301m: Dictionary = failed301.duplicate()
+     fail301m["root_present"] = true
+     fail301m["nodes_present"] = true
+     return fail301m
+    var mdict301: Dictionary = m301 as Dictionary
+    var oc301: Dictionary = {}
+    oc301["index"] = midx301
+    oc301["material_in"] = _fixmats36_copy_v301(mdict301)
+    var transp301: bool = false
+    if mdict301.has("transparent"):
+     transp301 = _hp_paint_truthy_v279(mdict301["transparent"])
+    oc301["transparent_truthy_out"] = transp301
+    var envtruthy301 = null
+    var hasinten301 = null
+    var gate301: bool = false
+    var assignword301 = null
+    var intensity301 = null
+    if not transp301:
+     var envt301: bool = false
+     if mdict301.has("envMap"):
+      envt301 = _hp_paint_truthy_v279(mdict301["envMap"])
+     envtruthy301 = envt301
+     if not envt301:
+      hasinten301 = mdict301.has("envMapIntensity")
+      if hasinten301:
+       gate301 = true
+       assignword301 = "in-place material environment assignment wording only; CHARENV is never read and no production material envMap or envMapIntensity is assigned"
+       intensity301 = 0.3
+    oc301["envmap_truthy_out"] = envtruthy301
+    oc301["has_envmap_intensity_out"] = hasinten301
+    oc301["gate_out"] = gate301
+    oc301["env_assign_wording"] = assignword301
+    oc301["envmap_intensity_out"] = intensity301
+    outcomes301.append(oc301)
+    midx301 = midx301 + 1
+   it301["material_outcomes_out"] = (outcomes301 as Array).duplicate(true)
+  iters301.append(it301)
+  idx301 = idx301 + 1
+ out301["iterations_out"] = (iters301 as Array).duplicate(true)
+ acts301.append("iterations_out")
+ out301["mesh_count_out"] = meshcount301
+ acts301.append("mesh_count_out")
+ out301["return_wording"] = "fixMats36 return wording only; the captured skinned mesh recorded as data is returned in words and no production mesh is returned"
+ acts301.append("return_wording")
+ if skcaptured301:
+  out301["sk_out"] = _fixmats36_copy_v301(skval301)
+ else:
+  out301["sk_out"] = null
+ acts301.append("sk_out")
+ out301["actions"] = acts301
+ return out301
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and

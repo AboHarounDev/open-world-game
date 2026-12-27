@@ -19009,6 +19009,81 @@ func _run() -> void:
 	expect(res300y2["branch"] == "no_record" and res300y2["ok"] == false, "300y2 array record")
 	var res300y3: Dictionary = game._fixmats_plan_v300("bad300")
 	expect(res300y3["branch"] == "no_record" and res300y3["ok"] == false, "300y3 string record")
+	var rec301a: Dictionary = {"marker": 301}
+	var res301a: Dictionary = game._fixmats36_plan_v301(rec301a)
+	expect(res301a["branch"] == "fixmats36_failed" and res301a["ok"] and res301a["result"] == false and res301a.size() == 15, "301a1 absent root fails closed size15")
+	expect(res301a["root_present"] == false and res301a["root_in"] == null and res301a["actions"] == [] and res301a["nodes_present"] == null, "301a2 absent root flags")
+	expect(rec301a.size() == 1 and rec301a["marker"] == 301 and rec301a.has("root_present") == false, "301a3 caller untouched")
+	var rec301b: Dictionary = {"root_in": "bad301root", "nodes_in": []}
+	var res301b: Dictionary = game._fixmats36_plan_v301(rec301b)
+	expect(res301b["branch"] == "fixmats36_failed" and res301b["root_present"] == true and res301b["actions"] == [], "301b1 non-dictionary root fails closed")
+	var rec301n: Dictionary = {"root_in": null}
+	var res301n: Dictionary = game._fixmats36_plan_v301(rec301n)
+	expect(res301n["branch"] == "fixmats36_failed" and res301n["root_present"] == true and res301n["root_in"] == null, "301n1 present null root fails closed")
+	var rec301c: Dictionary = {"root_in": {"name": "root301"}, "window": true, "document": null, "THREE": {"x": 1}, "scene": INF, "canvas": [1], "LIB": {"height": "bad301lib"}, "S": 5, "F": {"list": [9]}, "PEND": [{"w": 9}], "FAUNA": "bad301", "F36": {"cow": "bad301f36"}, "KB": "bad301kb", "SPD": {"cow": 9}, "SIZE": "bad301size", "GRAZE": [1], "TPL": {"bad": 1}, "WAIT": {"bad": 2}, "BAD": {"bad": 3}, "Q": [1], "CFG": "bad301cfg", "CHARENV": "bad301charenv", "hash": "bad301hash", "rngF": "bad301rngf", "pump2": "bad301pump2", "fire": "bad301fire", "need": "bad301need", "fixMats": "bad301fixmats", "fixMats36": "bad301fixmats36"}
+	var res301c: Dictionary = game._fixmats36_plan_v301(rec301c)
+	expect(res301c["branch"] == "fixmats36_recorded" and res301c["ok"] and res301c["result"] and res301c["root_present"] == true and res301c["root_in"] == {"name": "root301"}, "301c1 garbage names root recorded")
+	expect(res301c["nodes_present"] == false and res301c["nodes_in"] == null and res301c["nodes_count_out"] == 0 and res301c["iterations_out"] == [] and res301c["mesh_count_out"] == 0 and res301c["sk_out"] == null, "301c2 absent nodes empty traversal")
+	expect(res301c["actions"] == ["declaration_wording", "root_present", "root_in", "traverse_wording", "nodes_present", "nodes_in", "nodes_count_out", "iterations_out", "mesh_count_out", "return_wording", "sk_out"], "301c3 actions literal order")
+	expect(res301c["traverse_wording"].contains("traverse wording only") and res301c["return_wording"].contains("return wording only") and rec301c["fixMats36"] == "bad301fixmats36" and rec301c["THREE"] == {"x": 1}, "301c4 wording only garbage untouched")
+	var rec301d: Dictionary = {"root_in": {}, "nodes_in": "bad301nodes"}
+	var res301d: Dictionary = game._fixmats36_plan_v301(rec301d)
+	expect(res301d["branch"] == "fixmats36_failed" and res301d["root_present"] == true and res301d["nodes_present"] == true and res301d["actions"] == [], "301d1 non-array nodes fails closed")
+	var rec301e: Dictionary = {"root_in": {"name": "root301e"}, "nodes_in": [{"name": "grp301", "isMesh": false}, {"name": "body301", "isMesh": true, "isSkinnedMesh": true, "material": {"envMapIntensity": 1}}]}
+	var res301e: Dictionary = game._fixmats36_plan_v301(rec301e)
+	expect(res301e["branch"] == "fixmats36_recorded" and res301e["nodes_count_out"] == 2 and res301e["mesh_count_out"] == 1 and res301e["iterations_out"].size() == 2, "301e1 mesh count")
+	expect(res301e["iterations_out"][0]["is_mesh_out"] == false and res301e["iterations_out"][0]["flags_wording"] == null and res301e["iterations_out"][0]["is_skinned_out"] == null and res301e["iterations_out"][0]["material_outcomes_out"] == null, "301e2 non-mesh early return fields null")
+	expect(res301e["iterations_out"][1]["flags_wording"].contains("frustumCulled false") and res301e["iterations_out"][1]["sk_captured_out"] == true and res301e["sk_out"]["name"] == "body301", "301e3 flags wording and sk capture")
+	expect(res301e["iterations_out"][1]["material_outcomes_out"][0]["transparent_truthy_out"] == false and res301e["iterations_out"][1]["material_outcomes_out"][0]["envmap_truthy_out"] == false and res301e["iterations_out"][1]["material_outcomes_out"][0]["has_envmap_intensity_out"] == true and res301e["iterations_out"][1]["material_outcomes_out"][0]["gate_out"] == true, "301e4 absent transparent and envmap gate passes with intensity field")
+	expect(res301e["iterations_out"][1]["material_outcomes_out"][0]["envmap_intensity_out"] == 0.3 and res301e["iterations_out"][1]["material_outcomes_out"][0]["env_assign_wording"].contains("assignment wording only") and rec301e["nodes_in"][1]["material"] == {"envMapIntensity": 1}, "301e5 intensity recorded wording only caller material untouched")
+	var rec301f: Dictionary = {"root_in": {}, "nodes_in": [{"name": "hide301", "isMesh": true, "material": [{"name": "m301a", "transparent": true, "envMap": "tex301", "envMapIntensity": 1}, {"name": "m301b", "envMapIntensity": 1}]}, {"name": "skin301f", "isMesh": true, "isSkinnedMesh": true, "material": {"envMapIntensity": 1}}]}
+	var res301f: Dictionary = game._fixmats36_plan_v301(rec301f)
+	expect(res301f["mesh_count_out"] == 2 and res301f["iterations_out"][0]["sk_captured_out"] == false and res301f["iterations_out"][1]["sk_captured_out"] == true and res301f["sk_out"]["name"] == "skin301f", "301f1 second node sk capture")
+	expect(res301f["iterations_out"][0]["material_is_array_out"] == true and res301f["iterations_out"][0]["material_outcomes_out"].size() == 2 and res301f["iterations_out"][0]["materials_in"][0]["transparent"] == true, "301f2 array material outcomes recorded")
+	expect(res301f["iterations_out"][0]["material_outcomes_out"][0]["transparent_truthy_out"] == true and res301f["iterations_out"][0]["material_outcomes_out"][0]["envmap_truthy_out"] == null and res301f["iterations_out"][0]["material_outcomes_out"][0]["has_envmap_intensity_out"] == null and res301f["iterations_out"][0]["material_outcomes_out"][0]["gate_out"] == false, "301f3 transparent short-circuits later tests")
+	expect(res301f["iterations_out"][0]["material_outcomes_out"][0]["env_assign_wording"] == null and res301f["iterations_out"][0]["material_outcomes_out"][0]["envmap_intensity_out"] == null and res301f["iterations_out"][0]["material_outcomes_out"][1]["gate_out"] == true, "301f4 transparent material no assignment second passes")
+	var rec301g: Dictionary = {"root_in": {}, "nodes_in": [{"isMesh": true, "material": {"envMap": {"x": 1}, "envMapIntensity": 1}}]}
+	var res301g: Dictionary = game._fixmats36_plan_v301(rec301g)
+	expect(res301g["iterations_out"][0]["material_outcomes_out"][0]["transparent_truthy_out"] == false and res301g["iterations_out"][0]["material_outcomes_out"][0]["envmap_truthy_out"] == true and res301g["iterations_out"][0]["material_outcomes_out"][0]["has_envmap_intensity_out"] == null, "301g1 present envmap short-circuits presence test")
+	expect(res301g["iterations_out"][0]["material_outcomes_out"][0]["gate_out"] == false and res301g["iterations_out"][0]["material_outcomes_out"][0]["envmap_intensity_out"] == null and res301g["iterations_out"][0]["material_outcomes_out"][0]["env_assign_wording"] == null, "301g2 present envmap keeps material unchanged recorded")
+	var rec301h: Dictionary = {"root_in": {}, "nodes_in": [{"isMesh": true, "material": {"transparent": false, "envMap": null}}]}
+	var res301h: Dictionary = game._fixmats36_plan_v301(rec301h)
+	expect(res301h["iterations_out"][0]["material_outcomes_out"][0]["envmap_truthy_out"] == false and res301h["iterations_out"][0]["material_outcomes_out"][0]["has_envmap_intensity_out"] == false, "301h1 absent intensity field consulted last")
+	expect(res301h["iterations_out"][0]["material_outcomes_out"][0]["gate_out"] == false and res301h["iterations_out"][0]["material_outcomes_out"][0]["envmap_intensity_out"] == null, "301h2 absent intensity field gate closed")
+	var rec301i: Dictionary = {"root_in": {}, "nodes_in": [{"name": "nomat301", "isMesh": true}]}
+	var res301i: Dictionary = game._fixmats36_plan_v301(rec301i)
+	expect(res301i["branch"] == "fixmats36_failed" and res301i["root_present"] == true and res301i["nodes_present"] == true and res301i["actions"] == [], "301i1 absent material fails closed")
+	var rec301j: Dictionary = {"root_in": {}, "nodes_in": [{"isMesh": true, "material": [{"envMapIntensity": 1}, "bad301mat"]}]}
+	var res301j: Dictionary = game._fixmats36_plan_v301(rec301j)
+	expect(res301j["branch"] == "fixmats36_failed" and res301j["nodes_present"] == true and res301j["actions"] == [], "301j1 non-dictionary material element fails closed")
+	var rec301k: Dictionary = {"root_in": {}, "nodes_in": [{"name": "a301", "isMesh": 1, "material": {"envMapIntensity": 0}}, {"name": "b301", "isMesh": ""}, {"name": "c301", "isSkinnedMesh": true}]}
+	var res301k: Dictionary = game._fixmats36_plan_v301(rec301k)
+	expect(res301k["mesh_count_out"] == 1 and res301k["iterations_out"][0]["is_mesh_out"] == true and res301k["iterations_out"][1]["is_mesh_out"] == false and res301k["iterations_out"][2]["is_mesh_out"] == false and res301k["sk_out"] == null, "301k1 mesh truthiness variants")
+	expect(res301k["iterations_out"][0]["material_outcomes_out"][0]["has_envmap_intensity_out"] == true and res301k["iterations_out"][0]["material_outcomes_out"][0]["gate_out"] == true and res301k["iterations_out"][0]["material_outcomes_out"][0]["envmap_intensity_out"] == 0.3, "301k2 presence test ignores falsy stored value")
+	var rec301l: Dictionary = {"root_in": {}, "nodes_in": [{"isMesh": true, "material": []}]}
+	var res301l: Dictionary = game._fixmats36_plan_v301(rec301l)
+	expect(res301l["branch"] == "fixmats36_recorded" and res301l["mesh_count_out"] == 1 and res301l["iterations_out"][0]["materials_in"] == [] and res301l["iterations_out"][0]["material_outcomes_out"] == [], "301l1 empty material array no outcomes")
+	var rec301m: Dictionary = {"root_in": {}, "nodes_in": [42]}
+	var res301m: Dictionary = game._fixmats36_plan_v301(rec301m)
+	expect(res301m["branch"] == "fixmats36_failed" and res301m["root_present"] == true and res301m["nodes_present"] == true and res301m["actions"] == [], "301m1 non-dictionary node fails closed")
+	var rec301q: Dictionary = {"root_in": {}, "nodes_in": [{"isMesh": true, "material": [{"transparent": "", "envMap": 0, "envMapIntensity": null}, {"transparent": 0, "envMap": false, "envMapIntensity": false}]}]}
+	var res301q: Dictionary = game._fixmats36_plan_v301(rec301q)
+	expect(res301q["iterations_out"][0]["material_outcomes_out"][0]["transparent_truthy_out"] == false and res301q["iterations_out"][0]["material_outcomes_out"][0]["envmap_truthy_out"] == false and res301q["iterations_out"][0]["material_outcomes_out"][0]["has_envmap_intensity_out"] == true and res301q["iterations_out"][0]["material_outcomes_out"][0]["gate_out"] == true, "301q1 falsy transparent and envmap with null intensity passes")
+	expect(res301q["iterations_out"][0]["material_outcomes_out"][1]["has_envmap_intensity_out"] == true and res301q["iterations_out"][0]["material_outcomes_out"][1]["gate_out"] == true and res301q["iterations_out"][0]["material_outcomes_out"][1]["envmap_intensity_out"] == 0.3, "301q2 falsy stored intensity value still passes presence")
+	var rec301s: Dictionary = {"root_in": {}, "nodes_in": [{"name": "early301", "isMesh": false, "isSkinnedMesh": true}, {"name": "late301", "isMesh": true, "isSkinnedMesh": true, "material": {}}]}
+	var res301s: Dictionary = game._fixmats36_plan_v301(rec301s)
+	expect(res301s["iterations_out"][0]["is_skinned_out"] == null and res301s["iterations_out"][0]["sk_captured_out"] == null and res301s["iterations_out"][1]["sk_captured_out"] == true and res301s["sk_out"]["name"] == "late301", "301s1 non-mesh skinned never consulted")
+	var res301o1: Dictionary = game._fixmats36_plan_v301(rec301e)
+	res301o1["iterations_out"][1]["material_outcomes_out"][0]["envmap_intensity_out"] = 999
+	res301o1["actions"].append("bad301o")
+	var res301o2: Dictionary = game._fixmats36_plan_v301(rec301e)
+	expect(res301o2["iterations_out"][1]["material_outcomes_out"][0]["envmap_intensity_out"] == 0.3 and res301o2["actions"].size() == 11 and rec301e["nodes_in"][1]["material"] == {"envMapIntensity": 1}, "301o1 fresh results per call")
+	var res301y1: Dictionary = game._fixmats36_plan_v301(null)
+	expect(res301y1["branch"] == "no_record" and res301y1["ok"] == false and res301y1["result"] == false, "301y1 null record")
+	var res301y2: Dictionary = game._fixmats36_plan_v301([1, 2])
+	expect(res301y2["branch"] == "no_record" and res301y2["ok"] == false, "301y2 array record")
+	var res301y3: Dictionary = game._fixmats36_plan_v301("bad301")
+	expect(res301y3["branch"] == "no_record" and res301y3["ok"] == false, "301y3 string record")
 	game.queue_free()
 	for p in [TMP, TMP_BAD, TMP_FIELDS, TMP_FIELDS_BAD, TMP_MARKERS, TMP_MARKERS_BAD, TMP_LOW, TMP_TIER]:
 		var abs_p := ProjectSettings.globalize_path(p)
