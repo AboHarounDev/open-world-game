@@ -37107,6 +37107,412 @@ func _pop_plan_v314(rec314) -> Dictionary:
  acts314.append("return_wording")
  out314["actions"] = acts314
  return out314
+func _farmfor_copy_v315(v315):
+ if typeof(v315) == TYPE_DICTIONARY:
+  return (v315 as Dictionary).duplicate(true)
+ if typeof(v315) == TYPE_ARRAY:
+  return (v315 as Array).duplicate(true)
+ return v315
+func _farmfor_is_num_v315(v315) -> bool:
+ if typeof(v315) == TYPE_INT:
+  return true
+ if typeof(v315) == TYPE_FLOAT:
+  return is_finite(v315)
+ return false
+func _farmfor_fail_v315(failed315: Dictionary, pres315: Dictionary) -> Dictionary:
+ var out315: Dictionary = failed315.duplicate(true)
+ if pres315.has("vil_present"):
+  out315["vil_present"] = pres315["vil_present"]
+ if pres315.has("seed_present"):
+  out315["seed_present"] = pres315["seed_present"]
+ if pres315.has("x_present"):
+  out315["x_present"] = pres315["x_present"]
+ if pres315.has("z_present"):
+  out315["z_present"] = pres315["z_present"]
+ if pres315.has("draws_present"):
+  out315["draws_present"] = pres315["draws_present"]
+ if pres315.has("road_present"):
+  out315["road_present"] = pres315["road_present"]
+ if pres315.has("dry_present"):
+  out315["dry_present"] = pres315["dry_present"]
+ if pres315.has("pop_present"):
+  out315["pop_present"] = pres315["pop_present"]
+ if pres315.has("filldraws_present"):
+  out315["filldraws_present"] = pres315["filldraws_present"]
+ return out315
+func _farmfor_plan_v315(rec315) -> Dictionary:
+ # FarmFor function part-002:1362-1375 as caller-record data plan, batch 315.
+ # Preceding bounds: POP :1360 (batch 314) as the preceding executed bound, the village-livestock section comment :1361 as a bound note, killGroup :1357-1359 (batch 313), fill :1354-1356 (batch 312), group :1353 (batch 311), the groups section comment :1352 as a bound note, solidHit :1349-1351 (batch 310), dry :1348 (batch 309), cityD :1347 (batch 308), vilD :1346 (batch 307), roadD :1344-1345 (batch 306), rgBuild :1341-1343 (batch 305), play :1336-1338 (batch 304), inst :1329-1335 (batch 303), mkTpl :1318-1328 (batch 302), fixMats36 :1314-1317 (batch 301), fixMats :1308-1313 (batch 300), need :1307 (batch 299), fire :1306 (batch 298), pump2 :1300-1305 (batch 297), the lazy-loading section comment :1299 as a bound note, rngF :1298 (batch 296), hash :1297 (batch 295), H :1296 (batch 294), the fauna F initial record :1295 (batch 293), the crow table additions :1294 (batch 292), KB :1293 (batch 291), the F36 model-name table :1290-1292 (batch 290) and every earlier bound. The helper-maps section comment at :1339 and the road grid declaration line at :1340 are bound notes only in this batch. Following bounds: the city-outskirts section comment at :1376 as a bound note, cityFarm at :1377-1389, the peacocks section comment at :1390 as a bound note, peacocks at :1391-1395, the wilderness section comment at :1396 as a bound note, and the CELL and WILD declarations from :1397 onward, never executed here.
+ # Executor decision: farmFor alone as one caller-record plan on the single-function pattern, because the seed derivation, the start angle, the literal specification table, the inner okF predicate, the pick loops, the single population consultation and the per-pick group and fill steps form one literal function with no seam; no grouping with the village-livestock comment at :1361 (a bound note), cityFarm at :1377-1389 or peacocks at :1391-1395 is taken. No binding substitute is taken for farmFor, okF, POP, group, fill, rngF, dry or roadD, and the declaration steps for farmFor and for the inner okF predicate are recorded in words only in declaration_wording and okf_wording; any farmFor, okF, POP, group, fill, rngF, dry, roadD, cityFarm, peacocks, CITY, CITY_DR, SPAWN, FLDR, MILL, WORLD, CFG, LIB, CAMPS, WILD, S, pop or err name in the caller record is therefore unconsulted garbage, and the function body is never executed against production values. The village record is modelled only through the caller substitute vil_in, deep-copied and never mutated.
+ # Argument steps: the village seed field is first consulted at the fresh generator seed derivation, recorded with presence flag seed_present on a present finite numeric receiver within the thirty-two-bit truncation range and converted through the proven thirty-two-bit twin _i32_v59, with the xor against the literal hex constant recorded as data in seed_xor_out through the same twin; a fractional seed drops its fraction by truncation for both the xor and the later group key as a documented deviation, and an absent or non-numeric or non-finite or out-of-range seed fails closed at that consultation. The fresh generator first draw is modelled through the caller substitute draws_in at running index zero only, on a present finite numeric element, with the start angle recorded as data in a0_out after scaling by the literal 6.283 in literal order; an absent or non-array or exhausted or non-numeric draw list fails closed at that consultation. The literal three-entry specification table is recorded as data in spec_out in literal order. The village x and z fields are first consulted at the first try point computation, each with its presence flag on a present finite numeric receiver, recorded as data in x_in and z_in, and reused for every later point and centre distance; an absent or non-numeric or non-finite x or z fails closed at that first consultation.
+ # Try and gate steps: for each specification entry in literal order, up to the literal 24 tries are recorded as data in attempts_out, each try computing its angle from the start angle plus the try-scaled literal 0.53 plus the picks-count-scaled literal 2.1 and its point from the village centre and the entry radius, with any non-finite intermediate failing closed at its computation point as a documented deviation. The earlier-pick gate records whether any already recorded pick lies below the literal 26, written through the negated at-least form, and a gated try consults nothing further. The road gate consults the caller substitute road_in at its running index on a present finite numeric element and records whether the road value exceeds the entry radius plus the literal 9, written through the negated at-least form. When that gate passes, the eight ring points at the literal 0.785 step are recorded in literal order while the gate holds, each ring point modelling the inner okF predicate in literal short-circuit order: the dry substitute dry_in at its running index with JS truthiness through the proven twin _hp_paint_truthy_v279, then the village centre distance gate against the literal 68 when dry is truthy, then the road substitute at its next running index against the literal 5 when the centre gate passes; a falsy dry or a failed centre or road gate records the ring point and stops the ring loop for that try with later gates null. A try surviving all ring points is recorded as a pick and breaks its try loop. The road and dry substitute lists are each consulted only at their literal call points in one running order across the whole plan; absent or non-array or exhausted lists and non-numeric road elements fail closed at their consultation point as documented deviations.
+ # Population and per-pick steps: the population factor is consulted exactly once after the pick loops through the flat pop_in substitute on the precedent of batch 314, on a present finite numeric receiver, recording the literal 0.6 on the below-the-literal-0.5 path and the literal 1 otherwise as data in factor_out. Per recorded pick, the group call, its inner placement callback combining okF with the centre distance below the entry radius plus the literal 3, the k2 assignment, the fill call and the output push stay wording only, with the key built from the literal v prefix, the truncated village seed integer and the kind recorded as data, the centre threshold recorded as data, and the fill seed derivation recorded as data through the kind length scaled by the literal 7919 masked to unsigned thirty-two bits in literal order. The fresh fill generator draw is consulted through filldraw_in only for a cattle pick at the literal bull choice, recording whether that draw lies below the literal 0.65 through the negated at-least form; the sheep and poultry extra-entry gates each record whether the population factor exceeds the literal 0.8 through the negated at-least form, and the chosen kind lists are recorded as data in literal order per kind. No group, fill, POP, rngF, dry, roadD, cityD, vilD, okF or okC execution against production values occurs, the stored group placement callback and the stored okF predicate are never executed, and no production read or write on CITY, CITY_DR, SPAWN, FLDR, MILL, WORLD, CFG, LIB, CAMPS, WILD, S, pop or any exported name beyond recorded caller data occurs. The failed template retains only the presence scalars recorded up to the consultation point, with actions empty and every value, list and wording field null, as a documented decision following the recent fail-closed patterns; the function has no try block of its own, so no err substitute is taken.
+ var failed315: Dictionary = {}
+ failed315["branch"] = "farmfor_failed"
+ failed315["ok"] = true
+ failed315["result"] = false
+ failed315["declaration_wording"] = null
+ failed315["vil_present"] = null
+ failed315["vil_in"] = null
+ failed315["seed_present"] = null
+ failed315["seed_in"] = null
+ failed315["x_present"] = null
+ failed315["x_in"] = null
+ failed315["z_present"] = null
+ failed315["z_in"] = null
+ failed315["seed_xor_out"] = null
+ failed315["draws_present"] = null
+ failed315["draw_in"] = null
+ failed315["a0_out"] = null
+ failed315["spec_out"] = null
+ failed315["okf_wording"] = null
+ failed315["road_present"] = null
+ failed315["dry_present"] = null
+ failed315["attempts_out"] = null
+ failed315["picks_out"] = null
+ failed315["pop_present"] = null
+ failed315["pop_in"] = null
+ failed315["factor_out"] = null
+ failed315["filldraws_present"] = null
+ failed315["groups_out"] = null
+ failed315["return_wording"] = null
+ failed315["actions"] = []
+ if typeof(rec315) != TYPE_DICTIONARY:
+  var nr315: Dictionary = failed315.duplicate(true)
+  nr315["ok"] = false
+  nr315["branch"] = "no_record"
+  return nr315
+ var rd315: Dictionary = rec315 as Dictionary
+ var out315: Dictionary = failed315.duplicate(true)
+ out315["branch"] = "farmfor_recorded"
+ out315["result"] = true
+ var acts315: Array = []
+ var pres315: Dictionary = {}
+ out315["declaration_wording"] = "farmFor declaration wording only; no binding substitute taken for farmFor, okF, POP, group, fill, rngF, dry or roadD and never executed against production values"
+ acts315.append("declaration_wording")
+ var vilpres315: bool = rd315.has("vil_in")
+ pres315["vil_present"] = vilpres315
+ if not vilpres315:
+  return _farmfor_fail_v315(failed315, pres315)
+ var vilraw315 = rd315["vil_in"]
+ if typeof(vilraw315) != TYPE_DICTIONARY:
+  return _farmfor_fail_v315(failed315, pres315)
+ var vil315: Dictionary = (vilraw315 as Dictionary).duplicate(true)
+ out315["vil_present"] = true
+ acts315.append("vil_present")
+ out315["vil_in"] = vil315
+ acts315.append("vil_in")
+ var seedpres315: bool = vil315.has("seed")
+ pres315["seed_present"] = seedpres315
+ if not seedpres315:
+  return _farmfor_fail_v315(failed315, pres315)
+ var seedraw315 = _farmfor_copy_v315(vil315["seed"])
+ if not _farmfor_is_num_v315(seedraw315):
+  return _farmfor_fail_v315(failed315, pres315)
+ var seedf315: float = float(seedraw315)
+ var seedtrunc315: float = floorf(seedf315) if seedf315 >= 0.0 else -floorf(-seedf315)
+ if seedtrunc315 >= 4294967296.0:
+  return _farmfor_fail_v315(failed315, pres315)
+ if not (seedtrunc315 >= -4294967296.0):
+  return _farmfor_fail_v315(failed315, pres315)
+ var seedi32_315: int = _i32_v59(int(seedtrunc315))
+ out315["seed_present"] = true
+ acts315.append("seed_present")
+ out315["seed_in"] = seedraw315
+ acts315.append("seed_in")
+ out315["seed_xor_out"] = _i32_v59(seedi32_315 ^ 41242)
+ acts315.append("seed_xor_out")
+ var drawspres315: bool = rd315.has("draws_in")
+ pres315["draws_present"] = drawspres315
+ if not drawspres315:
+  return _farmfor_fail_v315(failed315, pres315)
+ var drawsraw315 = rd315["draws_in"]
+ if typeof(drawsraw315) != TYPE_ARRAY:
+  return _farmfor_fail_v315(failed315, pres315)
+ var drawslist315: Array = (drawsraw315 as Array).duplicate(true)
+ if drawslist315.size() == 0:
+  return _farmfor_fail_v315(failed315, pres315)
+ var drawraw315 = _farmfor_copy_v315(drawslist315[0])
+ if not _farmfor_is_num_v315(drawraw315):
+  return _farmfor_fail_v315(failed315, pres315)
+ var drawf315: float = float(drawraw315)
+ var a0f315: float = drawf315 * 6.283
+ if not is_finite(a0f315):
+  return _farmfor_fail_v315(failed315, pres315)
+ out315["draws_present"] = true
+ acts315.append("draws_present")
+ out315["draw_in"] = drawraw315
+ acts315.append("draw_in")
+ out315["a0_out"] = a0f315
+ acts315.append("a0_out")
+ var spec315: Array = [[84, 12, "cattle"], [86, 10, "sheep"], [73, 5.5, "poultry"]]
+ out315["spec_out"] = spec315.duplicate(true)
+ acts315.append("spec_out")
+ out315["okf_wording"] = "okF predicate wording only; dry call then village centre distance gate against the literal 68 then road call against the literal 5, modelled per ring point as data and never executed against production values"
+ acts315.append("okf_wording")
+ var xpres315: bool = vil315.has("x")
+ pres315["x_present"] = xpres315
+ if not xpres315:
+  return _farmfor_fail_v315(failed315, pres315)
+ var xraw315 = _farmfor_copy_v315(vil315["x"])
+ if not _farmfor_is_num_v315(xraw315):
+  return _farmfor_fail_v315(failed315, pres315)
+ var xf315: float = float(xraw315)
+ out315["x_present"] = true
+ acts315.append("x_present")
+ out315["x_in"] = xraw315
+ acts315.append("x_in")
+ var zpres315: bool = vil315.has("z")
+ pres315["z_present"] = zpres315
+ if not zpres315:
+  return _farmfor_fail_v315(failed315, pres315)
+ var zraw315 = _farmfor_copy_v315(vil315["z"])
+ if not _farmfor_is_num_v315(zraw315):
+  return _farmfor_fail_v315(failed315, pres315)
+ var zf315: float = float(zraw315)
+ out315["z_present"] = true
+ acts315.append("z_present")
+ out315["z_in"] = zraw315
+ acts315.append("z_in")
+ var attempts315: Array = []
+ var picks315: Array = []
+ var roadlist315: Array = []
+ var roadready315: bool = false
+ var roadidx315: int = 0
+ var drylist315: Array = []
+ var dryready315: bool = false
+ var dryidx315: int = 0
+ for si315 in range(3):
+  var entry315 = spec315[si315]
+  var rrf315: float = float(entry315[0])
+  var radf315: float = float(entry315[1])
+  var kind315: String = String(entry315[2])
+  var picked315: bool = false
+  for t315 in range(24):
+   if picked315:
+    break
+   var af315: float = a0f315 + float(t315) * 0.53 + float(picks315.size()) * 2.1
+   var px315: float = xf315 + cos(af315) * rrf315
+   var pz315: float = zf315 + sin(af315) * rrf315
+   if not is_finite(af315):
+    return _farmfor_fail_v315(failed315, pres315)
+   if not is_finite(px315):
+    return _farmfor_fail_v315(failed315, pres315)
+   if not is_finite(pz315):
+    return _farmfor_fail_v315(failed315, pres315)
+   var att315: Dictionary = {}
+   att315["spec_idx"] = si315
+   att315["t"] = t315
+   att315["a_out"] = af315
+   att315["x_out"] = px315
+   att315["z_out"] = pz315
+   att315["prev_gate_out"] = false
+   att315["road_gate_out"] = null
+   att315["rings_out"] = []
+   att315["good_out"] = false
+   att315["picked_out"] = false
+   var prevg315: bool = false
+   for pick315 in picks315:
+    var pdx315: float = float(pick315[0]) - px315
+    var pdz315: float = float(pick315[1]) - pz315
+    var pdist315: float = sqrt(pdx315 * pdx315 + pdz315 * pdz315)
+    if not is_finite(pdist315):
+     return _farmfor_fail_v315(failed315, pres315)
+    if not (pdist315 >= 26.0):
+     prevg315 = true
+   att315["prev_gate_out"] = prevg315
+   if prevg315:
+    attempts315.append(att315)
+    continue
+   if not roadready315:
+    var rpres315a: bool = rd315.has("road_in")
+    pres315["road_present"] = rpres315a
+    if not rpres315a:
+     return _farmfor_fail_v315(failed315, pres315)
+    var rraw315a = rd315["road_in"]
+    if typeof(rraw315a) != TYPE_ARRAY:
+     return _farmfor_fail_v315(failed315, pres315)
+    roadlist315 = (rraw315a as Array).duplicate(true)
+    roadready315 = true
+    out315["road_present"] = true
+    acts315.append("road_present")
+   if roadidx315 >= roadlist315.size():
+    return _farmfor_fail_v315(failed315, pres315)
+   var roadraw315a = _farmfor_copy_v315(roadlist315[roadidx315])
+   roadidx315 += 1
+   if not _farmfor_is_num_v315(roadraw315a):
+    return _farmfor_fail_v315(failed315, pres315)
+   var roadf315a: float = float(roadraw315a)
+   var good315: bool = not (radf315 + 9.0 >= roadf315a)
+   att315["road_gate_out"] = good315
+   var rings315: Array = []
+   if good315:
+    for k315 in range(8):
+     if not good315:
+      break
+     var rang315: float = float(k315) * 0.785
+     var rx315: float = px315 + cos(rang315) * radf315
+     var rz315: float = pz315 + sin(rang315) * radf315
+     if not is_finite(rx315):
+      return _farmfor_fail_v315(failed315, pres315)
+     if not is_finite(rz315):
+      return _farmfor_fail_v315(failed315, pres315)
+     var ring315: Dictionary = {}
+     ring315["k"] = k315
+     ring315["x_out"] = rx315
+     ring315["z_out"] = rz315
+     ring315["dry_out"] = null
+     ring315["centre_gate_out"] = null
+     ring315["road_gate_out"] = null
+     ring315["ok_out"] = false
+     if not dryready315:
+      var dpres315a: bool = rd315.has("dry_in")
+      pres315["dry_present"] = dpres315a
+      if not dpres315a:
+       return _farmfor_fail_v315(failed315, pres315)
+      var draw315a = rd315["dry_in"]
+      if typeof(draw315a) != TYPE_ARRAY:
+       return _farmfor_fail_v315(failed315, pres315)
+      drylist315 = (draw315a as Array).duplicate(true)
+      dryready315 = true
+      out315["dry_present"] = true
+      acts315.append("dry_present")
+     if dryidx315 >= drylist315.size():
+      return _farmfor_fail_v315(failed315, pres315)
+     var dryraw315a = _farmfor_copy_v315(drylist315[dryidx315])
+     dryidx315 += 1
+     var drytruth315a: bool = _hp_paint_truthy_v279(dryraw315a)
+     ring315["dry_out"] = drytruth315a
+     var okring315: bool = false
+     if drytruth315a:
+      var cdx315: float = rx315 - xf315
+      var cdz315: float = rz315 - zf315
+      var cdist315: float = sqrt(cdx315 * cdx315 + cdz315 * cdz315)
+      if not is_finite(cdist315):
+       return _farmfor_fail_v315(failed315, pres315)
+      var cgate315: bool = not (68.0 >= cdist315)
+      ring315["centre_gate_out"] = cgate315
+      if cgate315:
+       if roadidx315 >= roadlist315.size():
+        return _farmfor_fail_v315(failed315, pres315)
+       var roadraw315b = _farmfor_copy_v315(roadlist315[roadidx315])
+       roadidx315 += 1
+       if not _farmfor_is_num_v315(roadraw315b):
+        return _farmfor_fail_v315(failed315, pres315)
+       var roadf315b: float = float(roadraw315b)
+       var rgate315b: bool = not (5.0 >= roadf315b)
+       ring315["road_gate_out"] = rgate315b
+       okring315 = rgate315b
+     ring315["ok_out"] = okring315
+     rings315.append(ring315)
+     good315 = okring315
+   att315["rings_out"] = rings315
+   att315["good_out"] = good315
+   if good315:
+    att315["picked_out"] = true
+    picks315.append([px315, pz315, radf315, kind315])
+    picked315 = true
+   attempts315.append(att315)
+ out315["attempts_out"] = attempts315
+ acts315.append("attempts_out")
+ out315["picks_out"] = picks315.duplicate(true)
+ acts315.append("picks_out")
+ var poppres315: bool = rd315.has("pop_in")
+ pres315["pop_present"] = poppres315
+ if not poppres315:
+  return _farmfor_fail_v315(failed315, pres315)
+ var popraw315 = _farmfor_copy_v315(rd315["pop_in"])
+ if not _farmfor_is_num_v315(popraw315):
+  return _farmfor_fail_v315(failed315, pres315)
+ var popf315: float = float(popraw315)
+ var below315: bool = not (popf315 >= 0.5)
+ var factor315 = 0.6 if below315 else 1
+ out315["pop_present"] = true
+ acts315.append("pop_present")
+ out315["pop_in"] = popraw315
+ acts315.append("pop_in")
+ out315["factor_out"] = factor315
+ acts315.append("factor_out")
+ var pkf315: float = float(factor315)
+ var groups315: Array = []
+ var filllist315: Array = []
+ var fillready315: bool = false
+ var fillidx315: int = 0
+ for pickidx315 in range(picks315.size()):
+  var pkarr315 = picks315[pickidx315]
+  var gx315: float = float(pkarr315[0])
+  var gz315: float = float(pkarr315[1])
+  var grad315: float = float(pkarr315[2])
+  var gkind315: String = String(pkarr315[3])
+  var grp315: Dictionary = {}
+  grp315["kind"] = gkind315
+  grp315["x_out"] = gx315
+  grp315["z_out"] = gz315
+  grp315["rad_out"] = grad315
+  grp315["key_out"] = "v" + str(seedi32_315) + gkind315
+  grp315["callback_wording"] = "group placement callback wording only; okF combined with centre distance below rad plus 3, recorded as data and never executed against production values"
+  grp315["callback_gate_out"] = grad315 + 3.0
+  grp315["group_wording"] = "group call wording only; kind, centre, radius, placement callback and key recorded as data and never executed against production values"
+  grp315["k2_wording"] = "k2 assignment wording only; the literal true is recorded as data in k2_out"
+  grp315["k2_out"] = true
+  var kindlen315: int = gkind315.length()
+  grp315["kind_len_out"] = kindlen315
+  var su32315: int = (seedi32_315 ^ (kindlen315 * 7919)) & 0xFFFFFFFF
+  grp315["s_out"] = su32315
+  grp315["fill_draw_out"] = null
+  grp315["bull_gate_out"] = null
+  grp315["pk_gate_out"] = null
+  var kinds315: Array = []
+  if gkind315 == "cattle":
+   if not fillready315:
+    var fpres315a: bool = rd315.has("filldraw_in")
+    pres315["filldraws_present"] = fpres315a
+    if not fpres315a:
+     return _farmfor_fail_v315(failed315, pres315)
+    var fraw315a = rd315["filldraw_in"]
+    if typeof(fraw315a) != TYPE_ARRAY:
+     return _farmfor_fail_v315(failed315, pres315)
+    filllist315 = (fraw315a as Array).duplicate(true)
+    fillready315 = true
+    out315["filldraws_present"] = true
+    acts315.append("filldraws_present")
+   if fillidx315 >= filllist315.size():
+    return _farmfor_fail_v315(failed315, pres315)
+   var fillraw315a = _farmfor_copy_v315(filllist315[fillidx315])
+   fillidx315 += 1
+   if not _farmfor_is_num_v315(fillraw315a):
+    return _farmfor_fail_v315(failed315, pres315)
+   grp315["fill_draw_out"] = fillraw315a
+   var bullgate315: bool = not (float(fillraw315a) >= 0.65)
+   grp315["bull_gate_out"] = bullgate315
+   if bullgate315:
+    kinds315 = ["cow", "cow", "bull"]
+   else:
+    kinds315 = ["cow", "cow", "cow"]
+  elif gkind315 == "sheep":
+   var sheepgate315: bool = not (0.8 >= pkf315)
+   grp315["pk_gate_out"] = sheepgate315
+   if sheepgate315:
+    kinds315 = ["sheep", "sheep", "ram", "woolsheep", "sheep", "raven"]
+   else:
+    kinds315 = ["sheep", "sheep", "ram", "woolsheep"]
+  else:
+   var poultrygate315: bool = not (0.8 >= pkf315)
+   grp315["pk_gate_out"] = poultrygate315
+   if poultrygate315:
+    kinds315 = ["chicken", "chicken", "chicken", "goose", "goose"]
+   else:
+    kinds315 = ["chicken", "chicken", "chicken", "goose"]
+  grp315["kinds_out"] = kinds315
+  grp315["fill_wording"] = "fill call wording only; group, chosen kinds and fill seed recorded as data and never executed against production values"
+  grp315["push_wording"] = "output push wording only; the group is recorded as data in groups_out and no production output list is mutated"
+  groups315.append(grp315)
+ out315["groups_out"] = groups315
+ acts315.append("groups_out")
+ out315["return_wording"] = "return wording only; the recorded groups are returned as data in groups_out and no production output list is returned"
+ acts315.append("return_wording")
+ out315["actions"] = acts315
+ return out315
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
