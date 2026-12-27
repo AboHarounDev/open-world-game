@@ -18860,6 +18860,78 @@ func _run() -> void:
 	expect(res298y2["branch"] == "no_record" and res298y2["ok"] == false, "298y2 array record")
 	var res298y3: Dictionary = game._fire_plan_v298("bad298")
 	expect(res298y3["branch"] == "no_record" and res298y3["ok"] == false, "298y3 string record")
+	var rec299a: Dictionary = {"marker": 299}
+	var res299a: Dictionary = game._need_plan_v299(rec299a)
+	expect(res299a["branch"] == "need_recorded" and res299a["ok"] and res299a["result"] and res299a.size() == 27, "299a1 recorded size27")
+	expect(res299a["k_present"] == false and res299a["k_in"] == null and res299a["k_eq_null_out"] == true and res299a["k_undef_out"] == null and res299a["gate_out"] == true, "299a2 absent key opens null gate")
+	expect(res299a["path_out"] == "null_gate" and res299a["arg_out"] == null and res299a["cb_present"] == false and res299a["cb_in"] == null and res299a["return_wording"].contains("never invoked"), "299a3 null return wording only")
+	expect(res299a["actions"] == ["declaration_wording", "k_present", "k_in", "k_eq_null_out", "gate_out", "cb_present", "cb_in", "return_wording", "arg_out", "path_out"], "299a4 actions literal order")
+	expect(rec299a.size() == 1 and rec299a["marker"] == 299 and rec299a.has("actions") == false and res299a["tpl_present"] == null, "299a5 caller untouched and tables unconsulted")
+	var rec299b: Dictionary = {"k_in": "undefined", "cb_in": "cb299b", "window": true, "document": null, "THREE": {"x": 1}, "scene": INF, "canvas": [1], "LIB": {"height": "bad299lib"}, "S": 5, "F": {"list": [9]}, "PEND": [{"w": 9}], "FAUNA": "bad299", "F36": {"cow": "bad299f36"}, "KB": "bad299kb", "SPD": {"cow": 9}, "SIZE": "bad299size", "GRAZE": [1], "TPL": {"bad": 1}, "WAIT": {"bad": 2}, "BAD": {"bad": 3}, "Q": [1], "CFG": "bad299cfg", "hash": "bad299hash", "rngF": "bad299rngf", "pump2": "bad299pump2", "fire": "bad299fire", "need": "bad299need"}
+	var res299b: Dictionary = game._need_plan_v299(rec299b)
+	expect(res299b["k_eq_null_out"] == false and res299b["k_undef_out"] == true and res299b["gate_out"] == true and res299b["path_out"] == "null_gate", "299b1 undefined string gate")
+	expect(res299b["tpl_present"] == null and res299b["bad_present"] == null and res299b["wait_present"] == null and res299b["cb_in"] == "cb299b", "299b2 tables unconsulted cb recorded")
+	expect(rec299b["need"] == "bad299need" and rec299b["fire"] == "bad299fire" and rec299b.has("tpl_present") == false and rec299b.has("branch") == false, "299b3 caller untouched despite garbage names")
+	var rec299c: Dictionary = {"k_in": null, "cb_in": {"id": 299}}
+	var res299c: Dictionary = game._need_plan_v299(rec299c)
+	expect(res299c["k_present"] == true and res299c["k_in"] == null and res299c["k_eq_null_out"] == true and res299c["k_undef_out"] == null, "299c1 present null short-circuits undefined test")
+	expect(res299c["cb_in"] == {"id": 299} and res299c["path_out"] == "null_gate" and res299c["arg_out"] == null, "299c2 callback data on null return")
+	var rec299d: Dictionary = {"k_in": "cow", "cb_in": "cb299d", "tpl_in": {"cow": {"template": 299}}, "bad_in": {"cow": 1}, "wait_in": {"cow": []}}
+	var res299d: Dictionary = game._need_plan_v299(rec299d)
+	expect(res299d["tpl_present"] == true and res299d["tpl_hit_out"] == true and res299d["tpl_truthy_out"] == true and res299d["gate_out"] == false, "299d1 template hit truthy")
+	expect(res299d["arg_out"] == {"template": 299} and res299d["path_out"] == "tpl_return" and res299d["return_wording"].contains("recorded template"), "299d2 template return data")
+	expect(res299d["bad_present"] == null and res299d["wait_present"] == null and res299d["cb_in"] == "cb299d", "299d3 bad and wait unconsulted")
+	expect(rec299d["tpl_in"]["cow"] == {"template": 299} and rec299d["bad_in"]["cow"] == 1 and rec299d.has("path_out") == false, "299d4 caller tables untouched")
+	var rec299e: Dictionary = {"k_in": "hen", "cb_in": "cb299e", "tpl_in": {"cow": 1}, "bad_in": {"hen": 1}, "wait_in": {"hen": []}}
+	var res299e: Dictionary = game._need_plan_v299(rec299e)
+	expect(res299e["tpl_hit_out"] == false and res299e["tpl_truthy_out"] == false and res299e["bad_present"] == true and res299e["bad_hit_out"] == true and res299e["bad_truthy_out"] == true, "299e1 template miss bad hit")
+	expect(res299e["arg_out"] == null and res299e["path_out"] == "bad_return" and res299e["return_wording"].contains("never invoked"), "299e2 bad return null data")
+	expect(res299e["wait_present"] == null and res299e["create_wording"] == null and res299e["queue_key_out"] == null, "299e3 wait unconsulted on bad return")
+	var rec299f: Dictionary = {"k_in": "pig", "cb_in": "cb299f", "tpl_in": {"pig": 0}}
+	var res299f: Dictionary = game._need_plan_v299(rec299f)
+	expect(res299f["tpl_hit_out"] == true and res299f["tpl_truthy_out"] == false and res299f["path_out"] == "queued", "299f1 falsy template continues")
+	expect(res299f["bad_present"] == false and res299f["bad_hit_out"] == false and res299f["bad_truthy_out"] == false and res299f["wait_present"] == false, "299f2 absent bad and wait recorded")
+	expect(res299f["create_wording"].contains("creation wording only") and res299f["queue_key_out"] == "pig" and res299f["wait_truthy_out"] == false, "299f3 creation branch key data")
+	expect(res299f["push_wording"].contains("push wording only") and res299f["return_wording"] == null and res299f["arg_out"] == null and res299f["cb_in"] == "cb299f", "299f4 final push wording only")
+	var rec299g: Dictionary = {"k_in": "wolf", "cb_in": "cb299g", "wait_in": {"wolf": ["cb299other"]}}
+	var res299g: Dictionary = game._need_plan_v299(rec299g)
+	expect(res299g["wait_present"] == true and res299g["wait_hit_out"] == true and res299g["wait_truthy_out"] == true and res299g["create_wording"] == null and res299g["queue_key_out"] == null, "299g1 existing wait entry no creation")
+	expect(res299g["path_out"] == "queued" and res299g["cb_in"] == "cb299g" and rec299g["wait_in"]["wolf"].size() == 1, "299g2 queued push caller untouched")
+	var rec299h: Dictionary = {"k_in": "deer", "cb_in": "cb299h", "wait_in": {"deer": 0}}
+	var res299h: Dictionary = game._need_plan_v299(rec299h)
+	expect(res299h["wait_hit_out"] == true and res299h["wait_truthy_out"] == false and res299h["queue_key_out"] == "deer" and res299h["path_out"] == "queued", "299h1 falsy waited entry creates")
+	var rec299i: Dictionary = {"k_in": 5, "cb_in": "cb299i", "tpl_in": {"5": {"template": 299}}}
+	var res299i: Dictionary = game._need_plan_v299(rec299i)
+	expect(res299i["k_in"] == 5 and res299i["k_eq_null_out"] == false and res299i["k_undef_out"] == false and res299i["tpl_hit_out"] == false and res299i["queue_key_out"] == 5, "299i1 non-string key misses and queues")
+	var rec299j: Dictionary = {"k_in": "cow", "tpl_in": {"cow": "tpl299j"}}
+	var res299j: Dictionary = game._need_plan_v299(rec299j)
+	expect(res299j["cb_present"] == false and res299j["cb_in"] == null and res299j["arg_out"] == "tpl299j" and res299j["path_out"] == "tpl_return", "299j1 absent callback on template return")
+	var rec299l: Dictionary = {"k_in": "cow", "cb_in": "cb299l", "tpl_in": [1]}
+	var res299l: Dictionary = game._need_plan_v299(rec299l)
+	expect(res299l["branch"] == "need_failed" and res299l["ok"] and res299l["result"] == false and res299l["tpl_present"] == true and res299l["actions"] == [], "299l1 non-dictionary tpl fails closed")
+	var rec299m: Dictionary = {"k_in": "cow", "cb_in": "cb299m", "bad_in": "bad299m"}
+	var res299m: Dictionary = game._need_plan_v299(rec299m)
+	expect(res299m["branch"] == "need_failed" and res299m["bad_present"] == true and res299m["tpl_present"] == null and res299m["actions"] == [], "299m1 non-dictionary bad fails closed")
+	var rec299n: Dictionary = {"k_in": "cow", "cb_in": "cb299n", "wait_in": [1]}
+	var res299n: Dictionary = game._need_plan_v299(rec299n)
+	expect(res299n["branch"] == "need_failed" and res299n["wait_present"] == true and res299n["bad_present"] == null and res299n["actions"] == [], "299n1 non-dictionary wait fails closed")
+	var rec299o: Dictionary = {"k_in": null, "cb_in": "cb299o", "tpl_in": [1]}
+	var res299o: Dictionary = game._need_plan_v299(rec299o)
+	expect(res299o["branch"] == "need_recorded" and res299o["path_out"] == "null_gate" and res299o["tpl_present"] == null, "299o1 gate ignores invalid tpl table")
+	var rec299p: Dictionary = {"k_in": "cow", "cb_in": "cb299p", "tpl_in": {"cow": "tpl299p"}, "bad_in": [1], "wait_in": [1]}
+	var res299p: Dictionary = game._need_plan_v299(rec299p)
+	expect(res299p["branch"] == "need_recorded" and res299p["path_out"] == "tpl_return" and res299p["bad_present"] == null and res299p["wait_present"] == null, "299p1 template return ignores invalid bad and wait")
+	var res299q1: Dictionary = game._need_plan_v299(rec299d)
+	res299q1["arg_out"]["x"] = 299
+	res299q1["actions"].append("bad299q")
+	var res299q2: Dictionary = game._need_plan_v299(rec299d)
+	expect(res299q2["arg_out"] == {"template": 299} and res299q2["actions"].size() == 14 and rec299d["tpl_in"]["cow"] == {"template": 299}, "299q1 fresh results per call")
+	var res299y1: Dictionary = game._need_plan_v299(null)
+	expect(res299y1["branch"] == "no_record" and res299y1["ok"] == false and res299y1["result"] == false, "299y1 null record")
+	var res299y2: Dictionary = game._need_plan_v299([1, 2])
+	expect(res299y2["branch"] == "no_record" and res299y2["ok"] == false, "299y2 array record")
+	var res299y3: Dictionary = game._need_plan_v299("bad299")
+	expect(res299y3["branch"] == "no_record" and res299y3["ok"] == false, "299y3 string record")
 	game.queue_free()
 	for p in [TMP, TMP_BAD, TMP_FIELDS, TMP_FIELDS_BAD, TMP_MARKERS, TMP_MARKERS_BAD, TMP_LOW, TMP_TIER]:
 		var abs_p := ProjectSettings.globalize_path(p)

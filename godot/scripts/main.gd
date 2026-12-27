@@ -31449,6 +31449,189 @@ func _fire_plan_v298(rec298) -> Dictionary:
  out298["actions"] = acts298
  return out298
 
+func _need_copy_v299(v299):
+ if typeof(v299) == TYPE_DICTIONARY:
+  return (v299 as Dictionary).duplicate(true)
+ if typeof(v299) == TYPE_ARRAY:
+  return (v299 as Array).duplicate(true)
+ return v299
+
+func _need_plan_v299(rec299) -> Dictionary:
+ # Need function part-002:1307 as caller-record data plan, batch 299.
+ # Preceding bounds: fire :1306 (batch 298) as the preceding executed bound, pump2 :1300-1305 (batch 297), the lazy-loading section comment :1299 as a bound note, the rngF helper :1298 (batch 296), the hash helper :1297 (batch 295), the H helper :1296 (batch 294), the fauna F initial record :1295 (batch 293), the crow table additions :1294 (batch 292), the KB normalizer :1293 (batch 291), the F36 model-name table :1290-1292 (batch 290), the v36 section comment :1289 as a bound note, the FAUNA IIFE opening block :1282-1288 (batch 289) and every earlier bound. Following bounds: fixMats at :1308-1313, fixMats36 at :1314-1317, mkTpl at :1318 onward and every later function, never executed here.
+ # Executor decision: need alone as one caller-record plan on the single-statement pattern, because the null-or-undefined gate, the template return, the bad return, the waiting-entry creation branch and the final callback push form one literal function statement with no seam; no grouping with fire :1306 or fixMats :1308-1313 is taken because those are separate statements with their own substitute decisions. No need binding substitute is taken and the declaration step is recorded in words only in declaration_wording, following the wording-only declaration precedents; any need name in the caller record is therefore unconsulted garbage, and the function body is never executed against production values.
+ # Key and gate steps: the key is taken as the caller-data substitute k_in, consulted first in literal order with presence flag k_present; a present value is recorded as data deep-copied when dictionary or array, an absent argument records presence false and value null, and no shape rule is imposed because the literal only compares the key and passes it to lookups, queue insertion wording and the recorded queue key. k_eq_null_out records the literal first gate test against null, true for an absent, present-null or otherwise null value, and the undefined-string test is consulted only when that first test is false, following literal short-circuit order, recording its outcome in k_undef_out and staying null when the first test already opened the gate; gate_out records the joined gate outcome. Only a string key can hit in a substitute table in this model; a non-string key records misses while remaining recorded key data, with no fail-closed path taken for key shape.
+ # Template and bad steps: each table is taken only when every earlier gate has stayed closed, as an optional dictionary substitute consulted once in literal order with its presence flag; an absent table records presence false, miss and falsy truthiness, a present non-dictionary table fails closed at that consultation only as a documented deviation because the lookup is modelled only on a dictionary receiver, and a string-key hit records hit and JS truthiness of the stored value through _hp_paint_truthy_v279. A truthy template returns at once in the literal, so the bad and waiting tables are never consulted on that path; a truthy bad mark likewise returns at once, so the waiting table is never consulted on that path.
+ # Waiting-entry step: the WAIT table is taken as the optional dictionary substitute wait_in consulted once after the template and bad gates stay closed, with presence flag wait_present; an absent table records presence false, miss and falsy truthiness, a present non-dictionary table fails closed at that consultation only as a documented deviation, and a string-key hit records hit and JS truthiness of the stored value. The creation branch is taken exactly when that truthiness is false, following the literal negated waiting-entry test: creating the entry, inserting the recorded key into the queue and starting the pump stay wording only in create_wording with the queue key recorded as data in queue_key_out, and no production entry is created, no production queue is touched and no pump is started.
+ # Callback step: the callback argument is taken as the caller-data substitute cb_in, consulted once at the first invocation or push step actually taken in literal order with presence flag cb_present; an absent callback records presence false and value null and a present value is recorded as data deep-copied when dictionary or array, with no shape rule because the invocation and the push stay wording only and no callback is invoked or pushed against production values. On a return path the invocation wording stays in return_wording and the returned argument is recorded as data in arg_out, the template copy on the template path and null on the null-gate and bad paths; on the queued path the final push stays wording only in push_wording with the callback recorded as data in cb_in. path_out records which literal path was taken. There is no try in need, so no err substitute is taken and any err name stays garbage at every point; the failed template is reachable only on the documented fail-closed consultation paths above.
+ # No need execution, callback invocation, waiting-entry creation, queue insertion, callback push or pump start occurs, and no production read or write on window, document, THREE, scene, canvas, LIB, S, F, PEND, FAUNA, F36, KB, SPD, SIZE, GRAZE, TPL, WAIT, BAD, Q, CFG, hash, rngF, pump2, fire, need or any exported name beyond recorded caller data.
+ var failed299: Dictionary = {}
+ failed299["branch"] = "need_failed"
+ failed299["ok"] = true
+ failed299["result"] = false
+ failed299["declaration_wording"] = null
+ failed299["k_present"] = null
+ failed299["k_in"] = null
+ failed299["k_eq_null_out"] = null
+ failed299["k_undef_out"] = null
+ failed299["gate_out"] = null
+ failed299["tpl_present"] = null
+ failed299["tpl_hit_out"] = null
+ failed299["tpl_truthy_out"] = null
+ failed299["bad_present"] = null
+ failed299["bad_hit_out"] = null
+ failed299["bad_truthy_out"] = null
+ failed299["wait_present"] = null
+ failed299["wait_hit_out"] = null
+ failed299["wait_truthy_out"] = null
+ failed299["create_wording"] = null
+ failed299["queue_key_out"] = null
+ failed299["cb_present"] = null
+ failed299["cb_in"] = null
+ failed299["return_wording"] = null
+ failed299["arg_out"] = null
+ failed299["push_wording"] = null
+ failed299["path_out"] = null
+ failed299["actions"] = []
+ if typeof(rec299) != TYPE_DICTIONARY:
+  var nr299: Dictionary = failed299.duplicate()
+  nr299["ok"] = false
+  nr299["branch"] = "no_record"
+  return nr299
+ var rd299: Dictionary = rec299 as Dictionary
+ var out299: Dictionary = failed299.duplicate()
+ out299["branch"] = "need_recorded"
+ out299["result"] = true
+ var acts299: Array = []
+ out299["declaration_wording"] = "need declaration wording only; binding recorded in words only, never executed against production values and no binding substitute taken"
+ acts299.append("declaration_wording")
+ var kpres299: bool = rd299.has("k_in")
+ out299["k_present"] = kpres299
+ acts299.append("k_present")
+ var kval299 = null
+ if kpres299:
+  kval299 = _need_copy_v299(rd299["k_in"])
+ out299["k_in"] = kval299
+ acts299.append("k_in")
+ var keq299: bool = kval299 == null
+ out299["k_eq_null_out"] = keq299
+ acts299.append("k_eq_null_out")
+ var gate299: bool = keq299
+ if not keq299:
+  var kundef299: bool = typeof(kval299) == TYPE_STRING and String(kval299) == "undefined"
+  out299["k_undef_out"] = kundef299
+  acts299.append("k_undef_out")
+  gate299 = kundef299
+ out299["gate_out"] = gate299
+ acts299.append("gate_out")
+ var path299: String = ""
+ var arg299 = null
+ var isreturn299: bool = false
+ if gate299:
+  path299 = "null_gate"
+  isreturn299 = true
+ else:
+  var tplpres299: bool = false
+  var tplhit299: bool = false
+  var tpltruthy299: bool = false
+  var tplval299 = null
+  if rd299.has("tpl_in"):
+   if typeof(rd299["tpl_in"]) != TYPE_DICTIONARY:
+    var fail299t: Dictionary = failed299.duplicate()
+    fail299t["tpl_present"] = true
+    return fail299t
+   tplpres299 = true
+   var tpltab299: Dictionary = rd299["tpl_in"] as Dictionary
+   if typeof(kval299) == TYPE_STRING and tpltab299.has(String(kval299)):
+    tplhit299 = true
+    tplval299 = tpltab299[String(kval299)]
+    tpltruthy299 = _hp_paint_truthy_v279(tplval299)
+  out299["tpl_present"] = tplpres299
+  acts299.append("tpl_present")
+  out299["tpl_hit_out"] = tplhit299
+  acts299.append("tpl_hit_out")
+  out299["tpl_truthy_out"] = tpltruthy299
+  acts299.append("tpl_truthy_out")
+  if tpltruthy299:
+   path299 = "tpl_return"
+   arg299 = tplval299
+   isreturn299 = true
+  else:
+   var badpres299: bool = false
+   var badhit299: bool = false
+   var badtruthy299: bool = false
+   if rd299.has("bad_in"):
+    if typeof(rd299["bad_in"]) != TYPE_DICTIONARY:
+     var fail299b: Dictionary = failed299.duplicate()
+     fail299b["bad_present"] = true
+     return fail299b
+    badpres299 = true
+    var badtab299: Dictionary = rd299["bad_in"] as Dictionary
+    if typeof(kval299) == TYPE_STRING and badtab299.has(String(kval299)):
+     badhit299 = true
+     badtruthy299 = _hp_paint_truthy_v279(badtab299[String(kval299)])
+   out299["bad_present"] = badpres299
+   acts299.append("bad_present")
+   out299["bad_hit_out"] = badhit299
+   acts299.append("bad_hit_out")
+   out299["bad_truthy_out"] = badtruthy299
+   acts299.append("bad_truthy_out")
+   if badtruthy299:
+    path299 = "bad_return"
+    isreturn299 = true
+   else:
+    var waitpres299: bool = false
+    var waithit299: bool = false
+    var waittruthy299: bool = false
+    if rd299.has("wait_in"):
+     if typeof(rd299["wait_in"]) != TYPE_DICTIONARY:
+      var fail299w: Dictionary = failed299.duplicate()
+      fail299w["wait_present"] = true
+      return fail299w
+     waitpres299 = true
+     var waittab299: Dictionary = rd299["wait_in"] as Dictionary
+     if typeof(kval299) == TYPE_STRING and waittab299.has(String(kval299)):
+      waithit299 = true
+      waittruthy299 = _hp_paint_truthy_v279(waittab299[String(kval299)])
+    out299["wait_present"] = waitpres299
+    acts299.append("wait_present")
+    out299["wait_hit_out"] = waithit299
+    acts299.append("wait_hit_out")
+    out299["wait_truthy_out"] = waittruthy299
+    acts299.append("wait_truthy_out")
+    if not waittruthy299:
+     out299["create_wording"] = "waiting entry creation wording only; entry creation, queue insertion of the recorded key and pump start stay in words, caller records never mutated and no production entry created"
+     acts299.append("create_wording")
+     out299["queue_key_out"] = _need_copy_v299(kval299)
+     acts299.append("queue_key_out")
+    path299 = "queued"
+ var cbpres299: bool = rd299.has("cb_in")
+ out299["cb_present"] = cbpres299
+ acts299.append("cb_present")
+ var cbval299 = null
+ if cbpres299:
+  cbval299 = _need_copy_v299(rd299["cb_in"])
+ out299["cb_in"] = cbval299
+ acts299.append("cb_in")
+ if isreturn299:
+  if path299 == "tpl_return":
+   out299["return_wording"] = "callback invocation wording only with the recorded template data; callback never invoked and never executed"
+  else:
+   out299["return_wording"] = "callback invocation wording only with null; callback never invoked and never executed"
+  acts299.append("return_wording")
+  if path299 == "tpl_return":
+   out299["arg_out"] = _need_copy_v299(arg299)
+  else:
+   out299["arg_out"] = null
+  acts299.append("arg_out")
+ else:
+  out299["push_wording"] = "waiting-list push wording only with the recorded callback data; callback never pushed against production values and caller records never mutated"
+  acts299.append("push_wording")
+ out299["path_out"] = path299
+ acts299.append("path_out")
+ out299["actions"] = acts299
+ return out299
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
