@@ -32969,6 +32969,235 @@ func _inst_plan_v303(rec303) -> Dictionary:
  out303["actions"] = acts303
  return out303
 
+func _play_copy_v304(v304):
+ if typeof(v304) == TYPE_DICTIONARY:
+  return (v304 as Dictionary).duplicate(true)
+ if typeof(v304) == TYPE_ARRAY:
+  return (v304 as Array).duplicate(true)
+ return v304
+
+func _play_plan_v304(rec304) -> Dictionary:
+ # Play function part-002:1336-1338 as caller-record data plan, batch 304.
+ # Preceding bounds: inst :1329-1335 (batch 303) as the preceding executed bound, mkTpl :1318-1328 (batch 302), fixMats36 :1314-1317 (batch 301), fixMats :1308-1313 (batch 300), need :1307 (batch 299), fire :1306 (batch 298), pump2 :1300-1305 (batch 297), the lazy-loading section comment :1299 as a bound note, rngF :1298 (batch 296), hash :1297 (batch 295), H :1296 (batch 294), the fauna F initial record :1295 (batch 293), the crow table additions :1294 (batch 292), KB :1293 (batch 291), the F36 model-name table :1290-1292 (batch 290), the v36 section comment :1289 as a bound note, the FAUNA IIFE opening block :1282-1288 (batch 289) and every earlier bound. Following bounds: the helper-maps section comment at :1339 and everything from :1340 onward, never executed here.
+ # Executor decision: play alone as one caller-record plan on the single-statement pattern, because the declaration, the name fallback, the same-name early return, the action setup, the crossfade gate and the current-name assignment form one literal function statement with no seam; no grouping is taken. No play binding substitute is taken and the declaration step is recorded in words only in declaration_wording, following the wording-only declaration precedents; any play name in the caller record is therefore unconsulted garbage, and the function body is never executed against production values.
+ # Argument and acts steps: the instance argument is the caller substitute a_in modelled only on a dictionary receiver, so an absent or present non-dictionary instance fails closed at that consultation only as a documented deviation. Its acts field is consulted next at the name lookup with presence flag acts_present and is likewise modelled only on a dictionary receiver, so an absent or present non-dictionary acts field fails closed at that consultation only as a documented deviation because the literal lookup indexes the acts mapping directly. The name argument is the caller substitute nm_in consulted at that lookup with presence flag nm_present and no shape rule at that consultation, because only a string name can hit the acts mapping in this model and a miss records a null lookup exactly as prior mapping lookups are modelled. The lookup value is recorded as data and its JS truthiness is recorded through _hp_paint_truthy_v279.
+ # Name fallback steps: the fallback flag is recorded from that truthiness, and the Idle lookup is consulted only on the fallback path with its value and JS truthiness recorded as data. Only when the Idle truthiness is false are the acts keys consulted, recorded as data in acts_keys_out with the first key recorded as data in first_key_out, and a fallback with no Idle and no keys fails closed at that consultation only as a documented deviation because no first key exists to choose. The chosen name is recorded as data in chosen_out without executing any lookup on production values.
+ # Early-return steps: the current field of the instance dictionary is consulted at the same-name gate with presence flag cur_present and no shape rule, an absent current recording a null value for the comparison to the chosen name. The same-name flag records strict string equality between the chosen name and the recorded current value. When that flag is true, branch records play_early with result false and the early return in words only in return_wording, with every later field never consulted.
+ # Chosen-action and setup steps: the chosen action lookup is recorded as data with its JS truthiness recorded the same way. Reset, the repeat loop with infinite count, the time scale of one and the action play call stay wording only in their own fields and are never executed. The random-time step is gated by the falsy current test consulted at that step in literal order, recorded as data in random_gate_out with its wording recorded only when the gate is taken and null otherwise; the clip duration consulted for that step stays wording only because no production action exists.
+ # Crossfade steps: the current truthiness is consulted again at the crossfade gate in literal short-circuit order, recorded as data in crossfade_cur_truthy_out, and the previous-action lookup is consulted only when that truthiness is true, recording its value and JS truthiness as data and recording nulls for both when the short-circuit closes. The overall gate flag records their conjunction. The fade argument is consulted only when the gate is taken, recorded with presence flag fade_present following the undefined rule, so an absent fade records the literal 0.35 default as data in fade_out and a present fade records its value as data, including a present null. The crossFadeTo call stays wording only and is recorded only when the gate is taken.
+ # Return steps: the current-name assignment stays wording only in cur_assign_wording with the chosen name recorded as data in chosen_out, and the implicit return at the end stays wording only in return_wording. No play, reset, setLoop, crossFadeTo, Object.keys or Math.random execution against production values occurs, and no production read or write on window, document, THREE, scene, canvas, LIB, S, F, PEND, FAUNA, F36, KB, SPD, SIZE, GRAZE, TPL, WAIT, BAD, Q, CFG, CHARENV, hash, rngF, pump2, fire, need, fixMats, fixMats36, mkTpl, inst, play or any exported name beyond recorded caller data occurs. The failed template retains only the scalar presence, truthiness and gate fields recorded up to the consultation point, with actions empty and every record, list and wording field null, as a documented decision following the recent fail-closed patterns.
+ var failed304: Dictionary = {}
+ failed304["branch"] = "play_failed"
+ failed304["ok"] = true
+ failed304["result"] = false
+ failed304["declaration_wording"] = null
+ failed304["a_present"] = null
+ failed304["a_in"] = null
+ failed304["acts_present"] = null
+ failed304["acts_in"] = null
+ failed304["nm_present"] = null
+ failed304["nm_in"] = null
+ failed304["nm_lookup_out"] = null
+ failed304["nm_truthy_out"] = null
+ failed304["fallback_needed_out"] = null
+ failed304["idle_lookup_out"] = null
+ failed304["idle_truthy_out"] = null
+ failed304["acts_keys_out"] = null
+ failed304["first_key_out"] = null
+ failed304["chosen_out"] = null
+ failed304["cur_present"] = null
+ failed304["cur_in"] = null
+ failed304["same_name_out"] = null
+ failed304["chosen_lookup_out"] = null
+ failed304["chosen_truthy_out"] = null
+ failed304["reset_wording"] = null
+ failed304["setloop_wording"] = null
+ failed304["timescale_wording"] = null
+ failed304["random_gate_out"] = null
+ failed304["random_time_wording"] = null
+ failed304["action_play_wording"] = null
+ failed304["crossfade_cur_truthy_out"] = null
+ failed304["prev_lookup_out"] = null
+ failed304["prev_truthy_out"] = null
+ failed304["crossfade_gate_out"] = null
+ failed304["fade_present"] = null
+ failed304["fade_in"] = null
+ failed304["fade_out"] = null
+ failed304["crossfade_wording"] = null
+ failed304["cur_assign_wording"] = null
+ failed304["return_wording"] = null
+ failed304["actions"] = []
+ if typeof(rec304) != TYPE_DICTIONARY:
+  var nr304: Dictionary = failed304.duplicate(true)
+  nr304["ok"] = false
+  nr304["branch"] = "no_record"
+  return nr304
+ var rd304: Dictionary = rec304 as Dictionary
+ var out304: Dictionary = failed304.duplicate(true)
+ out304["branch"] = "play_recorded"
+ out304["result"] = true
+ var acts304: Array = []
+ out304["declaration_wording"] = "play declaration wording only; binding recorded in words only, never executed against production values and no binding substitute taken"
+ acts304.append("declaration_wording")
+ var apres304: bool = rd304.has("a_in")
+ if not apres304:
+  var fail304a: Dictionary = failed304.duplicate(true)
+  fail304a["a_present"] = false
+  return fail304a
+ if typeof(rd304["a_in"]) != TYPE_DICTIONARY:
+  var fail304ad: Dictionary = failed304.duplicate(true)
+  fail304ad["a_present"] = true
+  return fail304ad
+ var adict304: Dictionary = rd304["a_in"] as Dictionary
+ out304["a_present"] = true
+ acts304.append("a_present")
+ out304["a_in"] = _play_copy_v304(adict304)
+ acts304.append("a_in")
+ var actspres304: bool = adict304.has("acts")
+ if not actspres304:
+  var fail304an: Dictionary = failed304.duplicate(true)
+  fail304an["a_present"] = true
+  fail304an["acts_present"] = false
+  return fail304an
+ if typeof(adict304["acts"]) != TYPE_DICTIONARY:
+  var fail304at: Dictionary = failed304.duplicate(true)
+  fail304at["a_present"] = true
+  fail304at["acts_present"] = true
+  return fail304at
+ var actsmap304: Dictionary = adict304["acts"] as Dictionary
+ out304["acts_present"] = true
+ acts304.append("acts_present")
+ out304["acts_in"] = _play_copy_v304(actsmap304)
+ acts304.append("acts_in")
+ var nmpres304: bool = rd304.has("nm_in")
+ var nmval304 = null
+ if nmpres304:
+  nmval304 = _play_copy_v304(rd304["nm_in"])
+ out304["nm_present"] = nmpres304
+ acts304.append("nm_present")
+ out304["nm_in"] = nmval304
+ acts304.append("nm_in")
+ var nmlookup304 = null
+ if typeof(nmval304) == TYPE_STRING and actsmap304.has(String(nmval304)):
+  nmlookup304 = _play_copy_v304(actsmap304[String(nmval304)])
+ out304["nm_lookup_out"] = nmlookup304
+ acts304.append("nm_lookup_out")
+ var nmtruthy304: bool = _hp_paint_truthy_v279(nmlookup304)
+ out304["nm_truthy_out"] = nmtruthy304
+ acts304.append("nm_truthy_out")
+ var fallback304: bool = not nmtruthy304
+ out304["fallback_needed_out"] = fallback304
+ acts304.append("fallback_needed_out")
+ var chosen304 = null
+ if nmtruthy304:
+  chosen304 = _play_copy_v304(nmval304)
+ else:
+  var idlelookup304 = null
+  if actsmap304.has("Idle"):
+   idlelookup304 = _play_copy_v304(actsmap304["Idle"])
+  out304["idle_lookup_out"] = idlelookup304
+  acts304.append("idle_lookup_out")
+  var idletruthy304: bool = _hp_paint_truthy_v279(idlelookup304)
+  out304["idle_truthy_out"] = idletruthy304
+  acts304.append("idle_truthy_out")
+  if idletruthy304:
+   chosen304 = "Idle"
+  else:
+   var keys304: Array = actsmap304.keys()
+   out304["acts_keys_out"] = (keys304 as Array).duplicate(true)
+   acts304.append("acts_keys_out")
+   if keys304.size() == 0:
+    var fail304k: Dictionary = failed304.duplicate(true)
+    fail304k["a_present"] = true
+    fail304k["acts_present"] = true
+    fail304k["nm_present"] = nmpres304
+    fail304k["nm_truthy_out"] = nmtruthy304
+    fail304k["fallback_needed_out"] = fallback304
+    fail304k["idle_truthy_out"] = idletruthy304
+    return fail304k
+   var firstkey304 = _play_copy_v304(keys304[0])
+   out304["first_key_out"] = firstkey304
+   acts304.append("first_key_out")
+   chosen304 = _play_copy_v304(firstkey304)
+ out304["chosen_out"] = _play_copy_v304(chosen304)
+ acts304.append("chosen_out")
+ var curpres304: bool = adict304.has("cur")
+ var curval304 = null
+ if curpres304:
+  curval304 = _play_copy_v304(adict304["cur"])
+ out304["cur_present"] = curpres304
+ acts304.append("cur_present")
+ out304["cur_in"] = curval304
+ acts304.append("cur_in")
+ var samen304: bool = typeof(curval304) == TYPE_STRING and typeof(chosen304) == TYPE_STRING and String(curval304) == String(chosen304)
+ out304["same_name_out"] = samen304
+ acts304.append("same_name_out")
+ if samen304:
+  out304["branch"] = "play_early"
+  out304["result"] = false
+  out304["return_wording"] = "early return wording only; a same-name call returns in words with no production action consulted"
+  acts304.append("return_wording")
+  out304["actions"] = acts304
+  return out304
+ var chosenlookup304 = null
+ if typeof(chosen304) == TYPE_STRING and actsmap304.has(String(chosen304)):
+  chosenlookup304 = _play_copy_v304(actsmap304[String(chosen304)])
+ out304["chosen_lookup_out"] = chosenlookup304
+ acts304.append("chosen_lookup_out")
+ var chosentruthy304: bool = _hp_paint_truthy_v279(chosenlookup304)
+ out304["chosen_truthy_out"] = chosentruthy304
+ acts304.append("chosen_truthy_out")
+ out304["reset_wording"] = "action reset wording only; resetting the chosen action data is described in words and no production action is reset"
+ acts304.append("reset_wording")
+ out304["setloop_wording"] = "loop setting wording only; the repeat loop with infinite count is described in words and no production loop is set"
+ acts304.append("setloop_wording")
+ out304["timescale_wording"] = "time scale wording only; setting the time scale to one is described in words and no production action is touched"
+ acts304.append("timescale_wording")
+ var randomgate304: bool = not _hp_paint_truthy_v279(curval304)
+ out304["random_gate_out"] = randomgate304
+ acts304.append("random_gate_out")
+ if randomgate304:
+  out304["random_time_wording"] = "random time wording only; the randomised start time from the clip duration is described in words and no production value is produced"
+  acts304.append("random_time_wording")
+ out304["action_play_wording"] = "action play wording only; playing the chosen action is described in words and no production action is played"
+ acts304.append("action_play_wording")
+ var crosscur304: bool = _hp_paint_truthy_v279(curval304)
+ out304["crossfade_cur_truthy_out"] = crosscur304
+ acts304.append("crossfade_cur_truthy_out")
+ var prevtruthy304 = null
+ if crosscur304:
+  var prevlookup304 = null
+  if typeof(curval304) == TYPE_STRING and actsmap304.has(String(curval304)):
+   prevlookup304 = _play_copy_v304(actsmap304[String(curval304)])
+  out304["prev_lookup_out"] = prevlookup304
+  acts304.append("prev_lookup_out")
+  prevtruthy304 = _hp_paint_truthy_v279(prevlookup304)
+  out304["prev_truthy_out"] = prevtruthy304
+  acts304.append("prev_truthy_out")
+ var crossgate304: bool = crosscur304 and prevtruthy304 == true
+ out304["crossfade_gate_out"] = crossgate304
+ acts304.append("crossfade_gate_out")
+ if crossgate304:
+  var fadepres304: bool = rd304.has("fade_in")
+  var fadeval304 = null
+  if fadepres304:
+   fadeval304 = _play_copy_v304(rd304["fade_in"])
+  out304["fade_present"] = fadepres304
+  acts304.append("fade_present")
+  out304["fade_in"] = fadeval304
+  acts304.append("fade_in")
+  var fadeout304 = _play_copy_v304(fadeval304) if fadepres304 else 0.35
+  out304["fade_out"] = fadeout304
+  acts304.append("fade_out")
+  out304["crossfade_wording"] = "crossfade wording only; the crossfade from the previous action at the recorded fade value is described in words and no production crossfade occurs"
+  acts304.append("crossfade_wording")
+ out304["cur_assign_wording"] = "current assignment wording only; fixing the current name to the chosen name is described in words and no production record is touched"
+ acts304.append("cur_assign_wording")
+ out304["return_wording"] = "implicit return wording only; the recorded play outcome is returned as data and no production action is returned"
+ acts304.append("return_wording")
+ out304["actions"] = acts304
+ return out304
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and

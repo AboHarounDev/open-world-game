@@ -19276,6 +19276,87 @@ func _run() -> void:
 	expect(res303y2["branch"] == "no_record" and res303y2["ok"] == false, "303ac2 array record")
 	var res303y3: Dictionary = game._inst_plan_v303("bad303")
 	expect(res303y3["branch"] == "no_record" and res303y3["ok"] == false, "303ac3 string record")
+	var rec304a: Dictionary = {"marker": 304}
+	var res304a: Dictionary = game._play_plan_v304(rec304a)
+	expect(res304a["branch"] == "play_failed" and res304a["ok"] and res304a["result"] == false and res304a.size() == 40, "304a1 absent instance fails closed size40")
+	expect(res304a["a_present"] == false and res304a["acts_present"] == null and res304a["chosen_out"] == null and res304a["actions"] == [], "304a2 absent instance scalars to consultation point")
+	var rec304b: Dictionary = {"a_in": "bad304a"}
+	var res304b: Dictionary = game._play_plan_v304(rec304b)
+	expect(res304b["branch"] == "play_failed" and res304b["a_present"] == true and res304b["acts_present"] == null and res304b["a_in"] == null, "304b1 non-dictionary instance fails closed")
+	var rec304c: Dictionary = {"a_in": {}}
+	var res304c: Dictionary = game._play_plan_v304(rec304c)
+	expect(res304c["branch"] == "play_failed" and res304c["a_present"] == true and res304c["acts_present"] == false and res304c["nm_present"] == null, "304c1 absent acts fails closed")
+	var rec304d: Dictionary = {"a_in": {"acts": "bad304acts", "cur": null}}
+	var res304d: Dictionary = game._play_plan_v304(rec304d)
+	expect(res304d["branch"] == "play_failed" and res304d["acts_present"] == true and res304d["acts_in"] == null and res304d["nm_present"] == null, "304d1 non-dictionary acts fails closed")
+	var rec304e: Dictionary = {"a_in": {"acts": {"Walk": {"name": "actWalk304"}, "Idle": {"name": "actIdle304"}}, "cur": "Idle"}, "nm_in": "Walk", "fade_in": 0.9}
+	var res304e1: Dictionary = game._play_plan_v304(rec304e)
+	expect(res304e1["branch"] == "play_recorded" and res304e1["ok"] and res304e1["result"] and res304e1["chosen_out"] == "Walk" and res304e1["chosen_lookup_out"]["name"] == "actWalk304" and res304e1["nm_truthy_out"] == true, "304e1 direct walk recorded")
+	expect(res304e1["random_gate_out"] == false and res304e1["random_time_wording"] == null and res304e1["crossfade_cur_truthy_out"] == true and res304e1["prev_lookup_out"]["name"] == "actIdle304" and res304e1["crossfade_gate_out"] == true, "304e2 truthy current gates crossfade from previous action")
+	expect(res304e1["fade_present"] == true and res304e1["fade_in"] == 0.9 and res304e1["fade_out"] == 0.9 and res304e1["crossfade_wording"].contains("crossfade wording only") and res304e1["cur_assign_wording"].contains("assignment wording only"), "304e3 present fade recorded and crossfade wording")
+	expect(res304e1["actions"].size() == 31 and res304e1["actions"][0] == "declaration_wording" and res304e1["actions"][9] == "fallback_needed_out" and res304e1["actions"][10] == "chosen_out" and res304e1["actions"][24] == "crossfade_gate_out" and res304e1["actions"][30] == "return_wording", "304e4 direct actions literal order")
+	var rec304f: Dictionary = {"a_in": {"acts": {"Walk": {"name": "actWalk304f"}, "Idle": {"name": "actIdle304f"}}, "cur": "Idle"}, "nm_in": "Walk"}
+	var res304f: Dictionary = game._play_plan_v304(rec304f)
+	expect(res304f["branch"] == "play_recorded" and res304f["fade_present"] == false and res304f["fade_in"] == null and res304f["fade_out"] == 0.35, "304f1 absent fade records literal default")
+	expect(res304f["crossfade_gate_out"] == true and res304f["actions"].size() == 31, "304f2 absent fade still crossfades")
+	var rec304g: Dictionary = {"a_in": {"acts": {"Walk": {"name": "actWalk304g"}, "Idle": {"name": "actIdle304g"}}, "cur": "Idle"}, "nm_in": "Walk", "fade_in": null}
+	var res304g: Dictionary = game._play_plan_v304(rec304g)
+	expect(res304g["fade_present"] == true and res304g["fade_in"] == null and res304g["fade_out"] == null and res304g["branch"] == "play_recorded", "304g1 present null fade is not the absent default")
+	expect(res304g["crossfade_wording"].contains("crossfade wording only"), "304g2 present null fade still crossfade wording")
+	var rec304h: Dictionary = {"a_in": {"acts": {"Walk": {"name": "actWalk304h"}, "Idle": {"name": "actIdle304h"}}, "cur": "Walk"}, "nm_in": "Walk", "fade_in": 0.9}
+	var res304h: Dictionary = game._play_plan_v304(rec304h)
+	expect(res304h["branch"] == "play_early" and res304h["ok"] and res304h["result"] == false and res304h["chosen_out"] == "Walk" and res304h["same_name_out"] == true, "304h1 same name early return")
+	expect(res304h["chosen_lookup_out"] == null and res304h["reset_wording"] == null and res304h["fade_out"] == null and res304h["return_wording"].contains("early return wording only"), "304h2 early return stops later consultations")
+	expect(res304h["actions"].size() == 15 and res304h["actions"][13] == "same_name_out" and res304h["actions"][14] == "return_wording", "304h3 early actions literal order")
+	var rec304i: Dictionary = {"a_in": {"acts": {"Idle": {"name": "actIdle304i"}, "Walk": {"name": "actWalk304i"}}, "cur": null}, "nm_in": "Missing304"}
+	var res304i: Dictionary = game._play_plan_v304(rec304i)
+	expect(res304i["branch"] == "play_recorded" and res304i["nm_truthy_out"] == false and res304i["fallback_needed_out"] == true and res304i["idle_truthy_out"] == true and res304i["chosen_out"] == "Idle", "304i1 miss falls back to truthy Idle action")
+	expect(res304i["acts_keys_out"] == null and res304i["first_key_out"] == null and res304i["chosen_lookup_out"]["name"] == "actIdle304i", "304i2 Idle fallback consults no keys")
+	expect(res304i["random_gate_out"] == true and res304i["random_time_wording"].contains("random time wording only") and res304i["crossfade_cur_truthy_out"] == false and res304i["crossfade_gate_out"] == false, "304i3 null current opens random gate closes crossfade gate")
+	expect(res304i["prev_lookup_out"] == null and res304i["prev_truthy_out"] == null and res304i["fade_present"] == null and res304i["crossfade_wording"] == null and res304i["actions"].size() == 28, "304i4 closed crossfade stops prev lookup and fade")
+	var rec304j: Dictionary = {"a_in": {"acts": {"Run": {"name": "actRun304j"}, "Walk": {"name": "actWalk304j"}}}}
+	var res304j: Dictionary = game._play_plan_v304(rec304j)
+	expect(res304j["branch"] == "play_recorded" and res304j["nm_present"] == false and res304j["idle_lookup_out"] == null and res304j["idle_truthy_out"] == false and res304j["acts_keys_out"] == ["Run", "Walk"] and res304j["first_key_out"] == "Run" and res304j["chosen_out"] == "Run", "304j1 absent name and Idle falls back to first key")
+	expect(res304j["cur_present"] == false and res304j["cur_in"] == null and res304j["same_name_out"] == false and res304j["random_gate_out"] == true, "304j2 absent current recorded null for gates")
+	expect(res304j["chosen_lookup_out"]["name"] == "actRun304j" and res304j["crossfade_gate_out"] == false, "304j3 first key action recorded")
+	var rec304k: Dictionary = {"a_in": {"acts": {}, "cur": null}, "nm_in": "Walk"}
+	var res304k: Dictionary = game._play_plan_v304(rec304k)
+	expect(res304k["branch"] == "play_failed" and res304k["fallback_needed_out"] == true and res304k["idle_truthy_out"] == false and res304k["chosen_out"] == null, "304k1 empty fallback fails closed")
+	expect(res304k["acts_keys_out"] == null and res304k["first_key_out"] == null and res304k["actions"] == [] and res304k["cur_present"] == null, "304k2 empty fallback scalars only")
+	var rec304l: Dictionary = {"a_in": {"acts": {"Walk": 0, "Idle": {"name": "actIdle304l"}}, "cur": null}, "nm_in": "Walk"}
+	var res304l: Dictionary = game._play_plan_v304(rec304l)
+	expect(res304l["nm_lookup_out"] == 0 and res304l["nm_truthy_out"] == false and res304l["chosen_out"] == "Idle" and res304l["chosen_lookup_out"]["name"] == "actIdle304l", "304l1 falsy stored direct action falls back to Idle")
+	expect(res304l["branch"] == "play_recorded" and res304l["fallback_needed_out"] == true, "304l2 falsy stored fallback recorded")
+	var rec304m: Dictionary = {"a_in": {"acts": {"Idle": {"name": "actIdle304m"}}, "cur": null}, "nm_in": 42}
+	var res304m: Dictionary = game._play_plan_v304(rec304m)
+	expect(res304m["branch"] == "play_recorded" and res304m["nm_in"] == 42 and res304m["nm_lookup_out"] == null and res304m["chosen_out"] == "Idle", "304m1 non-string name misses and falls back")
+	var rec304n: Dictionary = {"a_in": {"acts": {"Walk": {"name": "actWalk304n"}}, "cur": "MissingCur304"}, "nm_in": "Walk", "fade_in": 0.9}
+	var res304n: Dictionary = game._play_plan_v304(rec304n)
+	expect(res304n["crossfade_cur_truthy_out"] == true and res304n["prev_lookup_out"] == null and res304n["prev_truthy_out"] == false and res304n["crossfade_gate_out"] == false, "304n1 truthy current with missing previous closes gate")
+	expect(res304n["fade_present"] == null and res304n["fade_out"] == null and res304n["crossfade_wording"] == null and res304n["random_gate_out"] == false, "304n2 missing previous stops fade consultation")
+	var rec304o: Dictionary = {"a_in": {"acts": {"Walk": {"name": "actWalk304o"}, "Idle": 0}, "cur": "Idle"}, "nm_in": "Walk"}
+	var res304o: Dictionary = game._play_plan_v304(rec304o)
+	expect(res304o["prev_lookup_out"] == 0 and res304o["prev_truthy_out"] == false and res304o["crossfade_gate_out"] == false and res304o["branch"] == "play_recorded", "304o1 falsy stored previous closes gate")
+	var rec304p: Dictionary = {"a_in": {"acts": {"Run": 0}, "cur": null}}
+	var res304p: Dictionary = game._play_plan_v304(rec304p)
+	expect(res304p["branch"] == "play_recorded" and res304p["chosen_out"] == "Run" and res304p["chosen_lookup_out"] == 0 and res304p["chosen_truthy_out"] == false, "304p1 first key falsy stored action still recorded")
+	expect(res304p["reset_wording"].contains("reset wording only") and res304p["action_play_wording"].contains("action play wording only"), "304p2 setup wording recorded without executing action")
+	var rec304q: Dictionary = {"a_in": {"acts": {"Walk": {"name": "actWalk304q"}, "Idle": {"name": "actIdle304q"}}, "cur": "Idle"}, "nm_in": "Walk", "fade_in": 0.9, "play": "bad304play", "THREE": {"x": 1}, "inst": "bad304inst", "reset": "bad304reset", "crossFadeTo": "bad304cross", "window": true, "document": null}
+	var res304q: Dictionary = game._play_plan_v304(rec304q)
+	expect(res304q["branch"] == "play_recorded" and res304q["chosen_out"] == "Walk" and rec304q["play"] == "bad304play" and rec304q["THREE"] == {"x": 1} and rec304q["inst"] == "bad304inst", "304q1 garbage names unconsulted")
+	expect(rec304q["a_in"]["acts"]["Walk"]["name"] == "actWalk304q" and rec304q["a_in"]["acts"]["Idle"]["name"] == "actIdle304q" and rec304q["nm_in"] == "Walk", "304q2 caller inputs untouched")
+	var res304e2: Dictionary = game._play_plan_v304(rec304e)
+	res304e1["chosen_lookup_out"]["name"] = "bad304e"
+	res304e1["actions"].append("bad304e")
+	var res304e3: Dictionary = game._play_plan_v304(rec304e)
+	expect(res304e3["chosen_lookup_out"]["name"] == "actWalk304" and res304e3["actions"].size() == 31 and rec304e["a_in"]["acts"]["Walk"]["name"] == "actWalk304", "304r1 fresh results per call")
+	expect(res304e2["chosen_out"] == "Walk" and res304e2["fade_out"] == 0.9, "304r2 repeat call stable")
+	var res304y1: Dictionary = game._play_plan_v304(null)
+	expect(res304y1["branch"] == "no_record" and res304y1["ok"] == false and res304y1["result"] == false, "304y1 null record")
+	var res304y2: Dictionary = game._play_plan_v304([1, 2])
+	expect(res304y2["branch"] == "no_record" and res304y2["ok"] == false, "304y2 array record")
+	var res304y3: Dictionary = game._play_plan_v304("bad304")
+	expect(res304y3["branch"] == "no_record" and res304y3["ok"] == false, "304y3 string record")
 	game.queue_free()
 	for p in [TMP, TMP_BAD, TMP_FIELDS, TMP_FIELDS_BAD, TMP_MARKERS, TMP_MARKERS_BAD, TMP_LOW, TMP_TIER]:
 		var abs_p := ProjectSettings.globalize_path(p)
