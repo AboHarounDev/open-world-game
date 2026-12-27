@@ -50141,6 +50141,256 @@ func _crowdfill_vatmat_plan_v338(rec338) -> Dictionary:
  out338["actions"] = ["declaration_wording", "window_wording", "vatmat_declaration_wording", "material_wording", "onbefore_wording", "uvp_wording", "uvn_wording", "ut_wording", "vertex_common_wording", "beginnormal_wording", "begin_vertex_wording", "fragment_common_wording", "color_fragment_wording", "emissivemap_wording", "ufill_wording", "frag_prepend_wording", "cachekey_wording", "return_wording"]
  return out338
 
+func _mergec_copy_v339(v339):
+ if typeof(v339) == TYPE_DICTIONARY:
+  return (v339 as Dictionary).duplicate(true)
+ if typeof(v339) == TYPE_ARRAY:
+  return (v339 as Array).duplicate(true)
+ return v339
+func _mergec_is_num_v339(v339) -> bool:
+ if typeof(v339) == TYPE_INT:
+  return true
+ if typeof(v339) == TYPE_FLOAT:
+  return is_finite(v339)
+ return false
+func _mergec_fail_v339(failed339: Dictionary, pres339: Dictionary) -> Dictionary:
+ var out339: Dictionary = failed339.duplicate(true)
+ var keys339: Array = ["parts_present", "bad_part_out"]
+ for k339 in keys339:
+  if pres339.has(k339):
+   out339[k339] = pres339[k339]
+ out339["actions"] = []
+ return out339
+func _mergec_plan_v339(rec339) -> Dictionary:
+ # mergeC alone at part-002:1611-1614 as caller-record data plan, batch 339, slice 231.
+ # Prior bounds: the small geometry tools section comment at :1610 as a bound note, the CROWD_FILL declaration at :1602 grouped with vatMat at :1603-1609 (batch 338, slice 230), vatPaint alone at :1596-1601 (batch 337, slice 229), the blank line at :1595 as a bound note, vatLoad alone at :1585-1594 (batch 336, slice 228), the CW declaration at :1581 grouped with rs20 at :1582 and lin at :1583 and the CLO table at :1584 (batch 335, slice 227), the blank line at :1579 as a bound note, the crowd section comment at :1580 as a bound note, the NB declaration at :1565 grouped with nearBuild at :1566-1578 (batch 334, slice 226), the blank line at :1563 as a bound note, the near-plane section comment at :1564 as a bound note, golden alone at :1554-1562 (batch 333, slice 225), the V20 opener at :1546 grouped with the initial assignments and tables at :1548-1550 and timeFlow at :1551-1553 (batch 332), and every earlier bound preserved. Following bound: the BX declaration from :1615 onward, never executed here.
+ # Executor decision on grouping, settled before writing: mergeC alone at :1611-1614 stays as proposed, because it is one complete function statement with no declaration line bound to it, mapping each part pair through the colour helper, counting position vertices, copying position, normal and colour data into the three packed arrays and returning a new geometry, so the four lines form one self-contained merge statement on the batch 337 vatPaint-alone and batch 333 golden-alone precedents. The following BX, SPH, CYL and JAR declarations at :1615-1618 are independent geometry helpers that mergeC never reads, so grouping them in would record declarations mergeC does not use and would need a documented reason that the literal source does not supply; grouping is therefore declined with this reason recorded before writing, and the boundary remains the BX declaration at :1615.
+ # Executor decision on binding substitutes, settled before writing: no substitute is taken for mergeC, THREE, lin, Float32Array, BufferGeometry, BufferAttribute or any exported name, and every production step stays wording only in literal order; any such name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests. The only caller substitute is parts_in modelling the parts argument, consulted as a list receiver only at the map point, with each pair consulted at its literal destructuring point in the map loop, each geometry record consulted through its index presence test, its toNonIndexed conversion step in words and its position attribute count, position array, normal array and count fields by presence and copy only at their literal points, and each part colour list consulted through the lin helper step in words at its literal point, each consulted only at its literal point below and never modified, with all modelling on recorded copies only.
+ # Map phase decisions: the parts map with its pair destructuring stays wording only except for the recorded caller substitutes, because no production geometry is mapped. Each pair must be a list receiver and each geometry record a dictionary receiver at its destructuring point, failing closed there as documented deviations because destructuring and the index read are modelled on present list and dictionary receivers only. The index field is consulted at the literal ternary with presence, deep copy and JS truthiness through the proven batch 279 twin, an absent index recording a falsy selection exactly as the literal ternary keeps the geometry itself, and the toNonIndexed conversion or the identity keep stays wording only with no geometry converted. The attributes and position records are consulted on dictionary receivers only at the count read, and the count is consulted as a present finite numeric receiver at its first computational use in the colour array length, failing closed at that consultation as a documented deviation because the literal undefined or NaN length outcomes are not published; the colour length at three times the count is computed on caller substitutes only with finiteness checked. The part colour is recorded as data at destructuring and consulted on a list receiver only at the literal lin point after the count, failing closed there if absent or non-list as a documented deviation, and the lin step and the per-vertex colour fill stay wording only with no linearized colour value computed, recorded or published.
+ # Total and copy phase decisions: the total loop reuses the verified per-part counts as recorded data, each running sum checked for finiteness at its addition, and the three packed array lengths at three times the total are recorded as data only with finiteness checked, because no packed array is allocated against production values. In the copy loop the position array and the normal array are consulted by presence and copy only at their literal set points with no shape or finiteness rule, an absent array recording a false presence and a null copy exactly as a presence-and-copy consultation records it, while the normal record itself is consulted on a dictionary receiver only at its array read and failing closed there as a documented deviation. The three copy steps stay wording only in literal order, the running offset times three and the offset advance by the verified count are computed on caller substitutes only with finiteness checked at each multiplication and addition, and every part record is modelled on recorded copies only so the caller record is never modified.
+ # Geometry return decisions: the new buffer geometry construction, the three attribute sets, the bounding sphere computation and the return stay wording only in literal order, with only their literal attribute names position, normal and colour and their literal item size three recorded as data, because no geometry is built, no attribute is set and no bounding sphere is computed against production values.
+ # No geometry conversion, array copy, packed array allocation, buffer geometry construction, attribute set or bounding sphere computation against production values occurs; no production read or write on THREE, lin, Float32Array, any geometry record or any exported name beyond recorded caller data occurs, and no vertex count, colour value, packed array content or geometry outcome is invented outside the recorded caller substitutes. The failed template keeps only the recorded presence scalars parts_present and bad_part_out to the consultation point with empty actions, and the sole documented deviations are the receiver, list, numeric and finiteness closures at the consultation and calculation points listed above.
+ var failed339: Dictionary = {}
+ failed339["branch"] = "mergec_failed"
+ failed339["ok"] = true
+ failed339["result"] = false
+ failed339["declaration_wording"] = null
+ failed339["map_wording"] = null
+ failed339["parts_present"] = null
+ failed339["parts_len_out"] = null
+ failed339["parts_out"] = null
+ failed339["total_wording"] = null
+ failed339["total_count_out"] = null
+ failed339["pack_len_out"] = null
+ failed339["offset_start_out"] = null
+ failed339["copy_wording"] = null
+ failed339["offset_end_out"] = null
+ failed339["geometry_wording"] = null
+ failed339["attr_names_out"] = null
+ failed339["attr_size_out"] = null
+ failed339["bounding_wording"] = null
+ failed339["return_wording"] = null
+ failed339["bad_part_out"] = null
+ failed339["actions"] = null
+ if typeof(rec339) != TYPE_DICTIONARY:
+  var nr339: Dictionary = failed339.duplicate(true)
+  nr339["ok"] = false
+  nr339["branch"] = "no_record"
+  return nr339
+ var rd339: Dictionary = rec339 as Dictionary
+ var pres339: Dictionary = {}
+ var partspres339: bool = rd339.has("parts_in")
+ pres339["parts_present"] = partspres339
+ if not partspres339:
+  return _mergec_fail_v339(failed339, pres339)
+ var partsraw339 = _mergec_copy_v339(rd339["parts_in"])
+ if typeof(partsraw339) != TYPE_ARRAY:
+  return _mergec_fail_v339(failed339, pres339)
+ var partsarr339: Array = partsraw339 as Array
+ var partslen339: float = float(partsarr339.size())
+ if not is_finite(partslen339):
+  return _mergec_fail_v339(failed339, pres339)
+ var partrecs339: Array = []
+ var cnts339: Array = []
+ var attrds339: Array = []
+ var posds339: Array = []
+ for i339 in range(partsarr339.size()):
+  var pairraw339 = _mergec_copy_v339(partsarr339[i339])
+  if typeof(pairraw339) != TYPE_ARRAY:
+   pres339["bad_part_out"] = i339
+   return _mergec_fail_v339(failed339, pres339)
+  var pairarr339: Array = pairraw339 as Array
+  if pairarr339.size() == 0:
+   pres339["bad_part_out"] = i339
+   return _mergec_fail_v339(failed339, pres339)
+  var g0raw339 = _mergec_copy_v339(pairarr339[0])
+  if typeof(g0raw339) != TYPE_DICTIONARY:
+   pres339["bad_part_out"] = i339
+   return _mergec_fail_v339(failed339, pres339)
+  var g0d339: Dictionary = g0raw339 as Dictionary
+  var cpres339: bool = pairarr339.size() >= 2
+  var craw339 = null
+  if cpres339:
+   craw339 = _mergec_copy_v339(pairarr339[1])
+  var idxpres339: bool = g0d339.has("index")
+  var idxraw339 = null
+  var idxtruth339: bool = false
+  if idxpres339:
+   idxraw339 = _mergec_copy_v339(g0d339["index"])
+   idxtruth339 = _hp_paint_truthy_v279(idxraw339)
+  var attrpres339: bool = g0d339.has("attributes")
+  if not attrpres339:
+   pres339["bad_part_out"] = i339
+   return _mergec_fail_v339(failed339, pres339)
+  var attrraw339 = _mergec_copy_v339(g0d339["attributes"])
+  if typeof(attrraw339) != TYPE_DICTIONARY:
+   pres339["bad_part_out"] = i339
+   return _mergec_fail_v339(failed339, pres339)
+  var attrd339: Dictionary = attrraw339 as Dictionary
+  var pospres339: bool = attrd339.has("position")
+  if not pospres339:
+   pres339["bad_part_out"] = i339
+   return _mergec_fail_v339(failed339, pres339)
+  var posraw339 = _mergec_copy_v339(attrd339["position"])
+  if typeof(posraw339) != TYPE_DICTIONARY:
+   pres339["bad_part_out"] = i339
+   return _mergec_fail_v339(failed339, pres339)
+  var posd339: Dictionary = posraw339 as Dictionary
+  var cntpres339: bool = posd339.has("count")
+  if not cntpres339:
+   pres339["bad_part_out"] = i339
+   return _mergec_fail_v339(failed339, pres339)
+  var cntraw339 = _mergec_copy_v339(posd339["count"])
+  if not _mergec_is_num_v339(cntraw339):
+   pres339["bad_part_out"] = i339
+   return _mergec_fail_v339(failed339, pres339)
+  var cnt339: float = float(cntraw339)
+  var collen339: float = cnt339 * 3.0
+  if not is_finite(collen339):
+   pres339["bad_part_out"] = i339
+   return _mergec_fail_v339(failed339, pres339)
+  if not cpres339:
+   pres339["bad_part_out"] = i339
+   return _mergec_fail_v339(failed339, pres339)
+  if typeof(craw339) != TYPE_ARRAY:
+   pres339["bad_part_out"] = i339
+   return _mergec_fail_v339(failed339, pres339)
+  var prec339: Dictionary = {}
+  prec339["index_out"] = i339
+  prec339["g0_present"] = true
+  prec339["g0_in"] = _mergec_copy_v339(g0raw339)
+  prec339["c_present"] = cpres339
+  prec339["c_in"] = _mergec_copy_v339(craw339)
+  prec339["index_present"] = idxpres339
+  prec339["index_in"] = _mergec_copy_v339(idxraw339)
+  prec339["index_truthy_out"] = idxtruth339
+  prec339["convert_wording"] = "conversion wording only; the toNonIndexed step or the identity keep stays in words and no geometry is converted against production values"
+  prec339["attributes_present"] = true
+  prec339["attributes_in"] = _mergec_copy_v339(attrraw339)
+  prec339["position_present"] = true
+  prec339["position_in"] = _mergec_copy_v339(posraw339)
+  prec339["pos_count_present"] = cntpres339
+  prec339["pos_count_in"] = _mergec_copy_v339(cntraw339)
+  prec339["pos_count_out"] = cnt339
+  prec339["col_len_out"] = collen339
+  prec339["lin_wording"] = "lin wording only; the colour helper step stays in words and no linearized colour value is computed or recorded"
+  prec339["fill_wording"] = "fill wording only; the per-vertex colour fill stays in words and no colour array is filled against production values"
+  prec339["pair_wording"] = "pair return wording only; the geometry and colour pair return stays in words and no production pair is returned"
+  prec339["pos_array_present"] = null
+  prec339["pos_array_in"] = null
+  prec339["normal_present"] = null
+  prec339["normal_in"] = null
+  prec339["normal_array_present"] = null
+  prec339["normal_array_in"] = null
+  prec339["copy_wording"] = null
+  prec339["offset_out"] = null
+  prec339["offset3_out"] = null
+  prec339["offset_after_out"] = null
+  partrecs339.append(prec339)
+  cnts339.append(cnt339)
+  attrds339.append(_mergec_copy_v339(attrd339))
+  posds339.append(_mergec_copy_v339(posd339))
+ var total339: float = 0.0
+ for j339 in range(partrecs339.size()):
+  var cntb339: float = float(cnts339[j339])
+  total339 += cntb339
+  if not is_finite(total339):
+   pres339["bad_part_out"] = j339
+   return _mergec_fail_v339(failed339, pres339)
+ var packlen339: float = total339 * 3.0
+ if not is_finite(packlen339):
+  if partrecs339.size() >= 1:
+   pres339["bad_part_out"] = partrecs339.size() - 1
+  return _mergec_fail_v339(failed339, pres339)
+ var o339: float = 0.0
+ for k339 in range(partrecs339.size()):
+  var preck339: Dictionary = partrecs339[k339] as Dictionary
+  var attrdk339: Dictionary = attrds339[k339] as Dictionary
+  var posdk339: Dictionary = posds339[k339] as Dictionary
+  var papresk339: bool = posdk339.has("array")
+  var pararawk339 = null
+  if papresk339:
+   pararawk339 = _mergec_copy_v339(posdk339["array"])
+  var normpresk339: bool = attrdk339.has("normal")
+  if not normpresk339:
+   pres339["bad_part_out"] = k339
+   return _mergec_fail_v339(failed339, pres339)
+  var normrawk339 = _mergec_copy_v339(attrdk339["normal"])
+  if typeof(normrawk339) != TYPE_DICTIONARY:
+   pres339["bad_part_out"] = k339
+   return _mergec_fail_v339(failed339, pres339)
+  var normdk339: Dictionary = normrawk339 as Dictionary
+  var narrpresk339: bool = normdk339.has("array")
+  var narrrawk339 = null
+  if narrpresk339:
+   narrrawk339 = _mergec_copy_v339(normdk339["array"])
+  var offk339: float = o339
+  var off3k339: float = offk339 * 3.0
+  if not is_finite(off3k339):
+   pres339["bad_part_out"] = k339
+   return _mergec_fail_v339(failed339, pres339)
+  var cntck339: float = float(cnts339[k339])
+  var offafterk339: float = offk339 + cntck339
+  if not is_finite(offafterk339):
+   pres339["bad_part_out"] = k339
+   return _mergec_fail_v339(failed339, pres339)
+  preck339["pos_array_present"] = papresk339
+  preck339["pos_array_in"] = _mergec_copy_v339(pararawk339)
+  preck339["normal_present"] = true
+  preck339["normal_in"] = _mergec_copy_v339(normrawk339)
+  preck339["normal_array_present"] = narrpresk339
+  preck339["normal_array_in"] = _mergec_copy_v339(narrrawk339)
+  preck339["copy_wording"] = "copy wording only; the three packed array copies at the running offset times three stay in words and no array is copied against production values"
+  preck339["offset_out"] = offk339
+  preck339["offset3_out"] = off3k339
+  preck339["offset_after_out"] = offafterk339
+  partrecs339[k339] = preck339
+  o339 = offafterk339
+ if not is_finite(o339):
+  return _mergec_fail_v339(failed339, pres339)
+ var out339: Dictionary = failed339.duplicate(true)
+ out339["branch"] = "mergec_recorded"
+ out339["result"] = true
+ out339["declaration_wording"] = "mergeC declaration wording only; the merge function declaration is never bound or called against production values"
+ out339["map_wording"] = "map wording only; the per-part map with pair destructuring, conversion step, count read, lin step and fill stays in words and no production geometry is mapped"
+ out339["parts_present"] = true
+ out339["parts_len_out"] = partslen339
+ out339["parts_out"] = _mergec_copy_v339(partrecs339)
+ out339["total_wording"] = "total wording only; the total count loop and the three packed allocations stay in words and no packed array is allocated against production values"
+ out339["total_count_out"] = total339
+ out339["pack_len_out"] = packlen339
+ out339["offset_start_out"] = 0.0
+ out339["copy_wording"] = "copy loop wording only; the per-part copies and offset advances stay in words in literal order"
+ out339["offset_end_out"] = o339
+ out339["geometry_wording"] = "buffer geometry wording only; the new geometry construction and the three attribute sets stay in words and no geometry is built against production values"
+ out339["attr_names_out"] = ["position", "normal", "color"]
+ out339["attr_size_out"] = 3.0
+ out339["bounding_wording"] = "bounding sphere wording only; the bounding sphere computation stays in words and no sphere is computed against production geometry"
+ out339["return_wording"] = "return wording only; the merged geometry return stays in words and no geometry is returned against production values"
+ out339["bad_part_out"] = null
+ out339["actions"] = ["declaration_wording", "map_wording", "total_wording", "copy_wording", "geometry_wording", "bounding_wording", "return_wording"]
+ return out339
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
