@@ -60672,6 +60672,424 @@ func _tdnatcells_plan_v372(rec372) -> Dictionary:
  out372["actions"] = acts372
  return out372
 
+func _tdnat_copy_v373(v373):
+ if typeof(v373) == TYPE_DICTIONARY:
+  return (v373 as Dictionary).duplicate(true)
+ if typeof(v373) == TYPE_ARRAY:
+  return (v373 as Array).duplicate(true)
+ return v373
+func _tdnat_fail_v373(failed373: Dictionary, pres373: Dictionary) -> Dictionary:
+ var out373f: Dictionary = failed373.duplicate(true)
+ var keys373: Array = ["m_present", "td_present", "nat_present", "win_present", "v19_present", "ns_present", "wnat_present"]
+ for k373 in keys373:
+  if pres373.has(k373):
+   out373f[k373] = pres373[k373]
+ out373f["actions"] = []
+ return out373f
+func _tdnat_plan_v373(rec373) -> Dictionary:
+ # tdNat helper alone at part-002:1938-1947 as one caller-record connected plan, batch 373, slice 265.
+ # Prior bounds: the tdNatCells helper alone at :1929-1937 (batch 372, slice 264), the tdOld helper alone at :1923-1927 (batch 371, slice 263), the tdAdd helper alone at :1917-1922 (batch 370, slice 262), the tdInit helper alone at :1912-1916 (batch 369, slice 261), the GC and BK declarations alone at :1911 (batch 368, slice 260), the old tree helper alone at :1895-1910 (batch 367, slice 259), the trees section opening alone at :1891-1894 (batch 366, slice 258), the terrain drawing helper alone at :1877-1889 (batch 365, slice 257), the world blit helper alone at :1871-1876 (batch 364, slice 256), tileRun alone at :1866-1869 (batch 363, slice 255), tilesTrim alone at :1861-1865 (batch 362, slice 254), tileReq alone at :1856-1860 (batch 361, slice 253), the tile size declarations alone at :1855 (batch 360, slice 252), regionLabels alone at :1831-1853 (batch 359, slice 251), L0Finish alone at :1826-1829 (batch 358, slice 250), L0Start alone at :1822-1825 (batch 357, slice 249), landBox alone at :1815-1821 (batch 356, slice 248), toCanvas alone at :1812 (batch 355, slice 247), terrRun alone at :1779-1811 (batch 354, slice 246), the light constants line at :1776 grouped with terrNew at :1777 and hRow at :1778 (batch 353, slice 245), mapRelief at :1754 grouped with the MAP20 IIFE opening at :1755-1773 (batch 352, slice 244), and every earlier bound preserved. The nature comment at :1928, the world canvas section comment at :1870 and the detailed tiles comment at :1854 remain boundary notes only. Following bound: the forestBuild helper at :1948 onward, never executed here.
+ # Executor decision on grouping, settled before writing: the tdNat helper at :1938-1947 stays alone as proposed, because it is one complete function declaration with no declaration line bound immediately before it apart from the already recorded tdNatCells helper at :1929-1937, on the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371 and 372 and the declarations-alone precedents of batches 360, 366 and 368; grouping with the forestBuild helper at :1948-1958 is declined with this reason recorded before writing as the documented alternative, because forestBuild belongs to the separate density canvas and forest record step with its own density record reads, canvas creation, per cell density scan and forest record store, although forestBuild later reads the density record that tdNat accumulation feeds, with the following bound remaining the forestBuild helper from :1948 on the adopted alone scope (the treesExact helper from :1960 on the grouped scope, the comment at :1959 remaining a boundary note).
+ # Executor decision on binding substitutes, settled before writing: no substitute is taken for tdNat, forestBuild, treesExact, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, NKIND, CROWN, CFG, window, V19, treeHash, treeBank, treeExcluded, T33, S, VILLAGES or any exported name, and every production step stays wording only in literal order except the recorded caller substitutes m_in, td_in, nat_in, win_in, v19_in, ns_in, wnat_in, cells_len_in, stored_in, cellrec_in, tree_in and tend_in and the record fields consulted only at the literal points below; any such production name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349 and batch 331 precedents. Every modelling step is on recorded copies only and never modifies the caller record.
+ # Argument modelling, settled before writing: the nature record chain is consulted once per link on a dictionary receiver only at the literal nature record read point, m_in first at the world read point, then td_in at the density record read point inside it, then nat_in at the nature record read point inside that, each with presence and deep copy only, those three receiver closures being documented deviations in this slice, because every nature record datum hangs off that record. The window nature chain is consulted once per link on a dictionary receiver only at the literal window nature read point in the same step, win_in first at the window read point, then v19_in at the V19 read point inside it, then ns_in at the NS read point inside that, then wnat_in at the window nature read point inside that, each with presence and deep copy only, those four receiver closures being the remaining documented deviations in this slice. The cells accessor field of the window nature record is then consulted at the literal guard point, the nature record fields cells at the literal lazy cells point, k at the literal scan loop condition point and done at the literal done marking point, and the stored length substitute cells_len_in modelling the stored cells length at the same scan loop condition point, each with presence and deep copy only and no shape, numeric, finiteness or bounds rule, because every computational use of them stays wording only in this plan and no returned flag, scan bound or stored value is ever read for execution here; a missing leaf field records presence false with a null datum and is not a failure. The stored cell substitute stored_in is consulted at the literal unpack point with its fields cx, cz and wgt in literal order inside it, the cell record substitute cellrec_in at the literal cell lookup point with its field t33 inside it at the literal tree scan point, and the tree record substitute tree_in at the same tree scan point with its fields kind at the literal kind lookup point, court at the literal skip point, and x, z and s at the literal accumulation record point, each with presence and deep copy only and no dictionary receiver, so a non-dictionary stored cell, cell record or tree record records its fields absent without failure, and the end argument substitute tend_in is consulted at the literal time check point with presence and deep copy only.
+ # Computation modelling, settled before writing: the nature record read, the window nature chain read, the nature guard with its literal false return datum in words, the lazy cells call, the stored cell scan loop, the stored cell unpack, the nature cell lookup, the tree scan with its kind lookup and skip test, the conditional accumulation call with its literal 2 source datum above the literal 1 weight bound datum and its literal 1 source datum otherwise, the counter increment with its literal 1 step datum, the time check with its literal false return datum, the done marking with its literal true done datum and literal true return datum, and the closing step stay wording only in literal order with every literal constant recorded as data only at its literal point; no nature record is read for execution, no lazy call, stored scan, cell lookup, kind lookup, skip test, accumulation call, counter increment, time comparison or done marking is computed or invented against caller substitutes or production values, apart from the wording inside the tdNat helper itself. The following-bound wording records only that the forestBuild helper from :1948 onward stays unexecuted in this slice.
+ # Failed-template decision: the failed template keeps only the presence scalars registered to the consultation point with empty actions, reachable solely on the seven documented receiver closures above (an absent or non-dictionary m_in at the world read point with bad_field_out recorded as m_in, an absent or non-dictionary density datum inside it with bad_field_out recorded as td_in, an absent or non-dictionary nature datum inside that with bad_field_out recorded as nat_in, an absent or non-dictionary win_in at the window read point with bad_field_out recorded as win_in, an absent or non-dictionary V19 datum inside it with bad_field_out recorded as v19_in, an absent or non-dictionary NS datum inside that with bad_field_out recorded as ns_in, or an absent or non-dictionary window nature datum inside that with bad_field_out recorded as wnat_in), following the batch 369 chain pattern and the batch 358 and batch 359 receiver-closure patterns and the batch 348 and batch 349 failed-template shapes; the sole other failure-shaped return is the no_record branch for a non-dictionary caller record. No production read or write on tdNat, forestBuild, treesExact, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, NKIND, CROWN, CFG, window, V19, treeHash, treeBank, treeExcluded, T33, S, VILLAGES or any exported name beyond recorded caller data occurs, and nothing from the forestBuild helper at :1948 onward is included. The sole documented deviations are the seven receiver closures above, at points where no caller value is consulted beyond presence and deep copy.
+ var failed373: Dictionary = {}
+ failed373["branch"] = "tdnat_failed"
+ failed373["ok"] = true
+ failed373["result"] = false
+ failed373["decl_wording"] = null
+ failed373["natread_wording"] = null
+ failed373["m_present"] = null
+ failed373["m_in"] = null
+ failed373["td_present"] = null
+ failed373["td_in"] = null
+ failed373["nat_present"] = null
+ failed373["nat_in"] = null
+ failed373["winread_wording"] = null
+ failed373["win_present"] = null
+ failed373["win_in"] = null
+ failed373["v19_present"] = null
+ failed373["v19_in"] = null
+ failed373["ns_present"] = null
+ failed373["ns_in"] = null
+ failed373["wnat_present"] = null
+ failed373["wnat_in"] = null
+ failed373["cellsacc_present"] = null
+ failed373["cellsacc_in"] = null
+ failed373["guard_wording"] = null
+ failed373["lazy_wording"] = null
+ failed373["cells_present"] = null
+ failed373["cells_in"] = null
+ failed373["while_wording"] = null
+ failed373["k_present"] = null
+ failed373["k_in"] = null
+ failed373["cellslen_present"] = null
+ failed373["cellslen_in"] = null
+ failed373["scan_wording"] = null
+ failed373["stored_present"] = null
+ failed373["stored_in"] = null
+ failed373["cx_present"] = null
+ failed373["cx_in"] = null
+ failed373["cz_present"] = null
+ failed373["cz_in"] = null
+ failed373["wgt_present"] = null
+ failed373["wgt_in"] = null
+ failed373["celllookup_wording"] = null
+ failed373["cellrec_present"] = null
+ failed373["cellrec_in"] = null
+ failed373["treescan_wording"] = null
+ failed373["t33_present"] = null
+ failed373["t33_in"] = null
+ failed373["treerec_present"] = null
+ failed373["tree_in"] = null
+ failed373["kind_present"] = null
+ failed373["kind_in"] = null
+ failed373["court_present"] = null
+ failed373["court_in"] = null
+ failed373["accum_wording"] = null
+ failed373["x_present"] = null
+ failed373["x_in"] = null
+ failed373["z_present"] = null
+ failed373["z_in"] = null
+ failed373["s_present"] = null
+ failed373["s_in"] = null
+ failed373["datum_src_high_out"] = null
+ failed373["datum_src_low_out"] = null
+ failed373["datum_wgt_gt_out"] = null
+ failed373["counter_wording"] = null
+ failed373["datum_nstep_out"] = null
+ failed373["time_wording"] = null
+ failed373["tend_present"] = null
+ failed373["tend_in"] = null
+ failed373["datum_return_false_out"] = null
+ failed373["close_wording"] = null
+ failed373["done_wording"] = null
+ failed373["done_present"] = null
+ failed373["done_in"] = null
+ failed373["datum_done_out"] = null
+ failed373["datum_return_true_out"] = null
+ failed373["next_wording"] = null
+ failed373["bad_field_out"] = null
+ failed373["actions"] = []
+ if typeof(rec373) != TYPE_DICTIONARY:
+  var nr373: Dictionary = failed373.duplicate(true)
+  nr373["ok"] = false
+  nr373["branch"] = "no_record"
+  return nr373
+ var rd373: Dictionary = rec373 as Dictionary
+ var pres373: Dictionary = {}
+ var out373: Dictionary = failed373.duplicate(true)
+ out373["branch"] = "tdnat_recorded"
+ out373["result"] = true
+ out373["ok"] = true
+ var acts373: Array = []
+ out373["decl_wording"] = "tdNat helper declaration wording only at part-002:1938-1947; the nature comment at part-002:1928 stays a boundary note only and the tdNat binding is never executed against production values and no binding substitute is taken for it"
+ acts373.append("decl_wording")
+ out373["natread_wording"] = "nature record read wording only at the literal nature record read step; no production world record is read and the nature record is re-recorded as caller data only through the recorded chain substitutes"
+ acts373.append("natread_wording")
+ var mpres373: bool = rd373.has("m_in")
+ pres373["m_present"] = mpres373
+ out373["m_present"] = mpres373
+ acts373.append("m_present")
+ if not mpres373:
+  var ffm373: Dictionary = _tdnat_fail_v373(failed373, pres373)
+  ffm373["bad_field_out"] = "m_in"
+  return ffm373
+ if typeof(rd373["m_in"]) != TYPE_DICTIONARY:
+  var ffm373b: Dictionary = _tdnat_fail_v373(failed373, pres373)
+  ffm373b["bad_field_out"] = "m_in"
+  return ffm373b
+ var m373: Dictionary = rd373["m_in"] as Dictionary
+ out373["m_in"] = _tdnat_copy_v373(m373)
+ acts373.append("m_in")
+ var tdpres373: bool = m373.has("TD")
+ pres373["td_present"] = tdpres373
+ out373["td_present"] = tdpres373
+ acts373.append("td_present")
+ if not tdpres373:
+  var fftd373: Dictionary = _tdnat_fail_v373(failed373, pres373)
+  fftd373["bad_field_out"] = "td_in"
+  return fftd373
+ if typeof(m373["TD"]) != TYPE_DICTIONARY:
+  var fftd373b: Dictionary = _tdnat_fail_v373(failed373, pres373)
+  fftd373b["bad_field_out"] = "td_in"
+  return fftd373b
+ var td373: Dictionary = m373["TD"] as Dictionary
+ out373["td_in"] = _tdnat_copy_v373(td373)
+ acts373.append("td_in")
+ var natpres373: bool = td373.has("nat")
+ pres373["nat_present"] = natpres373
+ out373["nat_present"] = natpres373
+ acts373.append("nat_present")
+ if not natpres373:
+  var ffnat373: Dictionary = _tdnat_fail_v373(failed373, pres373)
+  ffnat373["bad_field_out"] = "nat_in"
+  return ffnat373
+ if typeof(td373["nat"]) != TYPE_DICTIONARY:
+  var ffnat373b: Dictionary = _tdnat_fail_v373(failed373, pres373)
+  ffnat373b["bad_field_out"] = "nat_in"
+  return ffnat373b
+ var nat373: Dictionary = td373["nat"] as Dictionary
+ out373["nat_in"] = _tdnat_copy_v373(nat373)
+ acts373.append("nat_in")
+ out373["winread_wording"] = "window nature record read wording only at the literal window nature chain step; no production window record is read, no short circuit outcome is computed and the window chain links are re-recorded as caller data only through the recorded substitutes"
+ acts373.append("winread_wording")
+ var winpres373: bool = rd373.has("win_in")
+ pres373["win_present"] = winpres373
+ out373["win_present"] = winpres373
+ acts373.append("win_present")
+ if not winpres373:
+  var ffwin373: Dictionary = _tdnat_fail_v373(failed373, pres373)
+  ffwin373["bad_field_out"] = "win_in"
+  return ffwin373
+ if typeof(rd373["win_in"]) != TYPE_DICTIONARY:
+  var ffwin373b: Dictionary = _tdnat_fail_v373(failed373, pres373)
+  ffwin373b["bad_field_out"] = "win_in"
+  return ffwin373b
+ var win373: Dictionary = rd373["win_in"] as Dictionary
+ out373["win_in"] = _tdnat_copy_v373(win373)
+ acts373.append("win_in")
+ var v19pres373: bool = win373.has("V19")
+ pres373["v19_present"] = v19pres373
+ out373["v19_present"] = v19pres373
+ acts373.append("v19_present")
+ if not v19pres373:
+  var ffv19373: Dictionary = _tdnat_fail_v373(failed373, pres373)
+  ffv19373["bad_field_out"] = "v19_in"
+  return ffv19373
+ if typeof(win373["V19"]) != TYPE_DICTIONARY:
+  var ffv19373b: Dictionary = _tdnat_fail_v373(failed373, pres373)
+  ffv19373b["bad_field_out"] = "v19_in"
+  return ffv19373b
+ var v19373: Dictionary = win373["V19"] as Dictionary
+ out373["v19_in"] = _tdnat_copy_v373(v19373)
+ acts373.append("v19_in")
+ var nspres373: bool = v19373.has("NS")
+ pres373["ns_present"] = nspres373
+ out373["ns_present"] = nspres373
+ acts373.append("ns_present")
+ if not nspres373:
+  var ffns373: Dictionary = _tdnat_fail_v373(failed373, pres373)
+  ffns373["bad_field_out"] = "ns_in"
+  return ffns373
+ if typeof(v19373["NS"]) != TYPE_DICTIONARY:
+  var ffns373b: Dictionary = _tdnat_fail_v373(failed373, pres373)
+  ffns373b["bad_field_out"] = "ns_in"
+  return ffns373b
+ var ns373: Dictionary = v19373["NS"] as Dictionary
+ out373["ns_in"] = _tdnat_copy_v373(ns373)
+ acts373.append("ns_in")
+ var wnatpres373: bool = ns373.has("nat")
+ pres373["wnat_present"] = wnatpres373
+ out373["wnat_present"] = wnatpres373
+ acts373.append("wnat_present")
+ if not wnatpres373:
+  var ffwnat373: Dictionary = _tdnat_fail_v373(failed373, pres373)
+  ffwnat373["bad_field_out"] = "wnat_in"
+  return ffwnat373
+ if typeof(ns373["nat"]) != TYPE_DICTIONARY:
+  var ffwnat373b: Dictionary = _tdnat_fail_v373(failed373, pres373)
+  ffwnat373b["bad_field_out"] = "wnat_in"
+  return ffwnat373b
+ var wnat373: Dictionary = ns373["nat"] as Dictionary
+ out373["wnat_in"] = _tdnat_copy_v373(wnat373)
+ acts373.append("wnat_in")
+ var cellsaccpres373: bool = wnat373.has("cells")
+ var cellsaccval373 = null
+ if cellsaccpres373:
+  cellsaccval373 = _tdnat_copy_v373(wnat373["cells"])
+ out373["cellsacc_present"] = cellsaccpres373
+ acts373.append("cellsacc_present")
+ out373["cellsacc_in"] = cellsaccval373
+ acts373.append("cellsacc_in")
+ out373["guard_wording"] = "nature guard wording only at the literal absent nature or absent cells accessor return false step; no truthiness test runs, no production nature record is consulted and the cells accessor datum is recorded as data only there"
+ acts373.append("guard_wording")
+ out373["lazy_wording"] = "lazy cells call wording only at the literal absent stored cells step; no cell call runs, no stored cells value is assigned and the nature record cells datum is recorded as data only there"
+ acts373.append("lazy_wording")
+ var cellspres373: bool = nat373.has("cells")
+ var cellsval373 = null
+ if cellspres373:
+  cellsval373 = _tdnat_copy_v373(nat373["cells"])
+ out373["cells_present"] = cellspres373
+ acts373.append("cells_present")
+ out373["cells_in"] = cellsval373
+ acts373.append("cells_in")
+ out373["while_wording"] = "stored cell scan loop wording only at the literal scan loop step; no scan loop runs, no scan bound is read for iteration and the index and stored length datums are recorded as data only there"
+ acts373.append("while_wording")
+ var kpres373: bool = nat373.has("k")
+ var kval373 = null
+ if kpres373:
+  kval373 = _tdnat_copy_v373(nat373["k"])
+ out373["k_present"] = kpres373
+ acts373.append("k_present")
+ out373["k_in"] = kval373
+ acts373.append("k_in")
+ var cellslenpres373: bool = rd373.has("cells_len_in")
+ var cellslenval373 = null
+ if cellslenpres373:
+  cellslenval373 = _tdnat_copy_v373(rd373["cells_len_in"])
+ out373["cellslen_present"] = cellslenpres373
+ acts373.append("cellslen_present")
+ out373["cellslen_in"] = cellslenval373
+ acts373.append("cellslen_in")
+ out373["scan_wording"] = "stored cell unpack wording only at the literal unpack step; no stored cell is unpacked, no index advances and the stored cell fields are recorded as data only there"
+ acts373.append("scan_wording")
+ var storedpres373: bool = rd373.has("stored_in")
+ var storedval373 = null
+ if storedpres373:
+  storedval373 = _tdnat_copy_v373(rd373["stored_in"])
+ out373["stored_present"] = storedpres373
+ acts373.append("stored_present")
+ out373["stored_in"] = storedval373
+ acts373.append("stored_in")
+ var storeddict373: Dictionary = {}
+ if typeof(storedval373) == TYPE_DICTIONARY:
+  storeddict373 = storedval373 as Dictionary
+ var cxpres373: bool = storeddict373.has("cx")
+ var cxval373 = null
+ if cxpres373:
+  cxval373 = _tdnat_copy_v373(storeddict373["cx"])
+ out373["cx_present"] = cxpres373
+ acts373.append("cx_present")
+ out373["cx_in"] = cxval373
+ acts373.append("cx_in")
+ var czpres373: bool = storeddict373.has("cz")
+ var czval373 = null
+ if czpres373:
+  czval373 = _tdnat_copy_v373(storeddict373["cz"])
+ out373["cz_present"] = czpres373
+ acts373.append("cz_present")
+ out373["cz_in"] = czval373
+ acts373.append("cz_in")
+ var wgtpres373: bool = storeddict373.has("wgt")
+ var wgtval373 = null
+ if wgtpres373:
+  wgtval373 = _tdnat_copy_v373(storeddict373["wgt"])
+ out373["wgt_present"] = wgtpres373
+ acts373.append("wgt_present")
+ out373["wgt_in"] = wgtval373
+ acts373.append("wgt_in")
+ out373["celllookup_wording"] = "nature cell lookup wording only at the literal cell lookup step; no cell lookup runs, no cell record is fetched and the cell record datum is recorded as data only there"
+ acts373.append("celllookup_wording")
+ var cellrecpres373: bool = rd373.has("cellrec_in")
+ var cellrecval373 = null
+ if cellrecpres373:
+  cellrecval373 = _tdnat_copy_v373(rd373["cellrec_in"])
+ out373["cellrec_present"] = cellrecpres373
+ acts373.append("cellrec_present")
+ out373["cellrec_in"] = cellrecval373
+ acts373.append("cellrec_in")
+ var cellrecdict373: Dictionary = {}
+ if typeof(cellrecval373) == TYPE_DICTIONARY:
+  cellrecdict373 = cellrecval373 as Dictionary
+ out373["treescan_wording"] = "tree scan wording only at the literal tree list scan step; no tree list is scanned, no kind lookup runs and the tree list datum is recorded as data only there"
+ acts373.append("treescan_wording")
+ var t33pres373: bool = cellrecdict373.has("t33")
+ var t33val373 = null
+ if t33pres373:
+  t33val373 = _tdnat_copy_v373(cellrecdict373["t33"])
+ out373["t33_present"] = t33pres373
+ acts373.append("t33_present")
+ out373["t33_in"] = t33val373
+ acts373.append("t33_in")
+ var treerecpres373: bool = rd373.has("tree_in")
+ var treeval373 = null
+ if treerecpres373:
+  treeval373 = _tdnat_copy_v373(rd373["tree_in"])
+ out373["treerec_present"] = treerecpres373
+ acts373.append("treerec_present")
+ out373["tree_in"] = treeval373
+ acts373.append("tree_in")
+ var treedict373: Dictionary = {}
+ if typeof(treeval373) == TYPE_DICTIONARY:
+  treedict373 = treeval373 as Dictionary
+ var kindpres373: bool = treedict373.has("kind")
+ var kindval373 = null
+ if kindpres373:
+  kindval373 = _tdnat_copy_v373(treedict373["kind"])
+ out373["kind_present"] = kindpres373
+ acts373.append("kind_present")
+ out373["kind_in"] = kindval373
+ acts373.append("kind_in")
+ var courtpres373: bool = treedict373.has("court")
+ var courtval373 = null
+ if courtpres373:
+  courtval373 = _tdnat_copy_v373(treedict373["court"])
+ out373["court_present"] = courtpres373
+ acts373.append("court_present")
+ out373["court_in"] = courtval373
+ acts373.append("court_in")
+ out373["accum_wording"] = "conditional accumulation wording only at the literal kind lookup, skip test and accumulation call step; no kind lookup runs, no skip test runs, no accumulation runs and the tree record fields and source datums are recorded as data only there"
+ acts373.append("accum_wording")
+ var xpres373: bool = treedict373.has("x")
+ var xval373 = null
+ if xpres373:
+  xval373 = _tdnat_copy_v373(treedict373["x"])
+ out373["x_present"] = xpres373
+ acts373.append("x_present")
+ out373["x_in"] = xval373
+ acts373.append("x_in")
+ var zpres373: bool = treedict373.has("z")
+ var zval373 = null
+ if zpres373:
+  zval373 = _tdnat_copy_v373(treedict373["z"])
+ out373["z_present"] = zpres373
+ acts373.append("z_present")
+ out373["z_in"] = zval373
+ acts373.append("z_in")
+ var spres373: bool = treedict373.has("s")
+ var sval373 = null
+ if spres373:
+  sval373 = _tdnat_copy_v373(treedict373["s"])
+ out373["s_present"] = spres373
+ acts373.append("s_present")
+ out373["s_in"] = sval373
+ acts373.append("s_in")
+ out373["datum_src_high_out"] = 2
+ acts373.append("datum_src_high_out")
+ out373["datum_src_low_out"] = 1
+ acts373.append("datum_src_low_out")
+ out373["datum_wgt_gt_out"] = 1
+ acts373.append("datum_wgt_gt_out")
+ out373["counter_wording"] = "accumulation counter wording only at the literal counter increment step; no counter is incremented and the literal step datum is recorded as data only there"
+ acts373.append("counter_wording")
+ out373["datum_nstep_out"] = 1
+ acts373.append("datum_nstep_out")
+ out373["time_wording"] = "time check wording only at the literal time check step; no time comparison runs, no end argument is read for comparison and the end argument datum and literal false return datum are recorded as data only there"
+ acts373.append("time_wording")
+ var tendpres373: bool = rd373.has("tend_in")
+ var tendval373 = null
+ if tendpres373:
+  tendval373 = _tdnat_copy_v373(rd373["tend_in"])
+ out373["tend_present"] = tendpres373
+ acts373.append("tend_present")
+ out373["tend_in"] = tendval373
+ acts373.append("tend_in")
+ out373["datum_return_false_out"] = false
+ acts373.append("datum_return_false_out")
+ out373["close_wording"] = "closing wording only at the literal scan loop closing brace; no production nature record is returned or recorded"
+ acts373.append("close_wording")
+ out373["done_wording"] = "done marking wording only at the literal done marking step; no done flag is written and the done field datum and literal true datums are recorded as data only there"
+ acts373.append("done_wording")
+ var donepres373: bool = nat373.has("done")
+ var doneval373 = null
+ if donepres373:
+  doneval373 = _tdnat_copy_v373(nat373["done"])
+ out373["done_present"] = donepres373
+ acts373.append("done_present")
+ out373["done_in"] = doneval373
+ acts373.append("done_in")
+ out373["datum_done_out"] = true
+ acts373.append("datum_done_out")
+ out373["datum_return_true_out"] = true
+ acts373.append("datum_return_true_out")
+ out373["next_wording"] = "following bound wording only; the forestBuild helper from part-002:1948 onward stays unexecuted in this slice and no density record read, canvas creation, density scan, forest record store, treesExact material or tree accumulation is built or recorded"
+ acts373.append("next_wording")
+ out373["bad_field_out"] = null
+ out373["actions"] = acts373
+ return out373
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
