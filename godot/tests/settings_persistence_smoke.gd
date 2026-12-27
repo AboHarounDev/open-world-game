@@ -22012,3 +22012,63 @@ func _run() -> void:
 	expect(res344y3["branch"] == "no_record" and res344y3["ok"] == false, "344y3 string record")
 	var res344y4: Dictionary = game._crowdsetup_plan_v344(344)
 	expect(res344y4["branch"] == "no_record" and res344y4["ok"] == false and res344y4["result"] == false, "344y4 int record")
+	var rec345a: Dictionary = {"_m4": "bad345m4", "_q": "bad345q", "_p": "bad345p", "_s": "bad345s", "_up": "bad345up", "_fw": "bad345fw", "stepW": "bad345stepw", "CW": "bad345cw", "V18": "bad345v18", "LIB": "bad345lib", "Math": "bad345math", "w_in": {"kind": "p", "wait": 0.0, "tx": 4.0, "tz": 6.0, "x": 1.0, "z": 2.0, "spd": 2.0, "slow": 0.5, "yaw": 0.0}, "dt_in": 0.5, "blk_in": [false]}
+	var res345a: Dictionary = game._stepw_plan_v345(rec345a)
+	expect(res345a["branch"] == "stepw_wander_moved" and res345a["ok"] == true and res345a["result"] == true and res345a.size() == 102 and res345a["actions"].size() == 4 and res345a["bad_field_out"] == null, "345a1 wander moved size actions")
+	expect(res345a["step_out"] == 0.5 and res345a["nx_out"] == 1.0 + 3.0 / 5.0 * 0.5 and res345a["nz_out"] == 2.0 + 4.0 / 5.0 * 0.5 and res345a["wait_positive_out"] == false and res345a["dt_in"] == 0.5, "345a2 step and next point")
+	expect(res345a["yaw_after_out"] == 0.0 + atan2(sin(atan2(3.0, 4.0)), cos(atan2(3.0, 4.0))) * minf(1.0, 0.5 * 6.0) and res345a["scratch_up_out"] == [0, 1, 0] and res345a["depth_resolved_out"] == 0 and res345a["draws_present"] == null and res345a["w_in"]["x"] == 1.0, "345a3 yaw scratch depth junk discarded")
+	var rec345b: Dictionary = {"w_in": {"kind": "p", "wait": 1.0}, "dt_in": 0.25}
+	var res345b: Dictionary = game._stepw_plan_v345(rec345b)
+	expect(res345b["branch"] == "stepw_wander_wait" and res345b["result"] == false and res345b["actions"].size() == 3 and res345b["wait_after_out"] == 0.75, "345b1 wander wait path")
+	expect(res345b["tx_present"] == null and res345b["dt_in"] == 0.25 and res345b["kind_is_p_out"] == true and res345b["draws_present"] == null, "345b2 wait later fields null")
+	var rec345c: Dictionary = {"w_in": {"kind": "p", "wait": 0.0, "tx": 0.25, "tz": 0.0, "x": 0.0, "z": 0.0}, "draws_in": [0.5, 0.0, 0.0, 0.0, 0.0], "blk_in": [true, false], "cx_in": 0.0, "cz_in": 0.0}
+	var res345c: Dictionary = game._stepw_plan_v345(rec345c)
+	expect(res345c["branch"] == "stepw_wander_arrival" and res345c["result"] == false and res345c["wait_new_out"] == 5.0 and res345c["attempt_count_out"] == 2 and res345c["accepted_index_out"] == 1, "345c1 arrival accepted second")
+	var atts345c: Array = res345c["attempts_out"]
+	expect(atts345c[0]["blk_truthy_out"] == true and atts345c[0]["dist_out"] == null and atts345c[0]["accepted_out"] == false and atts345c[1]["x_out"] == 14.0 and atts345c[1]["z_out"] == 0.0 and atts345c[1]["dist_out"] == 14.0 and atts345c[1]["below30_out"] == true and atts345c[1]["accepted_out"] == true, "345c2 attempt records")
+	expect(res345c["tx_after_out"] == 14.0 and res345c["tz_after_out"] == 0.0 and res345c["draws_out"].size() == 5 and res345c["draw_count_out"] == 5 and res345c["blk_count_out"] == 2, "345c3 target and consumed counts")
+	var rec345d: Dictionary = {"w_in": {"kind": "p", "wait": 0.0, "tx": 4.0, "tz": 6.0, "x": 1.0, "z": 2.0, "spd": 2.0, "slow": 0.5, "yaw": 0.0}, "dt_in": 0.5, "blk_in": [1]}
+	var res345d: Dictionary = game._stepw_plan_v345(rec345d)
+	expect(res345d["branch"] == "stepw_wander_blocked" and res345d["result"] == false and res345d["tx_after_out"] == 1.0 and res345d["tz_after_out"] == 2.0, "345d1 blocked reset")
+	expect(res345d["step_out"] == 0.5 and res345d["nx_out"] == 1.0 + 3.0 / 5.0 * 0.5 and res345d["yaw_after_out"] == null, "345d2 blocked step and yaw null")
+	var strip345e: Dictionary = {"len": [10, 10], "pts": [[0, 0], [10, 0], [20, 0]], "conn": [[], [], []], "hs": [1.0, 2.0, 3.0], "om": 0.5}
+	var rec345e: Dictionary = {"w_in": {"kind": "w", "si": 0, "a": 0, "b": 1, "u": 2.0, "o": 0.25, "spd": 2.0, "slow": 1.0, "yaw": PI / 2}, "dt_in": 1.0, "strips_in": [strip345e]}
+	var res345e: Dictionary = game._stepw_plan_v345(rec345e)
+	expect(res345e["branch"] == "stepw_lane_done" and res345e["result"] == true and res345e["iteration_count_out"] == 1 and res345e["iterations_out"][0]["action_out"] == "segment_break" and res345e["guard_final_out"] == 1, "345e1 lane segment break")
+	expect(not (abs(res345e["x_after_out"] - 4.0) > 0.000001) and res345e["z_after_out"] == 0.25 and res345e["ex_out"] == 1.0 and res345e["ez_out"] == 0.0 and not (abs(res345e["yaw_after_out"] - PI / 2) > 0.000001), "345e2 lane final point")
+	expect(res345e["mv_out"] == 2.0 and res345e["pts_length_out"] == 3 and not (abs(res345e["frac_out"] - 0.4) > 0.000001) and not (abs(res345e["y_after_out"] - 1.4) > 0.000001) and res345e["final_u_out"] == 4.0, "345e3 lane mv frac height")
+	var strip345f0: Dictionary = {"len": [10, 10], "pts": [[0, 0], [10, 0], [20, 0]], "conn": [[], [[1, 0]], []], "hs": [1.0, 2.0, 3.0], "om": 0.5}
+	var strip345f1: Dictionary = {"len": [5], "pts": [[0, 0], [5, 0]], "conn": [[], []], "hs": [0.0, 1.0], "om": 0.3}
+	var rec345f: Dictionary = {"w_in": {"kind": "w", "si": 0, "a": 0, "b": 1, "u": 9.0, "o": 0.25, "spd": 2.0, "slow": 1.0, "yaw": 0.0}, "dt_in": 1.0, "draws_in": [0.1, 0.9, 0.0], "strips_in": [strip345f0, strip345f1]}
+	var res345f: Dictionary = game._stepw_plan_v345(rec345f)
+	expect(res345f["branch"] == "stepw_lane_recursion" and res345f["result"] == null and res345f["actions"].size() == 4 and res345f["iterations_out"][0]["action_out"] == "connect_recursion" and res345f["iterations_out"][0]["recursion_out"] == true, "345f1 lane recursion path")
+	expect(res345f["iterations_out"][0]["conn_draw_below_out"] == true and res345f["iterations_out"][0]["gate_b_zero_out"] == null and res345f["iterations_out"][0]["conn_index_out"] == 0 and res345f["iterations_out"][0]["conn_pair_out"] == [1, 0] and res345f["iterations_out"][0]["sj_out"] == 1 and res345f["iterations_out"][0]["vj_out"] == 0 and res345f["iterations_out"][0]["ok_out"] == [1] and res345f["iterations_out"][0]["d2_out"] == 1, "345f2 connect gate pair ok")
+	expect(res345f["iterations_out"][0]["a_after_out"] == 0 and res345f["iterations_out"][0]["b_after_out"] == 1 and res345f["iterations_out"][0]["u_after_out"] == 0.0 and res345f["iterations_out"][0]["o_after_out"] == 0.25 and res345f["final_a_out"] == null and res345f["draws_out"].size() == 3, "345f3 connect assignments")
+	var rec345g: Dictionary = {"depth_in": false, "w_in": {"kind": "w", "si": 0, "a": 0, "b": 1, "u": 9.0, "o": 0, "spd": 2.0, "slow": 1.0, "yaw": PI / 2}, "dt_in": 1.0, "strips_in": [strip345e]}
+	var res345g: Dictionary = game._stepw_plan_v345(rec345g)
+	expect(res345g["branch"] == "stepw_lane_done" and res345g["iteration_count_out"] == 2 and res345g["iterations_out"][0]["action_out"] == "continue_dir" and res345g["iterations_out"][0]["dir_out"] == 1 and res345g["iterations_out"][0]["nb_out"] == 2 and res345g["iterations_out"][0]["a_after_out"] == 1 and res345g["iterations_out"][0]["b_after_out"] == 2 and res345g["iterations_out"][1]["action_out"] == "segment_break", "345g1 dir fallthrough then break")
+	expect(not (abs(res345g["x_after_out"] - 11.0) > 0.000001) and res345g["z_after_out"] == 0.0 and not (abs(res345g["y_after_out"] - 2.1) > 0.000001) and not (abs(res345g["yaw_after_out"] - PI / 2) > 0.000001), "345g2 dir final point")
+	expect(res345g["depth_present"] == true and res345g["depth_truthy_out"] == false and res345g["depth_resolved_out"] == 0 and res345g["draws_present"] == null and res345g["iterations_out"][0]["gate_out"] == false and res345g["iterations_out"][0]["conn_draw_out"] == null, "345g3 falsy depth and unconsulted draws")
+	var res345h1: Dictionary = game._stepw_plan_v345({"w_in": "bad345w"})
+	expect(res345h1["branch"] == "stepw_failed" and res345h1["bad_field_out"] == "w" and res345h1["w_present"] == true and res345h1["actions"].size() == 0, "345h1 non dict w fails")
+	var res345h2: Dictionary = game._stepw_plan_v345({})
+	expect(res345h2["branch"] == "stepw_failed" and res345h2["bad_field_out"] == "w" and res345h2["w_present"] == false, "345h2 absent w fails")
+	var res345h3: Dictionary = game._stepw_plan_v345({"w_in": {"kind": "p", "wait": "bad345wait"}})
+	expect(res345h3["branch"] == "stepw_failed" and res345h3["bad_field_out"] == "wait" and res345h3["wait_present"] == true, "345h3 bad wait fails")
+	var rec345h4: Dictionary = {"w_in": {"kind": "p", "wait": 0.0, "tx": 0.25, "tz": 0.0, "x": 0.0, "z": 0.0}, "draws_in": [0.5], "blk_in": [true, false], "cx_in": 0.0, "cz_in": 0.0}
+	var res345h4: Dictionary = game._stepw_plan_v345(rec345h4)
+	expect(res345h4["branch"] == "stepw_failed" and res345h4["bad_field_out"] == "draws" and res345h4["draws_present"] == true, "345h4 exhausted draws fails")
+	var res345h5: Dictionary = game._stepw_plan_v345({"w_in": {"kind": "w", "si": 5}, "dt_in": 1.0, "strips_in": [strip345e]})
+	expect(res345h5["branch"] == "stepw_failed" and res345h5["bad_field_out"] == "si" and res345h5["si_present"] == true and res345h5["strips_present"] == true, "345h5 si range fails")
+	var strip345h6: Dictionary = {"len": [10, 10], "pts": [[0, 0], [10, 0], [20, 0]], "hs": [1.0, 2.0, 3.0], "om": 0.5}
+	var rec345h6: Dictionary = {"w_in": {"kind": "w", "si": 0, "a": 0, "b": 1, "u": 9.0, "o": 0, "spd": 2.0, "slow": 1.0, "yaw": 0.0}, "dt_in": 1.0, "strips_in": [strip345h6]}
+	var res345h6: Dictionary = game._stepw_plan_v345(rec345h6)
+	expect(res345h6["branch"] == "stepw_failed" and res345h6["bad_field_out"] == "conn" and res345h6["strip_conn_present"] == false and res345h6["strip_len_present"] == true, "345h6 absent conn fails")
+	var res345y1: Dictionary = game._stepw_plan_v345(null)
+	expect(res345y1["branch"] == "no_record" and res345y1["ok"] == false and res345y1["result"] == false and res345y1.size() == 102, "345y1 null record")
+	var res345y2: Dictionary = game._stepw_plan_v345([1, 2])
+	expect(res345y2["branch"] == "no_record" and res345y2["ok"] == false, "345y2 array record")
+	var res345y3: Dictionary = game._stepw_plan_v345("bad345")
+	expect(res345y3["branch"] == "no_record" and res345y3["ok"] == false, "345y3 string record")
+	var res345y4: Dictionary = game._stepw_plan_v345(345)
+	expect(res345y4["branch"] == "no_record" and res345y4["ok"] == false and res345y4["result"] == false, "345y4 int record")

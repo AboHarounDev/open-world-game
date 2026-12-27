@@ -51759,6 +51759,3582 @@ func _crowdsetup_plan_v344(rec344) -> Dictionary:
  out344["actions"] = ["declaration_wording", "setup_wording", "helpers_wording", "stalls_wording", "benches_wording", "groups_wording", "strips_wording", "nav_wording", "materials_wording", "stat_wording", "vat_wording", "ok_wording", "console_wording", "return_wording"]
  return out344
 
+func _stepw_copy_v345(v345):
+ if typeof(v345) == TYPE_DICTIONARY:
+  return (v345 as Dictionary).duplicate(true)
+ if typeof(v345) == TYPE_ARRAY:
+  return (v345 as Array).duplicate(true)
+ return v345
+func _stepw_plan_v345(rec345) -> Dictionary:
+ # Shared scratch declaration at part-002:1699 grouped with stepW at :1700-1708 as one caller-record data plan, batch 345, slice 237.
+ # Prior bounds: R2D at :1651 grouped with crowdSetup at :1652-1698 (batch 344, slice 236), the blank line at :1650 as a bound note, DYN at :1642 grouped with dyn20 at :1643-1646 and dynTick20 at :1647-1649 (batch 343, slice 235), the near-static copies section comment at :1641 as a bound note, benchGeo at :1639 grouped with basketGeo at :1640 (batch 342, slice 234), and every earlier bound preserved. Following bound: crowdTick from :1709 onward, never executed here.
+ # Executor decision on grouping, settled before writing: the shared scratch declaration line at :1699 stays grouped with stepW at :1700-1708 as proposed, solely because the declaration is bound immediately before stepW with no separator, on the batch 344 and batch 343 declaration-with-function precedents. It is recorded here before writing that the six scratch values are NOT read inside stepW at all: their literal reads are inside crowdTick later around :1729-1733, so grouping is justified by contiguous declaration placement only and by nothing else. Taking stepW alone is declined with this reason recorded before writing: it is the disfavoured alternative in the specification, the declaration immediately precedes it with no intervening reader, and splitting would record the function without the declaration bound with it, so the following bound remains crowdTick from :1709.
+ # Executor decision on binding substitutes, settled before writing: no substitute is taken for the scratch names, stepW, CW, V18, LIB, Math or any exported name and every production step stays wording only in literal order; any such name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests. The only caller substitutes consulted are w_in with its fields, dt_in, depth_in, draws_in, blk_in, cx_in, cz_in and strips_in with strip fields, each only at its literal consultation point below, and every modelling step is on recorded copies only and never modifies the caller record. No stepW execution, recursion, random draw, blockage check, height read or walker mutation runs against production values, and no position, target, yaw or return outcome is invented outside the recorded data below.
+ # Depth and kind modelling decision: depth_in is consulted once at the literal depth defaulting assignment with presence flag, recorded copy and JS truthiness through the proven twin _hp_paint_truthy_v279, absence or a falsy value resolving to the literal 0, and a truthy present depth is recorded as the resolved value with no numeric rule imposed at that point because the wanderer branch never reads depth numerically; a truthy non-numeric depth fails closed only at the lane recursion gate below as a documented deviation. The walker record w_in is then consulted on a dictionary receiver only with absence or a non-dictionary value failing closed at that point as a documented deviation, because the kind read is modelled on a dictionary receiver only. kind is recorded by presence and copy with the strict textual test against p recorded as data, a non-text kind following the literal lane branch exactly as strict equality does, with no shape rule at that consultation.
+ # Wanderer modelling decision on the strict p branch, in literal order: wait is consulted at the above-zero gate on a present finite numeric receiver only with absence or non-finite failing closed at that point as a documented deviation; only on the positive path is dt consulted on a present finite numeric receiver and the wait decrement computed on substitutes only with a finiteness check, returning false as the recorded wait path. Otherwise tx then x then tz then z are consulted in literal subtraction order on present finite numeric receivers only at their first computational uses, the differences, the hypot through squares and the arrival gate below 0.4 are computed on substitutes only in not-at-or-above negation form with finiteness checked at each step and failure closed at the failing calculation instead of publishing unbounded values. Only on the arrival path is one draw consulted for the new wait of 2 plus draw times 6, then cx and cz are consulted once at the first target point on present finite numeric receivers, then up to 8 attempts each consult an angle draw then a radius draw in literal order, compute the point on substitutes only with finiteness checked, consult the next blk result in literal order, and consult the within-30 distance only when the blk result is falsy by the literal short-circuit, recording the first accepted point or keeping the original target exactly as the literal loop does, with the false return recorded. Otherwise spd then slow then dt in literal multiplication order, the step minimum of distance and spd times slow times dt, the next point, one blk consultation, the blocked target reset to the current position with a false return, or else the height assignment wording only, the yaw field on a finite numeric receiver at its advance, the target angle and the wrapped yaw advance with the dt times 6 factor computed on substitutes only, and the true return recorded.
+ # Lane modelling decision on the non-p branch, in literal order: si is consulted at the strip read on a present finite integer receiver with absence, non-integer or non-finite failing closed at that point as a documented deviation, then strips_in on an array receiver with absence modelled as the empty list and a present non-array value failing closed, the strip element on a dictionary receiver only at that read, and spd then slow then dt at the movement budget on finite numeric receivers. The len, pts, conn and hs strip fields are each recorded by presence and copy at their first literal read only, modelled on array receivers there with absence of len following the literal empty-list fallback path for its element while absence of pts, conn or hs fails closed at that read as documented deviations, because those reads are modelled on array receivers only. The guard loop runs on the modelled walker copy with the literal increment-then-compare shape: the segment length element or 0 fallback, the remaining distance, the segment break when the budget is below the remaining distance in not-at-or-above negation form, the budget subtraction, the connection gate with its draw consulted only when the connection list is non-empty in literal short-circuit order and the endpoint components recorded only as the literal operands are reached, the connection index draw, the pair destructuring, the next strip read, the direction candidates, the direction draw consulted only on a non-empty candidate list, the walker assignments, the lateral clamp by the next strip om on a finite numeric receiver, and the recursive call wording only when depth is below 3 in negation form with the rescaled movement wording and the literal 0.05 denominator floor recorded as data, otherwise the literal break. The direction step then advances or reverses the segment endpoints with its range gate in literal short-circuit order. Final interpolation on the ORIGINAL strip record exactly as the literal const strip does, even after a connection assignment changed the walker strip index: the two endpoint records on array receivers with finite numeric elements, the segment length element or 1 fallback here, the fraction, the direction components, the lateral offset point, the height interpolation from hs, the yaw advance with the dt times 5 factor, and the ex and ez stores, all computed on substitutes only with finiteness checked at each step.
+ # Draws, blk and failed-template decision: draws_in is one running caller list consulted only at its literal draw points in order, each element on a present finite numeric receiver with absence, exhaustion or non-finite failing closed at that consultation as documented deviations, and no draw value is invented outside that list. blk_in is one running caller list for the blockage results, each element recorded with its JS truthiness through the same proven twin and absence, non-array or exhaustion failing closed at its consultation as documented deviations. The failed template keeps only the presence scalars recorded to the consultation point, with empty actions and all value, record and wording fields null, and no err substitute is taken because stepW has no try. No production read or write on the scratch names, stepW, CW, V18, LIB, Math or any exported name beyond recorded caller data occurs. Sole documented deviations are the receiver, finite-numeric, integer, list and finiteness closures at their stated consultation and calculation points.
+ var failed345: Dictionary = {}
+ failed345["branch"] = "stepw_failed"
+ failed345["ok"] = true
+ failed345["result"] = false
+ failed345["declaration_wording"] = null
+ failed345["scratch_out"] = null
+ failed345["scratch_up_out"] = null
+ failed345["depth_present"] = null
+ failed345["depth_in"] = null
+ failed345["depth_truthy_out"] = null
+ failed345["depth_resolved_out"] = null
+ failed345["w_present"] = null
+ failed345["w_in"] = null
+ failed345["kind_present"] = null
+ failed345["kind_in"] = null
+ failed345["kind_is_p_out"] = null
+ failed345["dt_present"] = null
+ failed345["dt_in"] = null
+ failed345["wait_present"] = null
+ failed345["wait_in"] = null
+ failed345["wait_positive_out"] = null
+ failed345["wait_after_out"] = null
+ failed345["tx_present"] = null
+ failed345["tx_in"] = null
+ failed345["tz_present"] = null
+ failed345["tz_in"] = null
+ failed345["x_present"] = null
+ failed345["x_in"] = null
+ failed345["z_present"] = null
+ failed345["z_in"] = null
+ failed345["dx_out"] = null
+ failed345["dz_out"] = null
+ failed345["dist_out"] = null
+ failed345["dist_below_out"] = null
+ failed345["wait_new_out"] = null
+ failed345["cx_present"] = null
+ failed345["cx_in"] = null
+ failed345["cz_present"] = null
+ failed345["cz_in"] = null
+ failed345["attempts_out"] = null
+ failed345["attempt_count_out"] = null
+ failed345["accepted_index_out"] = null
+ failed345["tx_after_out"] = null
+ failed345["tz_after_out"] = null
+ failed345["spd_present"] = null
+ failed345["spd_in"] = null
+ failed345["slow_present"] = null
+ failed345["slow_in"] = null
+ failed345["step_out"] = null
+ failed345["nx_out"] = null
+ failed345["nz_out"] = null
+ failed345["yaw_present"] = null
+ failed345["yaw_in"] = null
+ failed345["yaw_after_out"] = null
+ failed345["draws_present"] = null
+ failed345["draws_out"] = null
+ failed345["draw_count_out"] = null
+ failed345["blk_present"] = null
+ failed345["blk_results_out"] = null
+ failed345["blk_count_out"] = null
+ failed345["wander_wording"] = null
+ failed345["height_wording"] = null
+ failed345["si_present"] = null
+ failed345["si_in"] = null
+ failed345["a_present"] = null
+ failed345["a_in"] = null
+ failed345["b_present"] = null
+ failed345["b_in"] = null
+ failed345["u_present"] = null
+ failed345["u_in"] = null
+ failed345["o_present"] = null
+ failed345["o_in"] = null
+ failed345["strips_present"] = null
+ failed345["strips_in"] = null
+ failed345["strip_out"] = null
+ failed345["strip_len_present"] = null
+ failed345["strip_pts_present"] = null
+ failed345["pts_length_out"] = null
+ failed345["strip_conn_present"] = null
+ failed345["strip_hs_present"] = null
+ failed345["mv_out"] = null
+ failed345["iterations_out"] = null
+ failed345["iteration_count_out"] = null
+ failed345["guard_final_out"] = null
+ failed345["final_a_out"] = null
+ failed345["final_b_out"] = null
+ failed345["final_u_out"] = null
+ failed345["final_o_out"] = null
+ failed345["seg_final_out"] = null
+ failed345["len_final_out"] = null
+ failed345["len_final_fallback_out"] = null
+ failed345["frac_out"] = null
+ failed345["ex_out"] = null
+ failed345["ez_out"] = null
+ failed345["x_after_out"] = null
+ failed345["z_after_out"] = null
+ failed345["y_after_out"] = null
+ failed345["lane_wording"] = null
+ failed345["recursion_wording"] = null
+ failed345["return_wording"] = null
+ failed345["bad_field_out"] = null
+ failed345["bad_index_out"] = null
+ failed345["actions"] = null
+ if typeof(rec345) != TYPE_DICTIONARY:
+  var nr345: Dictionary = failed345.duplicate(true)
+  nr345["ok"] = false
+  nr345["branch"] = "no_record"
+  return nr345
+ var out345: Dictionary = failed345.duplicate(true)
+ out345["branch"] = "stepw_recorded"
+ out345["result"] = true
+ out345["declaration_wording"] = "scratch declaration and stepW declaration wording only; the six shared scratch values and the stepW function declaration are never bound or called against production values, and the scratch values are not read inside stepW"
+ out345["scratch_out"] = _stepw_copy_v345({"_m4": "Matrix4 wording", "_q": "Quaternion wording", "_p": "Vector3 wording", "_s": "Vector3 wording", "_up": [0, 1, 0], "_fw": "Vector3 wording"})
+ out345["scratch_up_out"] = _stepw_copy_v345([0, 1, 0])
+ var drawslist345: Array = []
+ var drawsconsumed345: Array = []
+ var drawidx345: int = 0
+ var drawsdone345: bool = false
+ var blklist345: Array = []
+ var blkconsumed345: Array = []
+ var blkidx345: int = 0
+ var blkdone345: bool = false
+ var dtdone345: bool = false
+ var dtf345: float = 0.0
+ if rec345.has("depth_in"):
+  out345["depth_present"] = true
+  out345["depth_in"] = _stepw_copy_v345(rec345["depth_in"])
+  out345["depth_truthy_out"] = _hp_paint_truthy_v279(rec345["depth_in"])
+ else:
+  out345["depth_present"] = false
+  out345["depth_in"] = null
+  out345["depth_truthy_out"] = false
+ if out345["depth_truthy_out"]:
+  out345["depth_resolved_out"] = _stepw_copy_v345(rec345["depth_in"])
+ else:
+  out345["depth_resolved_out"] = 0
+ if not rec345.has("w_in"):
+  var f345a: Dictionary = failed345.duplicate(true)
+  f345a["depth_present"] = out345["depth_present"]
+  f345a["w_present"] = false
+  f345a["bad_field_out"] = "w"
+  f345a["actions"] = []
+  return f345a
+ out345["w_present"] = true
+ var wv345 = rec345["w_in"]
+ if typeof(wv345) != TYPE_DICTIONARY:
+  var f345b: Dictionary = failed345.duplicate(true)
+  f345b["depth_present"] = out345["depth_present"]
+  f345b["w_present"] = true
+  f345b["bad_field_out"] = "w"
+  f345b["actions"] = []
+  return f345b
+ var w345: Dictionary = _stepw_copy_v345(wv345)
+ out345["w_in"] = _stepw_copy_v345(wv345)
+ if w345.has("kind"):
+  out345["kind_present"] = true
+  out345["kind_in"] = _stepw_copy_v345(w345["kind"])
+ else:
+  out345["kind_present"] = false
+  out345["kind_in"] = null
+ out345["kind_is_p_out"] = typeof(out345["kind_in"]) == TYPE_STRING and String(out345["kind_in"]) == "p"
+ if out345["kind_is_p_out"]:
+  out345["wander_wording"] = "wanderer wording only; the wait decrement, target search with blockage checks, movement step, height assignment and yaw advance stay in words in literal order and no stepW execution, random draw, blockage check, height read or walker mutation runs against production values"
+  if not w345.has("wait"):
+   var f345c: Dictionary = failed345.duplicate(true)
+   f345c["depth_present"] = out345["depth_present"]
+   f345c["w_present"] = out345["w_present"]
+   f345c["kind_present"] = out345["kind_present"]
+   f345c["wait_present"] = false
+   f345c["bad_field_out"] = "wait"
+   f345c["actions"] = []
+   return f345c
+  out345["wait_present"] = true
+  var waitv345 = w345["wait"]
+  if typeof(waitv345) != TYPE_INT and typeof(waitv345) != TYPE_FLOAT:
+   var f345d: Dictionary = failed345.duplicate(true)
+   f345d["depth_present"] = out345["depth_present"]
+   f345d["w_present"] = out345["w_present"]
+   f345d["kind_present"] = out345["kind_present"]
+   f345d["wait_present"] = true
+   f345d["bad_field_out"] = "wait"
+   f345d["actions"] = []
+   return f345d
+  out345["wait_in"] = _stepw_copy_v345(waitv345)
+  var waitf345: float = float(waitv345)
+  if not is_finite(waitf345):
+   var f345e: Dictionary = failed345.duplicate(true)
+   f345e["depth_present"] = out345["depth_present"]
+   f345e["w_present"] = out345["w_present"]
+   f345e["kind_present"] = out345["kind_present"]
+   f345e["wait_present"] = true
+   f345e["bad_field_out"] = "wait"
+   f345e["actions"] = []
+   return f345e
+  out345["wait_positive_out"] = waitf345 > 0.0
+  if out345["wait_positive_out"]:
+   if not dtdone345:
+    dtdone345 = true
+    if not rec345.has("dt_in"):
+     var f345f: Dictionary = failed345.duplicate(true)
+     f345f["depth_present"] = out345["depth_present"]
+     f345f["w_present"] = out345["w_present"]
+     f345f["kind_present"] = out345["kind_present"]
+     f345f["dt_present"] = false
+     f345f["wait_present"] = out345["wait_present"]
+     f345f["bad_field_out"] = "dt"
+     f345f["actions"] = []
+     return f345f
+    out345["dt_present"] = true
+    var dtv345a = rec345["dt_in"]
+    if typeof(dtv345a) != TYPE_INT and typeof(dtv345a) != TYPE_FLOAT:
+     var f345g: Dictionary = failed345.duplicate(true)
+     f345g["depth_present"] = out345["depth_present"]
+     f345g["w_present"] = out345["w_present"]
+     f345g["kind_present"] = out345["kind_present"]
+     f345g["dt_present"] = true
+     f345g["wait_present"] = out345["wait_present"]
+     f345g["bad_field_out"] = "dt"
+     f345g["actions"] = []
+     return f345g
+    out345["dt_in"] = _stepw_copy_v345(dtv345a)
+    var dtfa345: float = float(dtv345a)
+    if not is_finite(dtfa345):
+     var f345h: Dictionary = failed345.duplicate(true)
+     f345h["depth_present"] = out345["depth_present"]
+     f345h["w_present"] = out345["w_present"]
+     f345h["kind_present"] = out345["kind_present"]
+     f345h["dt_present"] = true
+     f345h["wait_present"] = out345["wait_present"]
+     f345h["bad_field_out"] = "dt"
+     f345h["actions"] = []
+     return f345h
+    dtf345 = dtfa345
+   var waitafter345: float = waitf345 - dtf345
+   if not is_finite(waitafter345):
+    var f345i: Dictionary = failed345.duplicate(true)
+    f345i["depth_present"] = out345["depth_present"]
+    f345i["w_present"] = out345["w_present"]
+    f345i["kind_present"] = out345["kind_present"]
+    f345i["dt_present"] = out345["dt_present"]
+    f345i["wait_present"] = out345["wait_present"]
+    f345i["bad_field_out"] = "wait_after"
+    f345i["actions"] = []
+    return f345i
+   out345["wait_after_out"] = waitafter345
+   out345["branch"] = "stepw_wander_wait"
+   out345["result"] = false
+   out345["return_wording"] = "false return wording only; the wait return stays in words and no production walker is touched"
+   out345["actions"] = ["declaration_wording", "wander_wording", "return_wording"]
+   return out345
+  if not w345.has("tx"):
+   var f345j: Dictionary = failed345.duplicate(true)
+   f345j["depth_present"] = out345["depth_present"]
+   f345j["w_present"] = out345["w_present"]
+   f345j["kind_present"] = out345["kind_present"]
+   f345j["wait_present"] = out345["wait_present"]
+   f345j["tx_present"] = false
+   f345j["bad_field_out"] = "tx"
+   f345j["actions"] = []
+   return f345j
+  out345["tx_present"] = true
+  var txv345 = w345["tx"]
+  if typeof(txv345) != TYPE_INT and typeof(txv345) != TYPE_FLOAT:
+   var f345k: Dictionary = failed345.duplicate(true)
+   f345k["depth_present"] = out345["depth_present"]
+   f345k["w_present"] = out345["w_present"]
+   f345k["kind_present"] = out345["kind_present"]
+   f345k["wait_present"] = out345["wait_present"]
+   f345k["tx_present"] = true
+   f345k["bad_field_out"] = "tx"
+   f345k["actions"] = []
+   return f345k
+  out345["tx_in"] = _stepw_copy_v345(txv345)
+  var txf345: float = float(txv345)
+  if not is_finite(txf345):
+   var f345l: Dictionary = failed345.duplicate(true)
+   f345l["depth_present"] = out345["depth_present"]
+   f345l["w_present"] = out345["w_present"]
+   f345l["kind_present"] = out345["kind_present"]
+   f345l["wait_present"] = out345["wait_present"]
+   f345l["tx_present"] = true
+   f345l["bad_field_out"] = "tx"
+   f345l["actions"] = []
+   return f345l
+  if not w345.has("x"):
+   var f345m: Dictionary = failed345.duplicate(true)
+   f345m["depth_present"] = out345["depth_present"]
+   f345m["w_present"] = out345["w_present"]
+   f345m["kind_present"] = out345["kind_present"]
+   f345m["wait_present"] = out345["wait_present"]
+   f345m["tx_present"] = out345["tx_present"]
+   f345m["x_present"] = false
+   f345m["bad_field_out"] = "x"
+   f345m["actions"] = []
+   return f345m
+  out345["x_present"] = true
+  var xv345 = w345["x"]
+  if typeof(xv345) != TYPE_INT and typeof(xv345) != TYPE_FLOAT:
+   var f345n: Dictionary = failed345.duplicate(true)
+   f345n["depth_present"] = out345["depth_present"]
+   f345n["w_present"] = out345["w_present"]
+   f345n["kind_present"] = out345["kind_present"]
+   f345n["wait_present"] = out345["wait_present"]
+   f345n["tx_present"] = out345["tx_present"]
+   f345n["x_present"] = true
+   f345n["bad_field_out"] = "x"
+   f345n["actions"] = []
+   return f345n
+  out345["x_in"] = _stepw_copy_v345(xv345)
+  var xf345: float = float(xv345)
+  if not is_finite(xf345):
+   var f345o: Dictionary = failed345.duplicate(true)
+   f345o["depth_present"] = out345["depth_present"]
+   f345o["w_present"] = out345["w_present"]
+   f345o["kind_present"] = out345["kind_present"]
+   f345o["wait_present"] = out345["wait_present"]
+   f345o["tx_present"] = out345["tx_present"]
+   f345o["x_present"] = true
+   f345o["bad_field_out"] = "x"
+   f345o["actions"] = []
+   return f345o
+  var dx345: float = txf345 - xf345
+  out345["dx_out"] = dx345
+  if not is_finite(dx345):
+   var f345p: Dictionary = failed345.duplicate(true)
+   f345p["depth_present"] = out345["depth_present"]
+   f345p["w_present"] = out345["w_present"]
+   f345p["kind_present"] = out345["kind_present"]
+   f345p["wait_present"] = out345["wait_present"]
+   f345p["tx_present"] = out345["tx_present"]
+   f345p["x_present"] = out345["x_present"]
+   f345p["bad_field_out"] = "dx"
+   f345p["actions"] = []
+   return f345p
+  if not w345.has("tz"):
+   var f345q: Dictionary = failed345.duplicate(true)
+   f345q["depth_present"] = out345["depth_present"]
+   f345q["w_present"] = out345["w_present"]
+   f345q["kind_present"] = out345["kind_present"]
+   f345q["wait_present"] = out345["wait_present"]
+   f345q["tx_present"] = out345["tx_present"]
+   f345q["x_present"] = out345["x_present"]
+   f345q["tz_present"] = false
+   f345q["bad_field_out"] = "tz"
+   f345q["actions"] = []
+   return f345q
+  out345["tz_present"] = true
+  var tzv345 = w345["tz"]
+  if typeof(tzv345) != TYPE_INT and typeof(tzv345) != TYPE_FLOAT:
+   var f345r: Dictionary = failed345.duplicate(true)
+   f345r["depth_present"] = out345["depth_present"]
+   f345r["w_present"] = out345["w_present"]
+   f345r["kind_present"] = out345["kind_present"]
+   f345r["wait_present"] = out345["wait_present"]
+   f345r["tx_present"] = out345["tx_present"]
+   f345r["x_present"] = out345["x_present"]
+   f345r["tz_present"] = true
+   f345r["bad_field_out"] = "tz"
+   f345r["actions"] = []
+   return f345r
+  out345["tz_in"] = _stepw_copy_v345(tzv345)
+  var tzf345: float = float(tzv345)
+  if not is_finite(tzf345):
+   var f345s: Dictionary = failed345.duplicate(true)
+   f345s["depth_present"] = out345["depth_present"]
+   f345s["w_present"] = out345["w_present"]
+   f345s["kind_present"] = out345["kind_present"]
+   f345s["wait_present"] = out345["wait_present"]
+   f345s["tx_present"] = out345["tx_present"]
+   f345s["x_present"] = out345["x_present"]
+   f345s["tz_present"] = true
+   f345s["bad_field_out"] = "tz"
+   f345s["actions"] = []
+   return f345s
+  if not w345.has("z"):
+   var f345t: Dictionary = failed345.duplicate(true)
+   f345t["depth_present"] = out345["depth_present"]
+   f345t["w_present"] = out345["w_present"]
+   f345t["kind_present"] = out345["kind_present"]
+   f345t["wait_present"] = out345["wait_present"]
+   f345t["tx_present"] = out345["tx_present"]
+   f345t["x_present"] = out345["x_present"]
+   f345t["tz_present"] = out345["tz_present"]
+   f345t["z_present"] = false
+   f345t["bad_field_out"] = "z"
+   f345t["actions"] = []
+   return f345t
+  out345["z_present"] = true
+  var zv345 = w345["z"]
+  if typeof(zv345) != TYPE_INT and typeof(zv345) != TYPE_FLOAT:
+   var f345u: Dictionary = failed345.duplicate(true)
+   f345u["depth_present"] = out345["depth_present"]
+   f345u["w_present"] = out345["w_present"]
+   f345u["kind_present"] = out345["kind_present"]
+   f345u["wait_present"] = out345["wait_present"]
+   f345u["tx_present"] = out345["tx_present"]
+   f345u["x_present"] = out345["x_present"]
+   f345u["tz_present"] = out345["tz_present"]
+   f345u["z_present"] = true
+   f345u["bad_field_out"] = "z"
+   f345u["actions"] = []
+   return f345u
+  out345["z_in"] = _stepw_copy_v345(zv345)
+  var zf345: float = float(zv345)
+  if not is_finite(zf345):
+   var f345v: Dictionary = failed345.duplicate(true)
+   f345v["depth_present"] = out345["depth_present"]
+   f345v["w_present"] = out345["w_present"]
+   f345v["kind_present"] = out345["kind_present"]
+   f345v["wait_present"] = out345["wait_present"]
+   f345v["tx_present"] = out345["tx_present"]
+   f345v["x_present"] = out345["x_present"]
+   f345v["tz_present"] = out345["tz_present"]
+   f345v["z_present"] = true
+   f345v["bad_field_out"] = "z"
+   f345v["actions"] = []
+   return f345v
+  var dz345: float = tzf345 - zf345
+  out345["dz_out"] = dz345
+  if not is_finite(dz345):
+   var f345w: Dictionary = failed345.duplicate(true)
+   f345w["depth_present"] = out345["depth_present"]
+   f345w["w_present"] = out345["w_present"]
+   f345w["kind_present"] = out345["kind_present"]
+   f345w["wait_present"] = out345["wait_present"]
+   f345w["tx_present"] = out345["tx_present"]
+   f345w["x_present"] = out345["x_present"]
+   f345w["tz_present"] = out345["tz_present"]
+   f345w["z_present"] = out345["z_present"]
+   f345w["bad_field_out"] = "dz"
+   f345w["actions"] = []
+   return f345w
+  var dxsq345: float = dx345 * dx345
+  if not is_finite(dxsq345):
+   var f345x: Dictionary = failed345.duplicate(true)
+   f345x["depth_present"] = out345["depth_present"]
+   f345x["w_present"] = out345["w_present"]
+   f345x["kind_present"] = out345["kind_present"]
+   f345x["wait_present"] = out345["wait_present"]
+   f345x["tx_present"] = out345["tx_present"]
+   f345x["x_present"] = out345["x_present"]
+   f345x["tz_present"] = out345["tz_present"]
+   f345x["z_present"] = out345["z_present"]
+   f345x["bad_field_out"] = "dist"
+   f345x["actions"] = []
+   return f345x
+  var dzsq345: float = dz345 * dz345
+  if not is_finite(dzsq345):
+   var f345y: Dictionary = failed345.duplicate(true)
+   f345y["depth_present"] = out345["depth_present"]
+   f345y["w_present"] = out345["w_present"]
+   f345y["kind_present"] = out345["kind_present"]
+   f345y["wait_present"] = out345["wait_present"]
+   f345y["tx_present"] = out345["tx_present"]
+   f345y["x_present"] = out345["x_present"]
+   f345y["tz_present"] = out345["tz_present"]
+   f345y["z_present"] = out345["z_present"]
+   f345y["bad_field_out"] = "dist"
+   f345y["actions"] = []
+   return f345y
+  var distsq345: float = dxsq345 + dzsq345
+  if not is_finite(distsq345):
+   var f345z: Dictionary = failed345.duplicate(true)
+   f345z["depth_present"] = out345["depth_present"]
+   f345z["w_present"] = out345["w_present"]
+   f345z["kind_present"] = out345["kind_present"]
+   f345z["wait_present"] = out345["wait_present"]
+   f345z["tx_present"] = out345["tx_present"]
+   f345z["x_present"] = out345["x_present"]
+   f345z["tz_present"] = out345["tz_present"]
+   f345z["z_present"] = out345["z_present"]
+   f345z["bad_field_out"] = "dist"
+   f345z["actions"] = []
+   return f345z
+  var dist345: float = sqrt(distsq345)
+  out345["dist_out"] = dist345
+  if not is_finite(dist345):
+   var f345aa: Dictionary = failed345.duplicate(true)
+   f345aa["depth_present"] = out345["depth_present"]
+   f345aa["w_present"] = out345["w_present"]
+   f345aa["kind_present"] = out345["kind_present"]
+   f345aa["wait_present"] = out345["wait_present"]
+   f345aa["tx_present"] = out345["tx_present"]
+   f345aa["x_present"] = out345["x_present"]
+   f345aa["tz_present"] = out345["tz_present"]
+   f345aa["z_present"] = out345["z_present"]
+   f345aa["bad_field_out"] = "dist"
+   f345aa["actions"] = []
+   return f345aa
+  out345["dist_below_out"] = not (dist345 >= 0.4)
+  if out345["dist_below_out"]:
+   if not drawsdone345:
+    drawsdone345 = true
+    if not rec345.has("draws_in"):
+     var f345ab: Dictionary = failed345.duplicate(true)
+     f345ab["depth_present"] = out345["depth_present"]
+     f345ab["w_present"] = out345["w_present"]
+     f345ab["kind_present"] = out345["kind_present"]
+     f345ab["wait_present"] = out345["wait_present"]
+     f345ab["tx_present"] = out345["tx_present"]
+     f345ab["x_present"] = out345["x_present"]
+     f345ab["tz_present"] = out345["tz_present"]
+     f345ab["z_present"] = out345["z_present"]
+     f345ab["draws_present"] = false
+     f345ab["bad_field_out"] = "draws"
+     f345ab["actions"] = []
+     return f345ab
+    out345["draws_present"] = true
+    if typeof(rec345["draws_in"]) != TYPE_ARRAY:
+     var f345ac: Dictionary = failed345.duplicate(true)
+     f345ac["depth_present"] = out345["depth_present"]
+     f345ac["w_present"] = out345["w_present"]
+     f345ac["kind_present"] = out345["kind_present"]
+     f345ac["wait_present"] = out345["wait_present"]
+     f345ac["tx_present"] = out345["tx_present"]
+     f345ac["x_present"] = out345["x_present"]
+     f345ac["tz_present"] = out345["tz_present"]
+     f345ac["z_present"] = out345["z_present"]
+     f345ac["draws_present"] = true
+     f345ac["bad_field_out"] = "draws"
+     f345ac["actions"] = []
+     return f345ac
+    drawslist345 = _stepw_copy_v345(rec345["draws_in"])
+   if drawidx345 >= drawslist345.size():
+    var f345ad: Dictionary = failed345.duplicate(true)
+    f345ad["depth_present"] = out345["depth_present"]
+    f345ad["w_present"] = out345["w_present"]
+    f345ad["kind_present"] = out345["kind_present"]
+    f345ad["wait_present"] = out345["wait_present"]
+    f345ad["tx_present"] = out345["tx_present"]
+    f345ad["x_present"] = out345["x_present"]
+    f345ad["tz_present"] = out345["tz_present"]
+    f345ad["z_present"] = out345["z_present"]
+    f345ad["draws_present"] = out345["draws_present"]
+    f345ad["bad_field_out"] = "draws"
+    f345ad["bad_index_out"] = drawidx345
+    f345ad["actions"] = []
+    return f345ad
+   var waitdrawv345 = drawslist345[drawidx345]
+   drawidx345 += 1
+   if typeof(waitdrawv345) != TYPE_INT and typeof(waitdrawv345) != TYPE_FLOAT:
+    var f345ae: Dictionary = failed345.duplicate(true)
+    f345ae["depth_present"] = out345["depth_present"]
+    f345ae["w_present"] = out345["w_present"]
+    f345ae["kind_present"] = out345["kind_present"]
+    f345ae["wait_present"] = out345["wait_present"]
+    f345ae["tx_present"] = out345["tx_present"]
+    f345ae["x_present"] = out345["x_present"]
+    f345ae["tz_present"] = out345["tz_present"]
+    f345ae["z_present"] = out345["z_present"]
+    f345ae["draws_present"] = out345["draws_present"]
+    f345ae["bad_field_out"] = "draw"
+    f345ae["bad_index_out"] = drawidx345 - 1
+    f345ae["actions"] = []
+    return f345ae
+   drawsconsumed345.append(_stepw_copy_v345(waitdrawv345))
+   var waitdrawf345: float = float(waitdrawv345)
+   if not is_finite(waitdrawf345):
+    var f345af: Dictionary = failed345.duplicate(true)
+    f345af["depth_present"] = out345["depth_present"]
+    f345af["w_present"] = out345["w_present"]
+    f345af["kind_present"] = out345["kind_present"]
+    f345af["wait_present"] = out345["wait_present"]
+    f345af["tx_present"] = out345["tx_present"]
+    f345af["x_present"] = out345["x_present"]
+    f345af["tz_present"] = out345["tz_present"]
+    f345af["z_present"] = out345["z_present"]
+    f345af["draws_present"] = out345["draws_present"]
+    f345af["bad_field_out"] = "draw"
+    f345af["bad_index_out"] = drawidx345 - 1
+    f345af["actions"] = []
+    return f345af
+   var waitprod345: float = waitdrawf345 * 6.0
+   if not is_finite(waitprod345):
+    var f345ag: Dictionary = failed345.duplicate(true)
+    f345ag["depth_present"] = out345["depth_present"]
+    f345ag["w_present"] = out345["w_present"]
+    f345ag["kind_present"] = out345["kind_present"]
+    f345ag["wait_present"] = out345["wait_present"]
+    f345ag["tx_present"] = out345["tx_present"]
+    f345ag["x_present"] = out345["x_present"]
+    f345ag["tz_present"] = out345["tz_present"]
+    f345ag["z_present"] = out345["z_present"]
+    f345ag["draws_present"] = out345["draws_present"]
+    f345ag["bad_field_out"] = "wait_new"
+    f345ag["actions"] = []
+    return f345ag
+   var waitnew345: float = 2.0 + waitprod345
+   out345["wait_new_out"] = waitnew345
+   if not is_finite(waitnew345):
+    var f345ah: Dictionary = failed345.duplicate(true)
+    f345ah["depth_present"] = out345["depth_present"]
+    f345ah["w_present"] = out345["w_present"]
+    f345ah["kind_present"] = out345["kind_present"]
+    f345ah["wait_present"] = out345["wait_present"]
+    f345ah["tx_present"] = out345["tx_present"]
+    f345ah["x_present"] = out345["x_present"]
+    f345ah["tz_present"] = out345["tz_present"]
+    f345ah["z_present"] = out345["z_present"]
+    f345ah["draws_present"] = out345["draws_present"]
+    f345ah["bad_field_out"] = "wait_new"
+    f345ah["actions"] = []
+    return f345ah
+   if not rec345.has("cx_in"):
+    var f345ai: Dictionary = failed345.duplicate(true)
+    f345ai["depth_present"] = out345["depth_present"]
+    f345ai["w_present"] = out345["w_present"]
+    f345ai["kind_present"] = out345["kind_present"]
+    f345ai["wait_present"] = out345["wait_present"]
+    f345ai["tx_present"] = out345["tx_present"]
+    f345ai["x_present"] = out345["x_present"]
+    f345ai["tz_present"] = out345["tz_present"]
+    f345ai["z_present"] = out345["z_present"]
+    f345ai["cx_present"] = false
+    f345ai["draws_present"] = out345["draws_present"]
+    f345ai["bad_field_out"] = "cx"
+    f345ai["actions"] = []
+    return f345ai
+   out345["cx_present"] = true
+   var cxv345 = rec345["cx_in"]
+   if typeof(cxv345) != TYPE_INT and typeof(cxv345) != TYPE_FLOAT:
+    var f345aj: Dictionary = failed345.duplicate(true)
+    f345aj["depth_present"] = out345["depth_present"]
+    f345aj["w_present"] = out345["w_present"]
+    f345aj["kind_present"] = out345["kind_present"]
+    f345aj["wait_present"] = out345["wait_present"]
+    f345aj["tx_present"] = out345["tx_present"]
+    f345aj["x_present"] = out345["x_present"]
+    f345aj["tz_present"] = out345["tz_present"]
+    f345aj["z_present"] = out345["z_present"]
+    f345aj["cx_present"] = true
+    f345aj["draws_present"] = out345["draws_present"]
+    f345aj["bad_field_out"] = "cx"
+    f345aj["actions"] = []
+    return f345aj
+   out345["cx_in"] = _stepw_copy_v345(cxv345)
+   var cxf345: float = float(cxv345)
+   if not is_finite(cxf345):
+    var f345ak: Dictionary = failed345.duplicate(true)
+    f345ak["depth_present"] = out345["depth_present"]
+    f345ak["w_present"] = out345["w_present"]
+    f345ak["kind_present"] = out345["kind_present"]
+    f345ak["wait_present"] = out345["wait_present"]
+    f345ak["tx_present"] = out345["tx_present"]
+    f345ak["x_present"] = out345["x_present"]
+    f345ak["tz_present"] = out345["tz_present"]
+    f345ak["z_present"] = out345["z_present"]
+    f345ak["cx_present"] = true
+    f345ak["draws_present"] = out345["draws_present"]
+    f345ak["bad_field_out"] = "cx"
+    f345ak["actions"] = []
+    return f345ak
+   if not rec345.has("cz_in"):
+    var f345al: Dictionary = failed345.duplicate(true)
+    f345al["depth_present"] = out345["depth_present"]
+    f345al["w_present"] = out345["w_present"]
+    f345al["kind_present"] = out345["kind_present"]
+    f345al["wait_present"] = out345["wait_present"]
+    f345al["tx_present"] = out345["tx_present"]
+    f345al["x_present"] = out345["x_present"]
+    f345al["tz_present"] = out345["tz_present"]
+    f345al["z_present"] = out345["z_present"]
+    f345al["cx_present"] = out345["cx_present"]
+    f345al["cz_present"] = false
+    f345al["draws_present"] = out345["draws_present"]
+    f345al["bad_field_out"] = "cz"
+    f345al["actions"] = []
+    return f345al
+   out345["cz_present"] = true
+   var czv345 = rec345["cz_in"]
+   if typeof(czv345) != TYPE_INT and typeof(czv345) != TYPE_FLOAT:
+    var f345am: Dictionary = failed345.duplicate(true)
+    f345am["depth_present"] = out345["depth_present"]
+    f345am["w_present"] = out345["w_present"]
+    f345am["kind_present"] = out345["kind_present"]
+    f345am["wait_present"] = out345["wait_present"]
+    f345am["tx_present"] = out345["tx_present"]
+    f345am["x_present"] = out345["x_present"]
+    f345am["tz_present"] = out345["tz_present"]
+    f345am["z_present"] = out345["z_present"]
+    f345am["cx_present"] = out345["cx_present"]
+    f345am["cz_present"] = true
+    f345am["draws_present"] = out345["draws_present"]
+    f345am["bad_field_out"] = "cz"
+    f345am["actions"] = []
+    return f345am
+   out345["cz_in"] = _stepw_copy_v345(czv345)
+   var czf345: float = float(czv345)
+   if not is_finite(czf345):
+    var f345an: Dictionary = failed345.duplicate(true)
+    f345an["depth_present"] = out345["depth_present"]
+    f345an["w_present"] = out345["w_present"]
+    f345an["kind_present"] = out345["kind_present"]
+    f345an["wait_present"] = out345["wait_present"]
+    f345an["tx_present"] = out345["tx_present"]
+    f345an["x_present"] = out345["x_present"]
+    f345an["tz_present"] = out345["tz_present"]
+    f345an["z_present"] = out345["z_present"]
+    f345an["cx_present"] = out345["cx_present"]
+    f345an["cz_present"] = true
+    f345an["draws_present"] = out345["draws_present"]
+    f345an["bad_field_out"] = "cz"
+    f345an["actions"] = []
+    return f345an
+   var attempts345: Array = []
+   var accepted345: int = -1
+   var txafter345: float = txf345
+   var tzafter345: float = tzf345
+   for t345 in range(8):
+    var arec345: Dictionary = {}
+    arec345["index"] = t345
+    arec345["angle_draw_out"] = null
+    arec345["radius_draw_out"] = null
+    arec345["angle_out"] = null
+    arec345["radius_out"] = null
+    arec345["x_out"] = null
+    arec345["z_out"] = null
+    arec345["blk_truthy_out"] = null
+    arec345["dist_out"] = null
+    arec345["below30_out"] = null
+    arec345["accepted_out"] = null
+    if drawidx345 >= drawslist345.size():
+     attempts345.append(arec345)
+     var f345ao: Dictionary = failed345.duplicate(true)
+     f345ao["depth_present"] = out345["depth_present"]
+     f345ao["w_present"] = out345["w_present"]
+     f345ao["kind_present"] = out345["kind_present"]
+     f345ao["wait_present"] = out345["wait_present"]
+     f345ao["tx_present"] = out345["tx_present"]
+     f345ao["x_present"] = out345["x_present"]
+     f345ao["tz_present"] = out345["tz_present"]
+     f345ao["z_present"] = out345["z_present"]
+     f345ao["cx_present"] = out345["cx_present"]
+     f345ao["cz_present"] = out345["cz_present"]
+     f345ao["draws_present"] = out345["draws_present"]
+     f345ao["blk_present"] = out345["blk_present"]
+     f345ao["bad_field_out"] = "draws"
+     f345ao["bad_index_out"] = drawidx345
+     f345ao["actions"] = []
+     return f345ao
+    var angdrawv345 = drawslist345[drawidx345]
+    drawidx345 += 1
+    if typeof(angdrawv345) != TYPE_INT and typeof(angdrawv345) != TYPE_FLOAT:
+     attempts345.append(arec345)
+     var f345ap: Dictionary = failed345.duplicate(true)
+     f345ap["depth_present"] = out345["depth_present"]
+     f345ap["w_present"] = out345["w_present"]
+     f345ap["kind_present"] = out345["kind_present"]
+     f345ap["wait_present"] = out345["wait_present"]
+     f345ap["tx_present"] = out345["tx_present"]
+     f345ap["x_present"] = out345["x_present"]
+     f345ap["tz_present"] = out345["tz_present"]
+     f345ap["z_present"] = out345["z_present"]
+     f345ap["cx_present"] = out345["cx_present"]
+     f345ap["cz_present"] = out345["cz_present"]
+     f345ap["draws_present"] = out345["draws_present"]
+     f345ap["blk_present"] = out345["blk_present"]
+     f345ap["bad_field_out"] = "draw"
+     f345ap["bad_index_out"] = drawidx345 - 1
+     f345ap["actions"] = []
+     return f345ap
+    drawsconsumed345.append(_stepw_copy_v345(angdrawv345))
+    arec345["angle_draw_out"] = _stepw_copy_v345(angdrawv345)
+    var angdrawf345: float = float(angdrawv345)
+    if not is_finite(angdrawf345):
+     attempts345.append(arec345)
+     var f345aq: Dictionary = failed345.duplicate(true)
+     f345aq["depth_present"] = out345["depth_present"]
+     f345aq["w_present"] = out345["w_present"]
+     f345aq["kind_present"] = out345["kind_present"]
+     f345aq["wait_present"] = out345["wait_present"]
+     f345aq["tx_present"] = out345["tx_present"]
+     f345aq["x_present"] = out345["x_present"]
+     f345aq["tz_present"] = out345["tz_present"]
+     f345aq["z_present"] = out345["z_present"]
+     f345aq["cx_present"] = out345["cx_present"]
+     f345aq["cz_present"] = out345["cz_present"]
+     f345aq["draws_present"] = out345["draws_present"]
+     f345aq["blk_present"] = out345["blk_present"]
+     f345aq["bad_field_out"] = "draw"
+     f345aq["bad_index_out"] = drawidx345 - 1
+     f345aq["actions"] = []
+     return f345aq
+    var angprod345: float = angdrawf345 * 6.283
+    if not is_finite(angprod345):
+     attempts345.append(arec345)
+     var f345ar: Dictionary = failed345.duplicate(true)
+     f345ar["depth_present"] = out345["depth_present"]
+     f345ar["w_present"] = out345["w_present"]
+     f345ar["kind_present"] = out345["kind_present"]
+     f345ar["wait_present"] = out345["wait_present"]
+     f345ar["tx_present"] = out345["tx_present"]
+     f345ar["x_present"] = out345["x_present"]
+     f345ar["tz_present"] = out345["tz_present"]
+     f345ar["z_present"] = out345["z_present"]
+     f345ar["cx_present"] = out345["cx_present"]
+     f345ar["cz_present"] = out345["cz_present"]
+     f345ar["draws_present"] = out345["draws_present"]
+     f345ar["blk_present"] = out345["blk_present"]
+     f345ar["bad_field_out"] = "attempt_angle"
+     f345ar["bad_index_out"] = t345
+     f345ar["actions"] = []
+     return f345ar
+    arec345["angle_out"] = angprod345
+    if drawidx345 >= drawslist345.size():
+     attempts345.append(arec345)
+     var f345as: Dictionary = failed345.duplicate(true)
+     f345as["depth_present"] = out345["depth_present"]
+     f345as["w_present"] = out345["w_present"]
+     f345as["kind_present"] = out345["kind_present"]
+     f345as["wait_present"] = out345["wait_present"]
+     f345as["tx_present"] = out345["tx_present"]
+     f345as["x_present"] = out345["x_present"]
+     f345as["tz_present"] = out345["tz_present"]
+     f345as["z_present"] = out345["z_present"]
+     f345as["cx_present"] = out345["cx_present"]
+     f345as["cz_present"] = out345["cz_present"]
+     f345as["draws_present"] = out345["draws_present"]
+     f345as["blk_present"] = out345["blk_present"]
+     f345as["bad_field_out"] = "draws"
+     f345as["bad_index_out"] = drawidx345
+     f345as["actions"] = []
+     return f345as
+    var raddrawv345 = drawslist345[drawidx345]
+    drawidx345 += 1
+    if typeof(raddrawv345) != TYPE_INT and typeof(raddrawv345) != TYPE_FLOAT:
+     attempts345.append(arec345)
+     var f345at: Dictionary = failed345.duplicate(true)
+     f345at["depth_present"] = out345["depth_present"]
+     f345at["w_present"] = out345["w_present"]
+     f345at["kind_present"] = out345["kind_present"]
+     f345at["wait_present"] = out345["wait_present"]
+     f345at["tx_present"] = out345["tx_present"]
+     f345at["x_present"] = out345["x_present"]
+     f345at["tz_present"] = out345["tz_present"]
+     f345at["z_present"] = out345["z_present"]
+     f345at["cx_present"] = out345["cx_present"]
+     f345at["cz_present"] = out345["cz_present"]
+     f345at["draws_present"] = out345["draws_present"]
+     f345at["blk_present"] = out345["blk_present"]
+     f345at["bad_field_out"] = "draw"
+     f345at["bad_index_out"] = drawidx345 - 1
+     f345at["actions"] = []
+     return f345at
+    drawsconsumed345.append(_stepw_copy_v345(raddrawv345))
+    arec345["radius_draw_out"] = _stepw_copy_v345(raddrawv345)
+    var raddrawf345: float = float(raddrawv345)
+    if not is_finite(raddrawf345):
+     attempts345.append(arec345)
+     var f345au: Dictionary = failed345.duplicate(true)
+     f345au["depth_present"] = out345["depth_present"]
+     f345au["w_present"] = out345["w_present"]
+     f345au["kind_present"] = out345["kind_present"]
+     f345au["wait_present"] = out345["wait_present"]
+     f345au["tx_present"] = out345["tx_present"]
+     f345au["x_present"] = out345["x_present"]
+     f345au["tz_present"] = out345["tz_present"]
+     f345au["z_present"] = out345["z_present"]
+     f345au["cx_present"] = out345["cx_present"]
+     f345au["cz_present"] = out345["cz_present"]
+     f345au["draws_present"] = out345["draws_present"]
+     f345au["blk_present"] = out345["blk_present"]
+     f345au["bad_field_out"] = "draw"
+     f345au["bad_index_out"] = drawidx345 - 1
+     f345au["actions"] = []
+     return f345au
+    var radprod345: float = raddrawf345 * 46.0
+    if not is_finite(radprod345):
+     attempts345.append(arec345)
+     var f345av: Dictionary = failed345.duplicate(true)
+     f345av["depth_present"] = out345["depth_present"]
+     f345av["w_present"] = out345["w_present"]
+     f345av["kind_present"] = out345["kind_present"]
+     f345av["wait_present"] = out345["wait_present"]
+     f345av["tx_present"] = out345["tx_present"]
+     f345av["x_present"] = out345["x_present"]
+     f345av["tz_present"] = out345["tz_present"]
+     f345av["z_present"] = out345["z_present"]
+     f345av["cx_present"] = out345["cx_present"]
+     f345av["cz_present"] = out345["cz_present"]
+     f345av["draws_present"] = out345["draws_present"]
+     f345av["blk_present"] = out345["blk_present"]
+     f345av["bad_field_out"] = "attempt_radius"
+     f345av["bad_index_out"] = t345
+     f345av["actions"] = []
+     return f345av
+    var rad345: float = 14.0 + radprod345
+    arec345["radius_out"] = rad345
+    if not is_finite(rad345):
+     attempts345.append(arec345)
+     var f345aw: Dictionary = failed345.duplicate(true)
+     f345aw["depth_present"] = out345["depth_present"]
+     f345aw["w_present"] = out345["w_present"]
+     f345aw["kind_present"] = out345["kind_present"]
+     f345aw["wait_present"] = out345["wait_present"]
+     f345aw["tx_present"] = out345["tx_present"]
+     f345aw["x_present"] = out345["x_present"]
+     f345aw["tz_present"] = out345["tz_present"]
+     f345aw["z_present"] = out345["z_present"]
+     f345aw["cx_present"] = out345["cx_present"]
+     f345aw["cz_present"] = out345["cz_present"]
+     f345aw["draws_present"] = out345["draws_present"]
+     f345aw["blk_present"] = out345["blk_present"]
+     f345aw["bad_field_out"] = "attempt_radius"
+     f345aw["bad_index_out"] = t345
+     f345aw["actions"] = []
+     return f345aw
+    var cosv345: float = cos(angprod345)
+    var cosprod345: float = cosv345 * rad345
+    var xpt345: float = cxf345 + cosprod345
+    if not is_finite(cosv345) or not is_finite(cosprod345) or not is_finite(xpt345):
+     attempts345.append(arec345)
+     var f345ax: Dictionary = failed345.duplicate(true)
+     f345ax["depth_present"] = out345["depth_present"]
+     f345ax["w_present"] = out345["w_present"]
+     f345ax["kind_present"] = out345["kind_present"]
+     f345ax["wait_present"] = out345["wait_present"]
+     f345ax["tx_present"] = out345["tx_present"]
+     f345ax["x_present"] = out345["x_present"]
+     f345ax["tz_present"] = out345["tz_present"]
+     f345ax["z_present"] = out345["z_present"]
+     f345ax["cx_present"] = out345["cx_present"]
+     f345ax["cz_present"] = out345["cz_present"]
+     f345ax["draws_present"] = out345["draws_present"]
+     f345ax["blk_present"] = out345["blk_present"]
+     f345ax["bad_field_out"] = "attempt_x"
+     f345ax["bad_index_out"] = t345
+     f345ax["actions"] = []
+     return f345ax
+    arec345["x_out"] = xpt345
+    var sinv345: float = sin(angprod345)
+    var sinprod345: float = sinv345 * rad345
+    var zpt345: float = czf345 - sinprod345
+    if not is_finite(sinv345) or not is_finite(sinprod345) or not is_finite(zpt345):
+     attempts345.append(arec345)
+     var f345ay: Dictionary = failed345.duplicate(true)
+     f345ay["depth_present"] = out345["depth_present"]
+     f345ay["w_present"] = out345["w_present"]
+     f345ay["kind_present"] = out345["kind_present"]
+     f345ay["wait_present"] = out345["wait_present"]
+     f345ay["tx_present"] = out345["tx_present"]
+     f345ay["x_present"] = out345["x_present"]
+     f345ay["tz_present"] = out345["tz_present"]
+     f345ay["z_present"] = out345["z_present"]
+     f345ay["cx_present"] = out345["cx_present"]
+     f345ay["cz_present"] = out345["cz_present"]
+     f345ay["draws_present"] = out345["draws_present"]
+     f345ay["blk_present"] = out345["blk_present"]
+     f345ay["bad_field_out"] = "attempt_z"
+     f345ay["bad_index_out"] = t345
+     f345ay["actions"] = []
+     return f345ay
+    arec345["z_out"] = zpt345
+    if not blkdone345:
+     blkdone345 = true
+     if not rec345.has("blk_in"):
+      attempts345.append(arec345)
+      var f345az: Dictionary = failed345.duplicate(true)
+      f345az["depth_present"] = out345["depth_present"]
+      f345az["w_present"] = out345["w_present"]
+      f345az["kind_present"] = out345["kind_present"]
+      f345az["wait_present"] = out345["wait_present"]
+      f345az["tx_present"] = out345["tx_present"]
+      f345az["x_present"] = out345["x_present"]
+      f345az["tz_present"] = out345["tz_present"]
+      f345az["z_present"] = out345["z_present"]
+      f345az["cx_present"] = out345["cx_present"]
+      f345az["cz_present"] = out345["cz_present"]
+      f345az["draws_present"] = out345["draws_present"]
+      f345az["blk_present"] = false
+      f345az["bad_field_out"] = "blk"
+      f345az["bad_index_out"] = t345
+      f345az["actions"] = []
+      return f345az
+     out345["blk_present"] = true
+     if typeof(rec345["blk_in"]) != TYPE_ARRAY:
+      attempts345.append(arec345)
+      var f345ba: Dictionary = failed345.duplicate(true)
+      f345ba["depth_present"] = out345["depth_present"]
+      f345ba["w_present"] = out345["w_present"]
+      f345ba["kind_present"] = out345["kind_present"]
+      f345ba["wait_present"] = out345["wait_present"]
+      f345ba["tx_present"] = out345["tx_present"]
+      f345ba["x_present"] = out345["x_present"]
+      f345ba["tz_present"] = out345["tz_present"]
+      f345ba["z_present"] = out345["z_present"]
+      f345ba["cx_present"] = out345["cx_present"]
+      f345ba["cz_present"] = out345["cz_present"]
+      f345ba["draws_present"] = out345["draws_present"]
+      f345ba["blk_present"] = true
+      f345ba["bad_field_out"] = "blk"
+      f345ba["bad_index_out"] = t345
+      f345ba["actions"] = []
+      return f345ba
+     blklist345 = _stepw_copy_v345(rec345["blk_in"])
+    if blkidx345 >= blklist345.size():
+     attempts345.append(arec345)
+     var f345bb: Dictionary = failed345.duplicate(true)
+     f345bb["depth_present"] = out345["depth_present"]
+     f345bb["w_present"] = out345["w_present"]
+     f345bb["kind_present"] = out345["kind_present"]
+     f345bb["wait_present"] = out345["wait_present"]
+     f345bb["tx_present"] = out345["tx_present"]
+     f345bb["x_present"] = out345["x_present"]
+     f345bb["tz_present"] = out345["tz_present"]
+     f345bb["z_present"] = out345["z_present"]
+     f345bb["cx_present"] = out345["cx_present"]
+     f345bb["cz_present"] = out345["cz_present"]
+     f345bb["draws_present"] = out345["draws_present"]
+     f345bb["blk_present"] = out345["blk_present"]
+     f345bb["bad_field_out"] = "blk"
+     f345bb["bad_index_out"] = blkidx345
+     f345bb["actions"] = []
+     return f345bb
+    var blkv345 = blklist345[blkidx345]
+    var blktruthy345: bool = _hp_paint_truthy_v279(blkv345)
+    blkconsumed345.append({"index": blkidx345, "in": _stepw_copy_v345(blkv345), "truthy_out": blktruthy345})
+    blkidx345 += 1
+    arec345["blk_truthy_out"] = blktruthy345
+    arec345["accepted_out"] = false
+    if not blktruthy345:
+     var adx345: float = xpt345 - xf345
+     var adz345: float = zpt345 - zf345
+     var adist345: float = sqrt(adx345 * adx345 + adz345 * adz345)
+     if not is_finite(adx345) or not is_finite(adz345) or not is_finite(adist345):
+      attempts345.append(arec345)
+      var f345bc: Dictionary = failed345.duplicate(true)
+      f345bc["depth_present"] = out345["depth_present"]
+      f345bc["w_present"] = out345["w_present"]
+      f345bc["kind_present"] = out345["kind_present"]
+      f345bc["wait_present"] = out345["wait_present"]
+      f345bc["tx_present"] = out345["tx_present"]
+      f345bc["x_present"] = out345["x_present"]
+      f345bc["tz_present"] = out345["tz_present"]
+      f345bc["z_present"] = out345["z_present"]
+      f345bc["cx_present"] = out345["cx_present"]
+      f345bc["cz_present"] = out345["cz_present"]
+      f345bc["draws_present"] = out345["draws_present"]
+      f345bc["blk_present"] = out345["blk_present"]
+      f345bc["bad_field_out"] = "attempt_dist"
+      f345bc["bad_index_out"] = t345
+      f345bc["actions"] = []
+      return f345bc
+     arec345["dist_out"] = adist345
+     arec345["below30_out"] = not (adist345 >= 30.0)
+     arec345["accepted_out"] = arec345["below30_out"]
+    attempts345.append(arec345)
+    if arec345["accepted_out"]:
+     accepted345 = t345
+     txafter345 = xpt345
+     tzafter345 = zpt345
+     break
+   out345["attempts_out"] = _stepw_copy_v345(attempts345)
+   out345["attempt_count_out"] = attempts345.size()
+   if accepted345 >= 0:
+    out345["accepted_index_out"] = accepted345
+   out345["tx_after_out"] = txafter345
+   out345["tz_after_out"] = tzafter345
+   out345["draws_out"] = _stepw_copy_v345(drawsconsumed345)
+   out345["draw_count_out"] = drawsconsumed345.size()
+   out345["blk_results_out"] = _stepw_copy_v345(blkconsumed345)
+   out345["blk_count_out"] = blkconsumed345.size()
+   out345["branch"] = "stepw_wander_arrival"
+   out345["result"] = false
+   out345["return_wording"] = "false return wording only; the arrival return stays in words and no production walker is touched"
+   out345["actions"] = ["declaration_wording", "wander_wording", "return_wording"]
+   return out345
+  if not w345.has("spd"):
+   var f345bd: Dictionary = failed345.duplicate(true)
+   f345bd["depth_present"] = out345["depth_present"]
+   f345bd["w_present"] = out345["w_present"]
+   f345bd["kind_present"] = out345["kind_present"]
+   f345bd["wait_present"] = out345["wait_present"]
+   f345bd["tx_present"] = out345["tx_present"]
+   f345bd["x_present"] = out345["x_present"]
+   f345bd["tz_present"] = out345["tz_present"]
+   f345bd["z_present"] = out345["z_present"]
+   f345bd["spd_present"] = false
+   f345bd["bad_field_out"] = "spd"
+   f345bd["actions"] = []
+   return f345bd
+  out345["spd_present"] = true
+  var spdv345 = w345["spd"]
+  if typeof(spdv345) != TYPE_INT and typeof(spdv345) != TYPE_FLOAT:
+   var f345be: Dictionary = failed345.duplicate(true)
+   f345be["depth_present"] = out345["depth_present"]
+   f345be["w_present"] = out345["w_present"]
+   f345be["kind_present"] = out345["kind_present"]
+   f345be["wait_present"] = out345["wait_present"]
+   f345be["tx_present"] = out345["tx_present"]
+   f345be["x_present"] = out345["x_present"]
+   f345be["tz_present"] = out345["tz_present"]
+   f345be["z_present"] = out345["z_present"]
+   f345be["spd_present"] = true
+   f345be["bad_field_out"] = "spd"
+   f345be["actions"] = []
+   return f345be
+  out345["spd_in"] = _stepw_copy_v345(spdv345)
+  var spdf345: float = float(spdv345)
+  if not is_finite(spdf345):
+   var f345bf: Dictionary = failed345.duplicate(true)
+   f345bf["depth_present"] = out345["depth_present"]
+   f345bf["w_present"] = out345["w_present"]
+   f345bf["kind_present"] = out345["kind_present"]
+   f345bf["wait_present"] = out345["wait_present"]
+   f345bf["tx_present"] = out345["tx_present"]
+   f345bf["x_present"] = out345["x_present"]
+   f345bf["tz_present"] = out345["tz_present"]
+   f345bf["z_present"] = out345["z_present"]
+   f345bf["spd_present"] = true
+   f345bf["bad_field_out"] = "spd"
+   f345bf["actions"] = []
+   return f345bf
+  if not w345.has("slow"):
+   var f345bg: Dictionary = failed345.duplicate(true)
+   f345bg["depth_present"] = out345["depth_present"]
+   f345bg["w_present"] = out345["w_present"]
+   f345bg["kind_present"] = out345["kind_present"]
+   f345bg["wait_present"] = out345["wait_present"]
+   f345bg["tx_present"] = out345["tx_present"]
+   f345bg["x_present"] = out345["x_present"]
+   f345bg["tz_present"] = out345["tz_present"]
+   f345bg["z_present"] = out345["z_present"]
+   f345bg["spd_present"] = out345["spd_present"]
+   f345bg["slow_present"] = false
+   f345bg["bad_field_out"] = "slow"
+   f345bg["actions"] = []
+   return f345bg
+  out345["slow_present"] = true
+  var slowv345 = w345["slow"]
+  if typeof(slowv345) != TYPE_INT and typeof(slowv345) != TYPE_FLOAT:
+   var f345bh: Dictionary = failed345.duplicate(true)
+   f345bh["depth_present"] = out345["depth_present"]
+   f345bh["w_present"] = out345["w_present"]
+   f345bh["kind_present"] = out345["kind_present"]
+   f345bh["wait_present"] = out345["wait_present"]
+   f345bh["spd_present"] = out345["spd_present"]
+   f345bh["slow_present"] = true
+   f345bh["bad_field_out"] = "slow"
+   f345bh["actions"] = []
+   return f345bh
+  out345["slow_in"] = _stepw_copy_v345(slowv345)
+  var slowf345: float = float(slowv345)
+  if not is_finite(slowf345):
+   var f345bi: Dictionary = failed345.duplicate(true)
+   f345bi["depth_present"] = out345["depth_present"]
+   f345bi["w_present"] = out345["w_present"]
+   f345bi["kind_present"] = out345["kind_present"]
+   f345bi["wait_present"] = out345["wait_present"]
+   f345bi["tx_present"] = out345["tx_present"]
+   f345bi["x_present"] = out345["x_present"]
+   f345bi["tz_present"] = out345["tz_present"]
+   f345bi["z_present"] = out345["z_present"]
+   f345bi["spd_present"] = out345["spd_present"]
+   f345bi["slow_present"] = true
+   f345bi["bad_field_out"] = "slow"
+   f345bi["actions"] = []
+   return f345bi
+  if not dtdone345:
+   dtdone345 = true
+   if not rec345.has("dt_in"):
+    var f345bj: Dictionary = failed345.duplicate(true)
+    f345bj["depth_present"] = out345["depth_present"]
+    f345bj["w_present"] = out345["w_present"]
+    f345bj["kind_present"] = out345["kind_present"]
+    f345bj["dt_present"] = false
+    f345bj["wait_present"] = out345["wait_present"]
+    f345bj["tx_present"] = out345["tx_present"]
+    f345bj["x_present"] = out345["x_present"]
+    f345bj["tz_present"] = out345["tz_present"]
+    f345bj["z_present"] = out345["z_present"]
+    f345bj["spd_present"] = out345["spd_present"]
+    f345bj["slow_present"] = out345["slow_present"]
+    f345bj["bad_field_out"] = "dt"
+    f345bj["actions"] = []
+    return f345bj
+   out345["dt_present"] = true
+   var dtv345b = rec345["dt_in"]
+   if typeof(dtv345b) != TYPE_INT and typeof(dtv345b) != TYPE_FLOAT:
+    var f345bk: Dictionary = failed345.duplicate(true)
+    f345bk["depth_present"] = out345["depth_present"]
+    f345bk["w_present"] = out345["w_present"]
+    f345bk["kind_present"] = out345["kind_present"]
+    f345bk["dt_present"] = true
+    f345bk["wait_present"] = out345["wait_present"]
+    f345bk["tx_present"] = out345["tx_present"]
+    f345bk["x_present"] = out345["x_present"]
+    f345bk["tz_present"] = out345["tz_present"]
+    f345bk["z_present"] = out345["z_present"]
+    f345bk["spd_present"] = out345["spd_present"]
+    f345bk["slow_present"] = out345["slow_present"]
+    f345bk["bad_field_out"] = "dt"
+    f345bk["actions"] = []
+    return f345bk
+   out345["dt_in"] = _stepw_copy_v345(dtv345b)
+   var dtfb345: float = float(dtv345b)
+   if not is_finite(dtfb345):
+    var f345bl: Dictionary = failed345.duplicate(true)
+    f345bl["depth_present"] = out345["depth_present"]
+    f345bl["w_present"] = out345["w_present"]
+    f345bl["kind_present"] = out345["kind_present"]
+    f345bl["dt_present"] = true
+    f345bl["wait_present"] = out345["wait_present"]
+    f345bl["tx_present"] = out345["tx_present"]
+    f345bl["x_present"] = out345["x_present"]
+    f345bl["tz_present"] = out345["tz_present"]
+    f345bl["z_present"] = out345["z_present"]
+    f345bl["spd_present"] = out345["spd_present"]
+    f345bl["slow_present"] = out345["slow_present"]
+    f345bl["bad_field_out"] = "dt"
+    f345bl["actions"] = []
+    return f345bl
+   dtf345 = dtfb345
+  var spdslow345: float = spdf345 * slowf345
+  var spdslowdt345: float = spdslow345 * dtf345
+  var step345: float = minf(dist345, spdslowdt345)
+  out345["step_out"] = step345
+  if not is_finite(spdslow345) or not is_finite(spdslowdt345) or not is_finite(step345):
+   var f345bm: Dictionary = failed345.duplicate(true)
+   f345bm["depth_present"] = out345["depth_present"]
+   f345bm["w_present"] = out345["w_present"]
+   f345bm["kind_present"] = out345["kind_present"]
+   f345bm["dt_present"] = out345["dt_present"]
+   f345bm["wait_present"] = out345["wait_present"]
+   f345bm["tx_present"] = out345["tx_present"]
+   f345bm["x_present"] = out345["x_present"]
+   f345bm["tz_present"] = out345["tz_present"]
+   f345bm["z_present"] = out345["z_present"]
+   f345bm["spd_present"] = out345["spd_present"]
+   f345bm["slow_present"] = out345["slow_present"]
+   f345bm["bad_field_out"] = "step"
+   f345bm["actions"] = []
+   return f345bm
+  var nx345: float = xf345 + dx345 / dist345 * step345
+  out345["nx_out"] = nx345
+  var nz345: float = zf345 + dz345 / dist345 * step345
+  out345["nz_out"] = nz345
+  if not is_finite(nx345) or not is_finite(nz345):
+   var f345bn: Dictionary = failed345.duplicate(true)
+   f345bn["depth_present"] = out345["depth_present"]
+   f345bn["w_present"] = out345["w_present"]
+   f345bn["kind_present"] = out345["kind_present"]
+   f345bn["dt_present"] = out345["dt_present"]
+   f345bn["wait_present"] = out345["wait_present"]
+   f345bn["tx_present"] = out345["tx_present"]
+   f345bn["x_present"] = out345["x_present"]
+   f345bn["tz_present"] = out345["tz_present"]
+   f345bn["z_present"] = out345["z_present"]
+   f345bn["spd_present"] = out345["spd_present"]
+   f345bn["slow_present"] = out345["slow_present"]
+   f345bn["bad_field_out"] = "next_point"
+   f345bn["actions"] = []
+   return f345bn
+  if not blkdone345:
+   blkdone345 = true
+   if not rec345.has("blk_in"):
+    var f345bo: Dictionary = failed345.duplicate(true)
+    f345bo["depth_present"] = out345["depth_present"]
+    f345bo["w_present"] = out345["w_present"]
+    f345bo["kind_present"] = out345["kind_present"]
+    f345bo["dt_present"] = out345["dt_present"]
+    f345bo["wait_present"] = out345["wait_present"]
+    f345bo["tx_present"] = out345["tx_present"]
+    f345bo["x_present"] = out345["x_present"]
+    f345bo["tz_present"] = out345["tz_present"]
+    f345bo["z_present"] = out345["z_present"]
+    f345bo["spd_present"] = out345["spd_present"]
+    f345bo["slow_present"] = out345["slow_present"]
+    f345bo["blk_present"] = false
+    f345bo["bad_field_out"] = "blk"
+    f345bo["actions"] = []
+    return f345bo
+   out345["blk_present"] = true
+   if typeof(rec345["blk_in"]) != TYPE_ARRAY:
+    var f345bp: Dictionary = failed345.duplicate(true)
+    f345bp["depth_present"] = out345["depth_present"]
+    f345bp["w_present"] = out345["w_present"]
+    f345bp["kind_present"] = out345["kind_present"]
+    f345bp["dt_present"] = out345["dt_present"]
+    f345bp["wait_present"] = out345["wait_present"]
+    f345bp["tx_present"] = out345["tx_present"]
+    f345bp["x_present"] = out345["x_present"]
+    f345bp["tz_present"] = out345["tz_present"]
+    f345bp["z_present"] = out345["z_present"]
+    f345bp["spd_present"] = out345["spd_present"]
+    f345bp["slow_present"] = out345["slow_present"]
+    f345bp["blk_present"] = true
+    f345bp["bad_field_out"] = "blk"
+    f345bp["actions"] = []
+    return f345bp
+   blklist345 = _stepw_copy_v345(rec345["blk_in"])
+  if blkidx345 >= blklist345.size():
+   var f345bq: Dictionary = failed345.duplicate(true)
+   f345bq["depth_present"] = out345["depth_present"]
+   f345bq["w_present"] = out345["w_present"]
+   f345bq["kind_present"] = out345["kind_present"]
+   f345bq["dt_present"] = out345["dt_present"]
+   f345bq["wait_present"] = out345["wait_present"]
+   f345bq["tx_present"] = out345["tx_present"]
+   f345bq["x_present"] = out345["x_present"]
+   f345bq["tz_present"] = out345["tz_present"]
+   f345bq["z_present"] = out345["z_present"]
+   f345bq["spd_present"] = out345["spd_present"]
+   f345bq["slow_present"] = out345["slow_present"]
+   f345bq["blk_present"] = out345["blk_present"]
+   f345bq["bad_field_out"] = "blk"
+   f345bq["bad_index_out"] = blkidx345
+   f345bq["actions"] = []
+   return f345bq
+  var blkmv345 = blklist345[blkidx345]
+  var blkmvtruthy345: bool = _hp_paint_truthy_v279(blkmv345)
+  blkconsumed345.append({"index": blkidx345, "in": _stepw_copy_v345(blkmv345), "truthy_out": blkmvtruthy345})
+  blkidx345 += 1
+  if blkmvtruthy345:
+   out345["tx_after_out"] = xf345
+   out345["tz_after_out"] = zf345
+   out345["blk_results_out"] = _stepw_copy_v345(blkconsumed345)
+   out345["blk_count_out"] = blkconsumed345.size()
+   out345["branch"] = "stepw_wander_blocked"
+   out345["result"] = false
+   out345["return_wording"] = "false return wording only; the blocked return stays in words and no production walker is touched"
+   out345["actions"] = ["declaration_wording", "wander_wording", "return_wording"]
+   return out345
+  if not w345.has("yaw"):
+   var f345br: Dictionary = failed345.duplicate(true)
+   f345br["depth_present"] = out345["depth_present"]
+   f345br["w_present"] = out345["w_present"]
+   f345br["kind_present"] = out345["kind_present"]
+   f345br["dt_present"] = out345["dt_present"]
+   f345br["wait_present"] = out345["wait_present"]
+   f345br["tx_present"] = out345["tx_present"]
+   f345br["x_present"] = out345["x_present"]
+   f345br["tz_present"] = out345["tz_present"]
+   f345br["z_present"] = out345["z_present"]
+   f345br["spd_present"] = out345["spd_present"]
+   f345br["slow_present"] = out345["slow_present"]
+   f345br["yaw_present"] = false
+   f345br["blk_present"] = out345["blk_present"]
+   f345br["bad_field_out"] = "yaw"
+   f345br["actions"] = []
+   return f345br
+  out345["yaw_present"] = true
+  var yawv345 = w345["yaw"]
+  if typeof(yawv345) != TYPE_INT and typeof(yawv345) != TYPE_FLOAT:
+   var f345bs: Dictionary = failed345.duplicate(true)
+   f345bs["depth_present"] = out345["depth_present"]
+   f345bs["w_present"] = out345["w_present"]
+   f345bs["kind_present"] = out345["kind_present"]
+   f345bs["dt_present"] = out345["dt_present"]
+   f345bs["wait_present"] = out345["wait_present"]
+   f345bs["tx_present"] = out345["tx_present"]
+   f345bs["x_present"] = out345["x_present"]
+   f345bs["tz_present"] = out345["tz_present"]
+   f345bs["z_present"] = out345["z_present"]
+   f345bs["spd_present"] = out345["spd_present"]
+   f345bs["slow_present"] = out345["slow_present"]
+   f345bs["yaw_present"] = true
+   f345bs["blk_present"] = out345["blk_present"]
+   f345bs["bad_field_out"] = "yaw"
+   f345bs["actions"] = []
+   return f345bs
+  out345["yaw_in"] = _stepw_copy_v345(yawv345)
+  var yawf345: float = float(yawv345)
+  if not is_finite(yawf345):
+   var f345bt: Dictionary = failed345.duplicate(true)
+   f345bt["depth_present"] = out345["depth_present"]
+   f345bt["w_present"] = out345["w_present"]
+   f345bt["kind_present"] = out345["kind_present"]
+   f345bt["dt_present"] = out345["dt_present"]
+   f345bt["wait_present"] = out345["wait_present"]
+   f345bt["tx_present"] = out345["tx_present"]
+   f345bt["x_present"] = out345["x_present"]
+   f345bt["tz_present"] = out345["tz_present"]
+   f345bt["z_present"] = out345["z_present"]
+   f345bt["spd_present"] = out345["spd_present"]
+   f345bt["slow_present"] = out345["slow_present"]
+   f345bt["yaw_present"] = true
+   f345bt["blk_present"] = out345["blk_present"]
+   f345bt["bad_field_out"] = "yaw"
+   f345bt["actions"] = []
+   return f345bt
+  var ty345: float = atan2(dx345, dz345)
+  var tydiff345: float = ty345 - yawf345
+  var yawfactor345: float = minf(1.0, dtf345 * 6.0)
+  var yawdelta345: float = atan2(sin(tydiff345), cos(tydiff345)) * yawfactor345
+  var yawafter345: float = yawf345 + yawdelta345
+  out345["yaw_after_out"] = yawafter345
+  if not is_finite(ty345) or not is_finite(tydiff345) or not is_finite(yawfactor345) or not is_finite(yawdelta345) or not is_finite(yawafter345):
+   var f345bu: Dictionary = failed345.duplicate(true)
+   f345bu["depth_present"] = out345["depth_present"]
+   f345bu["w_present"] = out345["w_present"]
+   f345bu["kind_present"] = out345["kind_present"]
+   f345bu["dt_present"] = out345["dt_present"]
+   f345bu["wait_present"] = out345["wait_present"]
+   f345bu["tx_present"] = out345["tx_present"]
+   f345bu["x_present"] = out345["x_present"]
+   f345bu["tz_present"] = out345["tz_present"]
+   f345bu["z_present"] = out345["z_present"]
+   f345bu["spd_present"] = out345["spd_present"]
+   f345bu["slow_present"] = out345["slow_present"]
+   f345bu["yaw_present"] = out345["yaw_present"]
+   f345bu["blk_present"] = out345["blk_present"]
+   f345bu["bad_field_out"] = "yaw_after"
+   f345bu["actions"] = []
+   return f345bu
+  out345["height_wording"] = "height wording only; the height assignment from the next point stays in words and no height value is read or invented"
+  out345["blk_results_out"] = _stepw_copy_v345(blkconsumed345)
+  out345["blk_count_out"] = blkconsumed345.size()
+  out345["branch"] = "stepw_wander_moved"
+  out345["result"] = true
+  out345["return_wording"] = "true return wording only; the moved return stays in words and no production walker is touched"
+  out345["actions"] = ["declaration_wording", "wander_wording", "height_wording", "return_wording"]
+  return out345
+ else:
+  out345["lane_wording"] = "lane wording only; the strip read, movement budget, guard loop, connection gate, direction step, segment advance and final interpolation stay in words in literal order and no stepW execution, recursion, random draw or walker mutation runs against production values"
+  if not w345.has("si"):
+   var f345bv: Dictionary = failed345.duplicate(true)
+   f345bv["depth_present"] = out345["depth_present"]
+   f345bv["w_present"] = out345["w_present"]
+   f345bv["kind_present"] = out345["kind_present"]
+   f345bv["si_present"] = false
+   f345bv["bad_field_out"] = "si"
+   f345bv["actions"] = []
+   return f345bv
+  out345["si_present"] = true
+  var siv345 = w345["si"]
+  if typeof(siv345) != TYPE_INT and typeof(siv345) != TYPE_FLOAT:
+   var f345bw: Dictionary = failed345.duplicate(true)
+   f345bw["depth_present"] = out345["depth_present"]
+   f345bw["w_present"] = out345["w_present"]
+   f345bw["kind_present"] = out345["kind_present"]
+   f345bw["si_present"] = true
+   f345bw["bad_field_out"] = "si"
+   f345bw["actions"] = []
+   return f345bw
+  out345["si_in"] = _stepw_copy_v345(siv345)
+  var sif345: float = float(siv345)
+  if not is_finite(sif345) or sif345 != floorf(sif345):
+   var f345bx: Dictionary = failed345.duplicate(true)
+   f345bx["depth_present"] = out345["depth_present"]
+   f345bx["w_present"] = out345["w_present"]
+   f345bx["kind_present"] = out345["kind_present"]
+   f345bx["si_present"] = true
+   f345bx["bad_field_out"] = "si"
+   f345bx["actions"] = []
+   return f345bx
+  var si345: int = int(sif345)
+  var stripslist345: Array = []
+  if rec345.has("strips_in"):
+   out345["strips_present"] = true
+   if typeof(rec345["strips_in"]) != TYPE_ARRAY:
+    var f345by: Dictionary = failed345.duplicate(true)
+    f345by["depth_present"] = out345["depth_present"]
+    f345by["w_present"] = out345["w_present"]
+    f345by["kind_present"] = out345["kind_present"]
+    f345by["si_present"] = out345["si_present"]
+    f345by["strips_present"] = true
+    f345by["bad_field_out"] = "strips"
+    f345by["actions"] = []
+    return f345by
+   stripslist345 = _stepw_copy_v345(rec345["strips_in"])
+   out345["strips_in"] = _stepw_copy_v345(rec345["strips_in"])
+  else:
+   out345["strips_present"] = false
+  if 0 > si345 or si345 >= stripslist345.size():
+   var f345bz: Dictionary = failed345.duplicate(true)
+   f345bz["depth_present"] = out345["depth_present"]
+   f345bz["w_present"] = out345["w_present"]
+   f345bz["kind_present"] = out345["kind_present"]
+   f345bz["si_present"] = out345["si_present"]
+   f345bz["strips_present"] = out345["strips_present"]
+   f345bz["bad_field_out"] = "si"
+   f345bz["bad_index_out"] = si345
+   f345bz["actions"] = []
+   return f345bz
+  var stripv345 = stripslist345[si345]
+  if typeof(stripv345) != TYPE_DICTIONARY:
+   var f345ca: Dictionary = failed345.duplicate(true)
+   f345ca["depth_present"] = out345["depth_present"]
+   f345ca["w_present"] = out345["w_present"]
+   f345ca["kind_present"] = out345["kind_present"]
+   f345ca["si_present"] = out345["si_present"]
+   f345ca["strips_present"] = out345["strips_present"]
+   f345ca["bad_field_out"] = "strip"
+   f345ca["bad_index_out"] = si345
+   f345ca["actions"] = []
+   return f345ca
+  var s345: Dictionary = _stepw_copy_v345(stripv345)
+  out345["strip_out"] = _stepw_copy_v345(stripv345)
+  if not w345.has("spd"):
+   var f345cb: Dictionary = failed345.duplicate(true)
+   f345cb["depth_present"] = out345["depth_present"]
+   f345cb["w_present"] = out345["w_present"]
+   f345cb["kind_present"] = out345["kind_present"]
+   f345cb["si_present"] = out345["si_present"]
+   f345cb["strips_present"] = out345["strips_present"]
+   f345cb["spd_present"] = false
+   f345cb["bad_field_out"] = "spd"
+   f345cb["actions"] = []
+   return f345cb
+  out345["spd_present"] = true
+  var spdlv345 = w345["spd"]
+  if typeof(spdlv345) != TYPE_INT and typeof(spdlv345) != TYPE_FLOAT:
+   var f345cc: Dictionary = failed345.duplicate(true)
+   f345cc["depth_present"] = out345["depth_present"]
+   f345cc["w_present"] = out345["w_present"]
+   f345cc["kind_present"] = out345["kind_present"]
+   f345cc["si_present"] = out345["si_present"]
+   f345cc["strips_present"] = out345["strips_present"]
+   f345cc["spd_present"] = true
+   f345cc["bad_field_out"] = "spd"
+   f345cc["actions"] = []
+   return f345cc
+  out345["spd_in"] = _stepw_copy_v345(spdlv345)
+  var spdfl345: float = float(spdlv345)
+  if not is_finite(spdfl345):
+   var f345cd: Dictionary = failed345.duplicate(true)
+   f345cd["depth_present"] = out345["depth_present"]
+   f345cd["w_present"] = out345["w_present"]
+   f345cd["kind_present"] = out345["kind_present"]
+   f345cd["si_present"] = out345["si_present"]
+   f345cd["strips_present"] = out345["strips_present"]
+   f345cd["spd_present"] = true
+   f345cd["bad_field_out"] = "spd"
+   f345cd["actions"] = []
+   return f345cd
+  if not w345.has("slow"):
+   var f345ce: Dictionary = failed345.duplicate(true)
+   f345ce["depth_present"] = out345["depth_present"]
+   f345ce["w_present"] = out345["w_present"]
+   f345ce["kind_present"] = out345["kind_present"]
+   f345ce["si_present"] = out345["si_present"]
+   f345ce["strips_present"] = out345["strips_present"]
+   f345ce["spd_present"] = out345["spd_present"]
+   f345ce["slow_present"] = false
+   f345ce["bad_field_out"] = "slow"
+   f345ce["actions"] = []
+   return f345ce
+  out345["slow_present"] = true
+  var slowlv345 = w345["slow"]
+  if typeof(slowlv345) != TYPE_INT and typeof(slowlv345) != TYPE_FLOAT:
+   var f345cf: Dictionary = failed345.duplicate(true)
+   f345cf["depth_present"] = out345["depth_present"]
+   f345cf["w_present"] = out345["w_present"]
+   f345cf["kind_present"] = out345["kind_present"]
+   f345cf["si_present"] = out345["si_present"]
+   f345cf["strips_present"] = out345["strips_present"]
+   f345cf["spd_present"] = out345["spd_present"]
+   f345cf["slow_present"] = true
+   f345cf["bad_field_out"] = "slow"
+   f345cf["actions"] = []
+   return f345cf
+  out345["slow_in"] = _stepw_copy_v345(slowlv345)
+  var slowfl345: float = float(slowlv345)
+  if not is_finite(slowfl345):
+   var f345cg: Dictionary = failed345.duplicate(true)
+   f345cg["depth_present"] = out345["depth_present"]
+   f345cg["w_present"] = out345["w_present"]
+   f345cg["kind_present"] = out345["kind_present"]
+   f345cg["si_present"] = out345["si_present"]
+   f345cg["strips_present"] = out345["strips_present"]
+   f345cg["spd_present"] = out345["spd_present"]
+   f345cg["slow_present"] = true
+   f345cg["bad_field_out"] = "slow"
+   f345cg["actions"] = []
+   return f345cg
+  if not rec345.has("dt_in"):
+   var f345ch: Dictionary = failed345.duplicate(true)
+   f345ch["depth_present"] = out345["depth_present"]
+   f345ch["w_present"] = out345["w_present"]
+   f345ch["kind_present"] = out345["kind_present"]
+   f345ch["dt_present"] = false
+   f345ch["si_present"] = out345["si_present"]
+   f345ch["strips_present"] = out345["strips_present"]
+   f345ch["spd_present"] = out345["spd_present"]
+   f345ch["slow_present"] = out345["slow_present"]
+   f345ch["bad_field_out"] = "dt"
+   f345ch["actions"] = []
+   return f345ch
+  out345["dt_present"] = true
+  var dtlv345 = rec345["dt_in"]
+  if typeof(dtlv345) != TYPE_INT and typeof(dtlv345) != TYPE_FLOAT:
+   var f345ci: Dictionary = failed345.duplicate(true)
+   f345ci["depth_present"] = out345["depth_present"]
+   f345ci["w_present"] = out345["w_present"]
+   f345ci["kind_present"] = out345["kind_present"]
+   f345ci["dt_present"] = true
+   f345ci["si_present"] = out345["si_present"]
+   f345ci["strips_present"] = out345["strips_present"]
+   f345ci["spd_present"] = out345["spd_present"]
+   f345ci["slow_present"] = out345["slow_present"]
+   f345ci["bad_field_out"] = "dt"
+   f345ci["actions"] = []
+   return f345ci
+  out345["dt_in"] = _stepw_copy_v345(dtlv345)
+  var dtfl345: float = float(dtlv345)
+  if not is_finite(dtfl345):
+   var f345cj: Dictionary = failed345.duplicate(true)
+   f345cj["depth_present"] = out345["depth_present"]
+   f345cj["w_present"] = out345["w_present"]
+   f345cj["kind_present"] = out345["kind_present"]
+   f345cj["dt_present"] = true
+   f345cj["si_present"] = out345["si_present"]
+   f345cj["strips_present"] = out345["strips_present"]
+   f345cj["spd_present"] = out345["spd_present"]
+   f345cj["slow_present"] = out345["slow_present"]
+   f345cj["bad_field_out"] = "dt"
+   f345cj["actions"] = []
+   return f345cj
+  dtf345 = dtfl345
+  dtdone345 = true
+  var mvfirst345: float = spdfl345 * slowfl345
+  var mv345: float = mvfirst345 * dtf345
+  out345["mv_out"] = mv345
+  if not is_finite(mvfirst345) or not is_finite(mv345):
+   var f345ck: Dictionary = failed345.duplicate(true)
+   f345ck["depth_present"] = out345["depth_present"]
+   f345ck["w_present"] = out345["w_present"]
+   f345ck["kind_present"] = out345["kind_present"]
+   f345ck["dt_present"] = out345["dt_present"]
+   f345ck["si_present"] = out345["si_present"]
+   f345ck["strips_present"] = out345["strips_present"]
+   f345ck["spd_present"] = out345["spd_present"]
+   f345ck["slow_present"] = out345["slow_present"]
+   f345ck["bad_field_out"] = "mv"
+   f345ck["actions"] = []
+   return f345ck
+  # a, b, u and o are consulted here at lane entry on present finite numeric receivers, a and b on present finite integer receivers, as a documented modelling choice: their literal first reads are the segment computation in the loop and the final interpolation, and no lane path reaches either without them.
+  if not w345.has("a"):
+   var f345cl: Dictionary = failed345.duplicate(true)
+   f345cl["depth_present"] = out345["depth_present"]
+   f345cl["w_present"] = out345["w_present"]
+   f345cl["kind_present"] = out345["kind_present"]
+   f345cl["dt_present"] = out345["dt_present"]
+   f345cl["si_present"] = out345["si_present"]
+   f345cl["strips_present"] = out345["strips_present"]
+   f345cl["spd_present"] = out345["spd_present"]
+   f345cl["slow_present"] = out345["slow_present"]
+   f345cl["a_present"] = false
+   f345cl["bad_field_out"] = "a"
+   f345cl["actions"] = []
+   return f345cl
+  out345["a_present"] = true
+  var av345 = w345["a"]
+  if typeof(av345) != TYPE_INT and typeof(av345) != TYPE_FLOAT:
+   var f345cm: Dictionary = failed345.duplicate(true)
+   f345cm["depth_present"] = out345["depth_present"]
+   f345cm["w_present"] = out345["w_present"]
+   f345cm["kind_present"] = out345["kind_present"]
+   f345cm["dt_present"] = out345["dt_present"]
+   f345cm["si_present"] = out345["si_present"]
+   f345cm["strips_present"] = out345["strips_present"]
+   f345cm["spd_present"] = out345["spd_present"]
+   f345cm["slow_present"] = out345["slow_present"]
+   f345cm["a_present"] = true
+   f345cm["bad_field_out"] = "a"
+   f345cm["actions"] = []
+   return f345cm
+  out345["a_in"] = _stepw_copy_v345(av345)
+  var af345: float = float(av345)
+  if not is_finite(af345) or af345 != floorf(af345):
+   var f345cn: Dictionary = failed345.duplicate(true)
+   f345cn["depth_present"] = out345["depth_present"]
+   f345cn["w_present"] = out345["w_present"]
+   f345cn["kind_present"] = out345["kind_present"]
+   f345cn["dt_present"] = out345["dt_present"]
+   f345cn["si_present"] = out345["si_present"]
+   f345cn["strips_present"] = out345["strips_present"]
+   f345cn["spd_present"] = out345["spd_present"]
+   f345cn["slow_present"] = out345["slow_present"]
+   f345cn["a_present"] = true
+   f345cn["bad_field_out"] = "a"
+   f345cn["actions"] = []
+   return f345cn
+  var aint345: int = int(af345)
+  if not w345.has("b"):
+   var f345co: Dictionary = failed345.duplicate(true)
+   f345co["depth_present"] = out345["depth_present"]
+   f345co["w_present"] = out345["w_present"]
+   f345co["kind_present"] = out345["kind_present"]
+   f345co["dt_present"] = out345["dt_present"]
+   f345co["si_present"] = out345["si_present"]
+   f345co["strips_present"] = out345["strips_present"]
+   f345co["spd_present"] = out345["spd_present"]
+   f345co["slow_present"] = out345["slow_present"]
+   f345co["a_present"] = out345["a_present"]
+   f345co["b_present"] = false
+   f345co["bad_field_out"] = "b"
+   f345co["actions"] = []
+   return f345co
+  out345["b_present"] = true
+  var bv345 = w345["b"]
+  if typeof(bv345) != TYPE_INT and typeof(bv345) != TYPE_FLOAT:
+   var f345cp: Dictionary = failed345.duplicate(true)
+   f345cp["depth_present"] = out345["depth_present"]
+   f345cp["w_present"] = out345["w_present"]
+   f345cp["kind_present"] = out345["kind_present"]
+   f345cp["dt_present"] = out345["dt_present"]
+   f345cp["si_present"] = out345["si_present"]
+   f345cp["strips_present"] = out345["strips_present"]
+   f345cp["spd_present"] = out345["spd_present"]
+   f345cp["slow_present"] = out345["slow_present"]
+   f345cp["a_present"] = out345["a_present"]
+   f345cp["b_present"] = true
+   f345cp["bad_field_out"] = "b"
+   f345cp["actions"] = []
+   return f345cp
+  out345["b_in"] = _stepw_copy_v345(bv345)
+  var bf345: float = float(bv345)
+  if not is_finite(bf345) or bf345 != floorf(bf345):
+   var f345cq: Dictionary = failed345.duplicate(true)
+   f345cq["depth_present"] = out345["depth_present"]
+   f345cq["w_present"] = out345["w_present"]
+   f345cq["kind_present"] = out345["kind_present"]
+   f345cq["dt_present"] = out345["dt_present"]
+   f345cq["si_present"] = out345["si_present"]
+   f345cq["strips_present"] = out345["strips_present"]
+   f345cq["spd_present"] = out345["spd_present"]
+   f345cq["slow_present"] = out345["slow_present"]
+   f345cq["a_present"] = out345["a_present"]
+   f345cq["b_present"] = true
+   f345cq["bad_field_out"] = "b"
+   f345cq["actions"] = []
+   return f345cq
+  var bint345: int = int(bf345)
+  if not w345.has("u"):
+   var f345cr: Dictionary = failed345.duplicate(true)
+   f345cr["depth_present"] = out345["depth_present"]
+   f345cr["w_present"] = out345["w_present"]
+   f345cr["kind_present"] = out345["kind_present"]
+   f345cr["dt_present"] = out345["dt_present"]
+   f345cr["si_present"] = out345["si_present"]
+   f345cr["strips_present"] = out345["strips_present"]
+   f345cr["spd_present"] = out345["spd_present"]
+   f345cr["slow_present"] = out345["slow_present"]
+   f345cr["a_present"] = out345["a_present"]
+   f345cr["b_present"] = out345["b_present"]
+   f345cr["u_present"] = false
+   f345cr["bad_field_out"] = "u"
+   f345cr["actions"] = []
+   return f345cr
+  out345["u_present"] = true
+  var uv345 = w345["u"]
+  if typeof(uv345) != TYPE_INT and typeof(uv345) != TYPE_FLOAT:
+   var f345cs: Dictionary = failed345.duplicate(true)
+   f345cs["depth_present"] = out345["depth_present"]
+   f345cs["w_present"] = out345["w_present"]
+   f345cs["kind_present"] = out345["kind_present"]
+   f345cs["dt_present"] = out345["dt_present"]
+   f345cs["si_present"] = out345["si_present"]
+   f345cs["strips_present"] = out345["strips_present"]
+   f345cs["spd_present"] = out345["spd_present"]
+   f345cs["slow_present"] = out345["slow_present"]
+   f345cs["a_present"] = out345["a_present"]
+   f345cs["b_present"] = out345["b_present"]
+   f345cs["u_present"] = true
+   f345cs["bad_field_out"] = "u"
+   f345cs["actions"] = []
+   return f345cs
+  out345["u_in"] = _stepw_copy_v345(uv345)
+  var uf345: float = float(uv345)
+  if not is_finite(uf345):
+   var f345ct: Dictionary = failed345.duplicate(true)
+   f345ct["depth_present"] = out345["depth_present"]
+   f345ct["w_present"] = out345["w_present"]
+   f345ct["kind_present"] = out345["kind_present"]
+   f345ct["dt_present"] = out345["dt_present"]
+   f345ct["si_present"] = out345["si_present"]
+   f345ct["strips_present"] = out345["strips_present"]
+   f345ct["spd_present"] = out345["spd_present"]
+   f345ct["slow_present"] = out345["slow_present"]
+   f345ct["a_present"] = out345["a_present"]
+   f345ct["b_present"] = out345["b_present"]
+   f345ct["u_present"] = true
+   f345ct["bad_field_out"] = "u"
+   f345ct["actions"] = []
+   return f345ct
+  if not w345.has("o"):
+   var f345cu: Dictionary = failed345.duplicate(true)
+   f345cu["depth_present"] = out345["depth_present"]
+   f345cu["w_present"] = out345["w_present"]
+   f345cu["kind_present"] = out345["kind_present"]
+   f345cu["dt_present"] = out345["dt_present"]
+   f345cu["si_present"] = out345["si_present"]
+   f345cu["strips_present"] = out345["strips_present"]
+   f345cu["spd_present"] = out345["spd_present"]
+   f345cu["slow_present"] = out345["slow_present"]
+   f345cu["a_present"] = out345["a_present"]
+   f345cu["b_present"] = out345["b_present"]
+   f345cu["u_present"] = out345["u_present"]
+   f345cu["o_present"] = false
+   f345cu["bad_field_out"] = "o"
+   f345cu["actions"] = []
+   return f345cu
+  out345["o_present"] = true
+  var ov345 = w345["o"]
+  if typeof(ov345) != TYPE_INT and typeof(ov345) != TYPE_FLOAT:
+   var f345cv: Dictionary = failed345.duplicate(true)
+   f345cv["depth_present"] = out345["depth_present"]
+   f345cv["w_present"] = out345["w_present"]
+   f345cv["kind_present"] = out345["kind_present"]
+   f345cv["dt_present"] = out345["dt_present"]
+   f345cv["si_present"] = out345["si_present"]
+   f345cv["strips_present"] = out345["strips_present"]
+   f345cv["spd_present"] = out345["spd_present"]
+   f345cv["slow_present"] = out345["slow_present"]
+   f345cv["a_present"] = out345["a_present"]
+   f345cv["b_present"] = out345["b_present"]
+   f345cv["u_present"] = out345["u_present"]
+   f345cv["o_present"] = true
+   f345cv["bad_field_out"] = "o"
+   f345cv["actions"] = []
+   return f345cv
+  out345["o_in"] = _stepw_copy_v345(ov345)
+  var of345: float = float(ov345)
+  if not is_finite(of345):
+   var f345cw: Dictionary = failed345.duplicate(true)
+   f345cw["depth_present"] = out345["depth_present"]
+   f345cw["w_present"] = out345["w_present"]
+   f345cw["kind_present"] = out345["kind_present"]
+   f345cw["dt_present"] = out345["dt_present"]
+   f345cw["si_present"] = out345["si_present"]
+   f345cw["strips_present"] = out345["strips_present"]
+   f345cw["spd_present"] = out345["spd_present"]
+   f345cw["slow_present"] = out345["slow_present"]
+   f345cw["a_present"] = out345["a_present"]
+   f345cw["b_present"] = out345["b_present"]
+   f345cw["u_present"] = out345["u_present"]
+   f345cw["o_present"] = true
+   f345cw["bad_field_out"] = "o"
+   f345cw["actions"] = []
+   return f345cw
+  var lenlist345: Array = []
+  var ptslist345: Array = []
+  var connlist345: Array = []
+  var hslist345: Array = []
+  var lendone345: bool = false
+  var ptsdone345: bool = false
+  var conndone345: bool = false
+  var hsdone345: bool = false
+  var iterations345: Array = []
+  var guard345: int = 0
+  while true:
+   if not (mv345 > 0.0):
+    break
+   var guardbefore345: int = guard345
+   guard345 += 1
+   if guardbefore345 >= 12:
+    break
+   var erec345: Dictionary = {}
+   erec345["index"] = iterations345.size()
+   erec345["guard_after_out"] = guard345
+   erec345["seg_i_out"] = null
+   erec345["len0_out"] = null
+   erec345["len_fallback_out"] = null
+   erec345["left_out"] = null
+   erec345["mv_after_out"] = null
+   erec345["action_out"] = null
+   erec345["b_out"] = null
+   erec345["conn_length_out"] = null
+   erec345["conn_draw_out"] = null
+   erec345["conn_draw_below_out"] = null
+   erec345["gate_b_zero_out"] = null
+   erec345["gate_b_last_out"] = null
+   erec345["gate_out"] = null
+   erec345["conn_index_out"] = null
+   erec345["conn_pair_out"] = null
+   erec345["sj_out"] = null
+   erec345["vj_out"] = null
+   erec345["ok_out"] = null
+   erec345["d2_out"] = null
+   erec345["dir_out"] = null
+   erec345["nb_out"] = null
+   erec345["nb_below_out"] = null
+   erec345["a_after_out"] = null
+   erec345["b_after_out"] = null
+   erec345["u_after_out"] = null
+   erec345["o_after_out"] = null
+   erec345["recursion_out"] = null
+   var seg345: int = mini(aint345, bint345)
+   erec345["seg_i_out"] = seg345
+   if not lendone345:
+    lendone345 = true
+    if s345.has("len"):
+     out345["strip_len_present"] = true
+     if typeof(s345["len"]) != TYPE_ARRAY:
+      var f345cx: Dictionary = failed345.duplicate(true)
+      f345cx["depth_present"] = out345["depth_present"]
+      f345cx["w_present"] = out345["w_present"]
+      f345cx["kind_present"] = out345["kind_present"]
+      f345cx["dt_present"] = out345["dt_present"]
+      f345cx["si_present"] = out345["si_present"]
+      f345cx["a_present"] = out345["a_present"]
+      f345cx["b_present"] = out345["b_present"]
+      f345cx["u_present"] = out345["u_present"]
+      f345cx["o_present"] = out345["o_present"]
+      f345cx["strips_present"] = out345["strips_present"]
+      f345cx["strip_len_present"] = true
+      f345cx["strip_pts_present"] = out345["strip_pts_present"]
+      f345cx["strip_conn_present"] = out345["strip_conn_present"]
+      f345cx["strip_hs_present"] = out345["strip_hs_present"]
+      f345cx["spd_present"] = out345["spd_present"]
+      f345cx["slow_present"] = out345["slow_present"]
+      f345cx["draws_present"] = out345["draws_present"]
+      f345cx["bad_field_out"] = "len"
+      f345cx["bad_index_out"] = erec345["index"]
+      f345cx["actions"] = []
+      return f345cx
+     lenlist345 = _stepw_copy_v345(s345["len"])
+    else:
+     out345["strip_len_present"] = false
+   var lenpresent345: bool = seg345 >= 0 and not (seg345 >= lenlist345.size())
+   var lenraw345 = lenlist345[seg345] if lenpresent345 else null
+   var lent345: bool = _hp_paint_truthy_v279(lenraw345) if lenpresent345 else false
+   var lenf345: float = 0.0
+   if lent345:
+    if typeof(lenraw345) != TYPE_INT and typeof(lenraw345) != TYPE_FLOAT:
+     var f345cy: Dictionary = failed345.duplicate(true)
+     f345cy["depth_present"] = out345["depth_present"]
+     f345cy["w_present"] = out345["w_present"]
+     f345cy["kind_present"] = out345["kind_present"]
+     f345cy["dt_present"] = out345["dt_present"]
+     f345cy["si_present"] = out345["si_present"]
+     f345cy["a_present"] = out345["a_present"]
+     f345cy["b_present"] = out345["b_present"]
+     f345cy["u_present"] = out345["u_present"]
+     f345cy["o_present"] = out345["o_present"]
+     f345cy["strips_present"] = out345["strips_present"]
+     f345cy["strip_len_present"] = out345["strip_len_present"]
+     f345cy["strip_pts_present"] = out345["strip_pts_present"]
+     f345cy["strip_conn_present"] = out345["strip_conn_present"]
+     f345cy["strip_hs_present"] = out345["strip_hs_present"]
+     f345cy["spd_present"] = out345["spd_present"]
+     f345cy["slow_present"] = out345["slow_present"]
+     f345cy["draws_present"] = out345["draws_present"]
+     f345cy["bad_field_out"] = "len"
+     f345cy["bad_index_out"] = erec345["index"]
+     f345cy["actions"] = []
+     return f345cy
+    lenf345 = float(lenraw345)
+    if not is_finite(lenf345):
+     var f345cz: Dictionary = failed345.duplicate(true)
+     f345cz["depth_present"] = out345["depth_present"]
+     f345cz["w_present"] = out345["w_present"]
+     f345cz["kind_present"] = out345["kind_present"]
+     f345cz["dt_present"] = out345["dt_present"]
+     f345cz["si_present"] = out345["si_present"]
+     f345cz["a_present"] = out345["a_present"]
+     f345cz["b_present"] = out345["b_present"]
+     f345cz["u_present"] = out345["u_present"]
+     f345cz["o_present"] = out345["o_present"]
+     f345cz["strips_present"] = out345["strips_present"]
+     f345cz["strip_len_present"] = out345["strip_len_present"]
+     f345cz["strip_pts_present"] = out345["strip_pts_present"]
+     f345cz["strip_conn_present"] = out345["strip_conn_present"]
+     f345cz["strip_hs_present"] = out345["strip_hs_present"]
+     f345cz["spd_present"] = out345["spd_present"]
+     f345cz["slow_present"] = out345["slow_present"]
+     f345cz["draws_present"] = out345["draws_present"]
+     f345cz["bad_field_out"] = "len"
+     f345cz["bad_index_out"] = erec345["index"]
+     f345cz["actions"] = []
+     return f345cz
+    erec345["len0_out"] = _stepw_copy_v345(lenraw345)
+   else:
+    erec345["len0_out"] = 0
+   erec345["len_fallback_out"] = not lent345
+   var left345: float = lenf345 - uf345
+   erec345["left_out"] = left345
+   if not is_finite(left345):
+    var f345da: Dictionary = failed345.duplicate(true)
+    f345da["depth_present"] = out345["depth_present"]
+    f345da["w_present"] = out345["w_present"]
+    f345da["kind_present"] = out345["kind_present"]
+    f345da["dt_present"] = out345["dt_present"]
+    f345da["si_present"] = out345["si_present"]
+    f345da["a_present"] = out345["a_present"]
+    f345da["b_present"] = out345["b_present"]
+    f345da["u_present"] = out345["u_present"]
+    f345da["o_present"] = out345["o_present"]
+    f345da["strips_present"] = out345["strips_present"]
+    f345da["strip_len_present"] = out345["strip_len_present"]
+    f345da["strip_pts_present"] = out345["strip_pts_present"]
+    f345da["strip_conn_present"] = out345["strip_conn_present"]
+    f345da["strip_hs_present"] = out345["strip_hs_present"]
+    f345da["spd_present"] = out345["spd_present"]
+    f345da["slow_present"] = out345["slow_present"]
+    f345da["draws_present"] = out345["draws_present"]
+    f345da["bad_field_out"] = "left"
+    f345da["bad_index_out"] = erec345["index"]
+    f345da["actions"] = []
+    return f345da
+   if not (mv345 >= left345):
+    uf345 = uf345 + mv345
+    if not is_finite(uf345):
+     var f345db: Dictionary = failed345.duplicate(true)
+     f345db["depth_present"] = out345["depth_present"]
+     f345db["w_present"] = out345["w_present"]
+     f345db["kind_present"] = out345["kind_present"]
+     f345db["dt_present"] = out345["dt_present"]
+     f345db["si_present"] = out345["si_present"]
+     f345db["a_present"] = out345["a_present"]
+     f345db["b_present"] = out345["b_present"]
+     f345db["u_present"] = out345["u_present"]
+     f345db["o_present"] = out345["o_present"]
+     f345db["strips_present"] = out345["strips_present"]
+     f345db["strip_len_present"] = out345["strip_len_present"]
+     f345db["strip_pts_present"] = out345["strip_pts_present"]
+     f345db["strip_conn_present"] = out345["strip_conn_present"]
+     f345db["strip_hs_present"] = out345["strip_hs_present"]
+     f345db["spd_present"] = out345["spd_present"]
+     f345db["slow_present"] = out345["slow_present"]
+     f345db["draws_present"] = out345["draws_present"]
+     f345db["bad_field_out"] = "u_after"
+     f345db["bad_index_out"] = erec345["index"]
+     f345db["actions"] = []
+     return f345db
+    mv345 = 0.0
+    erec345["action_out"] = "segment_break"
+    erec345["mv_after_out"] = mv345
+    erec345["b_out"] = bint345
+    erec345["a_after_out"] = aint345
+    erec345["b_after_out"] = bint345
+    erec345["u_after_out"] = uf345
+    erec345["o_after_out"] = of345
+    iterations345.append(erec345)
+    break
+   var sub345: float = maxf(0.0, left345)
+   mv345 = mv345 - sub345
+   erec345["mv_after_out"] = mv345
+   if not is_finite(sub345) or not is_finite(mv345):
+    var f345dc: Dictionary = failed345.duplicate(true)
+    f345dc["depth_present"] = out345["depth_present"]
+    f345dc["w_present"] = out345["w_present"]
+    f345dc["kind_present"] = out345["kind_present"]
+    f345dc["dt_present"] = out345["dt_present"]
+    f345dc["si_present"] = out345["si_present"]
+    f345dc["a_present"] = out345["a_present"]
+    f345dc["b_present"] = out345["b_present"]
+    f345dc["u_present"] = out345["u_present"]
+    f345dc["o_present"] = out345["o_present"]
+    f345dc["strips_present"] = out345["strips_present"]
+    f345dc["strip_len_present"] = out345["strip_len_present"]
+    f345dc["strip_pts_present"] = out345["strip_pts_present"]
+    f345dc["strip_conn_present"] = out345["strip_conn_present"]
+    f345dc["strip_hs_present"] = out345["strip_hs_present"]
+    f345dc["spd_present"] = out345["spd_present"]
+    f345dc["slow_present"] = out345["slow_present"]
+    f345dc["draws_present"] = out345["draws_present"]
+    f345dc["bad_field_out"] = "mv"
+    f345dc["bad_index_out"] = erec345["index"]
+    f345dc["actions"] = []
+    return f345dc
+   var bstart345: int = bint345
+   erec345["b_out"] = bstart345
+   if not conndone345:
+    conndone345 = true
+    if s345.has("conn"):
+     out345["strip_conn_present"] = true
+     if typeof(s345["conn"]) != TYPE_ARRAY:
+      var f345dd: Dictionary = failed345.duplicate(true)
+      f345dd["depth_present"] = out345["depth_present"]
+      f345dd["w_present"] = out345["w_present"]
+      f345dd["kind_present"] = out345["kind_present"]
+      f345dd["dt_present"] = out345["dt_present"]
+      f345dd["si_present"] = out345["si_present"]
+      f345dd["a_present"] = out345["a_present"]
+      f345dd["b_present"] = out345["b_present"]
+      f345dd["u_present"] = out345["u_present"]
+      f345dd["o_present"] = out345["o_present"]
+      f345dd["strips_present"] = out345["strips_present"]
+      f345dd["strip_len_present"] = out345["strip_len_present"]
+      f345dd["strip_pts_present"] = out345["strip_pts_present"]
+      f345dd["strip_conn_present"] = true
+      f345dd["strip_hs_present"] = out345["strip_hs_present"]
+      f345dd["spd_present"] = out345["spd_present"]
+      f345dd["slow_present"] = out345["slow_present"]
+      f345dd["draws_present"] = out345["draws_present"]
+      f345dd["bad_field_out"] = "conn"
+      f345dd["bad_index_out"] = erec345["index"]
+      f345dd["actions"] = []
+      return f345dd
+     connlist345 = _stepw_copy_v345(s345["conn"])
+    else:
+     out345["strip_conn_present"] = false
+     var f345de: Dictionary = failed345.duplicate(true)
+     f345de["depth_present"] = out345["depth_present"]
+     f345de["w_present"] = out345["w_present"]
+     f345de["kind_present"] = out345["kind_present"]
+     f345de["dt_present"] = out345["dt_present"]
+     f345de["si_present"] = out345["si_present"]
+     f345de["a_present"] = out345["a_present"]
+     f345de["b_present"] = out345["b_present"]
+     f345de["u_present"] = out345["u_present"]
+     f345de["o_present"] = out345["o_present"]
+     f345de["strips_present"] = out345["strips_present"]
+     f345de["strip_len_present"] = out345["strip_len_present"]
+     f345de["strip_pts_present"] = out345["strip_pts_present"]
+     f345de["strip_conn_present"] = false
+     f345de["strip_hs_present"] = out345["strip_hs_present"]
+     f345de["spd_present"] = out345["spd_present"]
+     f345de["slow_present"] = out345["slow_present"]
+     f345de["draws_present"] = out345["draws_present"]
+     f345de["bad_field_out"] = "conn"
+     f345de["bad_index_out"] = erec345["index"]
+     f345de["actions"] = []
+     return f345de
+   if 0 > bstart345 or bstart345 >= connlist345.size():
+    var f345df: Dictionary = failed345.duplicate(true)
+    f345df["depth_present"] = out345["depth_present"]
+    f345df["w_present"] = out345["w_present"]
+    f345df["kind_present"] = out345["kind_present"]
+    f345df["dt_present"] = out345["dt_present"]
+    f345df["si_present"] = out345["si_present"]
+    f345df["a_present"] = out345["a_present"]
+    f345df["b_present"] = out345["b_present"]
+    f345df["u_present"] = out345["u_present"]
+    f345df["o_present"] = out345["o_present"]
+    f345df["strips_present"] = out345["strips_present"]
+    f345df["strip_len_present"] = out345["strip_len_present"]
+    f345df["strip_pts_present"] = out345["strip_pts_present"]
+    f345df["strip_conn_present"] = out345["strip_conn_present"]
+    f345df["strip_hs_present"] = out345["strip_hs_present"]
+    f345df["spd_present"] = out345["spd_present"]
+    f345df["slow_present"] = out345["slow_present"]
+    f345df["draws_present"] = out345["draws_present"]
+    f345df["bad_field_out"] = "conn"
+    f345df["bad_index_out"] = erec345["index"]
+    f345df["actions"] = []
+    return f345df
+   var cnv345 = connlist345[bstart345]
+   if typeof(cnv345) != TYPE_ARRAY:
+    var f345dg: Dictionary = failed345.duplicate(true)
+    f345dg["depth_present"] = out345["depth_present"]
+    f345dg["w_present"] = out345["w_present"]
+    f345dg["kind_present"] = out345["kind_present"]
+    f345dg["dt_present"] = out345["dt_present"]
+    f345dg["si_present"] = out345["si_present"]
+    f345dg["a_present"] = out345["a_present"]
+    f345dg["b_present"] = out345["b_present"]
+    f345dg["u_present"] = out345["u_present"]
+    f345dg["o_present"] = out345["o_present"]
+    f345dg["strips_present"] = out345["strips_present"]
+    f345dg["strip_len_present"] = out345["strip_len_present"]
+    f345dg["strip_pts_present"] = out345["strip_pts_present"]
+    f345dg["strip_conn_present"] = out345["strip_conn_present"]
+    f345dg["strip_hs_present"] = out345["strip_hs_present"]
+    f345dg["spd_present"] = out345["spd_present"]
+    f345dg["slow_present"] = out345["slow_present"]
+    f345dg["draws_present"] = out345["draws_present"]
+    f345dg["bad_field_out"] = "conn"
+    f345dg["bad_index_out"] = erec345["index"]
+    f345dg["actions"] = []
+    return f345dg
+   var cn345: Array = cnv345
+   erec345["conn_length_out"] = cn345.size()
+   var gate345: bool = false
+   if cn345.size() == 0:
+    erec345["gate_out"] = false
+   else:
+    if not drawsdone345:
+     drawsdone345 = true
+     if not rec345.has("draws_in"):
+      var f345dh: Dictionary = failed345.duplicate(true)
+      f345dh["depth_present"] = out345["depth_present"]
+      f345dh["w_present"] = out345["w_present"]
+      f345dh["kind_present"] = out345["kind_present"]
+      f345dh["dt_present"] = out345["dt_present"]
+      f345dh["si_present"] = out345["si_present"]
+      f345dh["a_present"] = out345["a_present"]
+      f345dh["b_present"] = out345["b_present"]
+      f345dh["u_present"] = out345["u_present"]
+      f345dh["o_present"] = out345["o_present"]
+      f345dh["strips_present"] = out345["strips_present"]
+      f345dh["strip_len_present"] = out345["strip_len_present"]
+      f345dh["strip_pts_present"] = out345["strip_pts_present"]
+      f345dh["strip_conn_present"] = out345["strip_conn_present"]
+      f345dh["strip_hs_present"] = out345["strip_hs_present"]
+      f345dh["spd_present"] = out345["spd_present"]
+      f345dh["slow_present"] = out345["slow_present"]
+      f345dh["draws_present"] = false
+      f345dh["bad_field_out"] = "draws"
+      f345dh["bad_index_out"] = erec345["index"]
+      f345dh["actions"] = []
+      return f345dh
+     out345["draws_present"] = true
+     if typeof(rec345["draws_in"]) != TYPE_ARRAY:
+      var f345di: Dictionary = failed345.duplicate(true)
+      f345di["depth_present"] = out345["depth_present"]
+      f345di["w_present"] = out345["w_present"]
+      f345di["kind_present"] = out345["kind_present"]
+      f345di["dt_present"] = out345["dt_present"]
+      f345di["si_present"] = out345["si_present"]
+      f345di["a_present"] = out345["a_present"]
+      f345di["b_present"] = out345["b_present"]
+      f345di["u_present"] = out345["u_present"]
+      f345di["o_present"] = out345["o_present"]
+      f345di["strips_present"] = out345["strips_present"]
+      f345di["strip_len_present"] = out345["strip_len_present"]
+      f345di["strip_pts_present"] = out345["strip_pts_present"]
+      f345di["strip_conn_present"] = out345["strip_conn_present"]
+      f345di["strip_hs_present"] = out345["strip_hs_present"]
+      f345di["spd_present"] = out345["spd_present"]
+      f345di["slow_present"] = out345["slow_present"]
+      f345di["draws_present"] = true
+      f345di["bad_field_out"] = "draws"
+      f345di["bad_index_out"] = erec345["index"]
+      f345di["actions"] = []
+      return f345di
+     drawslist345 = _stepw_copy_v345(rec345["draws_in"])
+    if drawidx345 >= drawslist345.size():
+     var f345dj: Dictionary = failed345.duplicate(true)
+     f345dj["depth_present"] = out345["depth_present"]
+     f345dj["w_present"] = out345["w_present"]
+     f345dj["kind_present"] = out345["kind_present"]
+     f345dj["dt_present"] = out345["dt_present"]
+     f345dj["si_present"] = out345["si_present"]
+     f345dj["a_present"] = out345["a_present"]
+     f345dj["b_present"] = out345["b_present"]
+     f345dj["u_present"] = out345["u_present"]
+     f345dj["o_present"] = out345["o_present"]
+     f345dj["strips_present"] = out345["strips_present"]
+     f345dj["strip_len_present"] = out345["strip_len_present"]
+     f345dj["strip_pts_present"] = out345["strip_pts_present"]
+     f345dj["strip_conn_present"] = out345["strip_conn_present"]
+     f345dj["strip_hs_present"] = out345["strip_hs_present"]
+     f345dj["spd_present"] = out345["spd_present"]
+     f345dj["slow_present"] = out345["slow_present"]
+     f345dj["draws_present"] = out345["draws_present"]
+     f345dj["bad_field_out"] = "draws"
+     f345dj["bad_index_out"] = drawidx345
+     f345dj["actions"] = []
+     return f345dj
+    var gatedrawv345 = drawslist345[drawidx345]
+    drawidx345 += 1
+    if typeof(gatedrawv345) != TYPE_INT and typeof(gatedrawv345) != TYPE_FLOAT:
+     var f345dk: Dictionary = failed345.duplicate(true)
+     f345dk["depth_present"] = out345["depth_present"]
+     f345dk["w_present"] = out345["w_present"]
+     f345dk["kind_present"] = out345["kind_present"]
+     f345dk["dt_present"] = out345["dt_present"]
+     f345dk["si_present"] = out345["si_present"]
+     f345dk["a_present"] = out345["a_present"]
+     f345dk["b_present"] = out345["b_present"]
+     f345dk["u_present"] = out345["u_present"]
+     f345dk["o_present"] = out345["o_present"]
+     f345dk["strips_present"] = out345["strips_present"]
+     f345dk["strip_len_present"] = out345["strip_len_present"]
+     f345dk["strip_pts_present"] = out345["strip_pts_present"]
+     f345dk["strip_conn_present"] = out345["strip_conn_present"]
+     f345dk["strip_hs_present"] = out345["strip_hs_present"]
+     f345dk["spd_present"] = out345["spd_present"]
+     f345dk["slow_present"] = out345["slow_present"]
+     f345dk["draws_present"] = out345["draws_present"]
+     f345dk["bad_field_out"] = "draw"
+     f345dk["bad_index_out"] = drawidx345 - 1
+     f345dk["actions"] = []
+     return f345dk
+    drawsconsumed345.append(_stepw_copy_v345(gatedrawv345))
+    erec345["conn_draw_out"] = _stepw_copy_v345(gatedrawv345)
+    var gatedrawf345: float = float(gatedrawv345)
+    if not is_finite(gatedrawf345):
+     var f345dl: Dictionary = failed345.duplicate(true)
+     f345dl["depth_present"] = out345["depth_present"]
+     f345dl["w_present"] = out345["w_present"]
+     f345dl["kind_present"] = out345["kind_present"]
+     f345dl["dt_present"] = out345["dt_present"]
+     f345dl["si_present"] = out345["si_present"]
+     f345dl["a_present"] = out345["a_present"]
+     f345dl["b_present"] = out345["b_present"]
+     f345dl["u_present"] = out345["u_present"]
+     f345dl["o_present"] = out345["o_present"]
+     f345dl["strips_present"] = out345["strips_present"]
+     f345dl["strip_len_present"] = out345["strip_len_present"]
+     f345dl["strip_pts_present"] = out345["strip_pts_present"]
+     f345dl["strip_conn_present"] = out345["strip_conn_present"]
+     f345dl["strip_hs_present"] = out345["strip_hs_present"]
+     f345dl["spd_present"] = out345["spd_present"]
+     f345dl["slow_present"] = out345["slow_present"]
+     f345dl["draws_present"] = out345["draws_present"]
+     f345dl["bad_field_out"] = "draw"
+     f345dl["bad_index_out"] = drawidx345 - 1
+     f345dl["actions"] = []
+     return f345dl
+    erec345["conn_draw_below_out"] = not (gatedrawf345 >= 0.4)
+    if erec345["conn_draw_below_out"]:
+     gate345 = true
+    else:
+     erec345["gate_b_zero_out"] = bstart345 == 0
+     if bstart345 == 0:
+      gate345 = true
+     else:
+      if not ptsdone345:
+       ptsdone345 = true
+       if not s345.has("pts"):
+        var f345dm: Dictionary = failed345.duplicate(true)
+        f345dm["depth_present"] = out345["depth_present"]
+        f345dm["w_present"] = out345["w_present"]
+        f345dm["kind_present"] = out345["kind_present"]
+        f345dm["dt_present"] = out345["dt_present"]
+        f345dm["si_present"] = out345["si_present"]
+        f345dm["a_present"] = out345["a_present"]
+        f345dm["b_present"] = out345["b_present"]
+        f345dm["u_present"] = out345["u_present"]
+        f345dm["o_present"] = out345["o_present"]
+        f345dm["strips_present"] = out345["strips_present"]
+        f345dm["strip_len_present"] = out345["strip_len_present"]
+        f345dm["strip_pts_present"] = false
+        f345dm["strip_conn_present"] = out345["strip_conn_present"]
+        f345dm["strip_hs_present"] = out345["strip_hs_present"]
+        f345dm["spd_present"] = out345["spd_present"]
+        f345dm["slow_present"] = out345["slow_present"]
+        f345dm["draws_present"] = out345["draws_present"]
+        f345dm["bad_field_out"] = "pts"
+        f345dm["bad_index_out"] = erec345["index"]
+        f345dm["actions"] = []
+        return f345dm
+       out345["strip_pts_present"] = true
+       if typeof(s345["pts"]) != TYPE_ARRAY:
+        var f345dn: Dictionary = failed345.duplicate(true)
+        f345dn["depth_present"] = out345["depth_present"]
+        f345dn["w_present"] = out345["w_present"]
+        f345dn["kind_present"] = out345["kind_present"]
+        f345dn["dt_present"] = out345["dt_present"]
+        f345dn["si_present"] = out345["si_present"]
+        f345dn["a_present"] = out345["a_present"]
+        f345dn["b_present"] = out345["b_present"]
+        f345dn["u_present"] = out345["u_present"]
+        f345dn["o_present"] = out345["o_present"]
+        f345dn["strips_present"] = out345["strips_present"]
+        f345dn["strip_len_present"] = out345["strip_len_present"]
+        f345dn["strip_pts_present"] = true
+        f345dn["strip_conn_present"] = out345["strip_conn_present"]
+        f345dn["strip_hs_present"] = out345["strip_hs_present"]
+        f345dn["spd_present"] = out345["spd_present"]
+        f345dn["slow_present"] = out345["slow_present"]
+        f345dn["draws_present"] = out345["draws_present"]
+        f345dn["bad_field_out"] = "pts"
+        f345dn["bad_index_out"] = erec345["index"]
+        f345dn["actions"] = []
+        return f345dn
+       ptslist345 = _stepw_copy_v345(s345["pts"])
+       out345["pts_length_out"] = ptslist345.size()
+      erec345["gate_b_last_out"] = bstart345 == ptslist345.size() - 1
+      gate345 = erec345["gate_b_last_out"]
+    erec345["gate_out"] = gate345
+    if gate345:
+     if drawidx345 >= drawslist345.size():
+      var f345do: Dictionary = failed345.duplicate(true)
+      f345do["depth_present"] = out345["depth_present"]
+      f345do["w_present"] = out345["w_present"]
+      f345do["kind_present"] = out345["kind_present"]
+      f345do["dt_present"] = out345["dt_present"]
+      f345do["si_present"] = out345["si_present"]
+      f345do["a_present"] = out345["a_present"]
+      f345do["b_present"] = out345["b_present"]
+      f345do["u_present"] = out345["u_present"]
+      f345do["o_present"] = out345["o_present"]
+      f345do["strips_present"] = out345["strips_present"]
+      f345do["strip_len_present"] = out345["strip_len_present"]
+      f345do["strip_pts_present"] = out345["strip_pts_present"]
+      f345do["strip_conn_present"] = out345["strip_conn_present"]
+      f345do["strip_hs_present"] = out345["strip_hs_present"]
+      f345do["spd_present"] = out345["spd_present"]
+      f345do["slow_present"] = out345["slow_present"]
+      f345do["draws_present"] = out345["draws_present"]
+      f345do["bad_field_out"] = "draws"
+      f345do["bad_index_out"] = drawidx345
+      f345do["actions"] = []
+      return f345do
+     var idxdrawv345 = drawslist345[drawidx345]
+     drawidx345 += 1
+     if typeof(idxdrawv345) != TYPE_INT and typeof(idxdrawv345) != TYPE_FLOAT:
+      var f345dp: Dictionary = failed345.duplicate(true)
+      f345dp["depth_present"] = out345["depth_present"]
+      f345dp["w_present"] = out345["w_present"]
+      f345dp["kind_present"] = out345["kind_present"]
+      f345dp["dt_present"] = out345["dt_present"]
+      f345dp["si_present"] = out345["si_present"]
+      f345dp["a_present"] = out345["a_present"]
+      f345dp["b_present"] = out345["b_present"]
+      f345dp["u_present"] = out345["u_present"]
+      f345dp["o_present"] = out345["o_present"]
+      f345dp["strips_present"] = out345["strips_present"]
+      f345dp["strip_len_present"] = out345["strip_len_present"]
+      f345dp["strip_pts_present"] = out345["strip_pts_present"]
+      f345dp["strip_conn_present"] = out345["strip_conn_present"]
+      f345dp["strip_hs_present"] = out345["strip_hs_present"]
+      f345dp["spd_present"] = out345["spd_present"]
+      f345dp["slow_present"] = out345["slow_present"]
+      f345dp["draws_present"] = out345["draws_present"]
+      f345dp["bad_field_out"] = "draw"
+      f345dp["bad_index_out"] = drawidx345 - 1
+      f345dp["actions"] = []
+      return f345dp
+     drawsconsumed345.append(_stepw_copy_v345(idxdrawv345))
+     var idxdrawf345: float = float(idxdrawv345)
+     if not is_finite(idxdrawf345):
+      var f345dq: Dictionary = failed345.duplicate(true)
+      f345dq["depth_present"] = out345["depth_present"]
+      f345dq["w_present"] = out345["w_present"]
+      f345dq["kind_present"] = out345["kind_present"]
+      f345dq["dt_present"] = out345["dt_present"]
+      f345dq["si_present"] = out345["si_present"]
+      f345dq["a_present"] = out345["a_present"]
+      f345dq["b_present"] = out345["b_present"]
+      f345dq["u_present"] = out345["u_present"]
+      f345dq["o_present"] = out345["o_present"]
+      f345dq["strips_present"] = out345["strips_present"]
+      f345dq["strip_len_present"] = out345["strip_len_present"]
+      f345dq["strip_pts_present"] = out345["strip_pts_present"]
+      f345dq["strip_conn_present"] = out345["strip_conn_present"]
+      f345dq["strip_hs_present"] = out345["strip_hs_present"]
+      f345dq["spd_present"] = out345["spd_present"]
+      f345dq["slow_present"] = out345["slow_present"]
+      f345dq["draws_present"] = out345["draws_present"]
+      f345dq["bad_field_out"] = "draw"
+      f345dq["bad_index_out"] = drawidx345 - 1
+      f345dq["actions"] = []
+      return f345dq
+     var idxprod345: float = idxdrawf345 * float(cn345.size())
+     if not is_finite(idxprod345):
+      var f345dr: Dictionary = failed345.duplicate(true)
+      f345dr["depth_present"] = out345["depth_present"]
+      f345dr["w_present"] = out345["w_present"]
+      f345dr["kind_present"] = out345["kind_present"]
+      f345dr["dt_present"] = out345["dt_present"]
+      f345dr["si_present"] = out345["si_present"]
+      f345dr["a_present"] = out345["a_present"]
+      f345dr["b_present"] = out345["b_present"]
+      f345dr["u_present"] = out345["u_present"]
+      f345dr["o_present"] = out345["o_present"]
+      f345dr["strips_present"] = out345["strips_present"]
+      f345dr["strip_len_present"] = out345["strip_len_present"]
+      f345dr["strip_pts_present"] = out345["strip_pts_present"]
+      f345dr["strip_conn_present"] = out345["strip_conn_present"]
+      f345dr["strip_hs_present"] = out345["strip_hs_present"]
+      f345dr["spd_present"] = out345["spd_present"]
+      f345dr["slow_present"] = out345["slow_present"]
+      f345dr["draws_present"] = out345["draws_present"]
+      f345dr["bad_field_out"] = "conn_index"
+      f345dr["bad_index_out"] = erec345["index"]
+      f345dr["actions"] = []
+      return f345dr
+     var cidx345: int = int(idxprod345)
+     erec345["conn_index_out"] = cidx345
+     if 0 > cidx345 or cidx345 >= cn345.size():
+      var f345ds: Dictionary = failed345.duplicate(true)
+      f345ds["depth_present"] = out345["depth_present"]
+      f345ds["w_present"] = out345["w_present"]
+      f345ds["kind_present"] = out345["kind_present"]
+      f345ds["dt_present"] = out345["dt_present"]
+      f345ds["si_present"] = out345["si_present"]
+      f345ds["a_present"] = out345["a_present"]
+      f345ds["b_present"] = out345["b_present"]
+      f345ds["u_present"] = out345["u_present"]
+      f345ds["o_present"] = out345["o_present"]
+      f345ds["strips_present"] = out345["strips_present"]
+      f345ds["strip_len_present"] = out345["strip_len_present"]
+      f345ds["strip_pts_present"] = out345["strip_pts_present"]
+      f345ds["strip_conn_present"] = out345["strip_conn_present"]
+      f345ds["strip_hs_present"] = out345["strip_hs_present"]
+      f345ds["spd_present"] = out345["spd_present"]
+      f345ds["slow_present"] = out345["slow_present"]
+      f345ds["draws_present"] = out345["draws_present"]
+      f345ds["bad_field_out"] = "conn_entry"
+      f345ds["bad_index_out"] = erec345["index"]
+      f345ds["actions"] = []
+      return f345ds
+     var pairv345 = cn345[cidx345]
+     if typeof(pairv345) != TYPE_ARRAY or not ((pairv345 as Array).size() >= 2):
+      var f345dt: Dictionary = failed345.duplicate(true)
+      f345dt["depth_present"] = out345["depth_present"]
+      f345dt["w_present"] = out345["w_present"]
+      f345dt["kind_present"] = out345["kind_present"]
+      f345dt["dt_present"] = out345["dt_present"]
+      f345dt["si_present"] = out345["si_present"]
+      f345dt["a_present"] = out345["a_present"]
+      f345dt["b_present"] = out345["b_present"]
+      f345dt["u_present"] = out345["u_present"]
+      f345dt["o_present"] = out345["o_present"]
+      f345dt["strips_present"] = out345["strips_present"]
+      f345dt["strip_len_present"] = out345["strip_len_present"]
+      f345dt["strip_pts_present"] = out345["strip_pts_present"]
+      f345dt["strip_conn_present"] = out345["strip_conn_present"]
+      f345dt["strip_hs_present"] = out345["strip_hs_present"]
+      f345dt["spd_present"] = out345["spd_present"]
+      f345dt["slow_present"] = out345["slow_present"]
+      f345dt["draws_present"] = out345["draws_present"]
+      f345dt["bad_field_out"] = "conn_entry"
+      f345dt["bad_index_out"] = erec345["index"]
+      f345dt["actions"] = []
+      return f345dt
+     var pair345: Array = pairv345
+     erec345["conn_pair_out"] = _stepw_copy_v345(pairv345)
+     var sjv345 = pair345[0]
+     var vjv345 = pair345[1]
+     erec345["sj_out"] = _stepw_copy_v345(sjv345)
+     erec345["vj_out"] = _stepw_copy_v345(vjv345)
+     if typeof(sjv345) != TYPE_INT and typeof(sjv345) != TYPE_FLOAT:
+      var f345du: Dictionary = failed345.duplicate(true)
+      f345du["depth_present"] = out345["depth_present"]
+      f345du["w_present"] = out345["w_present"]
+      f345du["kind_present"] = out345["kind_present"]
+      f345du["dt_present"] = out345["dt_present"]
+      f345du["si_present"] = out345["si_present"]
+      f345du["a_present"] = out345["a_present"]
+      f345du["b_present"] = out345["b_present"]
+      f345du["u_present"] = out345["u_present"]
+      f345du["o_present"] = out345["o_present"]
+      f345du["strips_present"] = out345["strips_present"]
+      f345du["strip_len_present"] = out345["strip_len_present"]
+      f345du["strip_pts_present"] = out345["strip_pts_present"]
+      f345du["strip_conn_present"] = out345["strip_conn_present"]
+      f345du["strip_hs_present"] = out345["strip_hs_present"]
+      f345du["spd_present"] = out345["spd_present"]
+      f345du["slow_present"] = out345["slow_present"]
+      f345du["draws_present"] = out345["draws_present"]
+      f345du["bad_field_out"] = "sj"
+      f345du["bad_index_out"] = erec345["index"]
+      f345du["actions"] = []
+      return f345du
+     var sjf345: float = float(sjv345)
+     if not is_finite(sjf345) or sjf345 != floorf(sjf345):
+      var f345dv: Dictionary = failed345.duplicate(true)
+      f345dv["depth_present"] = out345["depth_present"]
+      f345dv["w_present"] = out345["w_present"]
+      f345dv["kind_present"] = out345["kind_present"]
+      f345dv["dt_present"] = out345["dt_present"]
+      f345dv["si_present"] = out345["si_present"]
+      f345dv["a_present"] = out345["a_present"]
+      f345dv["b_present"] = out345["b_present"]
+      f345dv["u_present"] = out345["u_present"]
+      f345dv["o_present"] = out345["o_present"]
+      f345dv["strips_present"] = out345["strips_present"]
+      f345dv["strip_len_present"] = out345["strip_len_present"]
+      f345dv["strip_pts_present"] = out345["strip_pts_present"]
+      f345dv["strip_conn_present"] = out345["strip_conn_present"]
+      f345dv["strip_hs_present"] = out345["strip_hs_present"]
+      f345dv["spd_present"] = out345["spd_present"]
+      f345dv["slow_present"] = out345["slow_present"]
+      f345dv["draws_present"] = out345["draws_present"]
+      f345dv["bad_field_out"] = "sj"
+      f345dv["bad_index_out"] = erec345["index"]
+      f345dv["actions"] = []
+      return f345dv
+     var sj345: int = int(sjf345)
+     if 0 > sj345 or sj345 >= stripslist345.size():
+      var f345dw: Dictionary = failed345.duplicate(true)
+      f345dw["depth_present"] = out345["depth_present"]
+      f345dw["w_present"] = out345["w_present"]
+      f345dw["kind_present"] = out345["kind_present"]
+      f345dw["dt_present"] = out345["dt_present"]
+      f345dw["si_present"] = out345["si_present"]
+      f345dw["a_present"] = out345["a_present"]
+      f345dw["b_present"] = out345["b_present"]
+      f345dw["u_present"] = out345["u_present"]
+      f345dw["o_present"] = out345["o_present"]
+      f345dw["strips_present"] = out345["strips_present"]
+      f345dw["strip_len_present"] = out345["strip_len_present"]
+      f345dw["strip_pts_present"] = out345["strip_pts_present"]
+      f345dw["strip_conn_present"] = out345["strip_conn_present"]
+      f345dw["strip_hs_present"] = out345["strip_hs_present"]
+      f345dw["spd_present"] = out345["spd_present"]
+      f345dw["slow_present"] = out345["slow_present"]
+      f345dw["draws_present"] = out345["draws_present"]
+      f345dw["bad_field_out"] = "sj"
+      f345dw["bad_index_out"] = erec345["index"]
+      f345dw["actions"] = []
+      return f345dw
+     if typeof(vjv345) != TYPE_INT and typeof(vjv345) != TYPE_FLOAT:
+      var f345dx: Dictionary = failed345.duplicate(true)
+      f345dx["depth_present"] = out345["depth_present"]
+      f345dx["w_present"] = out345["w_present"]
+      f345dx["kind_present"] = out345["kind_present"]
+      f345dx["dt_present"] = out345["dt_present"]
+      f345dx["si_present"] = out345["si_present"]
+      f345dx["a_present"] = out345["a_present"]
+      f345dx["b_present"] = out345["b_present"]
+      f345dx["u_present"] = out345["u_present"]
+      f345dx["o_present"] = out345["o_present"]
+      f345dx["strips_present"] = out345["strips_present"]
+      f345dx["strip_len_present"] = out345["strip_len_present"]
+      f345dx["strip_pts_present"] = out345["strip_pts_present"]
+      f345dx["strip_conn_present"] = out345["strip_conn_present"]
+      f345dx["strip_hs_present"] = out345["strip_hs_present"]
+      f345dx["spd_present"] = out345["spd_present"]
+      f345dx["slow_present"] = out345["slow_present"]
+      f345dx["draws_present"] = out345["draws_present"]
+      f345dx["bad_field_out"] = "vj"
+      f345dx["bad_index_out"] = erec345["index"]
+      f345dx["actions"] = []
+      return f345dx
+     var vjf345: float = float(vjv345)
+     if not is_finite(vjf345) or vjf345 != floorf(vjf345):
+      var f345dy: Dictionary = failed345.duplicate(true)
+      f345dy["depth_present"] = out345["depth_present"]
+      f345dy["w_present"] = out345["w_present"]
+      f345dy["kind_present"] = out345["kind_present"]
+      f345dy["dt_present"] = out345["dt_present"]
+      f345dy["si_present"] = out345["si_present"]
+      f345dy["a_present"] = out345["a_present"]
+      f345dy["b_present"] = out345["b_present"]
+      f345dy["u_present"] = out345["u_present"]
+      f345dy["o_present"] = out345["o_present"]
+      f345dy["strips_present"] = out345["strips_present"]
+      f345dy["strip_len_present"] = out345["strip_len_present"]
+      f345dy["strip_pts_present"] = out345["strip_pts_present"]
+      f345dy["strip_conn_present"] = out345["strip_conn_present"]
+      f345dy["strip_hs_present"] = out345["strip_hs_present"]
+      f345dy["spd_present"] = out345["spd_present"]
+      f345dy["slow_present"] = out345["slow_present"]
+      f345dy["draws_present"] = out345["draws_present"]
+      f345dy["bad_field_out"] = "vj"
+      f345dy["bad_index_out"] = erec345["index"]
+      f345dy["actions"] = []
+      return f345dy
+     var s2v345 = stripslist345[sj345]
+     if typeof(s2v345) != TYPE_DICTIONARY:
+      var f345dz: Dictionary = failed345.duplicate(true)
+      f345dz["depth_present"] = out345["depth_present"]
+      f345dz["w_present"] = out345["w_present"]
+      f345dz["kind_present"] = out345["kind_present"]
+      f345dz["dt_present"] = out345["dt_present"]
+      f345dz["si_present"] = out345["si_present"]
+      f345dz["a_present"] = out345["a_present"]
+      f345dz["b_present"] = out345["b_present"]
+      f345dz["u_present"] = out345["u_present"]
+      f345dz["o_present"] = out345["o_present"]
+      f345dz["strips_present"] = out345["strips_present"]
+      f345dz["strip_len_present"] = out345["strip_len_present"]
+      f345dz["strip_pts_present"] = out345["strip_pts_present"]
+      f345dz["strip_conn_present"] = out345["strip_conn_present"]
+      f345dz["strip_hs_present"] = out345["strip_hs_present"]
+      f345dz["spd_present"] = out345["spd_present"]
+      f345dz["slow_present"] = out345["slow_present"]
+      f345dz["draws_present"] = out345["draws_present"]
+      f345dz["bad_field_out"] = "s2"
+      f345dz["bad_index_out"] = erec345["index"]
+      f345dz["actions"] = []
+      return f345dz
+     var s2345: Dictionary = s2v345
+     if not s2345.has("pts") or typeof(s2345["pts"]) != TYPE_ARRAY:
+      var f345ea: Dictionary = failed345.duplicate(true)
+      f345ea["depth_present"] = out345["depth_present"]
+      f345ea["w_present"] = out345["w_present"]
+      f345ea["kind_present"] = out345["kind_present"]
+      f345ea["dt_present"] = out345["dt_present"]
+      f345ea["si_present"] = out345["si_present"]
+      f345ea["a_present"] = out345["a_present"]
+      f345ea["b_present"] = out345["b_present"]
+      f345ea["u_present"] = out345["u_present"]
+      f345ea["o_present"] = out345["o_present"]
+      f345ea["strips_present"] = out345["strips_present"]
+      f345ea["strip_len_present"] = out345["strip_len_present"]
+      f345ea["strip_pts_present"] = out345["strip_pts_present"]
+      f345ea["strip_conn_present"] = out345["strip_conn_present"]
+      f345ea["strip_hs_present"] = out345["strip_hs_present"]
+      f345ea["spd_present"] = out345["spd_present"]
+      f345ea["slow_present"] = out345["slow_present"]
+      f345ea["draws_present"] = out345["draws_present"]
+      f345ea["bad_field_out"] = "s2_pts"
+      f345ea["bad_index_out"] = erec345["index"]
+      f345ea["actions"] = []
+      return f345ea
+     var s2pts345: Array = s2345["pts"]
+     var ok345: Array = []
+     if not ((vjf345 + 1.0) >= float(s2pts345.size())):
+      ok345.append(1)
+     if (vjf345 - 1.0) >= 0.0:
+      ok345.append(-1)
+     erec345["ok_out"] = _stepw_copy_v345(ok345)
+     if ok345.size() > 0:
+      if drawidx345 >= drawslist345.size():
+       var f345eb: Dictionary = failed345.duplicate(true)
+       f345eb["depth_present"] = out345["depth_present"]
+       f345eb["w_present"] = out345["w_present"]
+       f345eb["kind_present"] = out345["kind_present"]
+       f345eb["dt_present"] = out345["dt_present"]
+       f345eb["si_present"] = out345["si_present"]
+       f345eb["a_present"] = out345["a_present"]
+       f345eb["b_present"] = out345["b_present"]
+       f345eb["u_present"] = out345["u_present"]
+       f345eb["o_present"] = out345["o_present"]
+       f345eb["strips_present"] = out345["strips_present"]
+       f345eb["strip_len_present"] = out345["strip_len_present"]
+       f345eb["strip_pts_present"] = out345["strip_pts_present"]
+       f345eb["strip_conn_present"] = out345["strip_conn_present"]
+       f345eb["strip_hs_present"] = out345["strip_hs_present"]
+       f345eb["spd_present"] = out345["spd_present"]
+       f345eb["slow_present"] = out345["slow_present"]
+       f345eb["draws_present"] = out345["draws_present"]
+       f345eb["bad_field_out"] = "draws"
+       f345eb["bad_index_out"] = drawidx345
+       f345eb["actions"] = []
+       return f345eb
+      var dirpickv345 = drawslist345[drawidx345]
+      drawidx345 += 1
+      if typeof(dirpickv345) != TYPE_INT and typeof(dirpickv345) != TYPE_FLOAT:
+       var f345ec: Dictionary = failed345.duplicate(true)
+       f345ec["depth_present"] = out345["depth_present"]
+       f345ec["w_present"] = out345["w_present"]
+       f345ec["kind_present"] = out345["kind_present"]
+       f345ec["dt_present"] = out345["dt_present"]
+       f345ec["si_present"] = out345["si_present"]
+       f345ec["a_present"] = out345["a_present"]
+       f345ec["b_present"] = out345["b_present"]
+       f345ec["u_present"] = out345["u_present"]
+       f345ec["o_present"] = out345["o_present"]
+       f345ec["strips_present"] = out345["strips_present"]
+       f345ec["strip_len_present"] = out345["strip_len_present"]
+       f345ec["strip_pts_present"] = out345["strip_pts_present"]
+       f345ec["strip_conn_present"] = out345["strip_conn_present"]
+       f345ec["strip_hs_present"] = out345["strip_hs_present"]
+       f345ec["spd_present"] = out345["spd_present"]
+       f345ec["slow_present"] = out345["slow_present"]
+       f345ec["draws_present"] = out345["draws_present"]
+       f345ec["bad_field_out"] = "draw"
+       f345ec["bad_index_out"] = drawidx345 - 1
+       f345ec["actions"] = []
+       return f345ec
+      drawsconsumed345.append(_stepw_copy_v345(dirpickv345))
+      var dirpickf345: float = float(dirpickv345)
+      if not is_finite(dirpickf345):
+       var f345ed: Dictionary = failed345.duplicate(true)
+       f345ed["depth_present"] = out345["depth_present"]
+       f345ed["w_present"] = out345["w_present"]
+       f345ed["kind_present"] = out345["kind_present"]
+       f345ed["dt_present"] = out345["dt_present"]
+       f345ed["si_present"] = out345["si_present"]
+       f345ed["a_present"] = out345["a_present"]
+       f345ed["b_present"] = out345["b_present"]
+       f345ed["u_present"] = out345["u_present"]
+       f345ed["o_present"] = out345["o_present"]
+       f345ed["strips_present"] = out345["strips_present"]
+       f345ed["strip_len_present"] = out345["strip_len_present"]
+       f345ed["strip_pts_present"] = out345["strip_pts_present"]
+       f345ed["strip_conn_present"] = out345["strip_conn_present"]
+       f345ed["strip_hs_present"] = out345["strip_hs_present"]
+       f345ed["spd_present"] = out345["spd_present"]
+       f345ed["slow_present"] = out345["slow_present"]
+       f345ed["draws_present"] = out345["draws_present"]
+       f345ed["bad_field_out"] = "draw"
+       f345ed["bad_index_out"] = drawidx345 - 1
+       f345ed["actions"] = []
+       return f345ed
+      var dirpickprod345: float = dirpickf345 * float(ok345.size())
+      if not is_finite(dirpickprod345):
+       var f345ee: Dictionary = failed345.duplicate(true)
+       f345ee["depth_present"] = out345["depth_present"]
+       f345ee["w_present"] = out345["w_present"]
+       f345ee["kind_present"] = out345["kind_present"]
+       f345ee["dt_present"] = out345["dt_present"]
+       f345ee["si_present"] = out345["si_present"]
+       f345ee["a_present"] = out345["a_present"]
+       f345ee["b_present"] = out345["b_present"]
+       f345ee["u_present"] = out345["u_present"]
+       f345ee["o_present"] = out345["o_present"]
+       f345ee["strips_present"] = out345["strips_present"]
+       f345ee["strip_len_present"] = out345["strip_len_present"]
+       f345ee["strip_pts_present"] = out345["strip_pts_present"]
+       f345ee["strip_conn_present"] = out345["strip_conn_present"]
+       f345ee["strip_hs_present"] = out345["strip_hs_present"]
+       f345ee["spd_present"] = out345["spd_present"]
+       f345ee["slow_present"] = out345["slow_present"]
+       f345ee["draws_present"] = out345["draws_present"]
+       f345ee["bad_field_out"] = "dir_pick"
+       f345ee["bad_index_out"] = erec345["index"]
+       f345ee["actions"] = []
+       return f345ee
+      var didx345: int = int(dirpickprod345)
+      if 0 > didx345 or didx345 >= ok345.size():
+       var f345ef: Dictionary = failed345.duplicate(true)
+       f345ef["depth_present"] = out345["depth_present"]
+       f345ef["w_present"] = out345["w_present"]
+       f345ef["kind_present"] = out345["kind_present"]
+       f345ef["dt_present"] = out345["dt_present"]
+       f345ef["si_present"] = out345["si_present"]
+       f345ef["a_present"] = out345["a_present"]
+       f345ef["b_present"] = out345["b_present"]
+       f345ef["u_present"] = out345["u_present"]
+       f345ef["o_present"] = out345["o_present"]
+       f345ef["strips_present"] = out345["strips_present"]
+       f345ef["strip_len_present"] = out345["strip_len_present"]
+       f345ef["strip_pts_present"] = out345["strip_pts_present"]
+       f345ef["strip_conn_present"] = out345["strip_conn_present"]
+       f345ef["strip_hs_present"] = out345["strip_hs_present"]
+       f345ef["spd_present"] = out345["spd_present"]
+       f345ef["slow_present"] = out345["slow_present"]
+       f345ef["draws_present"] = out345["draws_present"]
+       f345ef["bad_field_out"] = "dir_pick"
+       f345ef["bad_index_out"] = erec345["index"]
+       f345ef["actions"] = []
+       return f345ef
+      var d2345 = ok345[didx345]
+      erec345["d2_out"] = _stepw_copy_v345(d2345)
+      if not s2345.has("om"):
+       var f345eg: Dictionary = failed345.duplicate(true)
+       f345eg["depth_present"] = out345["depth_present"]
+       f345eg["w_present"] = out345["w_present"]
+       f345eg["kind_present"] = out345["kind_present"]
+       f345eg["dt_present"] = out345["dt_present"]
+       f345eg["si_present"] = out345["si_present"]
+       f345eg["a_present"] = out345["a_present"]
+       f345eg["b_present"] = out345["b_present"]
+       f345eg["u_present"] = out345["u_present"]
+       f345eg["o_present"] = out345["o_present"]
+       f345eg["strips_present"] = out345["strips_present"]
+       f345eg["strip_len_present"] = out345["strip_len_present"]
+       f345eg["strip_pts_present"] = out345["strip_pts_present"]
+       f345eg["strip_conn_present"] = out345["strip_conn_present"]
+       f345eg["strip_hs_present"] = out345["strip_hs_present"]
+       f345eg["spd_present"] = out345["spd_present"]
+       f345eg["slow_present"] = out345["slow_present"]
+       f345eg["draws_present"] = out345["draws_present"]
+       f345eg["bad_field_out"] = "om"
+       f345eg["bad_index_out"] = erec345["index"]
+       f345eg["actions"] = []
+       return f345eg
+      var omv345 = s2345["om"]
+      if typeof(omv345) != TYPE_INT and typeof(omv345) != TYPE_FLOAT:
+       var f345eh: Dictionary = failed345.duplicate(true)
+       f345eh["depth_present"] = out345["depth_present"]
+       f345eh["w_present"] = out345["w_present"]
+       f345eh["kind_present"] = out345["kind_present"]
+       f345eh["dt_present"] = out345["dt_present"]
+       f345eh["si_present"] = out345["si_present"]
+       f345eh["a_present"] = out345["a_present"]
+       f345eh["b_present"] = out345["b_present"]
+       f345eh["u_present"] = out345["u_present"]
+       f345eh["o_present"] = out345["o_present"]
+       f345eh["strips_present"] = out345["strips_present"]
+       f345eh["strip_len_present"] = out345["strip_len_present"]
+       f345eh["strip_pts_present"] = out345["strip_pts_present"]
+       f345eh["strip_conn_present"] = out345["strip_conn_present"]
+       f345eh["strip_hs_present"] = out345["strip_hs_present"]
+       f345eh["spd_present"] = out345["spd_present"]
+       f345eh["slow_present"] = out345["slow_present"]
+       f345eh["draws_present"] = out345["draws_present"]
+       f345eh["bad_field_out"] = "om"
+       f345eh["bad_index_out"] = erec345["index"]
+       f345eh["actions"] = []
+       return f345eh
+      var omf345: float = float(omv345)
+      if not is_finite(omf345):
+       var f345ei: Dictionary = failed345.duplicate(true)
+       f345ei["depth_present"] = out345["depth_present"]
+       f345ei["w_present"] = out345["w_present"]
+       f345ei["kind_present"] = out345["kind_present"]
+       f345ei["dt_present"] = out345["dt_present"]
+       f345ei["si_present"] = out345["si_present"]
+       f345ei["a_present"] = out345["a_present"]
+       f345ei["b_present"] = out345["b_present"]
+       f345ei["u_present"] = out345["u_present"]
+       f345ei["o_present"] = out345["o_present"]
+       f345ei["strips_present"] = out345["strips_present"]
+       f345ei["strip_len_present"] = out345["strip_len_present"]
+       f345ei["strip_pts_present"] = out345["strip_pts_present"]
+       f345ei["strip_conn_present"] = out345["strip_conn_present"]
+       f345ei["strip_hs_present"] = out345["strip_hs_present"]
+       f345ei["spd_present"] = out345["spd_present"]
+       f345ei["slow_present"] = out345["slow_present"]
+       f345ei["draws_present"] = out345["draws_present"]
+       f345ei["bad_field_out"] = "om"
+       f345ei["bad_index_out"] = erec345["index"]
+       f345ei["actions"] = []
+       return f345ei
+      of345 = minf(of345, omf345)
+      if not is_finite(of345):
+       var f345ej: Dictionary = failed345.duplicate(true)
+       f345ej["depth_present"] = out345["depth_present"]
+       f345ej["w_present"] = out345["w_present"]
+       f345ej["kind_present"] = out345["kind_present"]
+       f345ej["dt_present"] = out345["dt_present"]
+       f345ej["si_present"] = out345["si_present"]
+       f345ej["a_present"] = out345["a_present"]
+       f345ej["b_present"] = out345["b_present"]
+       f345ej["u_present"] = out345["u_present"]
+       f345ej["o_present"] = out345["o_present"]
+       f345ej["strips_present"] = out345["strips_present"]
+       f345ej["strip_len_present"] = out345["strip_len_present"]
+       f345ej["strip_pts_present"] = out345["strip_pts_present"]
+       f345ej["strip_conn_present"] = out345["strip_conn_present"]
+       f345ej["strip_hs_present"] = out345["strip_hs_present"]
+       f345ej["spd_present"] = out345["spd_present"]
+       f345ej["slow_present"] = out345["slow_present"]
+       f345ej["draws_present"] = out345["draws_present"]
+       f345ej["bad_field_out"] = "o_after"
+       f345ej["bad_index_out"] = erec345["index"]
+       f345ej["actions"] = []
+       return f345ej
+      si345 = sj345
+      aint345 = int(vjf345)
+      bint345 = aint345 + int(d2345)
+      uf345 = 0.0
+      erec345["a_after_out"] = aint345
+      erec345["b_after_out"] = bint345
+      erec345["u_after_out"] = uf345
+      erec345["o_after_out"] = of345
+      var depthf345: float = 0.0
+      if out345["depth_truthy_out"]:
+       var depthrv345 = out345["depth_resolved_out"]
+       if typeof(depthrv345) != TYPE_INT and typeof(depthrv345) != TYPE_FLOAT:
+        var f345ek: Dictionary = failed345.duplicate(true)
+        f345ek["depth_present"] = out345["depth_present"]
+        f345ek["w_present"] = out345["w_present"]
+        f345ek["kind_present"] = out345["kind_present"]
+        f345ek["dt_present"] = out345["dt_present"]
+        f345ek["si_present"] = out345["si_present"]
+        f345ek["a_present"] = out345["a_present"]
+        f345ek["b_present"] = out345["b_present"]
+        f345ek["u_present"] = out345["u_present"]
+        f345ek["o_present"] = out345["o_present"]
+        f345ek["strips_present"] = out345["strips_present"]
+        f345ek["strip_len_present"] = out345["strip_len_present"]
+        f345ek["strip_pts_present"] = out345["strip_pts_present"]
+        f345ek["strip_conn_present"] = out345["strip_conn_present"]
+        f345ek["strip_hs_present"] = out345["strip_hs_present"]
+        f345ek["spd_present"] = out345["spd_present"]
+        f345ek["slow_present"] = out345["slow_present"]
+        f345ek["draws_present"] = out345["draws_present"]
+        f345ek["bad_field_out"] = "depth"
+        f345ek["bad_index_out"] = erec345["index"]
+        f345ek["actions"] = []
+        return f345ek
+       depthf345 = float(depthrv345)
+       if not is_finite(depthf345):
+        var f345el: Dictionary = failed345.duplicate(true)
+        f345el["depth_present"] = out345["depth_present"]
+        f345el["w_present"] = out345["w_present"]
+        f345el["kind_present"] = out345["kind_present"]
+        f345el["dt_present"] = out345["dt_present"]
+        f345el["si_present"] = out345["si_present"]
+        f345el["a_present"] = out345["a_present"]
+        f345el["b_present"] = out345["b_present"]
+        f345el["u_present"] = out345["u_present"]
+        f345el["o_present"] = out345["o_present"]
+        f345el["strips_present"] = out345["strips_present"]
+        f345el["strip_len_present"] = out345["strip_len_present"]
+        f345el["strip_pts_present"] = out345["strip_pts_present"]
+        f345el["strip_conn_present"] = out345["strip_conn_present"]
+        f345el["strip_hs_present"] = out345["strip_hs_present"]
+        f345el["spd_present"] = out345["spd_present"]
+        f345el["slow_present"] = out345["slow_present"]
+        f345el["draws_present"] = out345["draws_present"]
+        f345el["bad_field_out"] = "depth"
+        f345el["bad_index_out"] = erec345["index"]
+        f345el["actions"] = []
+        return f345el
+      erec345["recursion_out"] = not (depthf345 >= 3.0)
+      if erec345["recursion_out"]:
+       erec345["action_out"] = "connect_recursion"
+       iterations345.append(erec345)
+       out345["iterations_out"] = _stepw_copy_v345(iterations345)
+       out345["iteration_count_out"] = iterations345.size()
+       out345["guard_final_out"] = guard345
+       out345["draws_out"] = _stepw_copy_v345(drawsconsumed345)
+       out345["draw_count_out"] = drawsconsumed345.size()
+       out345["recursion_wording"] = "recursion wording only; the recursive stepW call with its rescaled movement of the remaining budget divided by the larger of the literal 0.05 floor and spd times slow, at depth plus one, stays in words and no recursive call runs against production values"
+       out345["branch"] = "stepw_lane_recursion"
+       out345["result"] = null
+       out345["return_wording"] = "recursive return wording only; the stepW return through the recursive call stays in words with no return outcome invented"
+       out345["actions"] = ["declaration_wording", "lane_wording", "recursion_wording", "return_wording"]
+       return out345
+      erec345["action_out"] = "connect_break"
+      iterations345.append(erec345)
+      break
+   var dir345: int = bint345 - aint345
+   erec345["dir_out"] = dir345
+   var nb345: int = bstart345 + dir345
+   erec345["nb_out"] = nb345
+   var nbin345: bool = false
+   if nb345 >= 0:
+    if not ptsdone345:
+     ptsdone345 = true
+     if not s345.has("pts"):
+      var f345em: Dictionary = failed345.duplicate(true)
+      f345em["depth_present"] = out345["depth_present"]
+      f345em["w_present"] = out345["w_present"]
+      f345em["kind_present"] = out345["kind_present"]
+      f345em["dt_present"] = out345["dt_present"]
+      f345em["si_present"] = out345["si_present"]
+      f345em["a_present"] = out345["a_present"]
+      f345em["b_present"] = out345["b_present"]
+      f345em["u_present"] = out345["u_present"]
+      f345em["o_present"] = out345["o_present"]
+      f345em["strips_present"] = out345["strips_present"]
+      f345em["strip_len_present"] = out345["strip_len_present"]
+      f345em["strip_pts_present"] = false
+      f345em["strip_conn_present"] = out345["strip_conn_present"]
+      f345em["strip_hs_present"] = out345["strip_hs_present"]
+      f345em["spd_present"] = out345["spd_present"]
+      f345em["slow_present"] = out345["slow_present"]
+      f345em["draws_present"] = out345["draws_present"]
+      f345em["bad_field_out"] = "pts"
+      f345em["bad_index_out"] = erec345["index"]
+      f345em["actions"] = []
+      return f345em
+     out345["strip_pts_present"] = true
+     if typeof(s345["pts"]) != TYPE_ARRAY:
+      var f345en: Dictionary = failed345.duplicate(true)
+      f345en["depth_present"] = out345["depth_present"]
+      f345en["w_present"] = out345["w_present"]
+      f345en["kind_present"] = out345["kind_present"]
+      f345en["dt_present"] = out345["dt_present"]
+      f345en["si_present"] = out345["si_present"]
+      f345en["a_present"] = out345["a_present"]
+      f345en["b_present"] = out345["b_present"]
+      f345en["u_present"] = out345["u_present"]
+      f345en["o_present"] = out345["o_present"]
+      f345en["strips_present"] = out345["strips_present"]
+      f345en["strip_len_present"] = out345["strip_len_present"]
+      f345en["strip_pts_present"] = true
+      f345en["strip_conn_present"] = out345["strip_conn_present"]
+      f345en["strip_hs_present"] = out345["strip_hs_present"]
+      f345en["spd_present"] = out345["spd_present"]
+      f345en["slow_present"] = out345["slow_present"]
+      f345en["draws_present"] = out345["draws_present"]
+      f345en["bad_field_out"] = "pts"
+      f345en["bad_index_out"] = erec345["index"]
+      f345en["actions"] = []
+      return f345en
+     ptslist345 = _stepw_copy_v345(s345["pts"])
+     out345["pts_length_out"] = ptslist345.size()
+    erec345["nb_below_out"] = not (float(nb345) >= float(ptslist345.size()))
+    nbin345 = erec345["nb_below_out"]
+   if nbin345:
+    aint345 = bstart345
+    bint345 = nb345
+   else:
+    aint345 = bstart345
+    bint345 = bstart345 - dir345
+   uf345 = 0.0
+   erec345["action_out"] = "continue_dir"
+   erec345["a_after_out"] = aint345
+   erec345["b_after_out"] = bint345
+   erec345["u_after_out"] = uf345
+   erec345["o_after_out"] = of345
+   iterations345.append(erec345)
+  if not ptsdone345:
+   ptsdone345 = true
+   if not s345.has("pts"):
+    var f345eo: Dictionary = failed345.duplicate(true)
+    f345eo["depth_present"] = out345["depth_present"]
+    f345eo["w_present"] = out345["w_present"]
+    f345eo["kind_present"] = out345["kind_present"]
+    f345eo["dt_present"] = out345["dt_present"]
+    f345eo["si_present"] = out345["si_present"]
+    f345eo["a_present"] = out345["a_present"]
+    f345eo["b_present"] = out345["b_present"]
+    f345eo["u_present"] = out345["u_present"]
+    f345eo["o_present"] = out345["o_present"]
+    f345eo["strips_present"] = out345["strips_present"]
+    f345eo["strip_len_present"] = out345["strip_len_present"]
+    f345eo["strip_pts_present"] = false
+    f345eo["strip_conn_present"] = out345["strip_conn_present"]
+    f345eo["strip_hs_present"] = out345["strip_hs_present"]
+    f345eo["spd_present"] = out345["spd_present"]
+    f345eo["slow_present"] = out345["slow_present"]
+    f345eo["draws_present"] = out345["draws_present"]
+    f345eo["bad_field_out"] = "pts"
+    f345eo["actions"] = []
+    return f345eo
+   out345["strip_pts_present"] = true
+   if typeof(s345["pts"]) != TYPE_ARRAY:
+    var f345ep: Dictionary = failed345.duplicate(true)
+    f345ep["depth_present"] = out345["depth_present"]
+    f345ep["w_present"] = out345["w_present"]
+    f345ep["kind_present"] = out345["kind_present"]
+    f345ep["dt_present"] = out345["dt_present"]
+    f345ep["si_present"] = out345["si_present"]
+    f345ep["a_present"] = out345["a_present"]
+    f345ep["b_present"] = out345["b_present"]
+    f345ep["u_present"] = out345["u_present"]
+    f345ep["o_present"] = out345["o_present"]
+    f345ep["strips_present"] = out345["strips_present"]
+    f345ep["strip_len_present"] = out345["strip_len_present"]
+    f345ep["strip_pts_present"] = true
+    f345ep["strip_conn_present"] = out345["strip_conn_present"]
+    f345ep["strip_hs_present"] = out345["strip_hs_present"]
+    f345ep["spd_present"] = out345["spd_present"]
+    f345ep["slow_present"] = out345["slow_present"]
+    f345ep["draws_present"] = out345["draws_present"]
+    f345ep["bad_field_out"] = "pts"
+    f345ep["actions"] = []
+    return f345ep
+   ptslist345 = _stepw_copy_v345(s345["pts"])
+   out345["pts_length_out"] = ptslist345.size()
+  if 0 > aint345 or aint345 >= ptslist345.size() or 0 > bint345 or bint345 >= ptslist345.size():
+   var f345eq: Dictionary = failed345.duplicate(true)
+   f345eq["depth_present"] = out345["depth_present"]
+   f345eq["w_present"] = out345["w_present"]
+   f345eq["kind_present"] = out345["kind_present"]
+   f345eq["dt_present"] = out345["dt_present"]
+   f345eq["si_present"] = out345["si_present"]
+   f345eq["a_present"] = out345["a_present"]
+   f345eq["b_present"] = out345["b_present"]
+   f345eq["u_present"] = out345["u_present"]
+   f345eq["o_present"] = out345["o_present"]
+   f345eq["strips_present"] = out345["strips_present"]
+   f345eq["strip_len_present"] = out345["strip_len_present"]
+   f345eq["strip_pts_present"] = out345["strip_pts_present"]
+   f345eq["strip_conn_present"] = out345["strip_conn_present"]
+   f345eq["strip_hs_present"] = out345["strip_hs_present"]
+   f345eq["spd_present"] = out345["spd_present"]
+   f345eq["slow_present"] = out345["slow_present"]
+   f345eq["draws_present"] = out345["draws_present"]
+   f345eq["bad_field_out"] = "pt"
+   f345eq["actions"] = []
+   return f345eq
+  var aptv345 = ptslist345[aint345]
+  var bptv345 = ptslist345[bint345]
+  if typeof(aptv345) != TYPE_ARRAY or typeof(bptv345) != TYPE_ARRAY or not ((aptv345 as Array).size() >= 2) or not ((bptv345 as Array).size() >= 2):
+   var f345er: Dictionary = failed345.duplicate(true)
+   f345er["depth_present"] = out345["depth_present"]
+   f345er["w_present"] = out345["w_present"]
+   f345er["kind_present"] = out345["kind_present"]
+   f345er["dt_present"] = out345["dt_present"]
+   f345er["si_present"] = out345["si_present"]
+   f345er["a_present"] = out345["a_present"]
+   f345er["b_present"] = out345["b_present"]
+   f345er["u_present"] = out345["u_present"]
+   f345er["o_present"] = out345["o_present"]
+   f345er["strips_present"] = out345["strips_present"]
+   f345er["strip_len_present"] = out345["strip_len_present"]
+   f345er["strip_pts_present"] = out345["strip_pts_present"]
+   f345er["strip_conn_present"] = out345["strip_conn_present"]
+   f345er["strip_hs_present"] = out345["strip_hs_present"]
+   f345er["spd_present"] = out345["spd_present"]
+   f345er["slow_present"] = out345["slow_present"]
+   f345er["draws_present"] = out345["draws_present"]
+   f345er["bad_field_out"] = "pt"
+   f345er["actions"] = []
+   return f345er
+  var apt345: Array = aptv345
+  var bpt345: Array = bptv345
+  if typeof(apt345[0]) != TYPE_INT and typeof(apt345[0]) != TYPE_FLOAT or typeof(apt345[1]) != TYPE_INT and typeof(apt345[1]) != TYPE_FLOAT or typeof(bpt345[0]) != TYPE_INT and typeof(bpt345[0]) != TYPE_FLOAT or typeof(bpt345[1]) != TYPE_INT and typeof(bpt345[1]) != TYPE_FLOAT:
+   var f345es: Dictionary = failed345.duplicate(true)
+   f345es["depth_present"] = out345["depth_present"]
+   f345es["w_present"] = out345["w_present"]
+   f345es["kind_present"] = out345["kind_present"]
+   f345es["dt_present"] = out345["dt_present"]
+   f345es["si_present"] = out345["si_present"]
+   f345es["a_present"] = out345["a_present"]
+   f345es["b_present"] = out345["b_present"]
+   f345es["u_present"] = out345["u_present"]
+   f345es["o_present"] = out345["o_present"]
+   f345es["strips_present"] = out345["strips_present"]
+   f345es["strip_len_present"] = out345["strip_len_present"]
+   f345es["strip_pts_present"] = out345["strip_pts_present"]
+   f345es["strip_conn_present"] = out345["strip_conn_present"]
+   f345es["strip_hs_present"] = out345["strip_hs_present"]
+   f345es["spd_present"] = out345["spd_present"]
+   f345es["slow_present"] = out345["slow_present"]
+   f345es["draws_present"] = out345["draws_present"]
+   f345es["bad_field_out"] = "pt"
+   f345es["actions"] = []
+   return f345es
+  var ax345: float = float(apt345[0])
+  var az345: float = float(apt345[1])
+  var bx345: float = float(bpt345[0])
+  var bz345: float = float(bpt345[1])
+  if not is_finite(ax345) or not is_finite(az345) or not is_finite(bx345) or not is_finite(bz345):
+   var f345et: Dictionary = failed345.duplicate(true)
+   f345et["depth_present"] = out345["depth_present"]
+   f345et["w_present"] = out345["w_present"]
+   f345et["kind_present"] = out345["kind_present"]
+   f345et["dt_present"] = out345["dt_present"]
+   f345et["si_present"] = out345["si_present"]
+   f345et["a_present"] = out345["a_present"]
+   f345et["b_present"] = out345["b_present"]
+   f345et["u_present"] = out345["u_present"]
+   f345et["o_present"] = out345["o_present"]
+   f345et["strips_present"] = out345["strips_present"]
+   f345et["strip_len_present"] = out345["strip_len_present"]
+   f345et["strip_pts_present"] = out345["strip_pts_present"]
+   f345et["strip_conn_present"] = out345["strip_conn_present"]
+   f345et["strip_hs_present"] = out345["strip_hs_present"]
+   f345et["spd_present"] = out345["spd_present"]
+   f345et["slow_present"] = out345["slow_present"]
+   f345et["draws_present"] = out345["draws_present"]
+   f345et["bad_field_out"] = "pt"
+   f345et["actions"] = []
+   return f345et
+  var segfinal345: int = mini(aint345, bint345)
+  out345["seg_final_out"] = segfinal345
+  if not lendone345:
+   lendone345 = true
+   if s345.has("len"):
+    out345["strip_len_present"] = true
+    if typeof(s345["len"]) != TYPE_ARRAY:
+     var f345eu: Dictionary = failed345.duplicate(true)
+     f345eu["depth_present"] = out345["depth_present"]
+     f345eu["w_present"] = out345["w_present"]
+     f345eu["kind_present"] = out345["kind_present"]
+     f345eu["dt_present"] = out345["dt_present"]
+     f345eu["si_present"] = out345["si_present"]
+     f345eu["a_present"] = out345["a_present"]
+     f345eu["b_present"] = out345["b_present"]
+     f345eu["u_present"] = out345["u_present"]
+     f345eu["o_present"] = out345["o_present"]
+     f345eu["strips_present"] = out345["strips_present"]
+     f345eu["strip_len_present"] = true
+     f345eu["strip_pts_present"] = out345["strip_pts_present"]
+     f345eu["strip_conn_present"] = out345["strip_conn_present"]
+     f345eu["strip_hs_present"] = out345["strip_hs_present"]
+     f345eu["spd_present"] = out345["spd_present"]
+     f345eu["slow_present"] = out345["slow_present"]
+     f345eu["draws_present"] = out345["draws_present"]
+     f345eu["bad_field_out"] = "len"
+     f345eu["actions"] = []
+     return f345eu
+    lenlist345 = _stepw_copy_v345(s345["len"])
+   else:
+    out345["strip_len_present"] = false
+  var lenfpresent345: bool = segfinal345 >= 0 and not (segfinal345 >= lenlist345.size())
+  var lenfraw345 = lenlist345[segfinal345] if lenfpresent345 else null
+  var lenft345: bool = _hp_paint_truthy_v279(lenfraw345) if lenfpresent345 else false
+  var lenfinalf345: float = 1.0
+  if lenft345:
+   if typeof(lenfraw345) != TYPE_INT and typeof(lenfraw345) != TYPE_FLOAT:
+    var f345ev: Dictionary = failed345.duplicate(true)
+    f345ev["depth_present"] = out345["depth_present"]
+    f345ev["w_present"] = out345["w_present"]
+    f345ev["kind_present"] = out345["kind_present"]
+    f345ev["dt_present"] = out345["dt_present"]
+    f345ev["si_present"] = out345["si_present"]
+    f345ev["a_present"] = out345["a_present"]
+    f345ev["b_present"] = out345["b_present"]
+    f345ev["u_present"] = out345["u_present"]
+    f345ev["o_present"] = out345["o_present"]
+    f345ev["strips_present"] = out345["strips_present"]
+    f345ev["strip_len_present"] = out345["strip_len_present"]
+    f345ev["strip_pts_present"] = out345["strip_pts_present"]
+    f345ev["strip_conn_present"] = out345["strip_conn_present"]
+    f345ev["strip_hs_present"] = out345["strip_hs_present"]
+    f345ev["spd_present"] = out345["spd_present"]
+    f345ev["slow_present"] = out345["slow_present"]
+    f345ev["draws_present"] = out345["draws_present"]
+    f345ev["bad_field_out"] = "len_final"
+    f345ev["actions"] = []
+    return f345ev
+   lenfinalf345 = float(lenfraw345)
+   if not is_finite(lenfinalf345):
+    var f345ew: Dictionary = failed345.duplicate(true)
+    f345ew["depth_present"] = out345["depth_present"]
+    f345ew["w_present"] = out345["w_present"]
+    f345ew["kind_present"] = out345["kind_present"]
+    f345ew["dt_present"] = out345["dt_present"]
+    f345ew["si_present"] = out345["si_present"]
+    f345ew["a_present"] = out345["a_present"]
+    f345ew["b_present"] = out345["b_present"]
+    f345ew["u_present"] = out345["u_present"]
+    f345ew["o_present"] = out345["o_present"]
+    f345ew["strips_present"] = out345["strips_present"]
+    f345ew["strip_len_present"] = out345["strip_len_present"]
+    f345ew["strip_pts_present"] = out345["strip_pts_present"]
+    f345ew["strip_conn_present"] = out345["strip_conn_present"]
+    f345ew["strip_hs_present"] = out345["strip_hs_present"]
+    f345ew["spd_present"] = out345["spd_present"]
+    f345ew["slow_present"] = out345["slow_present"]
+    f345ew["draws_present"] = out345["draws_present"]
+    f345ew["bad_field_out"] = "len_final"
+    f345ew["actions"] = []
+    return f345ew
+   out345["len_final_out"] = _stepw_copy_v345(lenfraw345)
+  else:
+   out345["len_final_out"] = 1
+  out345["len_final_fallback_out"] = not lenft345
+  var frac345: float = uf345 / lenfinalf345
+  out345["frac_out"] = frac345
+  var ex345: float = (bx345 - ax345) / lenfinalf345
+  out345["ex_out"] = ex345
+  var ez345: float = (bz345 - az345) / lenfinalf345
+  out345["ez_out"] = ez345
+  if not is_finite(frac345) or not is_finite(ex345) or not is_finite(ez345):
+   var f345ex: Dictionary = failed345.duplicate(true)
+   f345ex["depth_present"] = out345["depth_present"]
+   f345ex["w_present"] = out345["w_present"]
+   f345ex["kind_present"] = out345["kind_present"]
+   f345ex["dt_present"] = out345["dt_present"]
+   f345ex["si_present"] = out345["si_present"]
+   f345ex["a_present"] = out345["a_present"]
+   f345ex["b_present"] = out345["b_present"]
+   f345ex["u_present"] = out345["u_present"]
+   f345ex["o_present"] = out345["o_present"]
+   f345ex["strips_present"] = out345["strips_present"]
+   f345ex["strip_len_present"] = out345["strip_len_present"]
+   f345ex["strip_pts_present"] = out345["strip_pts_present"]
+   f345ex["strip_conn_present"] = out345["strip_conn_present"]
+   f345ex["strip_hs_present"] = out345["strip_hs_present"]
+   f345ex["spd_present"] = out345["spd_present"]
+   f345ex["slow_present"] = out345["slow_present"]
+   f345ex["draws_present"] = out345["draws_present"]
+   f345ex["bad_field_out"] = "frac"
+   f345ex["actions"] = []
+   return f345ex
+  var xafter345: float = ax345 + (bx345 - ax345) * frac345 - ez345 * of345
+  out345["x_after_out"] = xafter345
+  var zafter345: float = az345 + (bz345 - az345) * frac345 + ex345 * of345
+  out345["z_after_out"] = zafter345
+  if not is_finite(xafter345) or not is_finite(zafter345):
+   var f345ey: Dictionary = failed345.duplicate(true)
+   f345ey["depth_present"] = out345["depth_present"]
+   f345ey["w_present"] = out345["w_present"]
+   f345ey["kind_present"] = out345["kind_present"]
+   f345ey["dt_present"] = out345["dt_present"]
+   f345ey["si_present"] = out345["si_present"]
+   f345ey["a_present"] = out345["a_present"]
+   f345ey["b_present"] = out345["b_present"]
+   f345ey["u_present"] = out345["u_present"]
+   f345ey["o_present"] = out345["o_present"]
+   f345ey["strips_present"] = out345["strips_present"]
+   f345ey["strip_len_present"] = out345["strip_len_present"]
+   f345ey["strip_pts_present"] = out345["strip_pts_present"]
+   f345ey["strip_conn_present"] = out345["strip_conn_present"]
+   f345ey["strip_hs_present"] = out345["strip_hs_present"]
+   f345ey["spd_present"] = out345["spd_present"]
+   f345ey["slow_present"] = out345["slow_present"]
+   f345ey["draws_present"] = out345["draws_present"]
+   f345ey["bad_field_out"] = "final_point"
+   f345ey["actions"] = []
+   return f345ey
+  if not hsdone345:
+   hsdone345 = true
+   if not s345.has("hs"):
+    var f345ez: Dictionary = failed345.duplicate(true)
+    f345ez["depth_present"] = out345["depth_present"]
+    f345ez["w_present"] = out345["w_present"]
+    f345ez["kind_present"] = out345["kind_present"]
+    f345ez["dt_present"] = out345["dt_present"]
+    f345ez["si_present"] = out345["si_present"]
+    f345ez["a_present"] = out345["a_present"]
+    f345ez["b_present"] = out345["b_present"]
+    f345ez["u_present"] = out345["u_present"]
+    f345ez["o_present"] = out345["o_present"]
+    f345ez["strips_present"] = out345["strips_present"]
+    f345ez["strip_len_present"] = out345["strip_len_present"]
+    f345ez["strip_pts_present"] = out345["strip_pts_present"]
+    f345ez["strip_conn_present"] = out345["strip_conn_present"]
+    f345ez["strip_hs_present"] = false
+    f345ez["spd_present"] = out345["spd_present"]
+    f345ez["slow_present"] = out345["slow_present"]
+    f345ez["draws_present"] = out345["draws_present"]
+    f345ez["bad_field_out"] = "hs"
+    f345ez["actions"] = []
+    return f345ez
+   out345["strip_hs_present"] = true
+   if typeof(s345["hs"]) != TYPE_ARRAY:
+    var f345fa: Dictionary = failed345.duplicate(true)
+    f345fa["depth_present"] = out345["depth_present"]
+    f345fa["w_present"] = out345["w_present"]
+    f345fa["kind_present"] = out345["kind_present"]
+    f345fa["dt_present"] = out345["dt_present"]
+    f345fa["si_present"] = out345["si_present"]
+    f345fa["a_present"] = out345["a_present"]
+    f345fa["b_present"] = out345["b_present"]
+    f345fa["u_present"] = out345["u_present"]
+    f345fa["o_present"] = out345["o_present"]
+    f345fa["strips_present"] = out345["strips_present"]
+    f345fa["strip_len_present"] = out345["strip_len_present"]
+    f345fa["strip_pts_present"] = out345["strip_pts_present"]
+    f345fa["strip_conn_present"] = out345["strip_conn_present"]
+    f345fa["strip_hs_present"] = true
+    f345fa["spd_present"] = out345["spd_present"]
+    f345fa["slow_present"] = out345["slow_present"]
+    f345fa["draws_present"] = out345["draws_present"]
+    f345fa["bad_field_out"] = "hs"
+    f345fa["actions"] = []
+    return f345fa
+   hslist345 = _stepw_copy_v345(s345["hs"])
+  if 0 > aint345 or aint345 >= hslist345.size() or 0 > bint345 or bint345 >= hslist345.size():
+   var f345fb: Dictionary = failed345.duplicate(true)
+   f345fb["depth_present"] = out345["depth_present"]
+   f345fb["w_present"] = out345["w_present"]
+   f345fb["kind_present"] = out345["kind_present"]
+   f345fb["dt_present"] = out345["dt_present"]
+   f345fb["si_present"] = out345["si_present"]
+   f345fb["a_present"] = out345["a_present"]
+   f345fb["b_present"] = out345["b_present"]
+   f345fb["u_present"] = out345["u_present"]
+   f345fb["o_present"] = out345["o_present"]
+   f345fb["strips_present"] = out345["strips_present"]
+   f345fb["strip_len_present"] = out345["strip_len_present"]
+   f345fb["strip_pts_present"] = out345["strip_pts_present"]
+   f345fb["strip_conn_present"] = out345["strip_conn_present"]
+   f345fb["strip_hs_present"] = out345["strip_hs_present"]
+   f345fb["spd_present"] = out345["spd_present"]
+   f345fb["slow_present"] = out345["slow_present"]
+   f345fb["draws_present"] = out345["draws_present"]
+   f345fb["bad_field_out"] = "hs"
+   f345fb["actions"] = []
+   return f345fb
+  var hsav345 = hslist345[aint345]
+  var hsbv345 = hslist345[bint345]
+  if typeof(hsav345) != TYPE_INT and typeof(hsav345) != TYPE_FLOAT or typeof(hsbv345) != TYPE_INT and typeof(hsbv345) != TYPE_FLOAT:
+   var f345fc: Dictionary = failed345.duplicate(true)
+   f345fc["depth_present"] = out345["depth_present"]
+   f345fc["w_present"] = out345["w_present"]
+   f345fc["kind_present"] = out345["kind_present"]
+   f345fc["dt_present"] = out345["dt_present"]
+   f345fc["si_present"] = out345["si_present"]
+   f345fc["a_present"] = out345["a_present"]
+   f345fc["b_present"] = out345["b_present"]
+   f345fc["u_present"] = out345["u_present"]
+   f345fc["o_present"] = out345["o_present"]
+   f345fc["strips_present"] = out345["strips_present"]
+   f345fc["strip_len_present"] = out345["strip_len_present"]
+   f345fc["strip_pts_present"] = out345["strip_pts_present"]
+   f345fc["strip_conn_present"] = out345["strip_conn_present"]
+   f345fc["strip_hs_present"] = out345["strip_hs_present"]
+   f345fc["spd_present"] = out345["spd_present"]
+   f345fc["slow_present"] = out345["slow_present"]
+   f345fc["draws_present"] = out345["draws_present"]
+   f345fc["bad_field_out"] = "hs"
+   f345fc["actions"] = []
+   return f345fc
+  var hsaf345: float = float(hsav345)
+  var hsbf345: float = float(hsbv345)
+  var yafter345: float = hsaf345 + (hsbf345 - hsaf345) * frac345
+  out345["y_after_out"] = yafter345
+  if not is_finite(hsaf345) or not is_finite(hsbf345) or not is_finite(yafter345):
+   var f345fd: Dictionary = failed345.duplicate(true)
+   f345fd["depth_present"] = out345["depth_present"]
+   f345fd["w_present"] = out345["w_present"]
+   f345fd["kind_present"] = out345["kind_present"]
+   f345fd["dt_present"] = out345["dt_present"]
+   f345fd["si_present"] = out345["si_present"]
+   f345fd["a_present"] = out345["a_present"]
+   f345fd["b_present"] = out345["b_present"]
+   f345fd["u_present"] = out345["u_present"]
+   f345fd["o_present"] = out345["o_present"]
+   f345fd["strips_present"] = out345["strips_present"]
+   f345fd["strip_len_present"] = out345["strip_len_present"]
+   f345fd["strip_pts_present"] = out345["strip_pts_present"]
+   f345fd["strip_conn_present"] = out345["strip_conn_present"]
+   f345fd["strip_hs_present"] = out345["strip_hs_present"]
+   f345fd["spd_present"] = out345["spd_present"]
+   f345fd["slow_present"] = out345["slow_present"]
+   f345fd["draws_present"] = out345["draws_present"]
+   f345fd["bad_field_out"] = "y_after"
+   f345fd["actions"] = []
+   return f345fd
+  if not w345.has("yaw"):
+   var f345fe: Dictionary = failed345.duplicate(true)
+   f345fe["depth_present"] = out345["depth_present"]
+   f345fe["w_present"] = out345["w_present"]
+   f345fe["kind_present"] = out345["kind_present"]
+   f345fe["dt_present"] = out345["dt_present"]
+   f345fe["si_present"] = out345["si_present"]
+   f345fe["a_present"] = out345["a_present"]
+   f345fe["b_present"] = out345["b_present"]
+   f345fe["u_present"] = out345["u_present"]
+   f345fe["o_present"] = out345["o_present"]
+   f345fe["strips_present"] = out345["strips_present"]
+   f345fe["strip_len_present"] = out345["strip_len_present"]
+   f345fe["strip_pts_present"] = out345["strip_pts_present"]
+   f345fe["strip_conn_present"] = out345["strip_conn_present"]
+   f345fe["strip_hs_present"] = out345["strip_hs_present"]
+   f345fe["spd_present"] = out345["spd_present"]
+   f345fe["slow_present"] = out345["slow_present"]
+   f345fe["yaw_present"] = false
+   f345fe["draws_present"] = out345["draws_present"]
+   f345fe["bad_field_out"] = "yaw"
+   f345fe["actions"] = []
+   return f345fe
+  out345["yaw_present"] = true
+  var yawv345l = w345["yaw"]
+  if typeof(yawv345l) != TYPE_INT and typeof(yawv345l) != TYPE_FLOAT:
+   var f345ff: Dictionary = failed345.duplicate(true)
+   f345ff["depth_present"] = out345["depth_present"]
+   f345ff["w_present"] = out345["w_present"]
+   f345ff["kind_present"] = out345["kind_present"]
+   f345ff["dt_present"] = out345["dt_present"]
+   f345ff["si_present"] = out345["si_present"]
+   f345ff["a_present"] = out345["a_present"]
+   f345ff["b_present"] = out345["b_present"]
+   f345ff["u_present"] = out345["u_present"]
+   f345ff["o_present"] = out345["o_present"]
+   f345ff["strips_present"] = out345["strips_present"]
+   f345ff["strip_len_present"] = out345["strip_len_present"]
+   f345ff["strip_pts_present"] = out345["strip_pts_present"]
+   f345ff["strip_conn_present"] = out345["strip_conn_present"]
+   f345ff["strip_hs_present"] = out345["strip_hs_present"]
+   f345ff["spd_present"] = out345["spd_present"]
+   f345ff["slow_present"] = out345["slow_present"]
+   f345ff["yaw_present"] = true
+   f345ff["draws_present"] = out345["draws_present"]
+   f345ff["bad_field_out"] = "yaw"
+   f345ff["actions"] = []
+   return f345ff
+  out345["yaw_in"] = _stepw_copy_v345(yawv345l)
+  var yawfl345: float = float(yawv345l)
+  if not is_finite(yawfl345):
+   var f345fg: Dictionary = failed345.duplicate(true)
+   f345fg["depth_present"] = out345["depth_present"]
+   f345fg["w_present"] = out345["w_present"]
+   f345fg["kind_present"] = out345["kind_present"]
+   f345fg["dt_present"] = out345["dt_present"]
+   f345fg["si_present"] = out345["si_present"]
+   f345fg["a_present"] = out345["a_present"]
+   f345fg["b_present"] = out345["b_present"]
+   f345fg["u_present"] = out345["u_present"]
+   f345fg["o_present"] = out345["o_present"]
+   f345fg["strips_present"] = out345["strips_present"]
+   f345fg["strip_len_present"] = out345["strip_len_present"]
+   f345fg["strip_pts_present"] = out345["strip_pts_present"]
+   f345fg["strip_conn_present"] = out345["strip_conn_present"]
+   f345fg["strip_hs_present"] = out345["strip_hs_present"]
+   f345fg["spd_present"] = out345["spd_present"]
+   f345fg["slow_present"] = out345["slow_present"]
+   f345fg["yaw_present"] = true
+   f345fg["draws_present"] = out345["draws_present"]
+   f345fg["bad_field_out"] = "yaw"
+   f345fg["actions"] = []
+   return f345fg
+  var tyl345: float = atan2(ex345, ez345)
+  var tydiffl345: float = tyl345 - yawfl345
+  var yawfactorl345: float = minf(1.0, dtf345 * 5.0)
+  var yawdeltal345: float = atan2(sin(tydiffl345), cos(tydiffl345)) * yawfactorl345
+  var yawafterl345: float = yawfl345 + yawdeltal345
+  out345["yaw_after_out"] = yawafterl345
+  if not is_finite(tyl345) or not is_finite(tydiffl345) or not is_finite(yawfactorl345) or not is_finite(yawdeltal345) or not is_finite(yawafterl345):
+   var f345fh: Dictionary = failed345.duplicate(true)
+   f345fh["depth_present"] = out345["depth_present"]
+   f345fh["w_present"] = out345["w_present"]
+   f345fh["kind_present"] = out345["kind_present"]
+   f345fh["dt_present"] = out345["dt_present"]
+   f345fh["si_present"] = out345["si_present"]
+   f345fh["a_present"] = out345["a_present"]
+   f345fh["b_present"] = out345["b_present"]
+   f345fh["u_present"] = out345["u_present"]
+   f345fh["o_present"] = out345["o_present"]
+   f345fh["strips_present"] = out345["strips_present"]
+   f345fh["strip_len_present"] = out345["strip_len_present"]
+   f345fh["strip_pts_present"] = out345["strip_pts_present"]
+   f345fh["strip_conn_present"] = out345["strip_conn_present"]
+   f345fh["strip_hs_present"] = out345["strip_hs_present"]
+   f345fh["spd_present"] = out345["spd_present"]
+   f345fh["slow_present"] = out345["slow_present"]
+   f345fh["yaw_present"] = out345["yaw_present"]
+   f345fh["draws_present"] = out345["draws_present"]
+   f345fh["bad_field_out"] = "yaw_after"
+   f345fh["actions"] = []
+   return f345fh
+  out345["final_a_out"] = aint345
+  out345["final_b_out"] = bint345
+  out345["final_u_out"] = uf345
+  out345["final_o_out"] = of345
+  out345["iterations_out"] = _stepw_copy_v345(iterations345)
+  out345["iteration_count_out"] = iterations345.size()
+  out345["guard_final_out"] = guard345
+  if drawsdone345:
+   out345["draws_out"] = _stepw_copy_v345(drawsconsumed345)
+   out345["draw_count_out"] = drawsconsumed345.size()
+  out345["branch"] = "stepw_lane_done"
+  out345["result"] = true
+  out345["return_wording"] = "true return wording only; the lane return stays in words and no production walker is touched"
+  out345["actions"] = ["declaration_wording", "lane_wording", "return_wording"]
+  return out345
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
