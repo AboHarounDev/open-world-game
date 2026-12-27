@@ -18932,6 +18932,83 @@ func _run() -> void:
 	expect(res299y2["branch"] == "no_record" and res299y2["ok"] == false, "299y2 array record")
 	var res299y3: Dictionary = game._need_plan_v299("bad299")
 	expect(res299y3["branch"] == "no_record" and res299y3["ok"] == false, "299y3 string record")
+	var rec300a: Dictionary = {"marker": 300}
+	var res300a: Dictionary = game._fixmats_plan_v300(rec300a)
+	expect(res300a["branch"] == "fixmats_failed" and res300a["ok"] and res300a["result"] == false and res300a.size() == 15, "300a1 absent root fails closed size15")
+	expect(res300a["root_present"] == false and res300a["root_in"] == null and res300a["actions"] == [] and res300a["nodes_present"] == null, "300a2 absent root flags")
+	expect(rec300a.size() == 1 and rec300a["marker"] == 300 and rec300a.has("root_present") == false, "300a3 caller untouched")
+	var rec300b: Dictionary = {"root_in": "bad300root", "nodes_in": []}
+	var res300b: Dictionary = game._fixmats_plan_v300(rec300b)
+	expect(res300b["branch"] == "fixmats_failed" and res300b["root_present"] == true and res300b["actions"] == [], "300b1 non-dictionary root fails closed")
+	var rec300n: Dictionary = {"root_in": null}
+	var res300n: Dictionary = game._fixmats_plan_v300(rec300n)
+	expect(res300n["branch"] == "fixmats_failed" and res300n["root_present"] == true and res300n["root_in"] == null, "300n1 present null root fails closed")
+	var rec300c: Dictionary = {"root_in": {"name": "root300"}, "window": true, "document": null, "THREE": {"x": 1}, "scene": INF, "canvas": [1], "LIB": {"height": "bad300lib"}, "S": 5, "F": {"list": [9]}, "PEND": [{"w": 9}], "FAUNA": "bad300", "F36": {"cow": "bad300f36"}, "KB": "bad300kb", "SPD": {"cow": 9}, "SIZE": "bad300size", "GRAZE": [1], "TPL": {"bad": 1}, "WAIT": {"bad": 2}, "BAD": {"bad": 3}, "Q": [1], "CFG": "bad300cfg", "CHARENV": "bad300charenv", "hash": "bad300hash", "rngF": "bad300rngf", "pump2": "bad300pump2", "fire": "bad300fire", "need": "bad300need", "fixMats": "bad300fixmats"}
+	var res300c: Dictionary = game._fixmats_plan_v300(rec300c)
+	expect(res300c["branch"] == "fixmats_recorded" and res300c["ok"] and res300c["result"] and res300c["root_present"] == true and res300c["root_in"] == {"name": "root300"}, "300c1 garbage names root recorded")
+	expect(res300c["nodes_present"] == false and res300c["nodes_in"] == null and res300c["nodes_count_out"] == 0 and res300c["iterations_out"] == [] and res300c["mesh_count_out"] == 0 and res300c["sk_out"] == null, "300c2 absent nodes empty traversal")
+	expect(res300c["actions"] == ["declaration_wording", "root_present", "root_in", "traverse_wording", "nodes_present", "nodes_in", "nodes_count_out", "iterations_out", "mesh_count_out", "return_wording", "sk_out"], "300c3 actions literal order")
+	expect(res300c["traverse_wording"].contains("traverse wording only") and res300c["return_wording"].contains("return wording only") and rec300c["fixMats"] == "bad300fixmats" and rec300c["THREE"] == {"x": 1}, "300c4 wording only garbage untouched")
+	var rec300d: Dictionary = {"root_in": {}, "nodes_in": "bad300nodes"}
+	var res300d: Dictionary = game._fixmats_plan_v300(rec300d)
+	expect(res300d["branch"] == "fixmats_failed" and res300d["root_present"] == true and res300d["nodes_present"] == true and res300d["actions"] == [], "300d1 non-array nodes fails closed")
+	var rec300e: Dictionary = {"root_in": {"name": "root300e"}, "nodes_in": [{"name": "grp300", "isMesh": false}, {"name": "body300", "isMesh": true, "isSkinnedMesh": true, "material": {"map": "tex300", "color": {"r": 1}, "roughness": 0.5}}]}
+	var res300e: Dictionary = game._fixmats_plan_v300(rec300e)
+	expect(res300e["branch"] == "fixmats_recorded" and res300e["nodes_count_out"] == 2 and res300e["mesh_count_out"] == 1 and res300e["iterations_out"].size() == 2, "300e1 mesh count")
+	expect(res300e["iterations_out"][0]["is_mesh_out"] == false and res300e["iterations_out"][0]["flags_wording"] == null and res300e["iterations_out"][0]["is_skinned_out"] == null and res300e["iterations_out"][0]["materials_in"] == null, "300e2 non-mesh early return fields null")
+	expect(res300e["iterations_out"][1]["flags_wording"].contains("frustumCulled false") and res300e["iterations_out"][1]["sk_captured_out"] == true and res300e["sk_out"]["name"] == "body300", "300e3 flags wording and sk capture")
+	expect(res300e["iterations_out"][1]["new_materials_out"][0]["map_out"] == "tex300" and res300e["iterations_out"][1]["new_materials_out"][0]["color_out"] == {"r": 1} and res300e["iterations_out"][1]["new_materials_out"][0]["color_clone_wording"].contains("clone wording only"), "300e4 map and color data")
+	expect(res300e["iterations_out"][1]["new_materials_out"][0]["roughness_out"] == 0.82 and res300e["iterations_out"][1]["new_materials_out"][0]["metalness_out"] == 0 and res300e["iterations_out"][1]["new_materials_out"][0]["envmap_intensity_out"] == 0.3 and res300e["iterations_out"][1]["new_materials_out"][0]["dispose_wording"].contains("disposal wording only"), "300e5 roughness floor metalness env intensity dispose")
+	expect(res300e["iterations_out"][1]["material_is_array_out"] == false and res300e["iterations_out"][1]["assigned_out"] == res300e["iterations_out"][1]["new_materials_out"][0] and res300e["iterations_out"][1]["assign_wording"].contains("assignment wording only"), "300e6 single assignment recorded")
+	expect(rec300e["nodes_in"][1]["material"]["roughness"] == 0.5 and rec300e["nodes_in"][1]["material"]["map"] == "tex300" and rec300e.has("sk_out") == false, "300e7 caller nodes untouched")
+	var rec300f: Dictionary = {"root_in": {}, "nodes_in": [{"name": "hide300", "isMesh": true, "material": [{"roughness": 0.1}, {"map": "tex300b", "roughness": 0.9}]}, {"name": "skin300f", "isMesh": true, "isSkinnedMesh": true, "material": {"roughness": 2}}]}
+	var res300f: Dictionary = game._fixmats_plan_v300(rec300f)
+	expect(res300f["mesh_count_out"] == 2 and res300f["iterations_out"][0]["sk_captured_out"] == false and res300f["iterations_out"][1]["sk_captured_out"] == true and res300f["sk_out"]["name"] == "skin300f", "300f1 second node sk capture")
+	expect(res300f["iterations_out"][0]["material_is_array_out"] == true and res300f["iterations_out"][0]["new_materials_out"].size() == 2 and res300f["iterations_out"][0]["assigned_out"] == res300f["iterations_out"][0]["new_materials_out"], "300f2 array assignment list recorded")
+	expect(res300f["iterations_out"][0]["new_materials_out"][0]["map_out"] == null and res300f["iterations_out"][0]["new_materials_out"][0]["color_out"] == 16777215 and res300f["iterations_out"][0]["new_materials_out"][0]["color_clone_wording"] == null and res300f["iterations_out"][0]["new_materials_out"][0]["roughness_out"] == 0.82, "300f3 absent map color roughness defaults")
+	expect(res300f["iterations_out"][0]["new_materials_out"][1]["roughness_out"] == 0.9 and res300f["iterations_out"][1]["new_materials_out"][0]["roughness_out"] == 2.0, "300f4 greater roughness wins")
+	var rec300g: Dictionary = {"root_in": {}, "nodes_in": [{"name": "skin300g1", "isMesh": true, "isSkinnedMesh": true, "material": {}}, {"name": "skin300g2", "isMesh": true, "isSkinnedMesh": true, "material": {}}]}
+	var res300g: Dictionary = game._fixmats_plan_v300(rec300g)
+	expect(res300g["iterations_out"][0]["sk_captured_out"] == true and res300g["iterations_out"][1]["sk_captured_out"] == false and res300g["sk_out"]["name"] == "skin300g1", "300g1 first skinned only captured")
+	expect(res300g["iterations_out"][0]["new_materials_out"][0]["roughness_out"] == 1.0 and res300g["iterations_out"][0]["new_materials_out"][0]["envmap_wording"].contains("environment map wording only"), "300g2 absent roughness one and env wording")
+	var rec300h: Dictionary = {"root_in": {}, "nodes_in": [{"name": "nomat300", "isMesh": true}]}
+	var res300h: Dictionary = game._fixmats_plan_v300(rec300h)
+	expect(res300h["branch"] == "fixmats_failed" and res300h["root_present"] == true and res300h["nodes_present"] == true and res300h["actions"] == [], "300h1 absent material fails closed")
+	var rec300i: Dictionary = {"root_in": {}, "nodes_in": [{"isMesh": true, "material": [{"map": "tex300i"}, "bad300mat"]}]}
+	var res300i: Dictionary = game._fixmats_plan_v300(rec300i)
+	expect(res300i["branch"] == "fixmats_failed" and res300i["nodes_present"] == true and res300i["actions"] == [], "300i1 non-dictionary material element fails closed")
+	var rec300j: Dictionary = {"root_in": {}, "nodes_in": [{"isMesh": true, "material": {"roughness": "high300"}}]}
+	var res300j: Dictionary = game._fixmats_plan_v300(rec300j)
+	expect(res300j["branch"] == "fixmats_failed" and res300j["nodes_present"] == true and res300j["actions"] == [], "300j1 non-numeric roughness fails closed")
+	var rec300k: Dictionary = {"root_in": {}, "nodes_in": [{"isMesh": true, "material": {"map": 0, "color": null, "roughness": null}}]}
+	var res300k: Dictionary = game._fixmats_plan_v300(rec300k)
+	expect(res300k["branch"] == "fixmats_recorded" and res300k["iterations_out"][0]["new_materials_out"][0]["map_out"] == null and res300k["iterations_out"][0]["new_materials_out"][0]["color_out"] == 16777215 and res300k["iterations_out"][0]["new_materials_out"][0]["roughness_out"] == 0.82, "300k1 falsy map color and null roughness floor")
+	var rec300l: Dictionary = {"root_in": {}, "nodes_in": [{"isMesh": true, "material": []}]}
+	var res300l: Dictionary = game._fixmats_plan_v300(rec300l)
+	expect(res300l["branch"] == "fixmats_recorded" and res300l["mesh_count_out"] == 1 and res300l["iterations_out"][0]["materials_in"] == [] and res300l["iterations_out"][0]["new_materials_out"] == [] and res300l["iterations_out"][0]["assigned_out"] == [], "300l1 empty material array assigned empty")
+	var rec300m: Dictionary = {"root_in": {}, "nodes_in": [42]}
+	var res300m: Dictionary = game._fixmats_plan_v300(rec300m)
+	expect(res300m["branch"] == "fixmats_failed" and res300m["root_present"] == true and res300m["nodes_present"] == true and res300m["actions"] == [], "300m1 non-dictionary node fails closed")
+	var rec300q: Dictionary = {"root_in": {}, "nodes_in": [{"name": "a300", "isMesh": 1, "material": {"roughness": 0.1}}, {"name": "b300", "isMesh": ""}, {"name": "c300", "isSkinnedMesh": true}]}
+	var res300q: Dictionary = game._fixmats_plan_v300(rec300q)
+	expect(res300q["mesh_count_out"] == 1 and res300q["iterations_out"][0]["is_mesh_out"] == true and res300q["iterations_out"][1]["is_mesh_out"] == false and res300q["iterations_out"][2]["is_mesh_out"] == false and res300q["sk_out"] == null, "300q1 mesh truthiness variants")
+	var rec300r: Dictionary = {"root_in": {}, "nodes_in": [{"isMesh": true, "material": {"map": false, "color": 0, "roughness": 2}}]}
+	var res300r: Dictionary = game._fixmats_plan_v300(rec300r)
+	expect(res300r["iterations_out"][0]["new_materials_out"][0]["map_out"] == null and res300r["iterations_out"][0]["new_materials_out"][0]["color_out"] == 16777215 and res300r["iterations_out"][0]["new_materials_out"][0]["color_clone_wording"] == null and res300r["iterations_out"][0]["new_materials_out"][0]["roughness_out"] == 2.0, "300r1 falsy map and color white roughness two")
+	var rec300s: Dictionary = {"root_in": {}, "nodes_in": [{"name": "early300", "isMesh": false, "isSkinnedMesh": true}, {"name": "late300", "isMesh": true, "isSkinnedMesh": true, "material": {}}]}
+	var res300s: Dictionary = game._fixmats_plan_v300(rec300s)
+	expect(res300s["iterations_out"][0]["is_skinned_out"] == null and res300s["iterations_out"][0]["sk_captured_out"] == null and res300s["iterations_out"][1]["sk_captured_out"] == true and res300s["sk_out"]["name"] == "late300", "300s1 non-mesh skinned never consulted")
+	var res300o1: Dictionary = game._fixmats_plan_v300(rec300e)
+	res300o1["iterations_out"][1]["new_materials_out"][0]["roughness_out"] = 999
+	res300o1["actions"].append("bad300o")
+	var res300o2: Dictionary = game._fixmats_plan_v300(rec300e)
+	expect(res300o2["iterations_out"][1]["new_materials_out"][0]["roughness_out"] == 0.82 and res300o2["actions"].size() == 11 and rec300e["nodes_in"][1]["material"]["roughness"] == 0.5, "300o1 fresh results per call")
+	var res300y1: Dictionary = game._fixmats_plan_v300(null)
+	expect(res300y1["branch"] == "no_record" and res300y1["ok"] == false and res300y1["result"] == false, "300y1 null record")
+	var res300y2: Dictionary = game._fixmats_plan_v300([1, 2])
+	expect(res300y2["branch"] == "no_record" and res300y2["ok"] == false, "300y2 array record")
+	var res300y3: Dictionary = game._fixmats_plan_v300("bad300")
+	expect(res300y3["branch"] == "no_record" and res300y3["ok"] == false, "300y3 string record")
 	game.queue_free()
 	for p in [TMP, TMP_BAD, TMP_FIELDS, TMP_FIELDS_BAD, TMP_MARKERS, TMP_MARKERS_BAD, TMP_LOW, TMP_TIER]:
 		var abs_p := ProjectSettings.globalize_path(p)

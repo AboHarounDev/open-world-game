@@ -31632,6 +31632,220 @@ func _need_plan_v299(rec299) -> Dictionary:
  out299["actions"] = acts299
  return out299
 
+func _fixmats_copy_v300(v300):
+ if typeof(v300) == TYPE_DICTIONARY:
+  return (v300 as Dictionary).duplicate(true)
+ if typeof(v300) == TYPE_ARRAY:
+  return (v300 as Array).duplicate(true)
+ return v300
+
+func _fixmats_plan_v300(rec300) -> Dictionary:
+ # FixMats function part-002:1308-1313 as caller-record data plan, batch 300.
+ # Preceding bounds: need :1307 (batch 299) as the preceding executed bound, fire :1306 (batch 298), pump2 :1300-1305 (batch 297), the lazy-loading section comment :1299 as a bound note, the rngF helper :1298 (batch 296), the hash helper :1297 (batch 295), the H helper :1296 (batch 294), the fauna F initial record :1295 (batch 293), the crow table additions :1294 (batch 292), the KB normalizer :1293 (batch 291), the F36 model-name table :1290-1292 (batch 290), the v36 section comment :1289 as a bound note, the FAUNA IIFE opening block :1282-1288 (batch 289) and every earlier bound. Following bounds: fixMats36 at :1314-1317, mkTpl at :1318-1328, inst at :1329 onward and every later function, never executed here.
+ # Executor decision: fixMats alone as one caller-record plan on the single-statement pattern, because the declaration, the traverse callback body and the return form one literal function statement with no seam; no grouping with its twin fixMats36 :1314-1317 is taken because that is a separate statement whose in-place per-material environment step has its own substitute decisions, unlike the new standard material construction here. No fixMats binding substitute is taken and the declaration step is recorded in words only in declaration_wording, following the wording-only declaration precedents; any fixMats name in the caller record is therefore unconsulted garbage, and the function body is never executed against production values.
+ # Root and traverse steps: the root argument is taken as the caller-data substitute root_in, consulted at the literal traverse step with presence flag root_present. An absent root or a present non-dictionary root fails closed at that consultation only as a documented deviation because the traverse step is modelled only on a dictionary receiver, returning the failed template with the root presence flag recorded and every other partial discarded. A present dictionary root is recorded as data deep-copied when needed, and the traverse step itself stays wording only in traverse_wording; the visited nodes are modelled by the optional array substitute nodes_in as a snapshot list taken in order. An absent node list records presence false, value null and count zero following the optional-array pattern, and a present non-array node list fails closed at its consultation only as a documented deviation because the snapshot iteration is modelled only on an array receiver.
+ # Node steps: each snapshot node element is modelled only on a dictionary receiver and a non-dictionary element fails closed at its isMesh consultation point only as a documented deviation. The isMesh test records JS truthiness through _hp_paint_truthy_v279, with an absent field recording false, and a non-mesh node consults nothing further, recording null for every later per-node field exactly as the literal early return does. A mesh node records the three flag assignments in words only, then consults isSkinnedMesh with JS truthiness, and captures the first skinned mesh only when its test is truthy and no mesh has been captured yet, in literal order.
+ # Material steps: the node material is normalized to a list as recorded data, the array itself when the material field is an array and a one-element list holding the material value or null when the field is absent otherwise. Each material element is modelled only on a dictionary receiver and a non-dictionary element, including the null placeholder for an absent material field, fails closed at its consultation only as a documented deviation. Per material, map_out records the stored map value when JS-truthy and null otherwise exactly as the literal or-null fallback does; color_out records the stored color as data with clone wording only when JS-truthy and the literal white value 16777215 otherwise, with no production color ever cloned. Roughness records the greater of the literal 0.82 and the stored roughness, with an absent roughness field following the literal undefined-to-1 rule and a present null roughness following the literal null conversion to the 0.82 floor; a present non-numeric or non-finite roughness fails closed at its consultation only as a documented deviation because the greater-of step is modelled only on finite numeric receivers. Metalness 0, the character environment step in words only, envMapIntensity 0.3 and the old material disposal in words only are recorded per new material, no standard material is created and no production material is disposed. The assignment back of the new list on an array material or its single first element otherwise stays wording only in assign_wording with the recorded outcome as data in assigned_out, covering the empty array material case with an empty assigned list.
+ # Return step: return_wording records the final return in words only after the snapshot loop, and sk_out records the captured first skinned mesh node data or null exactly as the literal return does, present only through recorded node data and never a production mesh. There is no try in fixMats, so no err substitute is taken and any err name stays garbage at every point; the failed template is reachable only on the documented fail-closed consultation paths above. No fixMats execution, traverse, flag assignment, material creation, cloning, disposal or assignment against production values occurs, and no production read or write on window, document, THREE, scene, canvas, LIB, S, F, PEND, FAUNA, F36, KB, SPD, SIZE, GRAZE, TPL, WAIT, BAD, Q, CFG, CHARENV, hash, rngF, pump2, fire, need, fixMats or any exported name beyond recorded caller data occurs.
+ var failed300: Dictionary = {}
+ failed300["branch"] = "fixmats_failed"
+ failed300["ok"] = true
+ failed300["result"] = false
+ failed300["declaration_wording"] = null
+ failed300["root_present"] = null
+ failed300["root_in"] = null
+ failed300["traverse_wording"] = null
+ failed300["nodes_present"] = null
+ failed300["nodes_in"] = null
+ failed300["nodes_count_out"] = null
+ failed300["iterations_out"] = null
+ failed300["mesh_count_out"] = null
+ failed300["return_wording"] = null
+ failed300["sk_out"] = null
+ failed300["actions"] = []
+ if typeof(rec300) != TYPE_DICTIONARY:
+  var nr300: Dictionary = failed300.duplicate()
+  nr300["ok"] = false
+  nr300["branch"] = "no_record"
+  return nr300
+ var rd300: Dictionary = rec300 as Dictionary
+ var out300: Dictionary = failed300.duplicate()
+ out300["branch"] = "fixmats_recorded"
+ out300["result"] = true
+ var acts300: Array = []
+ out300["declaration_wording"] = "fixMats declaration wording only; binding recorded in words only, never executed against production values and no binding substitute taken"
+ acts300.append("declaration_wording")
+ var rootpres300: bool = rd300.has("root_in")
+ if not rootpres300:
+  var fail300r: Dictionary = failed300.duplicate()
+  fail300r["root_present"] = false
+  return fail300r
+ if typeof(rd300["root_in"]) != TYPE_DICTIONARY:
+  var fail300r2: Dictionary = failed300.duplicate()
+  fail300r2["root_present"] = true
+  return fail300r2
+ out300["root_present"] = true
+ acts300.append("root_present")
+ out300["root_in"] = _fixmats_copy_v300(rd300["root_in"])
+ acts300.append("root_in")
+ out300["traverse_wording"] = "root traverse wording only; the traverse step and every node visit stay in words and no production root is traversed"
+ acts300.append("traverse_wording")
+ var nodespres300: bool = false
+ var nodesarr300: Array = []
+ if rd300.has("nodes_in"):
+  if typeof(rd300["nodes_in"]) != TYPE_ARRAY:
+   var fail300s: Dictionary = failed300.duplicate()
+   fail300s["root_present"] = true
+   fail300s["nodes_present"] = true
+   return fail300s
+  nodespres300 = true
+  nodesarr300 = rd300["nodes_in"] as Array
+ out300["nodes_present"] = nodespres300
+ acts300.append("nodes_present")
+ if nodespres300:
+  out300["nodes_in"] = (nodesarr300 as Array).duplicate(true)
+ else:
+  out300["nodes_in"] = null
+ acts300.append("nodes_in")
+ out300["nodes_count_out"] = nodesarr300.size()
+ acts300.append("nodes_count_out")
+ var iters300: Array = []
+ var meshcount300: int = 0
+ var skcaptured300: bool = false
+ var skval300 = null
+ var idx300: int = 0
+ while idx300 != nodesarr300.size():
+  var nd300 = nodesarr300[idx300]
+  if typeof(nd300) != TYPE_DICTIONARY:
+   var fail300n: Dictionary = failed300.duplicate()
+   fail300n["root_present"] = true
+   fail300n["nodes_present"] = true
+   return fail300n
+  var nodedict300: Dictionary = nd300 as Dictionary
+  var it300: Dictionary = {}
+  it300["index"] = idx300
+  it300["node_in"] = _fixmats_copy_v300(nodedict300)
+  var ismesh300: bool = false
+  if nodedict300.has("isMesh"):
+   ismesh300 = _hp_paint_truthy_v279(nodedict300["isMesh"])
+  it300["is_mesh_out"] = ismesh300
+  if not ismesh300:
+   it300["flags_wording"] = null
+   it300["is_skinned_out"] = null
+   it300["sk_captured_out"] = null
+   it300["material_is_array_out"] = null
+   it300["materials_in"] = null
+   it300["new_materials_out"] = null
+   it300["assigned_out"] = null
+   it300["assign_wording"] = null
+  else:
+   meshcount300 = meshcount300 + 1
+   it300["flags_wording"] = "node flag assignments wording only; frustumCulled false and castShadow true and receiveShadow false are never assigned on a production node"
+   var isskin300: bool = false
+   if nodedict300.has("isSkinnedMesh"):
+    isskin300 = _hp_paint_truthy_v279(nodedict300["isSkinnedMesh"])
+   it300["is_skinned_out"] = isskin300
+   var cap300: bool = false
+   if isskin300 and not skcaptured300:
+    cap300 = true
+    skcaptured300 = true
+    skval300 = _fixmats_copy_v300(nodedict300)
+   it300["sk_captured_out"] = cap300
+   var matpresent300: bool = nodedict300.has("material")
+   var matraw300 = null
+   if matpresent300:
+    matraw300 = nodedict300["material"]
+   var isarr300: bool = matpresent300 and typeof(matraw300) == TYPE_ARRAY
+   it300["material_is_array_out"] = isarr300
+   var ms300: Array = []
+   if isarr300:
+    ms300 = (matraw300 as Array).duplicate(true)
+   else:
+    var single300 = null
+    if matpresent300:
+     single300 = _fixmats_copy_v300(matraw300)
+    ms300.append(single300)
+   it300["materials_in"] = (ms300 as Array).duplicate(true)
+   var newmats300: Array = []
+   var midx300: int = 0
+   while midx300 != ms300.size():
+    var m300 = ms300[midx300]
+    if typeof(m300) != TYPE_DICTIONARY:
+     var fail300m: Dictionary = failed300.duplicate()
+     fail300m["root_present"] = true
+     fail300m["nodes_present"] = true
+     return fail300m
+    var mdict300: Dictionary = m300 as Dictionary
+    var nm300: Dictionary = {}
+    var mapout300 = null
+    if mdict300.has("map"):
+     var mapraw300 = mdict300["map"]
+     if _hp_paint_truthy_v279(mapraw300):
+      mapout300 = _fixmats_copy_v300(mapraw300)
+    nm300["map_out"] = mapout300
+    var colorout300 = 16777215
+    var cloneword300 = null
+    if mdict300.has("color"):
+     var colorraw300 = mdict300["color"]
+     if _hp_paint_truthy_v279(colorraw300):
+      colorout300 = _fixmats_copy_v300(colorraw300)
+      cloneword300 = "material color clone wording only; the production color is never cloned"
+    nm300["color_out"] = colorout300
+    nm300["color_clone_wording"] = cloneword300
+    var roughval300: float = 1.0
+    if mdict300.has("roughness"):
+     var roughraw300 = mdict300["roughness"]
+     if roughraw300 == null:
+      roughval300 = 0.0
+     elif typeof(roughraw300) == TYPE_INT:
+      roughval300 = float(roughraw300)
+     elif typeof(roughraw300) == TYPE_FLOAT:
+      var rf300: float = roughraw300
+      if not is_finite(rf300):
+       var fail300f: Dictionary = failed300.duplicate()
+       fail300f["root_present"] = true
+       fail300f["nodes_present"] = true
+       return fail300f
+      roughval300 = rf300
+     else:
+      var fail300g: Dictionary = failed300.duplicate()
+      fail300g["root_present"] = true
+      fail300g["nodes_present"] = true
+      return fail300g
+    var roughout300: float = 0.82
+    if roughval300 > 0.82:
+     roughout300 = roughval300
+    nm300["roughness_out"] = roughout300
+    nm300["metalness_out"] = 0
+    nm300["envmap_wording"] = "character environment map wording only; CHARENV is never read and no environment map is assigned in production"
+    nm300["envmap_intensity_out"] = 0.3
+    nm300["dispose_wording"] = "old material disposal wording only; the production material dispose step is never invoked"
+    newmats300.append(nm300)
+    midx300 = midx300 + 1
+   it300["new_materials_out"] = (newmats300 as Array).duplicate(true)
+   var assigned300 = null
+   if isarr300:
+    assigned300 = (newmats300 as Array).duplicate(true)
+   elif newmats300.size() != 0:
+    assigned300 = _fixmats_copy_v300(newmats300[0])
+   it300["assigned_out"] = assigned300
+   it300["assign_wording"] = "material assignment wording only; the recorded list or first element is never assigned on a production node"
+  iters300.append(it300)
+  idx300 = idx300 + 1
+ out300["iterations_out"] = (iters300 as Array).duplicate(true)
+ acts300.append("iterations_out")
+ out300["mesh_count_out"] = meshcount300
+ acts300.append("mesh_count_out")
+ out300["return_wording"] = "fixMats return wording only; the captured skinned mesh recorded as data is returned in words and no production mesh is returned"
+ acts300.append("return_wording")
+ if skcaptured300:
+  out300["sk_out"] = _fixmats_copy_v300(skval300)
+ else:
+  out300["sk_out"] = null
+ acts300.append("sk_out")
+ out300["actions"] = acts300
+ return out300
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
