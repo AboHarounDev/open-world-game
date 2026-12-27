@@ -38083,6 +38083,351 @@ func _cityfarm_plan_v316(rec316) -> Dictionary:
  acts316.append("return_wording")
  out316["actions"] = acts316
  return out316
+func _peacocks_copy_v317(v317):
+ if typeof(v317) == TYPE_DICTIONARY:
+  return (v317 as Dictionary).duplicate(true)
+ if typeof(v317) == TYPE_ARRAY:
+  return (v317 as Array).duplicate(true)
+ return v317
+func _peacocks_is_num_v317(v317) -> bool:
+ if typeof(v317) == TYPE_INT:
+  return true
+ if typeof(v317) == TYPE_FLOAT:
+  return is_finite(v317)
+ return false
+func _peacocks_fail_v317(failed317: Dictionary, pres317: Dictionary) -> Dictionary:
+ var out317: Dictionary = failed317.duplicate(true)
+ if pres317.has("hill_present"):
+  out317["hill_present"] = pres317["hill_present"]
+ if pres317.has("cityv_present"):
+  out317["cityv_present"] = pres317["cityv_present"]
+ if pres317.has("live_present"):
+  out317["live_present"] = pres317["live_present"]
+ if pres317.has("hillx_present"):
+  out317["hillx_present"] = pres317["hillx_present"]
+ if pres317.has("hillz_present"):
+  out317["hillz_present"] = pres317["hillz_present"]
+ if pres317.has("city_present"):
+  out317["city_present"] = pres317["city_present"]
+ if pres317.has("cityx_present"):
+  out317["cityx_present"] = pres317["cityx_present"]
+ if pres317.has("dry_present"):
+  out317["dry_present"] = pres317["dry_present"]
+ if pres317.has("solid_present"):
+  out317["solid_present"] = pres317["solid_present"]
+ return out317
+func _peacocks_plan_v317(rec317) -> Dictionary:
+ # Peacocks function part-002:1391-1395 as caller-record data plan, batch 317.
+ # Preceding bounds: cityFarm :1377-1389 (batch 316) as the preceding executed bound, the city-outskirts section comment :1376 as a bound note, farmFor :1362-1375 (batch 315), the village-livestock section comment :1361 as a bound note, POP :1360 (batch 314), killGroup :1357-1359 (batch 313), fill :1354-1356 (batch 312), group :1353 (batch 311), the groups section comment :1352 as a bound note, solidHit :1349-1351 (batch 310), dry :1348 (batch 309), cityD :1347 (batch 308), vilD :1346 (batch 307), roadD :1344-1345 (batch 306), rgBuild :1341-1343 (batch 305), play :1336-1338 (batch 304), inst :1329-1335 (batch 303), mkTpl :1318-1328 (batch 302), fixMats36 :1314-1317 (batch 301), fixMats :1308-1313 (batch 300), need :1307 (batch 299), fire :1306 (batch 298), pump2 :1300-1305 (batch 297), the lazy-loading section comment :1299 as a bound note, rngF :1298 (batch 296), hash :1297 (batch 295), H :1296 (batch 294), the fauna F initial record :1295 (batch 293), the crow table additions :1294 (batch 292), KB :1293 (batch 291), the F36 model-name table :1290-1292 (batch 290) and every earlier bound. The helper-maps section comment at :1339 and the road grid declaration line at :1340 are bound notes only in this batch, and the peacocks section comment at :1390 is a bound note in this batch. Following bounds: the wilderness section comment at :1396 as a bound note, and the CELL and WILD declarations from :1397 onward including wildPlan, never executed here.
+ # Executor decision: peacocks alone as one caller-record plan on the single-function pattern, because the hill binding with its early null return, the literal two-entry start-angle list, the per-entry try loops with their three rejection gates and the per-pick group and fill steps form one literal function with no seam; no grouping with the peacocks section comment at :1390 (a bound note), the wilderness comment at :1396 or the CELL and WILD declarations from :1397 onward is taken. No binding substitute is taken for peacocks, dry, solidHit, group or fill, and the declaration step is recorded in words only in declaration_wording; any peacocks, dry, solidHit, group, fill, CITYV, CITY, CITY_DR, SPAWN, FLDR, MILL, WORLD, CFG, LIB, CAMPS, WILD, S, pop or err name in the caller record is therefore unconsulted garbage, and the function body is never executed against production values.
+ # Early-return steps: the hill value is modelled only through the caller substitute hill_in with presence flag hill_present, its stored value recorded as data deep-copied when dictionary or array, and its JS truthiness recorded through the proven twin _hp_paint_truthy_v279; an absent hill records a false presence, a null value and false truthiness following the falsy path literally. When that truthiness is false, branch records peacocks_null with result false and the early null return in words only in return_wording, with the city-live field never consulted in literal short-circuit order and every later field never consulted, following the recorded early-return precedent of batch 303. The city-live value is modelled only through the caller substitute cityv_in, a dictionary receiver consulted only when the hill truthiness holds, with presence flag cityv_present; an absent city record records a false city presence, a null value, a false live presence, a null live value and false live truthiness following the falsy path literally to the same early null return, and a present non-dictionary city record fails closed at that consultation only as a documented deviation because the live access is modelled only on a dictionary receiver. The live field is recorded with presence flag live_present and JS truthiness through the same twin, and a falsy live truthiness records the same early null return with every later field never consulted.
+ # Try steps: the literal two-entry start-angle list is recorded as data in angles_out in literal order after the early gates pass. The hill x field is first consulted at the first try point computation with presence flag hillx_present, and the hill z field next with presence flag hillz_present, each on a present finite numeric receiver, recorded as data in hillx_in and hillz_in and reused for every later try point; a truthy non-dictionary hill value fails closed at that first hill-x consultation only as a documented deviation because the hill coordinate accesses are modelled only on a dictionary receiver and this consultation point is where the literal code first reads them, and an absent or non-numeric or non-finite hill x or z fails closed at its first consultation. For each start-angle entry in literal order, up to the literal 30 tries are recorded as data in attempts_out, each computing its alternating angle from the entry start with the literal 4 step alternating by try parity and halved by integer halving and scaled by the literal PI over the literal 180, its radius from the literal 49 plus the try-modulo literal 3 scaled by the literal 2.5, and its point from the hill centre with cosine on x and negated sine on z, with any non-finite intermediate failing closed at its computation point as a documented deviation.
+ # Gate steps: the three rejection gates are recorded per try in literal short-circuit order. The city substitute city_in is a dictionary receiver first consulted at the first absolute-distance gate with presence flag city_present, and its x field next with presence flag cityx_present on a present finite numeric receiver, recorded as data in city_in and cityx_in and reused for every later try; an absent or non-dictionary city record or an absent or non-numeric or non-finite city x fails closed at that first gate consultation as documented deviations. The absolute city-x distance is recorded as data in city_abs_out, and city_gate_out records the negated below-the-literal-11 form, so a gated try consults nothing further and records null for the dry, solid margin and solid fields. The dry substitute dry_in is consulted only when the city gate passes, at its running index across the whole plan, with JS truthiness through the proven twin recorded as data in dry_out, and a falsy dry records null for the solid fields. The solidHit substitute solid_in is consulted only when dry is truthy, at its running index across the whole plan, with the literal 1.4 margin recorded as data in solid_margin_out and its JS truthiness recorded as data in solid_out; a try is picked only when the city gate passes, dry is truthy and solid is falsy, recorded in picked_out, and a picked try breaks its entry loop exactly as the literal break does. The dry and solid substitute lists are each consulted only at their literal call points in one running order across the whole plan; absent or non-array or exhausted lists fail closed at their consultation point as documented deviations.
+ # Per-pick steps: per recorded pick, the group call, its inner placement callback combining the centre distance below the literal 4.5 with the negated solidHit call against the literal 0.7 margin, the k2 assignment, the fill call and the output push stay wording only, with the key built from the literal pea prefix and the entry start recorded as data, both callback thresholds recorded as data, the literal single-entry kind list recorded as data and the fill seed recorded as data as the entry start itself. No peacocks, dry, solidHit, group or fill execution against production values occurs, the stored group placement callback is never executed, and no production read or write on WORLD, CITYV, CITY, CITY_DR, SPAWN, FLDR, MILL, CFG, LIB, CAMPS, WILD, S, pop or any exported name beyond recorded caller data occurs. The failed template retains only the presence scalars recorded up to the consultation point, with actions empty and every value, list and wording field null, as a documented decision following the recent fail-closed patterns; the function has no try block of its own, so no err substitute is taken.
+ var failed317: Dictionary = {}
+ failed317["branch"] = "peacocks_failed"
+ failed317["ok"] = true
+ failed317["result"] = false
+ failed317["declaration_wording"] = null
+ failed317["hill_present"] = null
+ failed317["hill_in"] = null
+ failed317["hill_truthy_out"] = null
+ failed317["cityv_present"] = null
+ failed317["cityv_in"] = null
+ failed317["live_present"] = null
+ failed317["live_in"] = null
+ failed317["live_truthy_out"] = null
+ failed317["angles_out"] = null
+ failed317["hillx_present"] = null
+ failed317["hillx_in"] = null
+ failed317["hillz_present"] = null
+ failed317["hillz_in"] = null
+ failed317["city_present"] = null
+ failed317["city_in"] = null
+ failed317["cityx_present"] = null
+ failed317["cityx_in"] = null
+ failed317["dry_present"] = null
+ failed317["solid_present"] = null
+ failed317["attempts_out"] = null
+ failed317["picks_out"] = null
+ failed317["groups_out"] = null
+ failed317["return_wording"] = null
+ failed317["actions"] = []
+ if typeof(rec317) != TYPE_DICTIONARY:
+  var nr317: Dictionary = failed317.duplicate(true)
+  nr317["ok"] = false
+  nr317["branch"] = "no_record"
+  return nr317
+ var rd317: Dictionary = rec317 as Dictionary
+ var out317: Dictionary = failed317.duplicate(true)
+ out317["branch"] = "peacocks_recorded"
+ out317["result"] = true
+ var acts317: Array = []
+ var pres317: Dictionary = {}
+ out317["declaration_wording"] = "peacocks declaration wording only; no binding substitute taken for peacocks, dry, solidHit, group or fill and never executed against production values"
+ acts317.append("declaration_wording")
+ var hillpres317: bool = rd317.has("hill_in")
+ pres317["hill_present"] = hillpres317
+ var hillval317 = null
+ var hilltruth317: bool = false
+ if hillpres317:
+  hillval317 = _peacocks_copy_v317(rd317["hill_in"])
+  hilltruth317 = _hp_paint_truthy_v279(hillval317)
+ out317["hill_present"] = hillpres317
+ acts317.append("hill_present")
+ out317["hill_in"] = _peacocks_copy_v317(hillval317)
+ acts317.append("hill_in")
+ out317["hill_truthy_out"] = hilltruth317
+ acts317.append("hill_truthy_out")
+ if not hilltruth317:
+  out317["branch"] = "peacocks_null"
+  out317["result"] = false
+  out317["return_wording"] = "early null return wording only; a falsy hill value returns null in words in literal short-circuit order and the city-live field is never consulted"
+  acts317.append("return_wording")
+  out317["actions"] = acts317
+  return out317
+ var cityvpres317: bool = rd317.has("cityv_in")
+ pres317["cityv_present"] = cityvpres317
+ if not cityvpres317:
+  out317["cityv_present"] = false
+  acts317.append("cityv_present")
+  out317["cityv_in"] = null
+  acts317.append("cityv_in")
+  pres317["live_present"] = false
+  out317["live_present"] = false
+  acts317.append("live_present")
+  out317["live_in"] = null
+  acts317.append("live_in")
+  out317["live_truthy_out"] = false
+  acts317.append("live_truthy_out")
+  out317["branch"] = "peacocks_null"
+  out317["result"] = false
+  out317["return_wording"] = "early null return wording only; an absent city record records a falsy live path and returns null in words"
+  acts317.append("return_wording")
+  out317["actions"] = acts317
+  return out317
+ var cityvraw317 = rd317["cityv_in"]
+ if typeof(cityvraw317) != TYPE_DICTIONARY:
+  return _peacocks_fail_v317(failed317, pres317)
+ var cityvdict317: Dictionary = (cityvraw317 as Dictionary).duplicate(true)
+ out317["cityv_present"] = true
+ acts317.append("cityv_present")
+ out317["cityv_in"] = cityvdict317.duplicate(true)
+ acts317.append("cityv_in")
+ var livepres317: bool = cityvdict317.has("live")
+ pres317["live_present"] = livepres317
+ var liveval317 = null
+ var livettruth317: bool = false
+ if livepres317:
+  liveval317 = _peacocks_copy_v317(cityvdict317["live"])
+  livettruth317 = _hp_paint_truthy_v279(liveval317)
+ out317["live_present"] = livepres317
+ acts317.append("live_present")
+ out317["live_in"] = _peacocks_copy_v317(liveval317)
+ acts317.append("live_in")
+ out317["live_truthy_out"] = livettruth317
+ acts317.append("live_truthy_out")
+ if not livettruth317:
+  out317["branch"] = "peacocks_null"
+  out317["result"] = false
+  out317["return_wording"] = "early null return wording only; a falsy city-live value returns null in words and every later field is never consulted"
+  acts317.append("return_wording")
+  out317["actions"] = acts317
+  return out317
+ var angles317: Array = [215, 322]
+ out317["angles_out"] = angles317.duplicate(true)
+ acts317.append("angles_out")
+ if typeof(hillval317) != TYPE_DICTIONARY:
+  pres317["hillx_present"] = true
+  return _peacocks_fail_v317(failed317, pres317)
+ var hilldict317: Dictionary = (hillval317 as Dictionary).duplicate(true)
+ var hxpres317: bool = hilldict317.has("x")
+ pres317["hillx_present"] = hxpres317
+ if not hxpres317:
+  return _peacocks_fail_v317(failed317, pres317)
+ var hxraw317 = _peacocks_copy_v317(hilldict317["x"])
+ if not _peacocks_is_num_v317(hxraw317):
+  return _peacocks_fail_v317(failed317, pres317)
+ var hillxf317: float = float(hxraw317)
+ out317["hillx_present"] = true
+ acts317.append("hillx_present")
+ out317["hillx_in"] = hxraw317
+ acts317.append("hillx_in")
+ var hzpres317: bool = hilldict317.has("z")
+ pres317["hillz_present"] = hzpres317
+ if not hzpres317:
+  return _peacocks_fail_v317(failed317, pres317)
+ var hzraw317 = _peacocks_copy_v317(hilldict317["z"])
+ if not _peacocks_is_num_v317(hzraw317):
+  return _peacocks_fail_v317(failed317, pres317)
+ var hillzf317: float = float(hzraw317)
+ out317["hillz_present"] = true
+ acts317.append("hillz_present")
+ out317["hillz_in"] = hzraw317
+ acts317.append("hillz_in")
+ var attempts317: Array = []
+ var picks317: Array = []
+ var drylist317: Array = []
+ var dryready317: bool = false
+ var dryidx317: int = 0
+ var solidlist317: Array = []
+ var solidready317: bool = false
+ var solididx317: int = 0
+ var citydict317: Dictionary = {}
+ var cityxf317: float = 0.0
+ var cityready317: bool = false
+ for ei317 in range(2):
+  var th0317: int = int(angles317[ei317])
+  var picked317: bool = false
+  for t317 in range(30):
+   if picked317:
+    break
+   var sign317: float = 1.0 if (t317 % 2 == 1) else -1.0
+   var thdeg317: float = float(th0317) + sign317 * floorf(float(t317) / 2.0) * 4.0
+   var th317: float = thdeg317 * PI / 180.0
+   var rr317: float = 49.0 + float(t317 % 3) * 2.5
+   var px317: float = hillxf317 + rr317 * cos(th317)
+   var pz317: float = hillzf317 - rr317 * sin(th317)
+   if not is_finite(thdeg317):
+    return _peacocks_fail_v317(failed317, pres317)
+   if not is_finite(th317):
+    return _peacocks_fail_v317(failed317, pres317)
+   if not is_finite(rr317):
+    return _peacocks_fail_v317(failed317, pres317)
+   if not is_finite(px317):
+    return _peacocks_fail_v317(failed317, pres317)
+   if not is_finite(pz317):
+    return _peacocks_fail_v317(failed317, pres317)
+   var att317: Dictionary = {}
+   att317["entry_idx"] = ei317
+   att317["th0"] = th0317
+   att317["t"] = t317
+   att317["th_out"] = th317
+   att317["rr_out"] = rr317
+   att317["x_out"] = px317
+   att317["z_out"] = pz317
+   att317["city_abs_out"] = null
+   att317["city_gate_out"] = null
+   att317["dry_out"] = null
+   att317["solid_margin_out"] = null
+   att317["solid_out"] = null
+   att317["picked_out"] = false
+   if not cityready317:
+    var cpres317: bool = rd317.has("city_in")
+    pres317["city_present"] = cpres317
+    if not cpres317:
+     return _peacocks_fail_v317(failed317, pres317)
+    var craw317 = rd317["city_in"]
+    if typeof(craw317) != TYPE_DICTIONARY:
+     return _peacocks_fail_v317(failed317, pres317)
+    citydict317 = (craw317 as Dictionary).duplicate(true)
+    cityready317 = true
+    out317["city_present"] = true
+    acts317.append("city_present")
+    out317["city_in"] = citydict317.duplicate(true)
+    acts317.append("city_in")
+    var cxpres317: bool = citydict317.has("x")
+    pres317["cityx_present"] = cxpres317
+    if not cxpres317:
+     return _peacocks_fail_v317(failed317, pres317)
+    var cxraw317 = _peacocks_copy_v317(citydict317["x"])
+    if not _peacocks_is_num_v317(cxraw317):
+     return _peacocks_fail_v317(failed317, pres317)
+    cityxf317 = float(cxraw317)
+    out317["cityx_present"] = true
+    acts317.append("cityx_present")
+    out317["cityx_in"] = cxraw317
+    acts317.append("cityx_in")
+   var cdist317: float = px317 - cityxf317
+   if not is_finite(cdist317):
+    return _peacocks_fail_v317(failed317, pres317)
+   var cabs317: float = absf(cdist317)
+   if not is_finite(cabs317):
+    return _peacocks_fail_v317(failed317, pres317)
+   att317["city_abs_out"] = cabs317
+   var cbelow317: bool = not (cabs317 >= 11.0)
+   var cgate317: bool = not cbelow317
+   att317["city_gate_out"] = cgate317
+   var good317: bool = cgate317
+   if good317:
+    if not dryready317:
+     var dpres317: bool = rd317.has("dry_in")
+     pres317["dry_present"] = dpres317
+     if not dpres317:
+      return _peacocks_fail_v317(failed317, pres317)
+     var draw317 = rd317["dry_in"]
+     if typeof(draw317) != TYPE_ARRAY:
+      return _peacocks_fail_v317(failed317, pres317)
+     drylist317 = (draw317 as Array).duplicate(true)
+     dryready317 = true
+     out317["dry_present"] = true
+     acts317.append("dry_present")
+    if dryidx317 >= drylist317.size():
+     return _peacocks_fail_v317(failed317, pres317)
+    var dryraw317 = _peacocks_copy_v317(drylist317[dryidx317])
+    dryidx317 += 1
+    var drytruth317: bool = _hp_paint_truthy_v279(dryraw317)
+    att317["dry_out"] = drytruth317
+    good317 = drytruth317
+   if good317:
+    if not solidready317:
+     var spres317: bool = rd317.has("solid_in")
+     pres317["solid_present"] = spres317
+     if not spres317:
+      return _peacocks_fail_v317(failed317, pres317)
+     var sraw317 = rd317["solid_in"]
+     if typeof(sraw317) != TYPE_ARRAY:
+      return _peacocks_fail_v317(failed317, pres317)
+     solidlist317 = (sraw317 as Array).duplicate(true)
+     solidready317 = true
+     out317["solid_present"] = true
+     acts317.append("solid_present")
+    if solididx317 >= solidlist317.size():
+     return _peacocks_fail_v317(failed317, pres317)
+    var solidraw317 = _peacocks_copy_v317(solidlist317[solididx317])
+    solididx317 += 1
+    var solidtruth317: bool = _hp_paint_truthy_v279(solidraw317)
+    att317["solid_margin_out"] = 1.4
+    att317["solid_out"] = solidtruth317
+    good317 = not solidtruth317
+   att317["picked_out"] = good317
+   if good317:
+    picks317.append([px317, pz317, th0317])
+    picked317 = true
+   attempts317.append(att317)
+ out317["attempts_out"] = attempts317
+ acts317.append("attempts_out")
+ out317["picks_out"] = picks317.duplicate(true)
+ acts317.append("picks_out")
+ var groups317: Array = []
+ for pickidx317 in range(picks317.size()):
+  var pkarr317 = picks317[pickidx317]
+  var gx317: float = float(pkarr317[0])
+  var gz317: float = float(pkarr317[1])
+  var gth0317: int = int(pkarr317[2])
+  var grp317: Dictionary = {}
+  grp317["kind"] = "peacock"
+  grp317["x_out"] = gx317
+  grp317["z_out"] = gz317
+  grp317["rad_out"] = 3.5
+  grp317["key_out"] = "pea" + str(gth0317)
+  grp317["callback_wording"] = "group placement callback wording only; centre distance below the literal 4.5 combined with the negated solidHit call against the literal 0.7 margin, recorded as data and never executed against production values"
+  grp317["callback_gate_out"] = 4.5
+  grp317["callback_solid_margin_out"] = 0.7
+  grp317["group_wording"] = "group call wording only; kind, centre, radius, placement callback and key recorded as data and never executed against production values"
+  grp317["k2_wording"] = "k2 assignment wording only; the literal true is recorded as data in k2_out"
+  grp317["k2_out"] = true
+  grp317["kinds_out"] = ["peacock"]
+  grp317["fill_seed_out"] = gth0317
+  grp317["fill_wording"] = "fill call wording only; group, kind list and fill seed recorded as data and never executed against production values"
+  grp317["push_wording"] = "output push wording only; the group is recorded as data in groups_out and no production output list is mutated"
+  groups317.append(grp317)
+ out317["groups_out"] = groups317
+ acts317.append("groups_out")
+ out317["return_wording"] = "return wording only; the recorded groups are returned as data in groups_out and no production output list is returned"
+ acts317.append("return_wording")
+ out317["actions"] = acts317
+ return out317
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and

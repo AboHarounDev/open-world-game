@@ -20287,3 +20287,98 @@ func _run() -> void:
 	expect(res316y2["branch"] == "no_record" and res316y2["ok"] == false, "316y2 array record")
 	var res316y3: Dictionary = game._cityfarm_plan_v316("bad316")
 	expect(res316y3["branch"] == "no_record" and res316y3["ok"] == false, "316y3 string record")
+	var rec317a: Dictionary = {"hill_in": {"x": 0, "z": 0}, "cityv_in": {"live": true}, "city_in": {"x": 1000}, "dry_in": [true, true], "solid_in": [false, false], "peacocks": "bad317pea", "dry": "bad317dry", "solidHit": "bad317solid", "group": "bad317group", "fill": "bad317fill", "WORLD": "bad317world", "CITYV": "bad317cityv", "CITY": "bad317CITY", "CITY_DR": "bad317dr", "SPAWN": "bad317spawn", "FLDR": "bad317fldr", "MILL": "bad317mill", "CFG": "bad317cfg", "LIB": "bad317lib", "CAMPS": "bad317camps", "WILD": "bad317wild", "S": "bad317S", "pop": "bad317popval", "err": "bad317err"}
+	var res317a: Dictionary = game._peacocks_plan_v317(rec317a)
+	expect(res317a["branch"] == "peacocks_recorded" and res317a["ok"] == true and res317a["result"] == true and res317a.size() == 28, "317a1 recorded full path")
+	expect(res317a["actions"].size() == 24 and res317a["actions"][0] == "declaration_wording" and res317a["actions"][9] == "angles_out" and res317a["actions"][18] == "dry_present" and res317a["actions"][23] == "return_wording", "317a2 actions order")
+	expect(res317a["angles_out"] == [215, 322] and res317a["hill_in"] == {"x": 0, "z": 0} and res317a["cityv_in"] == {"live": true} and res317a["live_in"] == true and res317a["hillx_in"] == 0 and res317a["hillz_in"] == 0 and res317a["cityx_in"] == 1000, "317a3 recorded substitutes")
+	expect(res317a["attempts_out"].size() == 2 and res317a["picks_out"].size() == 2 and res317a["attempts_out"][0]["th0"] == 215 and res317a["attempts_out"][0]["t"] == 0 and res317a["attempts_out"][0]["rr_out"] == 49.0 and res317a["attempts_out"][0]["city_gate_out"] == true and res317a["attempts_out"][0]["dry_out"] == true and res317a["attempts_out"][0]["solid_margin_out"] == 1.4 and res317a["attempts_out"][0]["solid_out"] == false and res317a["attempts_out"][0]["picked_out"] == true and res317a["attempts_out"][1]["th0"] == 322 and res317a["attempts_out"][1]["picked_out"] == true, "317a4 both entries pick at t0")
+	expect(res317a["attempts_out"][0]["th_out"] == 215.0 * PI / 180.0 and res317a["attempts_out"][1]["th_out"] == 322.0 * PI / 180.0, "317a5 try angles")
+	expect(res317a["groups_out"].size() == 2 and res317a["groups_out"][0]["key_out"] == "pea215" and res317a["groups_out"][0]["kind"] == "peacock" and res317a["groups_out"][0]["rad_out"] == 3.5 and res317a["groups_out"][0]["kinds_out"] == ["peacock"] and res317a["groups_out"][0]["fill_seed_out"] == 215 and res317a["groups_out"][0]["callback_gate_out"] == 4.5 and res317a["groups_out"][0]["callback_solid_margin_out"] == 0.7 and res317a["groups_out"][0]["k2_out"] == true, "317a6 first group")
+	expect(res317a["groups_out"][1]["key_out"] == "pea322" and res317a["groups_out"][1]["fill_seed_out"] == 322, "317a7 second group")
+	expect(rec317a["peacocks"] == "bad317pea" and rec317a["WORLD"] == "bad317world" and rec317a["S"] == "bad317S" and rec317a["err"] == "bad317err" and rec317a["hill_in"]["x"] == 0 and rec317a["dry_in"][0] == true and rec317a["solid_in"][0] == false and rec317a["city_in"]["x"] == 1000, "317a8 garbage and inputs untouched")
+	res317a["attempts_out"].append("x317")
+	res317a["groups_out"].append("x317")
+	var res317a2: Dictionary = game._peacocks_plan_v317(rec317a)
+	expect(res317a2["attempts_out"].size() == 2 and res317a2["groups_out"].size() == 2 and res317a2["picks_out"].size() == 2, "317a9 fresh second call")
+	var rec317b: Dictionary = {"hill_in": {"x": 0, "z": 0}, "cityv_in": {"live": true}, "city_in": {"x": -40.138}, "dry_in": [false, true, true, false, true, true], "solid_in": [true, false, true, false]}
+	var res317b: Dictionary = game._peacocks_plan_v317(rec317b)
+	expect(res317b["branch"] == "peacocks_recorded" and res317b["ok"] == true and res317b["result"] == true and res317b.size() == 28 and res317b["attempts_out"].size() == 19 and res317b["picks_out"].size() == 2 and res317b["groups_out"].size() == 2, "317b1 recorded gate scenario")
+	expect(res317b["attempts_out"][0]["city_gate_out"] == false and res317b["attempts_out"][0]["dry_out"] == null and res317b["attempts_out"][0]["solid_out"] == null and res317b["attempts_out"][13]["t"] == 13 and res317b["attempts_out"][13]["dry_out"] == false and res317b["attempts_out"][13]["solid_out"] == null, "317b2 city gate then dry fail")
+	expect(res317b["attempts_out"][14]["dry_out"] == true and res317b["attempts_out"][14]["solid_margin_out"] == 1.4 and res317b["attempts_out"][14]["solid_out"] == true and res317b["attempts_out"][14]["picked_out"] == false and res317b["attempts_out"][15]["picked_out"] == true and res317b["attempts_out"][15]["t"] == 15 and res317b["attempts_out"][15]["rr_out"] == 49.0, "317b3 solid fail then pick at t15")
+	expect(res317b["attempts_out"][16]["entry_idx"] == 1 and res317b["attempts_out"][16]["t"] == 0 and res317b["attempts_out"][16]["dry_out"] == false and res317b["attempts_out"][17]["solid_out"] == true and res317b["attempts_out"][18]["picked_out"] == true and res317b["attempts_out"][18]["t"] == 2 and res317b["attempts_out"][18]["rr_out"] == 54.0 and res317b["attempts_out"][18]["th0"] == 322, "317b4 second entry dry solid then pick")
+	expect(res317b["groups_out"][0]["key_out"] == "pea215" and res317b["groups_out"][0]["fill_seed_out"] == 215 and res317b["groups_out"][1]["key_out"] == "pea322" and res317b["groups_out"][1]["fill_seed_out"] == 322, "317b5 groups recorded")
+	var rec317c: Dictionary = {"hill_in": {"x": 0, "z": 0}, "cityv_in": {"live": true}, "city_in": {"x": 1000}, "dry_in": [true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], "solid_in": [false]}
+	var res317c: Dictionary = game._peacocks_plan_v317(rec317c)
+	expect(res317c["branch"] == "peacocks_recorded" and res317c["attempts_out"].size() == 31 and res317c["picks_out"].size() == 1 and res317c["groups_out"].size() == 1, "317c1 second entry exhausted")
+	expect(res317c["attempts_out"][0]["picked_out"] == true and res317c["attempts_out"][30]["entry_idx"] == 1 and res317c["attempts_out"][30]["t"] == 29 and res317c["attempts_out"][30]["dry_out"] == false and res317c["attempts_out"][30]["picked_out"] == false, "317c2 exhaustion at t29")
+	expect(res317c["groups_out"][0]["key_out"] == "pea215" and res317c["groups_out"][0]["fill_seed_out"] == 215, "317c3 sole group")
+	var rec317n1: Dictionary = {}
+	var res317n1: Dictionary = game._peacocks_plan_v317(rec317n1)
+	expect(res317n1["branch"] == "peacocks_null" and res317n1["ok"] == true and res317n1["result"] == false and res317n1.size() == 28 and res317n1["actions"].size() == 5 and res317n1["actions"][4] == "return_wording" and res317n1["hill_present"] == false and res317n1["hill_in"] == null and res317n1["hill_truthy_out"] == false and res317n1["cityv_present"] == null and res317n1["attempts_out"] == null, "317n1 absent hill early null")
+	var rec317n2: Dictionary = {"hill_in": 0, "cityv_in": {"live": true}}
+	var res317n2: Dictionary = game._peacocks_plan_v317(rec317n2)
+	expect(res317n2["branch"] == "peacocks_null" and res317n2["ok"] == true and res317n2["result"] == false and res317n2["actions"].size() == 5 and res317n2["hill_present"] == true and res317n2["hill_in"] == 0 and res317n2["hill_truthy_out"] == false and res317n2["cityv_present"] == null, "317n2 falsy hill skips city live")
+	var rec317n3: Dictionary = {"hill_in": {"x": 0, "z": 0}}
+	var res317n3: Dictionary = game._peacocks_plan_v317(rec317n3)
+	expect(res317n3["branch"] == "peacocks_null" and res317n3["ok"] == true and res317n3["result"] == false and res317n3["actions"].size() == 10 and res317n3["cityv_present"] == false and res317n3["live_present"] == false and res317n3["live_in"] == null and res317n3["live_truthy_out"] == false and res317n3["angles_out"] == null, "317n3 absent city early null")
+	var rec317n4: Dictionary = {"hill_in": {"x": 0, "z": 0}, "cityv_in": {"live": false}}
+	var res317n4: Dictionary = game._peacocks_plan_v317(rec317n4)
+	expect(res317n4["branch"] == "peacocks_null" and res317n4["ok"] == true and res317n4["result"] == false and res317n4["actions"].size() == 10 and res317n4["cityv_present"] == true and res317n4["live_in"] == false and res317n4["live_truthy_out"] == false and res317n4["attempts_out"] == null, "317n4 falsy live early null")
+	var rec317n5: Dictionary = {"hill_in": {"x": 0, "z": 0}, "cityv_in": {}}
+	var res317n5: Dictionary = game._peacocks_plan_v317(rec317n5)
+	expect(res317n5["branch"] == "peacocks_null" and res317n5["ok"] == true and res317n5["result"] == false and res317n5["cityv_present"] == true and res317n5["live_present"] == false and res317n5["live_truthy_out"] == false, "317n5 absent live early null")
+	var rec317f1: Dictionary = {"hill_in": "bad317", "cityv_in": {"live": true}}
+	var res317f1: Dictionary = game._peacocks_plan_v317(rec317f1)
+	expect(res317f1["branch"] == "peacocks_failed" and res317f1["ok"] == true and res317f1["result"] == false and res317f1.size() == 28 and res317f1["actions"].size() == 0 and res317f1["hill_present"] == true and res317f1["cityv_present"] == true and res317f1["live_present"] == true and res317f1["hillx_present"] == true and res317f1["hillz_present"] == null and res317f1["attempts_out"] == null and res317f1["angles_out"] == null, "317f1 truthy non-dict hill fails at hill x")
+	var rec317f2: Dictionary = {"hill_in": {"x": 0, "z": 0}, "cityv_in": "bad317"}
+	var res317f2: Dictionary = game._peacocks_plan_v317(rec317f2)
+	expect(res317f2["branch"] == "peacocks_failed" and res317f2["ok"] == true and res317f2["result"] == false and res317f2["hill_present"] == true and res317f2["cityv_present"] == true and res317f2["live_present"] == null and res317f2["attempts_out"] == null, "317f2 non-dict city fails")
+	var rec317f3: Dictionary = {"hill_in": {"z": 0}, "cityv_in": {"live": true}}
+	var res317f3: Dictionary = game._peacocks_plan_v317(rec317f3)
+	expect(res317f3["branch"] == "peacocks_failed" and res317f3["ok"] == true and res317f3["result"] == false and res317f3["hillx_present"] == false and res317f3["hillx_in"] == null and res317f3["hillz_present"] == null, "317f3 absent hill x fails")
+	var rec317f4: Dictionary = {"hill_in": {"x": INF, "z": 0}, "cityv_in": {"live": true}}
+	var res317f4: Dictionary = game._peacocks_plan_v317(rec317f4)
+	expect(res317f4["branch"] == "peacocks_failed" and res317f4["ok"] == true and res317f4["result"] == false and res317f4["hillx_present"] == true and res317f4["hillx_in"] == null, "317f4 inf hill x fails")
+	var rec317f5: Dictionary = {"hill_in": {"x": 0}, "cityv_in": {"live": true}}
+	var res317f5: Dictionary = game._peacocks_plan_v317(rec317f5)
+	expect(res317f5["branch"] == "peacocks_failed" and res317f5["ok"] == true and res317f5["result"] == false and res317f5["hillx_present"] == true and res317f5["hillz_present"] == false and res317f5["hillz_in"] == null, "317f5 absent hill z fails")
+	var rec317f6: Dictionary = {"hill_in": {"x": 0, "z": "bad317"}, "cityv_in": {"live": true}}
+	var res317f6: Dictionary = game._peacocks_plan_v317(rec317f6)
+	expect(res317f6["branch"] == "peacocks_failed" and res317f6["ok"] == true and res317f6["result"] == false and res317f6["hillx_present"] == true and res317f6["hillz_present"] == true and res317f6["hillz_in"] == null, "317f6 bad hill z fails")
+	var rec317f7: Dictionary = {"hill_in": {"x": 0, "z": 0}, "cityv_in": {"live": true}, "dry_in": [true], "solid_in": [false]}
+	var res317f7: Dictionary = game._peacocks_plan_v317(rec317f7)
+	expect(res317f7["branch"] == "peacocks_failed" and res317f7["ok"] == true and res317f7["result"] == false and res317f7["hillx_present"] == true and res317f7["hillz_present"] == true and res317f7["city_present"] == false and res317f7["cityx_present"] == null and res317f7["attempts_out"] == null, "317f7 absent city fails")
+	var rec317f8: Dictionary = {"hill_in": {"x": 0, "z": 0}, "cityv_in": {"live": true}, "city_in": "bad317", "dry_in": [true], "solid_in": [false]}
+	var res317f8: Dictionary = game._peacocks_plan_v317(rec317f8)
+	expect(res317f8["branch"] == "peacocks_failed" and res317f8["ok"] == true and res317f8["result"] == false and res317f8["city_present"] == true and res317f8["cityx_present"] == null and res317f8["attempts_out"] == null, "317f8 non-dict city fails")
+	var rec317f9: Dictionary = {"hill_in": {"x": 0, "z": 0}, "cityv_in": {"live": true}, "city_in": {}, "dry_in": [true], "solid_in": [false]}
+	var res317f9: Dictionary = game._peacocks_plan_v317(rec317f9)
+	expect(res317f9["branch"] == "peacocks_failed" and res317f9["ok"] == true and res317f9["result"] == false and res317f9["city_present"] == true and res317f9["cityx_present"] == false and res317f9["cityx_in"] == null, "317f9 absent city x fails")
+	var rec317f10: Dictionary = {"hill_in": {"x": 0, "z": 0}, "cityv_in": {"live": true}, "city_in": {"x": "bad317"}, "dry_in": [true], "solid_in": [false]}
+	var res317f10: Dictionary = game._peacocks_plan_v317(rec317f10)
+	expect(res317f10["branch"] == "peacocks_failed" and res317f10["ok"] == true and res317f10["result"] == false and res317f10["city_present"] == true and res317f10["cityx_present"] == true and res317f10["cityx_in"] == null, "317f10 bad city x fails")
+	var rec317f11: Dictionary = {"hill_in": {"x": 0, "z": 0}, "cityv_in": {"live": true}, "city_in": {"x": 1000}, "solid_in": [false]}
+	var res317f11: Dictionary = game._peacocks_plan_v317(rec317f11)
+	expect(res317f11["branch"] == "peacocks_failed" and res317f11["ok"] == true and res317f11["result"] == false and res317f11["cityx_present"] == true and res317f11["dry_present"] == false and res317f11["solid_present"] == null and res317f11["attempts_out"] == null, "317f11 absent dry fails")
+	var rec317f12: Dictionary = {"hill_in": {"x": 0, "z": 0}, "cityv_in": {"live": true}, "city_in": {"x": 1000}, "dry_in": "bad317", "solid_in": [false]}
+	var res317f12: Dictionary = game._peacocks_plan_v317(rec317f12)
+	expect(res317f12["branch"] == "peacocks_failed" and res317f12["ok"] == true and res317f12["result"] == false and res317f12["dry_present"] == true and res317f12["attempts_out"] == null, "317f12 non-array dry fails")
+	var rec317f13: Dictionary = {"hill_in": {"x": 0, "z": 0}, "cityv_in": {"live": true}, "city_in": {"x": 1000}, "dry_in": [], "solid_in": [false]}
+	var res317f13: Dictionary = game._peacocks_plan_v317(rec317f13)
+	expect(res317f13["branch"] == "peacocks_failed" and res317f13["ok"] == true and res317f13["result"] == false and res317f13["dry_present"] == true and res317f13["attempts_out"] == null, "317f13 empty dry fails")
+	var rec317f14: Dictionary = {"hill_in": {"x": 0, "z": 0}, "cityv_in": {"live": true}, "city_in": {"x": 1000}, "dry_in": [true]}
+	var res317f14: Dictionary = game._peacocks_plan_v317(rec317f14)
+	expect(res317f14["branch"] == "peacocks_failed" and res317f14["ok"] == true and res317f14["result"] == false and res317f14["dry_present"] == true and res317f14["solid_present"] == false and res317f14["attempts_out"] == null, "317f14 absent solid fails")
+	var rec317f15: Dictionary = {"hill_in": {"x": 0, "z": 0}, "cityv_in": {"live": true}, "city_in": {"x": 1000}, "dry_in": [true], "solid_in": "bad317"}
+	var res317f15: Dictionary = game._peacocks_plan_v317(rec317f15)
+	expect(res317f15["branch"] == "peacocks_failed" and res317f15["ok"] == true and res317f15["result"] == false and res317f15["solid_present"] == true and res317f15["attempts_out"] == null, "317f15 non-array solid fails")
+	var rec317f16: Dictionary = {"hill_in": {"x": 0, "z": 0}, "cityv_in": {"live": true}, "city_in": {"x": 1000}, "dry_in": [true], "solid_in": []}
+	var res317f16: Dictionary = game._peacocks_plan_v317(rec317f16)
+	expect(res317f16["branch"] == "peacocks_failed" and res317f16["ok"] == true and res317f16["result"] == false and res317f16["solid_present"] == true and res317f16["attempts_out"] == null, "317f16 empty solid fails")
+	var res317y1: Dictionary = game._peacocks_plan_v317(null)
+	expect(res317y1["branch"] == "no_record" and res317y1["ok"] == false and res317y1["result"] == false and res317y1.size() == 28, "317y1 null record")
+	var res317y2: Dictionary = game._peacocks_plan_v317([1, 2])
+	expect(res317y2["branch"] == "no_record" and res317y2["ok"] == false, "317y2 array record")
+	var res317y3: Dictionary = game._peacocks_plan_v317("bad317")
+	expect(res317y3["branch"] == "no_record" and res317y3["ok"] == false, "317y3 string record")
