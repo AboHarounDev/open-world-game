@@ -49652,6 +49652,337 @@ func _vat_load_plan_v336(rec336) -> Dictionary:
  out336["actions"] = ["declaration_wording", "fetch_wording", "http_throw_wording", "buffer_wording", "header_wording", "uv_wording", "idx_wording", "q_wording", "nq_wording", "sizing_wording", "dequant_wording", "texture_wording", "filter_wording", "pos_wording", "geometry_wording", "return_wording"]
  return out336
 
+func _vat_paint_copy_v337(v337):
+ if typeof(v337) == TYPE_DICTIONARY:
+  return (v337 as Dictionary).duplicate(true)
+ if typeof(v337) == TYPE_ARRAY:
+  return (v337 as Array).duplicate(true)
+ return v337
+func _vat_paint_is_num_v337(v337) -> bool:
+ if typeof(v337) == TYPE_INT:
+  return true
+ if typeof(v337) == TYPE_FLOAT:
+  return is_finite(v337)
+ return false
+func _vat_paint_fail_v337(failed337: Dictionary, pres337: Dictionary) -> Dictionary:
+ var out337: Dictionary = failed337.duplicate(true)
+ var keys337: Array = ["img_present", "pixels_present", "view_present", "g_present", "attributes_present", "uv_attr_present", "uv_present", "flip_present", "bad_vertex_out"]
+ for k337 in keys337:
+  if pres337.has(k337):
+   out337[k337] = pres337[k337]
+ out337["actions"] = []
+ return out337
+func _vat_paint_plan_v337(rec337) -> Dictionary:
+ # vatPaint alone at part-002:1596-1601 as caller-record data plan, batch 337, slice 229.
+ # Prior bounds: vatLoad alone at :1585-1594 (batch 336, slice 228), the blank line at :1595 as a bound note, the CW declaration at :1581 grouped with rs20 at :1582 and lin at :1583 and the CLO table at :1584 (batch 335, slice 227), the blank line at :1579 as a bound note, the crowd section comment at :1580 as a bound note, the NB declaration at :1565 grouped with nearBuild at :1566-1578 (batch 334, slice 226), golden alone at :1554-1562 (batch 333, slice 225) with its literal extent through the renderer closing line at :1562, the blank line at :1563 as a bound note, the near-plane section comment at :1564 as a bound note, the V20 opener at :1546 grouped with the initial assignments and tables at :1548-1550 and timeFlow at :1551-1553 (batch 332), and every earlier bound preserved. Following bound: the CROWD_FILL declaration from :1602 onward, never executed here.
+ # Executor decision on grouping, settled before writing: vatPaint alone at :1596-1601 stays as proposed, because it is one complete function statement with no declaration line bound to it, painting the baked crowd image onto the fixed canvas, reading its pixels, sampling the 3 by 3 neighbourhood per vertex from the uv array, linearizing the averaged colour sums and writing the averaged mask values into the colour and mask attributes, so the six lines form one self-contained painting statement on the batch 336 vatLoad-alone and batch 333 golden-alone precedents, and the preceding vatLoad block is not read anywhere inside vatPaint.
+ # Executor decision on binding substitutes, settled before writing: no substitute is taken for vatPaint, document, THREE, Math or any exported name, and every production step stays wording only in literal order; any such name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests. The only caller substitutes are img_in modelling the image argument at the draw point with a presence flag only, pixels_in modelling the read image data list at the pixel-read point on a list receiver only, view_in modelling the view record through its g, attributes, uv and array chain at the uv binding point, and flip_in modelling the flip flag at its first literal ternary consultation inside the vertex loop, each consulted only at its literal point below and never modified, with all modelling on recorded copies only.
+ # Canvas, draw and pixel-read decisions: the canvas creation, both dimension assignments, the 2d context acquisition with the willReadFrequently flag, the image draw at the origin over the full canvas and the pixel read all stay wording only, because they act on production document, canvas and image values; the literal canvas size 128 and the literal willReadFrequently flag are recorded as data constants. img_in is consulted at the draw point with presence only and no type rule because the literal only passes it to the draw wording, an absent image failing closed there as a documented deviation. pixels_in is consulted next at the pixel-read point on a list receiver only, recorded with presence, deep copy and length as data, and its elements are consulted lazily only at the sampled offsets in literal loop order, because the pixel read itself stays wording only and no production pixel is read.
+ # UV and flip decisions: the view chain is consulted at the uv binding point on dictionary receivers only through g, attributes, uv and array, each absent or non-dictionary step failing closed there as a documented deviation because the view record is modelled only on present dictionary receivers, and the uv array is consulted on a list receiver only. The uv length, the vertex count as length divided by 2, the colour length at 3 times the vertex count and the mask length at the vertex count are recorded as data with finiteness checked. Each uv element is consulted in literal loop order at its first computational use, present finite numeric or failing closed at that vertex as a documented deviation because the literal undefined or NaN outcomes are not published, including a missing second element of an odd-length uv array. The fractional parts are computed on caller substitutes only. flip_in is consulted lazily at its first literal ternary point for the first vertex and reused unchanged for later vertices, recorded with presence, deep copy and JS truthiness through the proven batch 279 twin, an absent flip recording a falsy selection exactly as the literal ternary selects the unflipped row there, and with zero vertices the flip stays unconsulted exactly as the literal loop body never runs.
+ # Sampling, linearize and attribute decisions: the clamped centre coordinates and the clamped 3 by 3 neighbourhood coordinates are computed on caller substitutes only with the literal 128 canvas size, the flip selecting between one minus v and v for the row, each sampled pixel element present finite numeric in red, green, blue, alpha order or failing closed at that vertex and channel as a documented deviation, each running sum checked for finiteness at its addition, and the sample count recorded as data at the literal nine counts of the double loop including clamped duplicates. The averaged colour sums are linearized on caller substitutes only through the literal divided-by-255 base raised to the literal 2.2 power, a negative averaged base failing closed at that vertex as a documented deviation because the literal fractional power of a negative base yields NaN and is not published, and the averaged alpha divided by 255 is recorded as the mask value; no production pixel, colour or mask value is read or computed. The colour and aMask geometry attribute writes stay wording only with only their literal names and item sizes 3 and 1 recorded as data, because no attribute write occurs against production geometry.
+ # No canvas creation, context read, image draw, pixel read, array allocation or attribute write against production values occurs; no production read or write on document, THREE, Math, the view geometry or any exported name beyond recorded caller data occurs, and no pixel value, colour value, mask value or canvas coordinate is invented outside the recorded caller substitutes. The failed template keeps only the recorded presence scalars to the consultation point plus the bad vertex scalar with empty actions, and the sole documented deviations are the receiver, list, numeric, finite and negative-base closures at the consultation and calculation points listed above.
+ var failed337: Dictionary = {}
+ failed337["branch"] = "vatpaint_failed"
+ failed337["ok"] = true
+ failed337["result"] = false
+ failed337["declaration_wording"] = null
+ failed337["canvas_w_out"] = null
+ failed337["canvas_wording"] = null
+ failed337["context_wording"] = null
+ failed337["will_read_frequently_out"] = null
+ failed337["draw_wording"] = null
+ failed337["img_present"] = null
+ failed337["img_in"] = null
+ failed337["pixel_read_wording"] = null
+ failed337["pixels_present"] = null
+ failed337["pixels_in"] = null
+ failed337["pixels_len_out"] = null
+ failed337["uv_wording"] = null
+ failed337["view_present"] = null
+ failed337["view_in"] = null
+ failed337["g_present"] = null
+ failed337["g_in"] = null
+ failed337["attributes_present"] = null
+ failed337["attributes_in"] = null
+ failed337["uv_attr_present"] = null
+ failed337["uv_attr_in"] = null
+ failed337["uv_present"] = null
+ failed337["uv_in"] = null
+ failed337["uv_len_out"] = null
+ failed337["n_out"] = null
+ failed337["col_len_out"] = null
+ failed337["msk_len_out"] = null
+ failed337["s2l_wording"] = null
+ failed337["s2l_div_out"] = null
+ failed337["s2l_pow_out"] = null
+ failed337["loop_wording"] = null
+ failed337["flip_present"] = null
+ failed337["flip_in"] = null
+ failed337["flip_truthy_out"] = null
+ failed337["frac_wording"] = null
+ failed337["sample_wording"] = null
+ failed337["samples_per_vertex_out"] = null
+ failed337["clamp_wording"] = null
+ failed337["lin_wording"] = null
+ failed337["col_out"] = null
+ failed337["msk_out"] = null
+ failed337["mask_wording"] = null
+ failed337["color_attr_wording"] = null
+ failed337["color_attr_name_out"] = null
+ failed337["color_attr_size_out"] = null
+ failed337["amask_attr_wording"] = null
+ failed337["amask_attr_name_out"] = null
+ failed337["amask_attr_size_out"] = null
+ failed337["bad_vertex_out"] = null
+ failed337["actions"] = null
+ if typeof(rec337) != TYPE_DICTIONARY:
+  var nr337: Dictionary = failed337.duplicate(true)
+  nr337["ok"] = false
+  nr337["branch"] = "no_record"
+  return nr337
+ var rd337: Dictionary = rec337 as Dictionary
+ var pres337: Dictionary = {}
+ var imgpres337: bool = rd337.has("img_in")
+ pres337["img_present"] = imgpres337
+ if not imgpres337:
+  return _vat_paint_fail_v337(failed337, pres337)
+ var imgraw337 = _vat_paint_copy_v337(rd337["img_in"])
+ var pixpres337: bool = rd337.has("pixels_in")
+ pres337["pixels_present"] = pixpres337
+ if not pixpres337:
+  return _vat_paint_fail_v337(failed337, pres337)
+ var pixraw337 = _vat_paint_copy_v337(rd337["pixels_in"])
+ if typeof(pixraw337) != TYPE_ARRAY:
+  return _vat_paint_fail_v337(failed337, pres337)
+ var pixarr337: Array = pixraw337 as Array
+ var pixlen337: float = float(pixarr337.size())
+ if not is_finite(pixlen337):
+  return _vat_paint_fail_v337(failed337, pres337)
+ var viewpres337: bool = rd337.has("view_in")
+ pres337["view_present"] = viewpres337
+ if not viewpres337:
+  return _vat_paint_fail_v337(failed337, pres337)
+ var viewraw337 = _vat_paint_copy_v337(rd337["view_in"])
+ if typeof(viewraw337) != TYPE_DICTIONARY:
+  return _vat_paint_fail_v337(failed337, pres337)
+ var viewd337: Dictionary = viewraw337 as Dictionary
+ var gpres337: bool = viewd337.has("g")
+ pres337["g_present"] = gpres337
+ if not gpres337:
+  return _vat_paint_fail_v337(failed337, pres337)
+ var graw337 = _vat_paint_copy_v337(viewd337["g"])
+ if typeof(graw337) != TYPE_DICTIONARY:
+  return _vat_paint_fail_v337(failed337, pres337)
+ var gd337: Dictionary = graw337 as Dictionary
+ var attrpres337: bool = gd337.has("attributes")
+ pres337["attributes_present"] = attrpres337
+ if not attrpres337:
+  return _vat_paint_fail_v337(failed337, pres337)
+ var attrraw337 = _vat_paint_copy_v337(gd337["attributes"])
+ if typeof(attrraw337) != TYPE_DICTIONARY:
+  return _vat_paint_fail_v337(failed337, pres337)
+ var attrd337: Dictionary = attrraw337 as Dictionary
+ var uvattrpres337: bool = attrd337.has("uv")
+ pres337["uv_attr_present"] = uvattrpres337
+ if not uvattrpres337:
+  return _vat_paint_fail_v337(failed337, pres337)
+ var uvattrraw337 = _vat_paint_copy_v337(attrd337["uv"])
+ if typeof(uvattrraw337) != TYPE_DICTIONARY:
+  return _vat_paint_fail_v337(failed337, pres337)
+ var uvattrd337: Dictionary = uvattrraw337 as Dictionary
+ var uvpres337: bool = uvattrd337.has("array")
+ pres337["uv_present"] = uvpres337
+ if not uvpres337:
+  return _vat_paint_fail_v337(failed337, pres337)
+ var uvraw337 = _vat_paint_copy_v337(uvattrd337["array"])
+ if typeof(uvraw337) != TYPE_ARRAY:
+  return _vat_paint_fail_v337(failed337, pres337)
+ var uvarr337: Array = uvraw337 as Array
+ var uvlen337: float = float(uvarr337.size())
+ if not is_finite(uvlen337):
+  return _vat_paint_fail_v337(failed337, pres337)
+ var n337: float = uvlen337 / 2.0
+ if not is_finite(n337):
+  return _vat_paint_fail_v337(failed337, pres337)
+ var collen337: float = n337 * 3.0
+ if not is_finite(collen337):
+  return _vat_paint_fail_v337(failed337, pres337)
+ var msklen337: float = n337 * 1.0
+ if not is_finite(msklen337):
+  return _vat_paint_fail_v337(failed337, pres337)
+ var colout337: Array = []
+ var mskout337: Array = []
+ var flippres337: bool = false
+ var flipraw337 = null
+ var fliptruth337: bool = false
+ var flipseen337: bool = false
+ var vcount337: int = int(ceil(n337))
+ for i337 in range(vcount337):
+  var i2_337: int = i337 * 2
+  if i2_337 >= uvarr337.size() or i2_337 + 1 >= uvarr337.size():
+   pres337["bad_vertex_out"] = i337
+   return _vat_paint_fail_v337(failed337, pres337)
+  var uraw337 = _vat_paint_copy_v337(uvarr337[i2_337])
+  if not _vat_paint_is_num_v337(uraw337):
+   pres337["bad_vertex_out"] = i337
+   return _vat_paint_fail_v337(failed337, pres337)
+  var vraw337 = _vat_paint_copy_v337(uvarr337[i2_337 + 1])
+  if not _vat_paint_is_num_v337(vraw337):
+   pres337["bad_vertex_out"] = i337
+   return _vat_paint_fail_v337(failed337, pres337)
+  var uf337: float = float(uraw337)
+  var vf337: float = float(vraw337)
+  var ufrac337: float = uf337 - floorf(uf337)
+  if not is_finite(ufrac337):
+   pres337["bad_vertex_out"] = i337
+   return _vat_paint_fail_v337(failed337, pres337)
+  var vfrac337: float = vf337 - floorf(vf337)
+  if not is_finite(vfrac337):
+   pres337["bad_vertex_out"] = i337
+   return _vat_paint_fail_v337(failed337, pres337)
+  if not flipseen337:
+   flipseen337 = true
+   flippres337 = rd337.has("flip_in")
+   pres337["flip_present"] = flippres337
+   if flippres337:
+    flipraw337 = _vat_paint_copy_v337(rd337["flip_in"])
+    fliptruth337 = _hp_paint_truthy_v279(flipraw337)
+   else:
+    flipraw337 = null
+    fliptruth337 = false
+  var xraw337: float = floorf(ufrac337 * 128.0)
+  if not is_finite(xraw337):
+   pres337["bad_vertex_out"] = i337
+   return _vat_paint_fail_v337(failed337, pres337)
+  var x337: float = minf(127.0, maxf(0.0, xraw337))
+  var ybase337: float = (1.0 - vfrac337) if fliptruth337 else vfrac337
+  var yraw337: float = floorf(ybase337 * 128.0)
+  if not is_finite(yraw337):
+   pres337["bad_vertex_out"] = i337
+   return _vat_paint_fail_v337(failed337, pres337)
+  var y337: float = minf(127.0, maxf(0.0, yraw337))
+  var xi337: int = int(x337)
+  var yi337: int = int(y337)
+  var rsum337: float = 0.0
+  var gsum337: float = 0.0
+  var bsum337: float = 0.0
+  var asum337: float = 0.0
+  var k337: int = 0
+  for dy337 in [-1, 0, 1]:
+   var yy337: int = mini(127, maxi(0, yi337 + dy337))
+   for dx337 in [-1, 0, 1]:
+    var xx337: int = mini(127, maxi(0, xi337 + dx337))
+    var o337: int = (yy337 * 128 + xx337) * 4
+    for ch337 in range(4):
+     var pidx337: int = o337 + ch337
+     if pidx337 >= pixarr337.size():
+      pres337["bad_vertex_out"] = i337
+      return _vat_paint_fail_v337(failed337, pres337)
+     var praw337 = _vat_paint_copy_v337(pixarr337[pidx337])
+     if not _vat_paint_is_num_v337(praw337):
+      pres337["bad_vertex_out"] = i337
+      return _vat_paint_fail_v337(failed337, pres337)
+     var pf337: float = float(praw337)
+     if ch337 == 0:
+      rsum337 += pf337
+     elif ch337 == 1:
+      gsum337 += pf337
+     elif ch337 == 2:
+      bsum337 += pf337
+     else:
+      asum337 += pf337
+     if not (is_finite(rsum337) and is_finite(gsum337) and is_finite(bsum337) and is_finite(asum337)):
+      pres337["bad_vertex_out"] = i337
+      return _vat_paint_fail_v337(failed337, pres337)
+    k337 += 1
+  var k337f: float = float(k337)
+  if k337 == 0:
+   pres337["bad_vertex_out"] = i337
+   return _vat_paint_fail_v337(failed337, pres337)
+  var ravg337: float = rsum337 / k337f
+  var gavg337: float = gsum337 / k337f
+  var bavg337: float = bsum337 / k337f
+  var aavg337: float = asum337 / k337f
+  if not (is_finite(ravg337) and is_finite(gavg337) and is_finite(bavg337) and is_finite(aavg337)):
+   pres337["bad_vertex_out"] = i337
+   return _vat_paint_fail_v337(failed337, pres337)
+  var rbase337: float = ravg337 / 255.0
+  var gbase337: float = gavg337 / 255.0
+  var bbase337: float = bavg337 / 255.0
+  if not (is_finite(rbase337) and is_finite(gbase337) and is_finite(bbase337)):
+   pres337["bad_vertex_out"] = i337
+   return _vat_paint_fail_v337(failed337, pres337)
+  if absf(rbase337) != rbase337 or absf(gbase337) != gbase337 or absf(bbase337) != bbase337:
+   pres337["bad_vertex_out"] = i337
+   return _vat_paint_fail_v337(failed337, pres337)
+  var rlin337: float = pow(rbase337, 2.2)
+  var glin337: float = pow(gbase337, 2.2)
+  var blin337: float = pow(bbase337, 2.2)
+  if not (is_finite(rlin337) and is_finite(glin337) and is_finite(blin337)):
+   pres337["bad_vertex_out"] = i337
+   return _vat_paint_fail_v337(failed337, pres337)
+  var mask337: float = aavg337 / 255.0
+  if not is_finite(mask337):
+   pres337["bad_vertex_out"] = i337
+   return _vat_paint_fail_v337(failed337, pres337)
+  colout337.append(rlin337)
+  colout337.append(glin337)
+  colout337.append(blin337)
+  mskout337.append(mask337)
+ var out337: Dictionary = failed337.duplicate(true)
+ out337["branch"] = "vatpaint_recorded"
+ out337["result"] = true
+ out337["declaration_wording"] = "vatPaint declaration wording only; the painting function declaration is never bound or called against production values"
+ out337["canvas_w_out"] = 128.0
+ out337["canvas_wording"] = "canvas creation wording only; the literal 128 canvas size is recorded as data and no canvas element is created against production values"
+ out337["context_wording"] = "2d context wording only; the canvas context acquisition stays in words and no context is read"
+ out337["will_read_frequently_out"] = true
+ out337["draw_wording"] = "image draw wording only; img_in is recorded as data at the draw point and no image is drawn against production values"
+ out337["img_present"] = true
+ out337["img_in"] = imgraw337
+ out337["pixel_read_wording"] = "pixel read wording only; pixels_in records the read image data list as data and no production pixel is read"
+ out337["pixels_present"] = true
+ out337["pixels_in"] = pixraw337
+ out337["pixels_len_out"] = pixlen337
+ out337["uv_wording"] = "uv binding wording only; the view chain and uv array are recorded as data from caller substitutes and no geometry attribute is read against production values"
+ out337["view_present"] = true
+ out337["view_in"] = viewraw337
+ out337["g_present"] = true
+ out337["g_in"] = graw337
+ out337["attributes_present"] = true
+ out337["attributes_in"] = attrraw337
+ out337["uv_attr_present"] = true
+ out337["uv_attr_in"] = uvattrraw337
+ out337["uv_present"] = true
+ out337["uv_in"] = uvraw337
+ out337["uv_len_out"] = uvlen337
+ out337["n_out"] = n337
+ out337["col_len_out"] = collen337
+ out337["msk_len_out"] = msklen337
+ out337["s2l_wording"] = "linearize helper wording only; the literal divided-by-255 base and 2.2 power are recorded as data and applied to caller substitutes only"
+ out337["s2l_div_out"] = 255.0
+ out337["s2l_pow_out"] = 2.2
+ out337["loop_wording"] = "vertex loop wording only; the loop runs over the recorded vertex count and no production geometry is sampled"
+ out337["flip_present"] = flippres337 if flipseen337 else null
+ out337["flip_in"] = flipraw337 if flipseen337 else null
+ out337["flip_truthy_out"] = fliptruth337 if flipseen337 else null
+ out337["frac_wording"] = "fractional uv wording only; the fractional parts are computed on caller substitutes only with finiteness checked"
+ out337["sample_wording"] = "neighbourhood sampling wording only; the nine clamped samples per vertex are accumulated on caller pixel substitutes only in literal dy and dx order"
+ out337["samples_per_vertex_out"] = 9.0
+ out337["clamp_wording"] = "coordinate clamp wording only; the centre and neighbourhood coordinates are clamped to the literal 0 to 127 canvas range on caller substitutes only"
+ out337["lin_wording"] = "colour linearize writes wording only; the averaged linearized channel values are recorded as data and no production colour array is written"
+ out337["col_out"] = colout337
+ out337["msk_out"] = mskout337
+ out337["mask_wording"] = "mask write wording only; the averaged alpha divided by 255 is recorded as data and no production mask array is written"
+ out337["color_attr_wording"] = "color attribute wording only; the literal color name and item size 3 are recorded as data and no geometry attribute is set against production values"
+ out337["color_attr_name_out"] = "color"
+ out337["color_attr_size_out"] = 3.0
+ out337["amask_attr_wording"] = "aMask attribute wording only; the literal aMask name and item size 1 are recorded as data and no geometry attribute is set against production values"
+ out337["amask_attr_name_out"] = "aMask"
+ out337["amask_attr_size_out"] = 1.0
+ out337["actions"] = ["declaration_wording", "canvas_wording", "context_wording", "draw_wording", "pixel_read_wording", "uv_wording", "s2l_wording", "loop_wording", "frac_wording", "sample_wording", "clamp_wording", "lin_wording", "mask_wording", "color_attr_wording", "amask_attr_wording"]
+ return out337
+
 
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up

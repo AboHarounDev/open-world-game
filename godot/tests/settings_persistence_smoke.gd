@@ -21477,3 +21477,207 @@ func _run() -> void:
 	expect(res336y2["branch"] == "no_record" and res336y2["ok"] == false, "336y2 array record")
 	var res336y3: Dictionary = game._vat_load_plan_v336("bad336")
 	expect(res336y3["branch"] == "no_record" and res336y3["ok"] == false, "336y3 string record")
+	var pix337a: Array = []
+	pix337a.resize(65536)
+	pix337a[32380] = 255
+	pix337a[32381] = 0
+	pix337a[32382] = 85
+	pix337a[32383] = 255
+	pix337a[32384] = 255
+	pix337a[32385] = 0
+	pix337a[32386] = 85
+	pix337a[32387] = 255
+	pix337a[32388] = 255
+	pix337a[32389] = 0
+	pix337a[32390] = 85
+	pix337a[32391] = 255
+	pix337a[32892] = 255
+	pix337a[32893] = 0
+	pix337a[32894] = 85
+	pix337a[32895] = 255
+	pix337a[32896] = 255
+	pix337a[32897] = 0
+	pix337a[32898] = 85
+	pix337a[32899] = 255
+	pix337a[32900] = 255
+	pix337a[32901] = 0
+	pix337a[32902] = 85
+	pix337a[32903] = 255
+	pix337a[33404] = 255
+	pix337a[33405] = 0
+	pix337a[33406] = 85
+	pix337a[33407] = 255
+	pix337a[33408] = 255
+	pix337a[33409] = 0
+	pix337a[33410] = 85
+	pix337a[33411] = 255
+	pix337a[33412] = 255
+	pix337a[33413] = 0
+	pix337a[33414] = 85
+	pix337a[33415] = 255
+	pix337a[15996] = 0
+	pix337a[15997] = 255
+	pix337a[15998] = 0
+	pix337a[15999] = 0
+	pix337a[16000] = 0
+	pix337a[16001] = 255
+	pix337a[16002] = 0
+	pix337a[16003] = 0
+	pix337a[16004] = 0
+	pix337a[16005] = 255
+	pix337a[16006] = 0
+	pix337a[16007] = 0
+	pix337a[16508] = 0
+	pix337a[16509] = 255
+	pix337a[16510] = 0
+	pix337a[16511] = 0
+	pix337a[16512] = 0
+	pix337a[16513] = 255
+	pix337a[16514] = 0
+	pix337a[16515] = 0
+	pix337a[16516] = 0
+	pix337a[16517] = 255
+	pix337a[16518] = 0
+	pix337a[16519] = 0
+	pix337a[17020] = 0
+	pix337a[17021] = 255
+	pix337a[17022] = 0
+	pix337a[17023] = 0
+	pix337a[17024] = 0
+	pix337a[17025] = 255
+	pix337a[17026] = 0
+	pix337a[17027] = 0
+	pix337a[17028] = 0
+	pix337a[17029] = 255
+	pix337a[17030] = 0
+	pix337a[17031] = 0
+	pix337a[0] = 255
+	pix337a[1] = 0
+	pix337a[2] = 0
+	pix337a[3] = 255
+	pix337a[4] = 0
+	pix337a[5] = 255
+	pix337a[6] = 0
+	pix337a[7] = 0
+	pix337a[512] = 0
+	pix337a[513] = 0
+	pix337a[514] = 255
+	pix337a[515] = 0
+	pix337a[516] = 0
+	pix337a[517] = 0
+	pix337a[518] = 0
+	pix337a[519] = 0
+	pix337a[48764] = 0
+	pix337a[48765] = 0
+	pix337a[48766] = 255
+	pix337a[48767] = 255
+	pix337a[48768] = 0
+	pix337a[48769] = 0
+	pix337a[48770] = 255
+	pix337a[48771] = 255
+	pix337a[48772] = 0
+	pix337a[48773] = 0
+	pix337a[48774] = 255
+	pix337a[48775] = 255
+	pix337a[49276] = 0
+	pix337a[49277] = 0
+	pix337a[49278] = 255
+	pix337a[49279] = 255
+	pix337a[49280] = 0
+	pix337a[49281] = 0
+	pix337a[49282] = 255
+	pix337a[49283] = 255
+	pix337a[49284] = 0
+	pix337a[49285] = 0
+	pix337a[49286] = 255
+	pix337a[49287] = 255
+	pix337a[49788] = 0
+	pix337a[49789] = 0
+	pix337a[49790] = 255
+	pix337a[49791] = 255
+	pix337a[49792] = 0
+	pix337a[49793] = 0
+	pix337a[49794] = 255
+	pix337a[49795] = 255
+	pix337a[49796] = 0
+	pix337a[49797] = 0
+	pix337a[49798] = 255
+	pix337a[49799] = 255
+	var pix337n: Array = []
+	pix337n.resize(65536)
+	pix337n[0] = -255
+	pix337n[1] = 0
+	pix337n[2] = 0
+	pix337n[3] = 0
+	pix337n[4] = -255
+	pix337n[5] = 0
+	pix337n[6] = 0
+	pix337n[7] = 0
+	pix337n[512] = -255
+	pix337n[513] = 0
+	pix337n[514] = 0
+	pix337n[515] = 0
+	pix337n[516] = -255
+	pix337n[517] = 0
+	pix337n[518] = 0
+	pix337n[519] = 0
+	var rec337a: Dictionary = {"img_in": "img337a", "pixels_in": pix337a, "flip_in": true, "view_in": {"g": {"attributes": {"uv": {"array": [0.25, 0.5, 1.25, -0.25]}}}}, "vatPaint": "bad337paint", "document": "bad337doc", "THREE": "bad337three", "Math": "bad337math", "Float32Array": "bad337f32", "BufferAttribute": "bad337buf"}
+	var res337a: Dictionary = game._vat_paint_plan_v337(rec337a)
+	expect(res337a["branch"] == "vatpaint_recorded" and res337a["ok"] == true and res337a["result"] == true and res337a.size() == 53 and res337a["img_present"] == true and res337a["pixels_present"] == true and res337a["view_present"] == true and res337a["g_present"] == true and res337a["attributes_present"] == true and res337a["uv_attr_present"] == true and res337a["uv_present"] == true and res337a["flip_present"] == true and res337a["flip_truthy_out"] == true and float(res337a["canvas_w_out"]) == 128.0 and res337a["will_read_frequently_out"] == true and float(res337a["samples_per_vertex_out"]) == 9.0 and res337a["actions"].size() == 15, "337a1 full recorded size presences constants actions")
+	expect(float(res337a["uv_len_out"]) == 4.0 and float(res337a["n_out"]) == 2.0 and float(res337a["col_len_out"]) == 6.0 and float(res337a["msk_len_out"]) == 2.0 and float(res337a["pixels_len_out"]) == 65536.0 and float(res337a["s2l_div_out"]) == 255.0 and float(res337a["s2l_pow_out"]) == 2.2 and res337a["uv_in"] == [0.25, 0.5, 1.25, -0.25] and res337a["flip_in"] == true, "337a2 uv counts s2l constants flip")
+	expect(res337a["col_out"].size() == 6 and float(res337a["col_out"][0]) == 1.0 and float(res337a["col_out"][1]) == 0.0 and float(res337a["col_out"][2]) == pow(85.0 / 255.0, 2.2) and float(res337a["col_out"][3]) == 0.0 and float(res337a["col_out"][4]) == 1.0 and float(res337a["col_out"][5]) == 0.0 and res337a["msk_out"].size() == 2 and float(res337a["msk_out"][0]) == 1.0 and float(res337a["msk_out"][1]) == 0.0, "337a3 vertex colours masks flip centres")
+	expect(res337a["declaration_wording"] != null and res337a["canvas_wording"] != null and res337a["context_wording"] != null and res337a["draw_wording"] != null and res337a["pixel_read_wording"] != null and res337a["uv_wording"] != null and res337a["s2l_wording"] != null and res337a["loop_wording"] != null and res337a["frac_wording"] != null and res337a["sample_wording"] != null and res337a["clamp_wording"] != null and res337a["lin_wording"] != null and res337a["mask_wording"] != null and res337a["color_attr_wording"] != null and res337a["amask_attr_wording"] != null and res337a["color_attr_name_out"] == "color" and float(res337a["color_attr_size_out"]) == 3.0 and res337a["amask_attr_name_out"] == "aMask" and float(res337a["amask_attr_size_out"]) == 1.0 and res337a["bad_vertex_out"] == null, "337a4 wordings attribute names sizes")
+	res337a["view_in"]["g"]["attributes"]["uv"]["array"][0] = 999.0
+	res337a["col_out"][0] = 999.0
+	res337a["pixels_in"][0] = 999
+	var res337a2: Dictionary = game._vat_paint_plan_v337(rec337a)
+	expect(float(res337a2["col_out"][0]) == 1.0 and float(res337a2["uv_in"][0]) == 0.25 and pix337a[0] == 255 and rec337a["view_in"]["g"]["attributes"]["uv"]["array"][0] == 0.25 and rec337a["flip_in"] == true and rec337a["vatPaint"] == "bad337paint" and rec337a["document"] == "bad337doc" and rec337a["THREE"] == "bad337three" and rec337a["Math"] == "bad337math", "337a5 fresh copies garbage untouched")
+	var rec337b: Dictionary = {"img_in": "img337b", "pixels_in": pix337a, "view_in": {"g": {"attributes": {"uv": {"array": [0.0, 0.0]}}}}}
+	var res337b: Dictionary = game._vat_paint_plan_v337(rec337b)
+	expect(res337b["branch"] == "vatpaint_recorded" and res337b["flip_present"] == false and res337b["flip_in"] == null and res337b["flip_truthy_out"] == false and res337b["col_out"].size() == 3 and float(res337b["col_out"][0]) == pow((1020.0 / 9.0) / 255.0, 2.2) and float(res337b["col_out"][1]) == pow((510.0 / 9.0) / 255.0, 2.2) and float(res337b["col_out"][2]) == pow((510.0 / 9.0) / 255.0, 2.2) and float(res337b["msk_out"][0]) == (1020.0 / 9.0) / 255.0, "337b1 edge clamp duplicates absent flip")
+	var res337c: Dictionary = game._vat_paint_plan_v337({"img_in": "img337c", "pixels_in": [], "view_in": {"g": {"attributes": {"uv": {"array": []}}}}})
+	expect(res337c["branch"] == "vatpaint_recorded" and float(res337c["n_out"]) == 0.0 and float(res337c["col_len_out"]) == 0.0 and float(res337c["msk_len_out"]) == 0.0 and res337c["col_out"].size() == 0 and res337c["msk_out"].size() == 0 and res337c["flip_present"] == null and res337c["flip_truthy_out"] == null, "337c1 zero vertices flip unconsulted")
+	var res337d: Dictionary = game._vat_paint_plan_v337({"img_in": "img337d", "pixels_in": pix337a, "flip_in": false, "view_in": {"g": {"attributes": {"uv": {"array": [0.25, 0.75]}}}}})
+	expect(res337d["branch"] == "vatpaint_recorded" and res337d["flip_present"] == true and res337d["flip_in"] == false and res337d["flip_truthy_out"] == false and float(res337d["col_out"][0]) == 0.0 and float(res337d["col_out"][1]) == 0.0 and float(res337d["col_out"][2]) == 1.0 and float(res337d["msk_out"][0]) == 1.0, "337d1 explicit false flip unflipped row")
+	var res337e: Dictionary = game._vat_paint_plan_v337({})
+	expect(res337e["branch"] == "vatpaint_failed" and res337e["ok"] == true and res337e["result"] == false and res337e.size() == 53 and res337e["img_present"] == false and res337e["pixels_present"] == null and res337e["view_present"] == null and res337e["actions"].size() == 0, "337e1 empty record img absent fails")
+	var res337f: Dictionary = game._vat_paint_plan_v337({"img_in": "img337f"})
+	expect(res337f["branch"] == "vatpaint_failed" and res337f["ok"] == true and res337f["result"] == false and res337f.size() == 53 and res337f["img_present"] == true and res337f["pixels_present"] == false and res337f["view_present"] == null and res337f["actions"].size() == 0, "337f1 absent pixels fails")
+	var res337g: Dictionary = game._vat_paint_plan_v337({"img_in": "img337g", "pixels_in": "bad337pix"})
+	expect(res337g["branch"] == "vatpaint_failed" and res337g["ok"] == true and res337g["result"] == false and res337g.size() == 53 and res337g["pixels_present"] == true and res337g["pixels_in"] == null and res337g["view_present"] == null and res337g["actions"].size() == 0, "337g1 non list pixels fails")
+	var res337h: Dictionary = game._vat_paint_plan_v337({"img_in": "img337h", "pixels_in": []})
+	expect(res337h["branch"] == "vatpaint_failed" and res337h["ok"] == true and res337h["result"] == false and res337h.size() == 53 and res337h["pixels_present"] == true and res337h["view_present"] == false and res337h["g_present"] == null and res337h["actions"].size() == 0, "337h1 absent view fails")
+	var res337i: Dictionary = game._vat_paint_plan_v337({"img_in": "img337i", "pixels_in": [], "view_in": "bad337view"})
+	expect(res337i["branch"] == "vatpaint_failed" and res337i["ok"] == true and res337i["result"] == false and res337i.size() == 53 and res337i["view_present"] == true and res337i["view_in"] == null and res337i["g_present"] == null and res337i["actions"].size() == 0, "337i1 non dict view fails")
+	var res337j: Dictionary = game._vat_paint_plan_v337({"img_in": "img337j", "pixels_in": [], "view_in": {}})
+	expect(res337j["branch"] == "vatpaint_failed" and res337j["ok"] == true and res337j["result"] == false and res337j.size() == 53 and res337j["view_present"] == true and res337j["g_present"] == false and res337j["attributes_present"] == null and res337j["actions"].size() == 0, "337j1 absent g fails")
+	var res337k: Dictionary = game._vat_paint_plan_v337({"img_in": "img337k", "pixels_in": [], "view_in": {"g": "bad337g"}})
+	expect(res337k["branch"] == "vatpaint_failed" and res337k["ok"] == true and res337k["result"] == false and res337k.size() == 53 and res337k["g_present"] == true and res337k["g_in"] == null and res337k["attributes_present"] == null and res337k["actions"].size() == 0, "337k1 non dict g fails")
+	var res337l: Dictionary = game._vat_paint_plan_v337({"img_in": "img337l", "pixels_in": [], "view_in": {"g": {}}})
+	expect(res337l["branch"] == "vatpaint_failed" and res337l["ok"] == true and res337l["result"] == false and res337l.size() == 53 and res337l["attributes_present"] == false and res337l["uv_attr_present"] == null and res337l["uv_present"] == null and res337l["actions"].size() == 0, "337l1 absent attributes fails")
+	var res337m: Dictionary = game._vat_paint_plan_v337({"img_in": "img337m", "pixels_in": [], "view_in": {"g": {"attributes": {}}}})
+	expect(res337m["branch"] == "vatpaint_failed" and res337m["ok"] == true and res337m["result"] == false and res337m.size() == 53 and res337m["attributes_present"] == true and res337m["uv_attr_present"] == false and res337m["uv_present"] == null and res337m["actions"].size() == 0, "337m1 absent uv attr fails")
+	var res337n2: Dictionary = game._vat_paint_plan_v337({"img_in": "img337n", "pixels_in": [], "view_in": {"g": {"attributes": {"uv": "bad337uvattr"}}}})
+	expect(res337n2["branch"] == "vatpaint_failed" and res337n2["ok"] == true and res337n2["result"] == false and res337n2.size() == 53 and res337n2["uv_attr_present"] == true and res337n2["uv_attr_in"] == null and res337n2["uv_present"] == null and res337n2["actions"].size() == 0, "337n21 non dict uv attr fails")
+	var res337o: Dictionary = game._vat_paint_plan_v337({"img_in": "img337o", "pixels_in": [], "view_in": {"g": {"attributes": {"uv": {}}}}})
+	expect(res337o["branch"] == "vatpaint_failed" and res337o["ok"] == true and res337o["result"] == false and res337o.size() == 53 and res337o["uv_attr_present"] == true and res337o["uv_present"] == false and res337o["uv_in"] == null and res337o["actions"].size() == 0, "337o1 absent uv array fails")
+	var res337p: Dictionary = game._vat_paint_plan_v337({"img_in": "img337p", "pixels_in": [], "view_in": {"g": {"attributes": {"uv": {"array": "bad337arr"}}}}})
+	expect(res337p["branch"] == "vatpaint_failed" and res337p["ok"] == true and res337p["result"] == false and res337p.size() == 53 and res337p["uv_present"] == true and res337p["uv_in"] == null and res337p["n_out"] == null and res337p["actions"].size() == 0, "337p1 non list uv array fails")
+	var res337q: Dictionary = game._vat_paint_plan_v337({"img_in": "img337q", "pixels_in": pix337a, "view_in": {"g": {"attributes": {"uv": {"array": ["bad337u", 0.0]}}}}})
+	expect(res337q["branch"] == "vatpaint_failed" and res337q["bad_vertex_out"] == 0 and res337q["flip_present"] == null and res337q["col_out"] == null and res337q["actions"].size() == 0, "337q1 non numeric u fails before flip")
+	var res337r: Dictionary = game._vat_paint_plan_v337({"img_in": "img337r", "pixels_in": pix337a, "view_in": {"g": {"attributes": {"uv": {"array": [0.0, "bad337v"]}}}}})
+	expect(res337r["branch"] == "vatpaint_failed" and res337r["bad_vertex_out"] == 0 and res337r["flip_present"] == null and res337r["msk_out"] == null, "337r1 non numeric v fails before flip")
+	var res337s: Dictionary = game._vat_paint_plan_v337({"img_in": "img337s", "pixels_in": pix337a, "view_in": {"g": {"attributes": {"uv": {"array": [0.0, 0.0, 0.0]}}}}})
+	expect(res337s["branch"] == "vatpaint_failed" and res337s["bad_vertex_out"] == 1 and res337s["flip_present"] == false and res337s["col_out"] == null, "337s1 odd uv second vertex missing element fails")
+	var res337t: Dictionary = game._vat_paint_plan_v337({"img_in": "img337t", "pixels_in": [], "view_in": {"g": {"attributes": {"uv": {"array": [0.0, 0.0]}}}}})
+	expect(res337t["branch"] == "vatpaint_failed" and res337t["bad_vertex_out"] == 0 and res337t["pixels_present"] == true and res337t["pixels_len_out"] == null and res337t["col_out"] == null, "337t1 absent pixel element fails")
+	var res337u: Dictionary = game._vat_paint_plan_v337({"img_in": "img337u", "pixels_in": ["bad337pix0"], "view_in": {"g": {"attributes": {"uv": {"array": [0.0, 0.0]}}}}})
+	expect(res337u["branch"] == "vatpaint_failed" and res337u["bad_vertex_out"] == 0 and res337u["col_out"] == null and res337u["actions"].size() == 0, "337u1 non numeric pixel fails")
+	var res337v: Dictionary = game._vat_paint_plan_v337({"img_in": "img337v", "pixels_in": pix337n, "view_in": {"g": {"attributes": {"uv": {"array": [0.0, 0.0]}}}}})
+	expect(res337v["branch"] == "vatpaint_failed" and res337v["bad_vertex_out"] == 0 and res337v["col_out"] == null and res337v["msk_out"] == null, "337v1 negative averaged base fails")
+	var res337y1: Dictionary = game._vat_paint_plan_v337(null)
+	expect(res337y1["branch"] == "no_record" and res337y1["ok"] == false and res337y1["result"] == false and res337y1.size() == 53, "337y1 null record")
+	var res337y2: Dictionary = game._vat_paint_plan_v337([1, 2])
+	expect(res337y2["branch"] == "no_record" and res337y2["ok"] == false, "337y2 array record")
+	var res337y3: Dictionary = game._vat_paint_plan_v337("bad337")
+	expect(res337y3["branch"] == "no_record" and res337y3["ok"] == false, "337y3 string record")
