@@ -58092,6 +58092,148 @@ func _landbox_plan_v356(rec356) -> Dictionary:
  out356["actions"] = acts356
  return out356
 
+func _l0start_copy_v357(v357):
+ if typeof(v357) == TYPE_DICTIONARY:
+  return (v357 as Dictionary).duplicate(true)
+ if typeof(v357) == TYPE_ARRAY:
+  return (v357 as Array).duplicate(true)
+ return v357
+func _l0start_fail_v357(failed357: Dictionary, pres357: Dictionary) -> Dictionary:
+ var out357f: Dictionary = failed357.duplicate(true)
+ var keys357: Array = ["box_present", "quality_present", "x1_present", "x0_present", "z1_present", "z0_present"]
+ for k357 in keys357:
+  if pres357.has(k357):
+   out357f[k357] = pres357[k357]
+ out357f["actions"] = []
+ return out357f
+func _l0start_plan_v357(rec357) -> Dictionary:
+ # L0Start alone at part-002:1822-1825 as one caller-record connected plan, batch 357, slice 249.
+ # Prior bounds: landBox alone at :1815-1821 (batch 356, slice 248), toCanvas alone at :1812 (batch 355, slice 247), terrRun alone at :1779-1811 (batch 354, slice 246), the light constants line at :1776 grouped with terrNew at :1777 and hRow at :1778 (batch 353, slice 245), mapRelief at :1754 grouped with the MAP20 IIFE opening at :1755-1773 (batch 352, slice 244), GOLD20 at :1744 grouped with goldSave20 at :1745-1747 (batch 351, slice 243), the window export, return and IIFE closing alone at :1742 (batch 350, slice 242), tick alone at :1741 (batch 349, slice 241), crowdUpdate alone at :1739-1740 (batch 348, slice 240), and every earlier bound preserved. The blank line at :1813 and the L0 layer comment at :1814 are boundary notes only. Following bound if this alone scope is adopted: L0Finish from :1826 onward, never executed here.
+ # Executor decision on grouping, settled before writing: L0Start alone at :1822-1825 is adopted as proposed, because it is one complete function declaration with no declaration line bound immediately before it and its landBox call, quality selection, step computation, terrain job build and L0 record store form one literal function statement with no separator, on the function-alone precedents of batches 333, 337, 346, 347, 348, 349, 354, 355 and 356; grouping L0Start with L0Finish at :1826-1829 onward is declined with this reason recorded before writing as the documented alternative, because L0Start never reads L0Finish and L0Finish belongs to the separate L0 finish step that converts its stored job, copies its dimensions and domain, marks it ready, tries the region labels and bumps, with the following bound remaining L0Finish from :1826 on the adopted alone scope and the region labels comment at :1830 before regionLabels at :1831 preserved for later slices.
+ # Executor decision on binding substitutes, settled before writing: no substitute is taken for L0Start, L0Finish, landBox, window, Math, M, terrNew, toCanvas, LIB, CFG, the light constants or any exported name, and every production step stays wording only in literal order except the recorded caller substitutes box_in and quality_in consulted only at the literal points below; any such production name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349 and batch 331 precedents. Every modelling step is on recorded copies only and never modifies the caller record. No landBox call, quality selection, step computation, span or ceiled count computation, terrain job build or L0 record store runs against production values.
+ # Box decision: the box record is consulted from the box_in dictionary substitute at the literal landBox call point on a dictionary receiver only, that receiver closure being the sole documented deviation in this slice; inside it the x1 field is consulted first at the step computation point, then x0, then z1, then z0, each in literal evaluation order with presence and deep copy only and no shape or finiteness rule at storage, because every computational use of them stays wording only in this plan and no span, step or ceiled count is ever computed from them here; the same already consulted datums are re-recorded behind the terrain job wording with no second invented consultation.
+ # Quality decision: the window quality value is consulted from the flat quality_in substitute at the literal quality selection point with presence and deep copy only and no shape or finiteness rule, because the literal body only compares it for equality with the high literal; an absent quality datum follows the literal falsy path exactly as an absent window quality does in the literal equality test, and the literal high value and the two literal resolutions are recorded as data only at their literal points with no resolution chosen or recorded here.
+ # Step and store decision: the larger span step computation, the ceiled span counts, the terrain job build and the L0 record store stay wording only in literal order, with the literal 2.4 and 20 terrain arguments, the literal null canvas, the literal false ready flag and the literal store keys recorded as data only at their literal points and no max, division, ceil or terrNew call executed and no step, terrain job or stored record result invented against production values.
+ # Failed-template decision: the failed template keeps only the presence scalars registered to the consultation point with empty actions, reachable solely on the documented box receiver closure above (an absent or non-dictionary box_in at the call point), with bad_field_out recorded as box_in; the sole other failure-shaped return is the no_record branch for a non-dictionary caller record. No production read or write on L0Start, L0Finish, landBox, LIB, MAP20, M, CFG, window, terrNew, toCanvas, the light constants or any exported name beyond recorded caller data occurs, and nothing from L0Finish at :1826 onward is included.
+ var failed357: Dictionary = {}
+ failed357["branch"] = "l0start_failed"
+ failed357["ok"] = true
+ failed357["result"] = false
+ failed357["decl_wording"] = null
+ failed357["call_wording"] = null
+ failed357["box_present"] = null
+ failed357["box_in"] = null
+ failed357["quality_wording"] = null
+ failed357["quality_present"] = null
+ failed357["quality_in"] = null
+ failed357["quality_high_out"] = null
+ failed357["res_high_out"] = null
+ failed357["res_other_out"] = null
+ failed357["step_wording"] = null
+ failed357["x1_present"] = null
+ failed357["x1_in"] = null
+ failed357["x0_present"] = null
+ failed357["x0_in"] = null
+ failed357["z1_present"] = null
+ failed357["z1_in"] = null
+ failed357["z0_present"] = null
+ failed357["z0_in"] = null
+ failed357["terrnew_wording"] = null
+ failed357["terrnew_literal_24_out"] = null
+ failed357["terrnew_literal_20_out"] = null
+ failed357["store_wording"] = null
+ failed357["store_keys_out"] = null
+ failed357["cv_null_out"] = null
+ failed357["ready_false_out"] = null
+ failed357["close_wording"] = null
+ failed357["bad_field_out"] = null
+ failed357["actions"] = []
+ if typeof(rec357) != TYPE_DICTIONARY:
+  var nr357: Dictionary = failed357.duplicate(true)
+  nr357["ok"] = false
+  nr357["branch"] = "no_record"
+  nr357["actions"] = []
+  return nr357
+ var rd357: Dictionary = rec357 as Dictionary
+ var pres357: Dictionary = {}
+ var out357: Dictionary = failed357.duplicate(true)
+ out357["branch"] = "l0start_recorded"
+ out357["ok"] = true
+ out357["result"] = true
+ out357["decl_wording"] = "L0Start declaration wording only; the declaration binds the L0 start function in words and its body never runs against production values"
+ var acts357: Array = ["decl_wording"]
+ out357["call_wording"] = "landBox call wording only at the literal call step; no landBox call runs against production values and the box datum is re-recorded as caller data only there"
+ acts357.append("call_wording")
+ var boxpres357: bool = rd357.has("box_in")
+ pres357["box_present"] = boxpres357
+ out357["box_present"] = boxpres357
+ if not boxpres357:
+  var fbox357: Dictionary = _l0start_fail_v357(failed357, pres357)
+  fbox357["bad_field_out"] = "box_in"
+  return fbox357
+ if typeof(rd357["box_in"]) != TYPE_DICTIONARY:
+  var fbox357b: Dictionary = _l0start_fail_v357(failed357, pres357)
+  fbox357b["bad_field_out"] = "box_in"
+  return fbox357b
+ var box357: Dictionary = rd357["box_in"] as Dictionary
+ out357["box_in"] = _l0start_copy_v357(box357)
+ out357["quality_wording"] = "window quality selection wording only at the literal quality step; no window quality is read against production values and no resolution is chosen or recorded here and the literal high value and resolutions are recorded as data only"
+ acts357.append("quality_wording")
+ var qpres357: bool = rd357.has("quality_in")
+ var qrec357 = null
+ if qpres357:
+  qrec357 = _l0start_copy_v357(rd357["quality_in"])
+ pres357["quality_present"] = qpres357
+ out357["quality_present"] = qpres357
+ out357["quality_in"] = qrec357
+ out357["quality_high_out"] = "high"
+ out357["res_high_out"] = 1280
+ out357["res_other_out"] = 900
+ out357["step_wording"] = "larger span step computation wording only at the literal step step; no max or division call runs against production values and no span or step is computed or recorded and the box bound data are re-recorded as caller data only there in literal evaluation order"
+ acts357.append("step_wording")
+ var x1pres357: bool = box357.has("x1")
+ var x1rec357 = null
+ if x1pres357:
+  x1rec357 = _l0start_copy_v357(box357["x1"])
+ pres357["x1_present"] = x1pres357
+ out357["x1_present"] = x1pres357
+ out357["x1_in"] = x1rec357
+ var x0pres357: bool = box357.has("x0")
+ var x0rec357 = null
+ if x0pres357:
+  x0rec357 = _l0start_copy_v357(box357["x0"])
+ pres357["x0_present"] = x0pres357
+ out357["x0_present"] = x0pres357
+ out357["x0_in"] = x0rec357
+ var z1pres357: bool = box357.has("z1")
+ var z1rec357 = null
+ if z1pres357:
+  z1rec357 = _l0start_copy_v357(box357["z1"])
+ pres357["z1_present"] = z1pres357
+ out357["z1_present"] = z1pres357
+ out357["z1_in"] = z1rec357
+ var z0pres357: bool = box357.has("z0")
+ var z0rec357 = null
+ if z0pres357:
+  z0rec357 = _l0start_copy_v357(box357["z0"])
+ pres357["z0_present"] = z0pres357
+ out357["z0_present"] = z0pres357
+ out357["z0_in"] = z0rec357
+ out357["terrnew_wording"] = "terrain job build wording only at the literal terrNew step in the store record; no terrNew call runs against production values and no ceiled count or terrain job is computed, built or recorded and the literal 2.4 and 20 arguments are recorded as data only there"
+ acts357.append("terrnew_wording")
+ out357["terrnew_literal_24_out"] = 2.4
+ out357["terrnew_literal_20_out"] = 20
+ out357["store_wording"] = "L0 record store wording only at the literal store step; no L0 record is stored against production values and the literal store keys, the literal null canvas datum and the literal false ready datum are recorded as data only there"
+ acts357.append("store_wording")
+ out357["store_keys_out"] = ["b", "step", "J", "cv", "ready"]
+ out357["cv_null_out"] = null
+ out357["ready_false_out"] = false
+ out357["close_wording"] = "closing wording only; the implicit return stays in words and no production record is returned or recorded"
+ acts357.append("close_wording")
+ out357["bad_field_out"] = null
+ out357["actions"] = acts357
+ return out357
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
