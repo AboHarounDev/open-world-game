@@ -48145,6 +48145,325 @@ func _v20_opening_plan_v332(rec332) -> Dictionary:
  out332["actions"] = actions332
  return out332
 
+func _golden_copy_v333(v333):
+ if typeof(v333) == TYPE_DICTIONARY:
+  return (v333 as Dictionary).duplicate(true)
+ if typeof(v333) == TYPE_ARRAY:
+  return (v333 as Array).duplicate(true)
+ return v333
+func _golden_is_num_v333(v333) -> bool:
+ if typeof(v333) == TYPE_INT:
+  return true
+ if typeof(v333) == TYPE_FLOAT:
+  return is_finite(v333)
+ return false
+func _golden_fail_v333(failed333: Dictionary, pres333: Dictionary) -> Dictionary:
+ var out333: Dictionary = failed333.duplicate(true)
+ var keys333: Array = ["env_t_present", "sm_present", "cloud_present", "storm_present", "sun_present", "sun_x_present", "sun_z_present", "sun_y_present"]
+ for k333 in keys333:
+  if pres333.has(k333):
+   out333[k333] = pres333[k333]
+ out333["actions"] = []
+ return out333
+func _golden_plan_v333(rec333) -> Dictionary:
+ # golden alone part-002:1554-1562 as caller-record data plan, batch 333, slice 225.
+ # Preceding bounds: the V20 IIFE opener at :1546 grouped with the initial assignments and tables at :1548-1550 and timeFlow at :1551-1553 (batch 332), with the blank line at :1544, the next section header at :1545 and the time comment at :1547 as bound notes, the F.tick wrapper at :1541 grouped with the window export and return at :1542 and the IIFE closing at :1543 (batch 331), the FR, M4 and SPH declarations at :1518 grouped with F.preload and F.pending at :1519 and tick alone at :1520-1540 (batch 330), the frame section comment at :1517 as a bound note, step at :1511-1516 (batch 329), the TAU and angD declarations at :1487 grouped with think at :1488-1510 (batch 328), the behaviour section comment at :1486 as a bound note, huntTick at :1476-1485 (batch 327), spawnHunt at :1469-1475 (batch 326), huntSite at :1464-1468 (batch 325), perchThink at :1456-1463 (batch 324), the declarations at :1444 with :1445 and crows at :1446-1455 (batch 323), the blank line at :1442 and the comment at :1443 as bound notes, manage at :1429-1441 with the declarations at :1428 (batch 322), and every earlier bound preserved.
+ # Literal correction settled before writing: the literal source prevails over the h333_spec summary range. Golden in the literal source runs from its declaration at :1554 through the renderer exposure closing line at :1562, the blank line is :1563, the near-plane section comment is :1564, the NB declaration is :1565 and nearBuild runs from :1566 onward; the summary numbering that placed the blank line at :1562 and NB at :1564 is not followed. Following bound: the blank line at :1563 as a bound note, the near-plane comment at :1564 as a bound note, and NB at :1565 with nearBuild from :1566 onward, never executed here.
+ # Executor decision on grouping, settled before writing: golden stays alone as one caller-record plan, preferred over grouping with the NB opening block, because golden is one complete function statement from declaration through its closing line with no declaration line bound to it, and the following NB declaration and nearBuild are a separate opening block on the batch 318 declarations precedent that golden does not read anywhere in its body.
+ # Executor decision on binding substitutes and on dt, settled before writing: no substitute is taken for golden, sm, ENV, ST, hemi, G, U, sun, avatar, scene, fog, stars, renderer, THREE, Math or the scratch colour name, and every production step stays wording only in literal order; any such name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests. The dt argument is never read anywhere in the literal golden body on re-reading, its only occurrence being the parameter name in the declaration, so no dt substitute is taken at all and no dt field exists; any dt or dt_in name in the caller record is likewise unconsulted garbage. The only caller substitutes are env_t_in, the sm_in running result list, cloud_in, storm_in and sun_in, each consulted only at its literal point below and never modified, with all modelling on recorded copies only.
+ # ENV, sm, g and p decision: env_t_in models ENV.T and is consulted first at the literal T read with a presence flag, then reused as the recorded argument value behind both sm calls in wording and in the clamp computation. The sm_in list is consulted next in literal call order, first result for the 15.6 to 16.4 call and second result for the 17.9 to 18.6 call, each present finite numeric or fail closed at its consultation as a documented deviation, with no smoothstep evaluated against production values and the literal bounds staying in wording only. cloud_in then storm_in are consulted next inside the Math.min term in literal order, each present finite numeric only. g is computed on caller substitutes only in literal association as first sm times one minus second sm, times one minus the minimum of literal 1 and cloud times 0.7 plus storm times 0.4, and p is computed as the clamp of T minus 16.4 over 1.5 between literal zero and one; any non-finite intermediate at the cloud sum, the factors, the products, g or the clamp input fails closed at its calculation point as a documented deviation instead of publishing an unbounded value. The ST.g store and the hemi ground colour copy and lerp toward the golden ground table entry stay wording only before the gate, with the larger of g and literal 0.35 recorded as data in ground_factor_out.
+ # Early-return decision: the below-0.002 gate is written in not-at-or-above form and recorded as the recorded early path golden_early with ok true and result false on the batch 303, batch 317 and batch 324 recorded-early precedents, not as a failed closure. On that path the literal sky value 0.55 is recorded as data in sky_out with the sky assignment and the return staying wording only in early_wording, and no sun field and no later field is consulted at all, exactly as the literal return skips them.
+ # Sun decision: sun_in models the sun direction record read after the gate and is consulted only on the non-early path on a dictionary receiver only, with absence or a non-dictionary value failing closed at that read as a documented deviation. Its x then z fields are consulted in literal hypot argument order, each present finite numeric at its first computational use or fail closed at that consultation as a documented deviation, and its y field is consulted next at the ye computation on the same rule. The hypot is computed on caller substitutes only through the two squares and their sum with any non-finite square or sum failing closed at its calculation, the literal 0.001 fallback applies only when the hypot value is zero with h_fallback_out recorded as data, el is the literal 0.3 minus 0.13 times p, ye is y plus el minus y times g, and hn is the square root of the larger of zero and one minus ye times ye, all computed on substitutes only with any non-finite intermediate failing closed. The normalised x and z components are computed step by step on substitutes only with division and product finiteness checked, recorded as data, and the sun direction set assignment itself stays wording only.
+ # Remaining-steps decision: the sun position copy scaled by literal 200 plus the avatar position, the scratch colour copies and lerps, the sun colour and intensity updates, the hemi colour and intensity updates, the horizon, zenith, sun-colour, night and sky uniform steps in words, the fog colour lerp, the stars visibility conjunction and the renderer exposure update all stay wording only in literal order with no production read or write and no invented colour, sun vector assignment, intensity, uniform, exposure or visibility outcome. sky_out records only the literal 0.55 plus 0.75 times g assignment value computed on the g substitute as data on the recorded path, cloud_in is reused as recorded data behind the sun intensity wording with no module-level reconsultation invented, stars_gate_out records only the g below 0.5 component as data with the current stars visibility never consulted, and the implicit fall-through closing stays wording only with result true on the recorded path.
+ # No golden or sm execution, smoothstep evaluation, colour lerp, intensity update, uniform assignment, fog step, stars assignment or renderer exposure update against production values occurs; no production read or write on ENV, ST, hemi, G, U, sun, avatar, scene, fog, stars, renderer, THREE or any exported name beyond recorded caller data occurs. The failed template keeps only the recorded presence scalars env_t_present, sm_present, cloud_present, storm_present, sun_present, sun_x_present, sun_z_present and sun_y_present to the consultation point with empty actions, and the sole documented deviations are the receiver, list and finite closures at the consultation and calculation points listed above; no err substitute is taken because golden has no try block.
+ var failed333: Dictionary = {}
+ failed333["branch"] = "golden_failed"
+ failed333["ok"] = true
+ failed333["result"] = false
+ failed333["declaration_wording"] = null
+ failed333["env_t_present"] = null
+ failed333["env_t_in"] = null
+ failed333["sm_present"] = null
+ failed333["sm1_in"] = null
+ failed333["sm2_in"] = null
+ failed333["cloud_present"] = null
+ failed333["cloud_in"] = null
+ failed333["storm_present"] = null
+ failed333["storm_in"] = null
+ failed333["g_out"] = null
+ failed333["p_out"] = null
+ failed333["store_wording"] = null
+ failed333["ground_wording"] = null
+ failed333["ground_factor_out"] = null
+ failed333["g_below_out"] = null
+ failed333["sky_out"] = null
+ failed333["early_wording"] = null
+ failed333["sun_present"] = null
+ failed333["sun_in"] = null
+ failed333["sun_x_present"] = null
+ failed333["sun_x_in"] = null
+ failed333["sun_z_present"] = null
+ failed333["sun_z_in"] = null
+ failed333["sun_y_present"] = null
+ failed333["sun_y_in"] = null
+ failed333["hypot_out"] = null
+ failed333["h_fallback_out"] = null
+ failed333["h_used_out"] = null
+ failed333["el_out"] = null
+ failed333["ye_out"] = null
+ failed333["hn_out"] = null
+ failed333["sun_nx_out"] = null
+ failed333["sun_nz_out"] = null
+ failed333["sun_set_wording"] = null
+ failed333["sun_pos_wording"] = null
+ failed333["sun_color_wording"] = null
+ failed333["sun_intensity_wording"] = null
+ failed333["hemi_wording"] = null
+ failed333["uniforms_wording"] = null
+ failed333["stars_gate_out"] = null
+ failed333["fog_wording"] = null
+ failed333["stars_wording"] = null
+ failed333["exposure_wording"] = null
+ failed333["return_wording"] = null
+ failed333["actions"] = []
+ if typeof(rec333) != TYPE_DICTIONARY:
+  var nr333: Dictionary = failed333.duplicate(true)
+  nr333["ok"] = false
+  nr333["branch"] = "no_record"
+  return nr333
+ var rd333: Dictionary = rec333 as Dictionary
+ var pres333: Dictionary = {}
+ var envpres333: bool = rd333.has("env_t_in")
+ pres333["env_t_present"] = envpres333
+ if not envpres333:
+  return _golden_fail_v333(failed333, pres333)
+ var envraw333 = _golden_copy_v333(rd333["env_t_in"])
+ if not _golden_is_num_v333(envraw333):
+  return _golden_fail_v333(failed333, pres333)
+ var envf333: float = float(envraw333)
+ var smpres333: bool = rd333.has("sm_in")
+ pres333["sm_present"] = smpres333
+ if not smpres333:
+  return _golden_fail_v333(failed333, pres333)
+ var smraw333 = _golden_copy_v333(rd333["sm_in"])
+ if typeof(smraw333) != TYPE_ARRAY:
+  return _golden_fail_v333(failed333, pres333)
+ var smarr333: Array = smraw333 as Array
+ var smidx333: int = 0
+ if smarr333.size() == smidx333:
+  return _golden_fail_v333(failed333, pres333)
+ var sm1raw333 = _golden_copy_v333(smarr333[smidx333])
+ smidx333 += 1
+ if not _golden_is_num_v333(sm1raw333):
+  return _golden_fail_v333(failed333, pres333)
+ var sm1f333: float = float(sm1raw333)
+ if smarr333.size() == smidx333:
+  return _golden_fail_v333(failed333, pres333)
+ var sm2raw333 = _golden_copy_v333(smarr333[smidx333])
+ smidx333 += 1
+ if not _golden_is_num_v333(sm2raw333):
+  return _golden_fail_v333(failed333, pres333)
+ var sm2f333: float = float(sm2raw333)
+ var cloudpres333: bool = rd333.has("cloud_in")
+ pres333["cloud_present"] = cloudpres333
+ if not cloudpres333:
+  return _golden_fail_v333(failed333, pres333)
+ var cloudraw333 = _golden_copy_v333(rd333["cloud_in"])
+ if not _golden_is_num_v333(cloudraw333):
+  return _golden_fail_v333(failed333, pres333)
+ var cloudf333: float = float(cloudraw333)
+ var stormpres333: bool = rd333.has("storm_in")
+ pres333["storm_present"] = stormpres333
+ if not stormpres333:
+  return _golden_fail_v333(failed333, pres333)
+ var stormraw333 = _golden_copy_v333(rd333["storm_in"])
+ if not _golden_is_num_v333(stormraw333):
+  return _golden_fail_v333(failed333, pres333)
+ var stormf333: float = float(stormraw333)
+ var cloudsum333: float = cloudf333 * 0.7 + stormf333 * 0.4
+ if not is_finite(cloudsum333):
+  return _golden_fail_v333(failed333, pres333)
+ var cloudmin333: float = cloudsum333 if 1.0 >= cloudsum333 else 1.0
+ var cloudfactor333: float = 1.0 - cloudmin333
+ if not is_finite(cloudfactor333):
+  return _golden_fail_v333(failed333, pres333)
+ var sm2factor333: float = 1.0 - sm2f333
+ if not is_finite(sm2factor333):
+  return _golden_fail_v333(failed333, pres333)
+ var gpart333: float = sm1f333 * sm2factor333
+ if not is_finite(gpart333):
+  return _golden_fail_v333(failed333, pres333)
+ var gval333: float = gpart333 * cloudfactor333
+ if not is_finite(gval333):
+  return _golden_fail_v333(failed333, pres333)
+ var praw333: float = (envf333 - 16.4) / 1.5
+ if not is_finite(praw333):
+  return _golden_fail_v333(failed333, pres333)
+ var pval333: float = praw333
+ if pval333 > 1.0:
+  pval333 = 1.0
+ if 0.0 > pval333:
+  pval333 = 0.0
+ var groundfactor333: float = gval333 if gval333 >= 0.35 else 0.35
+ var gbelow333: bool = not (gval333 >= 0.002)
+ if gbelow333:
+  var eout333: Dictionary = failed333.duplicate(true)
+  eout333["branch"] = "golden_early"
+  eout333["result"] = false
+  eout333["declaration_wording"] = "golden declaration wording only; its body is modelled on caller substitutes only and never executed against production values, and the dt parameter is never read in the literal body so no dt substitute exists"
+  eout333["env_t_present"] = true
+  eout333["env_t_in"] = envraw333
+  eout333["sm_present"] = true
+  eout333["sm1_in"] = sm1raw333
+  eout333["sm2_in"] = sm2raw333
+  eout333["cloud_present"] = true
+  eout333["cloud_in"] = cloudraw333
+  eout333["storm_present"] = true
+  eout333["storm_in"] = stormraw333
+  eout333["g_out"] = gval333
+  eout333["p_out"] = pval333
+  eout333["store_wording"] = "ST.g store wording only; production ST is never written and the recorded g value is carried as data"
+  eout333["ground_wording"] = "hemi ground colour copy and lerp toward the golden ground table entry wording only with the larger of g and literal 0.35; no ground colour is cloned, copied or lerped against production values"
+  eout333["ground_factor_out"] = groundfactor333
+  eout333["g_below_out"] = true
+  eout333["sky_out"] = 0.55
+  eout333["early_wording"] = "sky gate assignment and early return wording only inside the open below-0.002 gate; production U is never written and no later step is consulted"
+  eout333["actions"] = ["declaration_wording", "store_wording", "ground_wording", "early_wording"]
+  return eout333
+ var sunpres333: bool = rd333.has("sun_in")
+ pres333["sun_present"] = sunpres333
+ if not sunpres333:
+  return _golden_fail_v333(failed333, pres333)
+ var sunraw333 = _golden_copy_v333(rd333["sun_in"])
+ if typeof(sunraw333) != TYPE_DICTIONARY:
+  return _golden_fail_v333(failed333, pres333)
+ var sundict333: Dictionary = sunraw333 as Dictionary
+ var sunxpres333: bool = sundict333.has("x")
+ pres333["sun_x_present"] = sunxpres333
+ if not sunxpres333:
+  return _golden_fail_v333(failed333, pres333)
+ var sunxraw333 = _golden_copy_v333(sundict333["x"])
+ if not _golden_is_num_v333(sunxraw333):
+  return _golden_fail_v333(failed333, pres333)
+ var sx333: float = float(sunxraw333)
+ var sunzpres333: bool = sundict333.has("z")
+ pres333["sun_z_present"] = sunzpres333
+ if not sunzpres333:
+  return _golden_fail_v333(failed333, pres333)
+ var sunzraw333 = _golden_copy_v333(sundict333["z"])
+ if not _golden_is_num_v333(sunzraw333):
+  return _golden_fail_v333(failed333, pres333)
+ var sz333: float = float(sunzraw333)
+ var sxsq333: float = sx333 * sx333
+ if not is_finite(sxsq333):
+  return _golden_fail_v333(failed333, pres333)
+ var szsq333: float = sz333 * sz333
+ if not is_finite(szsq333):
+  return _golden_fail_v333(failed333, pres333)
+ var hsumsq333: float = sxsq333 + szsq333
+ if not is_finite(hsumsq333):
+  return _golden_fail_v333(failed333, pres333)
+ var hypot333: float = sqrt(hsumsq333)
+ if not is_finite(hypot333):
+  return _golden_fail_v333(failed333, pres333)
+ var hfallback333: bool = hypot333 == 0.0
+ var hused333: float = 0.001 if hfallback333 else hypot333
+ var el333: float = 0.3 - 0.13 * pval333
+ if not is_finite(el333):
+  return _golden_fail_v333(failed333, pres333)
+ var sunypres333: bool = sundict333.has("y")
+ pres333["sun_y_present"] = sunypres333
+ if not sunypres333:
+  return _golden_fail_v333(failed333, pres333)
+ var sunyraw333 = _golden_copy_v333(sundict333["y"])
+ if not _golden_is_num_v333(sunyraw333):
+  return _golden_fail_v333(failed333, pres333)
+ var sy333: float = float(sunyraw333)
+ var eldiff333: float = el333 - sy333
+ if not is_finite(eldiff333):
+  return _golden_fail_v333(failed333, pres333)
+ var yeprod333: float = eldiff333 * gval333
+ if not is_finite(yeprod333):
+  return _golden_fail_v333(failed333, pres333)
+ var ye333: float = sy333 + yeprod333
+ if not is_finite(ye333):
+  return _golden_fail_v333(failed333, pres333)
+ var yesq333: float = ye333 * ye333
+ if not is_finite(yesq333):
+  return _golden_fail_v333(failed333, pres333)
+ var yeinside333: float = 1.0 - yesq333
+ if not is_finite(yeinside333):
+  return _golden_fail_v333(failed333, pres333)
+ var yemax333: float = yeinside333 if yeinside333 >= 0.0 else 0.0
+ var hn333: float = sqrt(yemax333)
+ if not is_finite(hn333):
+  return _golden_fail_v333(failed333, pres333)
+ var sxdiv333: float = sx333 / hused333
+ if not is_finite(sxdiv333):
+  return _golden_fail_v333(failed333, pres333)
+ var nx333: float = sxdiv333 * hn333
+ if not is_finite(nx333):
+  return _golden_fail_v333(failed333, pres333)
+ var szdiv333: float = sz333 / hused333
+ if not is_finite(szdiv333):
+  return _golden_fail_v333(failed333, pres333)
+ var nz333: float = szdiv333 * hn333
+ if not is_finite(nz333):
+  return _golden_fail_v333(failed333, pres333)
+ var sky333: float = 0.55 + 0.75 * gval333
+ if not is_finite(sky333):
+  return _golden_fail_v333(failed333, pres333)
+ var starsgate333: bool = not (gval333 >= 0.5)
+ var out333: Dictionary = failed333.duplicate(true)
+ out333["branch"] = "golden_recorded"
+ out333["result"] = true
+ out333["declaration_wording"] = "golden declaration wording only; its body is modelled on caller substitutes only and never executed against production values, and the dt parameter is never read in the literal body so no dt substitute exists"
+ out333["env_t_present"] = true
+ out333["env_t_in"] = envraw333
+ out333["sm_present"] = true
+ out333["sm1_in"] = sm1raw333
+ out333["sm2_in"] = sm2raw333
+ out333["cloud_present"] = true
+ out333["cloud_in"] = cloudraw333
+ out333["storm_present"] = true
+ out333["storm_in"] = stormraw333
+ out333["g_out"] = gval333
+ out333["p_out"] = pval333
+ out333["store_wording"] = "ST.g store wording only; production ST is never written and the recorded g value is carried as data"
+ out333["ground_wording"] = "hemi ground colour copy and lerp toward the golden ground table entry wording only with the larger of g and literal 0.35; no ground colour is cloned, copied or lerped against production values"
+ out333["ground_factor_out"] = groundfactor333
+ out333["g_below_out"] = false
+ out333["sky_out"] = sky333
+ out333["sun_present"] = true
+ out333["sun_in"] = sunraw333
+ out333["sun_x_present"] = true
+ out333["sun_x_in"] = sunxraw333
+ out333["sun_z_present"] = true
+ out333["sun_z_in"] = sunzraw333
+ out333["sun_y_present"] = true
+ out333["sun_y_in"] = sunyraw333
+ out333["hypot_out"] = hypot333
+ out333["h_fallback_out"] = hfallback333
+ out333["h_used_out"] = hused333
+ out333["el_out"] = el333
+ out333["ye_out"] = ye333
+ out333["hn_out"] = hn333
+ out333["sun_nx_out"] = nx333
+ out333["sun_nz_out"] = nz333
+ out333["sun_set_wording"] = "sun direction set wording only with the normalised x, the computed y and the normalised z recorded as data; production U is never written"
+ out333["sun_pos_wording"] = "sun position copy scaled by literal 200 plus the avatar position wording only; no position is copied, scaled or added against production values and no avatar substitute is taken"
+ out333["sun_color_wording"] = "scratch colour copy from golden sky entry A lerped to entry B by p and sun colour lerp by g wording only; no scratch colour or sun colour is constructed or lerped against production values"
+ out333["sun_intensity_wording"] = "sun intensity update wording only toward the literal 3.6 minus 0.4 times p value scaled by the recorded cloud substitute with no reconsultation modelled; production sun is never read or written"
+ out333["hemi_wording"] = "hemi colour lerp by g and hemi intensity update toward the literal 0.9 minus 0.08 times p value wording only; production hemi is never read or written"
+ out333["uniforms_wording"] = "horizon and zenith scratch lerps by p and their lerps by g, sun-colour uniform lerp by g, night uniform scaled by one minus g and sky uniform assignment of the recorded sky value wording only; production U is never read or written and no colour or uniform outcome is invented"
+ out333["stars_gate_out"] = starsgate333
+ out333["fog_wording"] = "fog colour lerp from the golden fog entries by p and then by g wording only; production scene fog is never read or written"
+ out333["stars_wording"] = "stars visibility conjunction wording only with the recorded g component as data; the current stars visibility is never consulted and no visibility outcome is recorded"
+ out333["exposure_wording"] = "renderer exposure update toward literal 1.22 by g wording only; production renderer is never read or written and no exposure value is recorded"
+ out333["return_wording"] = "golden implicit fall-through closing wording only on the recorded path; no return value substitute is taken"
+ out333["actions"] = ["declaration_wording", "store_wording", "ground_wording", "sun_set_wording", "sun_pos_wording", "sun_color_wording", "sun_intensity_wording", "hemi_wording", "uniforms_wording", "fog_wording", "stars_wording", "exposure_wording", "return_wording"]
+ return out333
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
