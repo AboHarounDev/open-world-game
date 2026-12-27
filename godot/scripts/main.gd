@@ -46183,6 +46183,576 @@ func _think_plan_v328(rec328) -> Dictionary:
  out328["actions"] = acts328
  return out328
 
+func _step_copy_v329(v329):
+ if typeof(v329) == TYPE_DICTIONARY:
+  return (v329 as Dictionary).duplicate(true)
+ if typeof(v329) == TYPE_ARRAY:
+  return (v329 as Array).duplicate(true)
+ return v329
+func _step_is_num_v329(v329) -> bool:
+ if typeof(v329) == TYPE_INT or typeof(v329) == TYPE_FLOAT:
+  return is_finite(float(v329))
+ return false
+func _step_fail_v329(failed329: Dictionary, pres329: Dictionary) -> Dictionary:
+ var out329: Dictionary = failed329.duplicate(true)
+ var keys329: Array = ["a_present", "face_present", "want_present", "dt_present", "run_present", "sp_present", "ax_present", "az_present", "grp_present", "grp_ok_present", "ok_results_present", "dry_results_present", "citywr_present", "cityd_results_present", "vild_results_present", "draws_present", "fleeT_present", "clip_present", "ref_present", "cur_present", "acts_present"]
+ for k329 in keys329:
+  if pres329.has(k329):
+   out329[k329] = pres329[k329]
+ return out329
+func _step_draw_v329(st329: Dictionary, rd329: Dictionary, key329: String) -> Array:
+ if not st329["ready"]:
+  if not rd329.has(key329):
+   return [false, 0.0, null, false, -1]
+  var praw329 = rd329[key329]
+  if typeof(praw329) != TYPE_ARRAY:
+   return [false, 0.0, null, true, -1]
+  st329["list"] = (praw329 as Array).duplicate(true)
+  st329["ready"] = true
+ if st329["idx"] >= st329["list"].size():
+  return [false, 0.0, null, true, -1]
+ var i329: int = st329["idx"]
+ st329["idx"] = i329 + 1
+ var vraw329 = st329["list"][i329]
+ if not _step_is_num_v329(vraw329):
+  return [false, 0.0, vraw329, true, i329]
+ var vf329: float = float(vraw329)
+ if not is_finite(vf329):
+  return [false, 0.0, vraw329, true, i329]
+ return [true, vf329, vraw329, true, i329]
+func _step_next_v329(st329: Dictionary, rd329: Dictionary, key329: String) -> Array:
+ if not st329["ready"]:
+  if not rd329.has(key329):
+   return [false, null, false, -1]
+  var praw329 = rd329[key329]
+  if typeof(praw329) != TYPE_ARRAY:
+   return [false, null, true, -1]
+  st329["list"] = (praw329 as Array).duplicate(true)
+  st329["ready"] = true
+ if st329["idx"] >= st329["list"].size():
+  return [false, null, true, -1]
+ var i329: int = st329["idx"]
+ st329["idx"] = i329 + 1
+ return [true, _step_copy_v329(st329["list"][i329]), true, i329]
+func _step_plan_v329(rec329) -> Dictionary:
+ # step part-002:1511-1516 as caller-record data plan, batch 329: step alone as one caller plan on the modern single-function pattern, preferred over any grouping with the frame section that follows, because step is one complete function with its own closing line at :1516 and the frame section comment at :1517 is a bound note only, on the batch 327 huntTick-alone precedent.
+ # Preceding bounds: the TAU and angD declarations :1487 grouped with think :1488-1510 (batch 328) as the preceding executed bound, the behaviour section comment :1486 as a bound note, huntTick :1476-1485 (batch 327), spawnHunt :1469-1475 (batch 326), huntSite :1464-1468 (batch 325), perchThink :1456-1463 (batch 324), the declarations :1444 with :1445 and crows :1446-1455 (batch 323), the blank line :1442 and the comment :1443 as bound notes, manage :1429-1441 with declarations :1428 (batch 322), and every earlier bound preserved. Following bound: the frame section comment :1517 onward including the FR, M4 and SPH declarations :1518, the F.preload and F.pending assignments :1519 and tick from :1520 onward, never executed here.
+ # Executor decision: no binding substitute is taken for step, angD, aLerp, dry, cityD, vilD, CITY_WR, play, Math or any exported name, and every such production step stays wording only in declaration_wording, angd_wording, alerp_wording, ok_call_wording, dry_call_wording, cityd_call_wording, vild_call_wording, move_assign_wording, fallback_wording, play_wording and timescale_wording; any such name in the caller record is therefore unconsulted garbage, and the literal step body, the angD body declared at :1487, the aLerp body declared in part-001, every group-ok, dry, cityD and vilD call, every play call and every animal or clip assignment are never executed against production values. The angD difference and the aLerp interpolation are computed on the modelled animal copy from caller substitutes only and recorded as data, the aLerp formula read literally from its part-001 declaration as the starting angle plus atan2 of sin and cos of the heading difference times the factor. The only caller substitutes taken are a_in for the animal record, dt_in for the dt argument, want_in for the want argument, sp_in for the sp argument, clip_in for the clip argument, ref_in for the ref argument, run_in for the run argument, ok_results_in as the running group-ok results list, dry_results_in as the running dry results list, cityd_results_in as the running city-distance results list, vild_results_in as the running village-distance results list, draws_in as the single running random list consulted only at the not-run fallback timer point, and citywr_in for the CITY_WR bound consulted only at the city gate. The caller record is never mutated; the modelled animal copy starts as a deep copy and every modelled assignment below lands on that copy only, with a_in recorded as the original snapshot.
+ # Angle, interpolation and speed steps: a_in is consulted first at the face read on a dictionary receiver only, an absent or present non-dictionary value failing closed at that consultation only as a documented deviation. The face field is then consulted with presence flag and deep copy and put on the finite rule at the heading-difference computation, want_in consulted next at the angD call in literal argument order on the same finite rule, with the difference, its sin and cos, the atan2 and the absolute difference computed on substitutes only and any non-finite intermediate failing closed. dt_in is consulted next at the interpolation factor on the finite rule, run_in consulted next at the run ternary with presence flag, deep copy and JS truthiness through the proven twin, an absent run recording a false truthiness exactly as the literal falsy path and any present shape recorded as data with no finiteness rule because the literal body only tests its truthiness, with the literal 5 or 2.6 multiplier, the dt product and the min-with-1 factor computed on substitutes only. sp_in is consulted next at the speed computation on the finite rule, with the capped cosine argument, its cosine floored at zero, the literal 1.2 gate factor 0.15 or 1, and the speed computed on substitutes only, any non-finite intermediate failing closed.
+ # Coordinate steps: the animal x field and then the z field are consulted at their first literal uses with presence flags, deep copies and the finite rule, and the sin and cos of the updated modelled face, the offsets and the two target coordinates are computed on substitutes only in literal order, any non-finite intermediate failing closed instead of publishing an unbounded coordinate. The above-0.01 speed gate is recorded as data and, when it fails, no group, ok, dry, city, village, fallback or draw consultation happens at all, exactly as the literal short-circuit leaves the whole gate body unevaluated.
+ # Move-gate steps: only inside the speed gate is the group field of the modelled animal consulted with presence flag and deep copy and put on a dictionary-receiver rule at the ok read, an absent or present non-dictionary group failing closed there only as a documented deviation because the literal ok call is modelled only on a dictionary receiver, with the stored ok field consulted once with presence flag and deep copy and no shape rule as stored caller data that is never executed. The running ok result is consulted first inside the gate; only when it is falsy and run is truthy are the dry result, then the CITY_WR bound plus the literal 20 threshold with the running city distance, then the running village distance against the literal 75 bound consulted, in that literal short-circuit order with every unconsulted field null. Absent or exhausted running result lists, and absent or non-finite distance results, fail closed at their consultation points as documented deviations. A taken gate records the coordinate assignment wording only and applies the target coordinates to the modelled copy only. A failed gate with a falsy run records the idle state and a timer of 1 plus one recorded draw times the literal 2 as data from the single running draws list consulted only there. A failed gate with a truthy run consults the modelled fleeT field with presence flag and deep copy and puts it on the finite rule at the minimum computation, an absent or non-numeric or non-finite fleeT failing closed there only as a documented deviation because the literal minimum with an absent or non-numeric field has no numeric meaning in this model, recording the minimum-of-fleeT-and-0.3 value as data on the modelled copy.
+ # Play and timescale steps: the clip argument is consulted once at the play call with presence flag and deep copy and no shape rule, the literal fade 0.2 when run is truthy else 0.35 recorded as data, and the play step stays wording only on every path that reaches it including the below-gate path. The cur field of the modelled animal is consulted once at the clip-record read with presence flag and deep copy and no shape rule, and the acts field is consulted once there with presence flag and deep copy: an absent acts records the documented falsy clip-record path on the batch 324 precedent with the timescale inputs unconsulted, a present non-dictionary acts fails closed at that read only as a documented deviation, and a present dictionary acts is looked up at the consulted cur key with a non-string key following the literal dictionary miss path recorded as data and no string conversion invented. Only when the clip record is truthy through the proven twin are sp times 0.4, the max with the speed, the division by ref with ref consulted once there on the finite rule, and the max-0.35 of min-2.2 clamp computed on substitutes only and recorded as data with the assignment wording only, any non-finite intermediate failing closed.
+ # No step, play, angD body, aLerp, dry, cityD, vilD or group-ok execution against production values occurs, and no production read or write on the original animal record, its group record, its acts record or any exported name beyond recorded caller data occurs. The failed template retains only the presence scalars recorded up to the consultation point, with actions empty and every value, list, record and wording field null, as a documented decision following the recent fail-closed patterns; no err substitute is taken because the literal body has no try block. The documented deviations are exactly the fail-closed receiver closures (animal record, group record at the ok read, acts record at the clip read), the finite-rule closures named above, the absent or exhausted running-list closures, the absent-acts falsy modelling, and the fleeT minimum closure; no other semantic deviation from the literal source is recorded.
+ var failed329: Dictionary = {}
+ failed329["branch"] = "step_failed"
+ failed329["ok"] = true
+ failed329["result"] = false
+ failed329["actions"] = []
+ failed329["declaration_wording"] = null
+ failed329["a_present"] = null
+ failed329["a_in"] = null
+ failed329["face_present"] = null
+ failed329["face_in"] = null
+ failed329["want_present"] = null
+ failed329["want_in"] = null
+ failed329["df_diff_out"] = null
+ failed329["df_sin_out"] = null
+ failed329["df_cos_out"] = null
+ failed329["df_atan_out"] = null
+ failed329["df_out"] = null
+ failed329["angd_wording"] = null
+ failed329["dt_present"] = null
+ failed329["dt_in"] = null
+ failed329["run_present"] = null
+ failed329["run_in"] = null
+ failed329["run_truthy_out"] = null
+ failed329["alerp_mult_out"] = null
+ failed329["alerp_factor_raw_out"] = null
+ failed329["alerp_factor_out"] = null
+ failed329["alerp_delta_out"] = null
+ failed329["face_after_out"] = null
+ failed329["alerp_wording"] = null
+ failed329["sp_present"] = null
+ failed329["sp_in"] = null
+ failed329["v_cosarg_out"] = null
+ failed329["v_cos_out"] = null
+ failed329["v_maxcos_out"] = null
+ failed329["df_above1p2_out"] = null
+ failed329["df_factor_out"] = null
+ failed329["v_out"] = null
+ failed329["ax_present"] = null
+ failed329["ax_in"] = null
+ failed329["az_present"] = null
+ failed329["az_in"] = null
+ failed329["sin_face_out"] = null
+ failed329["cos_face_out"] = null
+ failed329["nx_offset_out"] = null
+ failed329["nz_offset_out"] = null
+ failed329["nx_out"] = null
+ failed329["nz_out"] = null
+ failed329["v_above0p01_out"] = null
+ failed329["grp_present"] = null
+ failed329["grp_in"] = null
+ failed329["grp_ok_present"] = null
+ failed329["grp_ok_in"] = null
+ failed329["ok_results_present"] = null
+ failed329["ok_result_present"] = null
+ failed329["ok_result_in"] = null
+ failed329["ok_result_truthy_out"] = null
+ failed329["ok_result_idx_out"] = null
+ failed329["ok_call_wording"] = null
+ failed329["dry_results_present"] = null
+ failed329["dry_result_present"] = null
+ failed329["dry_result_in"] = null
+ failed329["dry_result_truthy_out"] = null
+ failed329["dry_result_idx_out"] = null
+ failed329["dry_call_wording"] = null
+ failed329["citywr_present"] = null
+ failed329["citywr_in"] = null
+ failed329["city_threshold_out"] = null
+ failed329["cityd_results_present"] = null
+ failed329["cityd_result_present"] = null
+ failed329["cityd_result_in"] = null
+ failed329["cityd_result_idx_out"] = null
+ failed329["cityd_above_out"] = null
+ failed329["cityd_call_wording"] = null
+ failed329["vild_results_present"] = null
+ failed329["vild_result_present"] = null
+ failed329["vild_result_in"] = null
+ failed329["vild_result_idx_out"] = null
+ failed329["vild_above_out"] = null
+ failed329["vild_call_wording"] = null
+ failed329["accept_gate_out"] = null
+ failed329["move_outcome_out"] = null
+ failed329["ax_after_out"] = null
+ failed329["az_after_out"] = null
+ failed329["move_assign_wording"] = null
+ failed329["fallback_state_set_out"] = null
+ failed329["draws_present"] = null
+ failed329["fallback_t_draw_present"] = null
+ failed329["fallback_t_draw_in"] = null
+ failed329["fallback_t_draw_idx_out"] = null
+ failed329["fallback_t_after_out"] = null
+ failed329["fleeT_present"] = null
+ failed329["fleeT_in"] = null
+ failed329["fleeT_after_out"] = null
+ failed329["fallback_wording"] = null
+ failed329["clip_present"] = null
+ failed329["clip_in"] = null
+ failed329["play_fade_out"] = null
+ failed329["play_wording"] = null
+ failed329["cur_present"] = null
+ failed329["cur_in"] = null
+ failed329["acts_present"] = null
+ failed329["acts_in"] = null
+ failed329["cliprec_present"] = null
+ failed329["cliprec_in"] = null
+ failed329["cliprec_truthy_out"] = null
+ failed329["ref_present"] = null
+ failed329["ref_in"] = null
+ failed329["sp_times0p4_out"] = null
+ failed329["timescale_maxv_out"] = null
+ failed329["timescale_div_out"] = null
+ failed329["timescale_raw_out"] = null
+ failed329["timescale_out"] = null
+ failed329["timescale_wording"] = null
+ failed329["a_after_out"] = null
+ if typeof(rec329) != TYPE_DICTIONARY:
+  var nr329: Dictionary = failed329.duplicate(true)
+  nr329["ok"] = false
+  nr329["branch"] = "no_record"
+  return nr329
+ var out329: Dictionary = failed329.duplicate(true)
+ out329["branch"] = "step_recorded"
+ out329["result"] = true
+ var pres329: Dictionary = {}
+ var acts329: Array = []
+ out329["declaration_wording"] = "step declaration wording only; the literal step function at part-002:1511-1516 is never executed against production values"
+ acts329.append("declaration_wording")
+ if not rec329.has("a_in"):
+  pres329["a_present"] = false
+  out329["a_present"] = false
+  return _step_fail_v329(failed329, pres329)
+ var araw329 = rec329["a_in"]
+ pres329["a_present"] = true
+ out329["a_present"] = true
+ out329["a_in"] = _step_copy_v329(araw329)
+ if typeof(araw329) != TYPE_DICTIONARY:
+  return _step_fail_v329(failed329, pres329)
+ var amodel329: Dictionary = (araw329 as Dictionary).duplicate(true)
+ if not amodel329.has("face"):
+  pres329["face_present"] = false
+  out329["face_present"] = false
+  return _step_fail_v329(failed329, pres329)
+ var faceraw329 = amodel329["face"]
+ pres329["face_present"] = true
+ out329["face_present"] = true
+ out329["face_in"] = _step_copy_v329(faceraw329)
+ if not _step_is_num_v329(faceraw329):
+  return _step_fail_v329(failed329, pres329)
+ var face329: float = float(faceraw329)
+ if not rec329.has("want_in"):
+  pres329["want_present"] = false
+  out329["want_present"] = false
+  return _step_fail_v329(failed329, pres329)
+ var wantraw329 = rec329["want_in"]
+ pres329["want_present"] = true
+ out329["want_present"] = true
+ out329["want_in"] = _step_copy_v329(wantraw329)
+ if not _step_is_num_v329(wantraw329):
+  return _step_fail_v329(failed329, pres329)
+ var want329: float = float(wantraw329)
+ var dfdiff329: float = want329 - face329
+ if not is_finite(dfdiff329):
+  return _step_fail_v329(failed329, pres329)
+ var dfsin329: float = sin(dfdiff329)
+ var dfcos329: float = cos(dfdiff329)
+ if not is_finite(dfsin329) or not is_finite(dfcos329):
+  return _step_fail_v329(failed329, pres329)
+ var dfatan329: float = atan2(dfsin329, dfcos329)
+ if not is_finite(dfatan329):
+  return _step_fail_v329(failed329, pres329)
+ var df329: float = absf(dfatan329)
+ out329["df_diff_out"] = dfdiff329
+ out329["df_sin_out"] = dfsin329
+ out329["df_cos_out"] = dfcos329
+ out329["df_atan_out"] = dfatan329
+ out329["df_out"] = df329
+ out329["angd_wording"] = "angD call wording only; the literal absolute atan2 sin cos body declared at part-002:1487 is never executed and the recorded difference is computed on caller substitutes only"
+ acts329.append("angd_wording")
+ if not rec329.has("dt_in"):
+  pres329["dt_present"] = false
+  out329["dt_present"] = false
+  return _step_fail_v329(failed329, pres329)
+ var dtraw329 = rec329["dt_in"]
+ pres329["dt_present"] = true
+ out329["dt_present"] = true
+ out329["dt_in"] = _step_copy_v329(dtraw329)
+ if not _step_is_num_v329(dtraw329):
+  return _step_fail_v329(failed329, pres329)
+ var dt329: float = float(dtraw329)
+ if not rec329.has("run_in"):
+  pres329["run_present"] = false
+  out329["run_present"] = false
+  out329["run_in"] = null
+  out329["run_truthy_out"] = false
+ else:
+  var runraw329 = rec329["run_in"]
+  pres329["run_present"] = true
+  out329["run_present"] = true
+  out329["run_in"] = _step_copy_v329(runraw329)
+  out329["run_truthy_out"] = _hp_paint_truthy_v279(runraw329)
+ var runtruthy329: bool = bool(out329["run_truthy_out"])
+ var alerpmult329: float = 5.0 if runtruthy329 else 2.6
+ var alerpfraw329: float = dt329 * alerpmult329
+ if not is_finite(alerpfraw329):
+  return _step_fail_v329(failed329, pres329)
+ var alerpf329: float = minf(1.0, alerpfraw329)
+ var alerpdelta329: float = dfatan329
+ var faceafter329: float = face329 + alerpdelta329 * alerpf329
+ if not is_finite(faceafter329):
+  return _step_fail_v329(failed329, pres329)
+ out329["alerp_mult_out"] = alerpmult329
+ out329["alerp_factor_raw_out"] = alerpfraw329
+ out329["alerp_factor_out"] = alerpf329
+ out329["alerp_delta_out"] = alerpdelta329
+ out329["face_after_out"] = faceafter329
+ out329["alerp_wording"] = "aLerp assignment wording only; the literal part-001 interpolation body is never executed and the recorded updated face is computed on caller substitutes only"
+ acts329.append("alerp_wording")
+ amodel329["face"] = faceafter329
+ if not rec329.has("sp_in"):
+  pres329["sp_present"] = false
+  out329["sp_present"] = false
+  return _step_fail_v329(failed329, pres329)
+ var spraw329 = rec329["sp_in"]
+ pres329["sp_present"] = true
+ out329["sp_present"] = true
+ out329["sp_in"] = _step_copy_v329(spraw329)
+ if not _step_is_num_v329(spraw329):
+  return _step_fail_v329(failed329, pres329)
+ var sp329: float = float(spraw329)
+ var vcosarg329: float = minf(df329, PI / 2.0)
+ var vcos329: float = cos(vcosarg329)
+ if not is_finite(vcos329):
+  return _step_fail_v329(failed329, pres329)
+ var vmaxcos329: float = maxf(0.0, vcos329)
+ var dfabove329: bool = df329 > 1.2
+ var dffactor329: float = 0.15 if dfabove329 else 1.0
+ var v329: float = sp329 * vmaxcos329 * dffactor329
+ if not is_finite(v329):
+  return _step_fail_v329(failed329, pres329)
+ out329["v_cosarg_out"] = vcosarg329
+ out329["v_cos_out"] = vcos329
+ out329["v_maxcos_out"] = vmaxcos329
+ out329["df_above1p2_out"] = dfabove329
+ out329["df_factor_out"] = dffactor329
+ out329["v_out"] = v329
+ if not amodel329.has("x"):
+  pres329["ax_present"] = false
+  out329["ax_present"] = false
+  return _step_fail_v329(failed329, pres329)
+ var axraw329 = amodel329["x"]
+ pres329["ax_present"] = true
+ out329["ax_present"] = true
+ out329["ax_in"] = _step_copy_v329(axraw329)
+ if not _step_is_num_v329(axraw329):
+  return _step_fail_v329(failed329, pres329)
+ var ax329: float = float(axraw329)
+ var sinface329: float = sin(faceafter329)
+ if not is_finite(sinface329):
+  return _step_fail_v329(failed329, pres329)
+ var nxoff329: float = sinface329 * v329 * dt329
+ if not is_finite(nxoff329):
+  return _step_fail_v329(failed329, pres329)
+ var nx329: float = ax329 + nxoff329
+ if not is_finite(nx329):
+  return _step_fail_v329(failed329, pres329)
+ out329["sin_face_out"] = sinface329
+ out329["nx_offset_out"] = nxoff329
+ out329["nx_out"] = nx329
+ if not amodel329.has("z"):
+  pres329["az_present"] = false
+  out329["az_present"] = false
+  return _step_fail_v329(failed329, pres329)
+ var azraw329 = amodel329["z"]
+ pres329["az_present"] = true
+ out329["az_present"] = true
+ out329["az_in"] = _step_copy_v329(azraw329)
+ if not _step_is_num_v329(azraw329):
+  return _step_fail_v329(failed329, pres329)
+ var az329: float = float(azraw329)
+ var cosface329: float = cos(faceafter329)
+ if not is_finite(cosface329):
+  return _step_fail_v329(failed329, pres329)
+ var nzoff329: float = cosface329 * v329 * dt329
+ if not is_finite(nzoff329):
+  return _step_fail_v329(failed329, pres329)
+ var nz329: float = az329 + nzoff329
+ if not is_finite(nz329):
+  return _step_fail_v329(failed329, pres329)
+ out329["cos_face_out"] = cosface329
+ out329["nz_offset_out"] = nzoff329
+ out329["nz_out"] = nz329
+ var vabove329: bool = v329 > 0.01
+ out329["v_above0p01_out"] = vabove329
+ out329["ax_after_out"] = ax329
+ out329["az_after_out"] = az329
+ if vabove329:
+  if not amodel329.has("grp"):
+   pres329["grp_present"] = false
+   out329["grp_present"] = false
+   return _step_fail_v329(failed329, pres329)
+  var grpraw329 = amodel329["grp"]
+  pres329["grp_present"] = true
+  out329["grp_present"] = true
+  out329["grp_in"] = _step_copy_v329(grpraw329)
+  if typeof(grpraw329) != TYPE_DICTIONARY:
+   return _step_fail_v329(failed329, pres329)
+  var grpmodel329: Dictionary = (grpraw329 as Dictionary).duplicate(true)
+  if not grpmodel329.has("ok"):
+   pres329["grp_ok_present"] = false
+   out329["grp_ok_present"] = false
+   out329["grp_ok_in"] = null
+  else:
+   pres329["grp_ok_present"] = true
+   out329["grp_ok_present"] = true
+   out329["grp_ok_in"] = _step_copy_v329(grpmodel329["ok"])
+  var okst329: Dictionary = {"ready": false, "list": [], "idx": 0}
+  pres329["ok_results_present"] = rec329.has("ok_results_in")
+  out329["ok_results_present"] = pres329["ok_results_present"]
+  var oknext329: Array = _step_next_v329(okst329, rec329, "ok_results_in")
+  if not oknext329[2] or not oknext329[0]:
+   return _step_fail_v329(failed329, pres329)
+  out329["ok_result_present"] = true
+  out329["ok_result_in"] = oknext329[1]
+  out329["ok_result_truthy_out"] = _hp_paint_truthy_v279(oknext329[1])
+  out329["ok_result_idx_out"] = oknext329[3]
+  out329["ok_call_wording"] = "group ok call wording only; the stored validity function is never executed and its recorded result comes only from the running ok results list"
+  acts329.append("ok_call_wording")
+  var accept329: bool = bool(out329["ok_result_truthy_out"])
+  var dryst329: Dictionary = {"ready": false, "list": [], "idx": 0}
+  var citydst329: Dictionary = {"ready": false, "list": [], "idx": 0}
+  var vildst329: Dictionary = {"ready": false, "list": [], "idx": 0}
+  if not accept329 and runtruthy329:
+   pres329["dry_results_present"] = rec329.has("dry_results_in")
+   out329["dry_results_present"] = pres329["dry_results_present"]
+   var drynext329: Array = _step_next_v329(dryst329, rec329, "dry_results_in")
+   if not drynext329[2] or not drynext329[0]:
+    return _step_fail_v329(failed329, pres329)
+   out329["dry_result_present"] = true
+   out329["dry_result_in"] = drynext329[1]
+   out329["dry_result_truthy_out"] = _hp_paint_truthy_v279(drynext329[1])
+   out329["dry_result_idx_out"] = drynext329[3]
+   out329["dry_call_wording"] = "dry call wording only; the literal dry function is never executed and its recorded result comes only from the running dry results list"
+   acts329.append("dry_call_wording")
+   if bool(out329["dry_result_truthy_out"]):
+    if not rec329.has("citywr_in"):
+     pres329["citywr_present"] = false
+     out329["citywr_present"] = false
+     return _step_fail_v329(failed329, pres329)
+    var citywrraw329 = rec329["citywr_in"]
+    pres329["citywr_present"] = true
+    out329["citywr_present"] = true
+    out329["citywr_in"] = _step_copy_v329(citywrraw329)
+    if not _step_is_num_v329(citywrraw329):
+     return _step_fail_v329(failed329, pres329)
+    var citythr329: float = float(citywrraw329) + 20.0
+    if not is_finite(citythr329):
+     return _step_fail_v329(failed329, pres329)
+    out329["city_threshold_out"] = citythr329
+    pres329["cityd_results_present"] = rec329.has("cityd_results_in")
+    out329["cityd_results_present"] = pres329["cityd_results_present"]
+    var citydnext329: Array = _step_draw_v329(citydst329, rec329, "cityd_results_in")
+    if not citydnext329[3] or not citydnext329[0]:
+     return _step_fail_v329(failed329, pres329)
+    out329["cityd_result_present"] = true
+    out329["cityd_result_in"] = citydnext329[2]
+    out329["cityd_result_idx_out"] = citydnext329[4]
+    out329["cityd_above_out"] = float(citydnext329[1]) > citythr329
+    out329["cityd_call_wording"] = "cityD call wording only; the literal cityD function is never executed and its recorded distance comes only from the running city distance results list"
+    acts329.append("cityd_call_wording")
+    if bool(out329["cityd_above_out"]):
+     pres329["vild_results_present"] = rec329.has("vild_results_in")
+     out329["vild_results_present"] = pres329["vild_results_present"]
+     var vildnext329: Array = _step_draw_v329(vildst329, rec329, "vild_results_in")
+     if not vildnext329[3] or not vildnext329[0]:
+      return _step_fail_v329(failed329, pres329)
+     out329["vild_result_present"] = true
+     out329["vild_result_in"] = vildnext329[2]
+     out329["vild_result_idx_out"] = vildnext329[4]
+     out329["vild_above_out"] = float(vildnext329[1]) > 75.0
+     out329["vild_call_wording"] = "vilD call wording only; the literal vilD function is never executed and its recorded distance comes only from the running village distance results list"
+     acts329.append("vild_call_wording")
+     accept329 = bool(out329["vild_above_out"])
+  out329["accept_gate_out"] = accept329
+  if accept329:
+   out329["move_outcome_out"] = "accepted"
+   out329["ax_after_out"] = nx329
+   out329["az_after_out"] = nz329
+   out329["move_assign_wording"] = "coordinate assignment wording only; the literal animal x and z assignments are applied to the modelled copy only"
+   acts329.append("move_assign_wording")
+   amodel329["x"] = nx329
+   amodel329["z"] = nz329
+  elif not runtruthy329:
+   out329["move_outcome_out"] = "fallback_idle"
+   out329["fallback_state_set_out"] = "idle"
+   var drawst329: Dictionary = {"ready": false, "list": [], "idx": 0}
+   pres329["draws_present"] = rec329.has("draws_in")
+   out329["draws_present"] = pres329["draws_present"]
+   var drawnext329: Array = _step_draw_v329(drawst329, rec329, "draws_in")
+   if not drawnext329[3] or not drawnext329[0]:
+    return _step_fail_v329(failed329, pres329)
+   out329["fallback_t_draw_present"] = true
+   out329["fallback_t_draw_in"] = drawnext329[2]
+   out329["fallback_t_draw_idx_out"] = drawnext329[4]
+   var tfafter329: float = 1.0 + float(drawnext329[1]) * 2.0
+   if not is_finite(tfafter329):
+    return _step_fail_v329(failed329, pres329)
+   out329["fallback_t_after_out"] = tfafter329
+   out329["fallback_wording"] = "not-run fallback wording only; the literal idle state and timer assignments are applied to the modelled copy only"
+   acts329.append("fallback_wording")
+   amodel329["state"] = "idle"
+   amodel329["t"] = tfafter329
+  else:
+   out329["move_outcome_out"] = "fallback_flee"
+   if not amodel329.has("fleeT"):
+    pres329["fleeT_present"] = false
+    out329["fleeT_present"] = false
+    return _step_fail_v329(failed329, pres329)
+   var fleetraw329 = amodel329["fleeT"]
+   pres329["fleeT_present"] = true
+   out329["fleeT_present"] = true
+   out329["fleeT_in"] = _step_copy_v329(fleetraw329)
+   if not _step_is_num_v329(fleetraw329):
+    return _step_fail_v329(failed329, pres329)
+   var fleetafter329: float = minf(float(fleetraw329), 0.3)
+   out329["fleeT_after_out"] = fleetafter329
+   out329["fallback_wording"] = "run fallback wording only; the literal fleeT minimum assignment is applied to the modelled copy only"
+   acts329.append("fallback_wording")
+   amodel329["fleeT"] = fleetafter329
+ else:
+  out329["accept_gate_out"] = null
+  out329["move_outcome_out"] = "below_gate"
+ if not rec329.has("clip_in"):
+  pres329["clip_present"] = false
+  out329["clip_present"] = false
+  out329["clip_in"] = null
+ else:
+  pres329["clip_present"] = true
+  out329["clip_present"] = true
+  out329["clip_in"] = _step_copy_v329(rec329["clip_in"])
+ out329["play_fade_out"] = 0.2 if runtruthy329 else 0.35
+ out329["play_wording"] = "play call wording only; the literal play function is never executed and the recorded clip and fade are caller data only"
+ acts329.append("play_wording")
+ if not amodel329.has("cur"):
+  pres329["cur_present"] = false
+  out329["cur_present"] = false
+  out329["cur_in"] = null
+ else:
+  pres329["cur_present"] = true
+  out329["cur_present"] = true
+  var curraw329 = amodel329["cur"]
+  out329["cur_in"] = _step_copy_v329(curraw329)
+ if not amodel329.has("acts"):
+  pres329["acts_present"] = false
+  out329["acts_present"] = false
+  out329["acts_in"] = null
+  out329["cliprec_present"] = false
+  out329["cliprec_in"] = null
+  out329["cliprec_truthy_out"] = false
+ else:
+  var actsraw329 = amodel329["acts"]
+  pres329["acts_present"] = true
+  out329["acts_present"] = true
+  out329["acts_in"] = _step_copy_v329(actsraw329)
+  if typeof(actsraw329) != TYPE_DICTIONARY:
+   return _step_fail_v329(failed329, pres329)
+  var actsmodel329: Dictionary = (actsraw329 as Dictionary).duplicate(true)
+  var curkey329 = null
+  if amodel329.has("cur"):
+   curkey329 = amodel329["cur"]
+  if actsmodel329.has(curkey329):
+   out329["cliprec_present"] = true
+   out329["cliprec_in"] = _step_copy_v329(actsmodel329[curkey329])
+   out329["cliprec_truthy_out"] = _hp_paint_truthy_v279(actsmodel329[curkey329])
+  else:
+   out329["cliprec_present"] = false
+   out329["cliprec_in"] = null
+   out329["cliprec_truthy_out"] = false
+  if bool(out329["cliprec_truthy_out"]):
+   if not rec329.has("ref_in"):
+    pres329["ref_present"] = false
+    out329["ref_present"] = false
+    return _step_fail_v329(failed329, pres329)
+   var refraw329 = rec329["ref_in"]
+   pres329["ref_present"] = true
+   out329["ref_present"] = true
+   out329["ref_in"] = _step_copy_v329(refraw329)
+   if not _step_is_num_v329(refraw329):
+    return _step_fail_v329(failed329, pres329)
+   var ref329: float = float(refraw329)
+   var sp04329: float = sp329 * 0.4
+   if not is_finite(sp04329):
+    return _step_fail_v329(failed329, pres329)
+   var tsmaxv329: float = maxf(v329, sp04329)
+   var tsdiv329: float = tsmaxv329 / ref329
+   if not is_finite(tsdiv329):
+    return _step_fail_v329(failed329, pres329)
+   var tsraw329: float = minf(2.2, tsdiv329)
+   var tsout329: float = maxf(0.35, tsraw329)
+   if not is_finite(tsout329):
+    return _step_fail_v329(failed329, pres329)
+   out329["sp_times0p4_out"] = sp04329
+   out329["timescale_maxv_out"] = tsmaxv329
+   out329["timescale_div_out"] = tsdiv329
+   out329["timescale_raw_out"] = tsraw329
+   out329["timescale_out"] = tsout329
+   out329["timescale_wording"] = "timeScale assignment wording only; the literal clip-record assignment is recorded as data and no production clip record is written"
+   acts329.append("timescale_wording")
+ out329["a_after_out"] = amodel329.duplicate(true)
+ out329["actions"] = acts329
+ return out329
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
