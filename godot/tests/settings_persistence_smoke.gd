@@ -19620,3 +19620,67 @@ func _run() -> void:
 	expect(res307y2["branch"] == "no_record" and res307y2["ok"] == false, "307y2 array record")
 	var res307y3: Dictionary = game._vild_plan_v307("bad307")
 	expect(res307y3["branch"] == "no_record" and res307y3["ok"] == false, "307y3 string record")
+	var rec308a: Dictionary = {"x_in": 0, "z_in": 0, "city_in": {"x": 3, "z": 4}}
+	var res308a: Dictionary = game._cityd_plan_v308(rec308a)
+	expect(res308a["branch"] == "city_recorded" and res308a["ok"] and res308a["result"] and res308a.size() == 20, "308a1 basic recorded size20")
+	expect(res308a["distance_out"] == 5.0 and res308a["dx_out"] == -3.0 and res308a["dz_out"] == -4.0 and res308a["sumsq_out"] == 25.0, "308a2 basic hypot distance")
+	expect(res308a["actions"].size() == 16 and res308a["actions"][15] == "return_wording" and res308a["x_present"] == true and res308a["city_present"] == true and res308a["cx_present"] == true and res308a["z_present"] == true and res308a["cz_present"] == true, "308a3 actions and presences")
+	expect(rec308a["city_in"]["x"] == 3 and rec308a["x_in"] == 0 and rec308a["z_in"] == 0, "308a4 caller untouched")
+	var rec308b: Dictionary = {"x_in": 5, "z_in": 6, "city_in": {"x": 5, "z": 6}}
+	var res308b: Dictionary = game._cityd_plan_v308(rec308b)
+	expect(res308b["distance_out"] == 0.0 and res308b["dx_out"] == 0.0 and res308b["dz_out"] == 0.0 and res308b["sumsq_out"] == 0.0, "308b1 zero distance at city point")
+	var rec308c: Dictionary = {"x_in": 1.5, "z_in": -2, "city_in": {"x": -1.5, "z": 2}}
+	var res308c: Dictionary = game._cityd_plan_v308(rec308c)
+	expect(res308c["distance_out"] == 5.0 and res308c["dx_out"] == 3.0 and res308c["dz_out"] == -4.0, "308c1 decimal and negative coordinates")
+	var rec308d: Dictionary = {"x_in": 0, "z_in": 0, "city_in": {"x": 6, "z": 8}, "cityD": "bad308cityd", "CITY": "bad308city", "hypot": "bad308hypot"}
+	var res308d: Dictionary = game._cityd_plan_v308(rec308d)
+	expect(res308d["branch"] == "city_recorded" and res308d["distance_out"] == 10.0 and rec308d["cityD"] == "bad308cityd" and rec308d["CITY"] == "bad308city", "308d1 garbage names unconsulted")
+	expect(rec308d["city_in"]["x"] == 6 and rec308d["hypot"] == "bad308hypot", "308d2 caller inputs untouched")
+	var res308d2: Dictionary = game._cityd_plan_v308(rec308d)
+	res308d["city_in"]["x"] = 999
+	res308d["actions"].append("bad308acts")
+	var res308d3: Dictionary = game._cityd_plan_v308(rec308d)
+	expect(res308d3["city_in"]["x"] == 6 and res308d3["distance_out"] == 10.0 and rec308d["city_in"]["x"] == 6, "308d3 fresh results per call")
+	expect(res308d3["actions"].size() == 16 and res308d3["distance_out"] == 10.0, "308d4 repeat call stable")
+	var rec308e: Dictionary = {"x_in": "bad308x", "z_in": 0, "city_in": {"x": 3, "z": 4}}
+	var res308e: Dictionary = game._cityd_plan_v308(rec308e)
+	expect(res308e["branch"] == "city_failed" and res308e["x_present"] == true and res308e["x_in"] == null and res308e["distance_out"] == null and res308e["actions"] == [], "308e1 non-numeric x fails first")
+	var rec308f: Dictionary = {"z_in": 0, "city_in": {"x": 3, "z": 4}}
+	var res308f: Dictionary = game._cityd_plan_v308(rec308f)
+	expect(res308f["branch"] == "city_failed" and res308f["x_present"] == false and res308f["city_present"] == null and res308f["cx_present"] == null, "308f1 absent x fails before city")
+	var rec308g: Dictionary = {"x_in": 0, "z_in": 0}
+	var res308g: Dictionary = game._cityd_plan_v308(rec308g)
+	expect(res308g["branch"] == "city_failed" and res308g["x_present"] == true and res308g["city_present"] == false and res308g["cx_present"] == null and res308g["cz_present"] == null, "308g1 absent city fails after x")
+	var rec308h: Dictionary = {"x_in": 0, "z_in": 0, "city_in": "bad308cityin"}
+	var res308h: Dictionary = game._cityd_plan_v308(rec308h)
+	expect(res308h["branch"] == "city_failed" and res308h["city_present"] == true and res308h["city_in"] == null and res308h["cx_present"] == null, "308h1 non-dictionary city fails at access")
+	var rec308i: Dictionary = {"x_in": 0, "z_in": 0, "city_in": {"z": 4}}
+	var res308i: Dictionary = game._cityd_plan_v308(rec308i)
+	expect(res308i["branch"] == "city_failed" and res308i["cx_present"] == false and res308i["cx_in"] == null and res308i["z_present"] == null, "308i1 absent city x fails before z")
+	var rec308j: Dictionary = {"x_in": 0, "z_in": 0, "city_in": {"x": "bad308cx", "z": 4}}
+	var res308j: Dictionary = game._cityd_plan_v308(rec308j)
+	expect(res308j["branch"] == "city_failed" and res308j["cx_present"] == true and res308j["cx_in"] == null and res308j["z_present"] == null, "308j1 non-numeric city x fails closed")
+	var rec308k: Dictionary = {"x_in": 0, "city_in": {"x": 3, "z": 4}}
+	var res308k: Dictionary = game._cityd_plan_v308(rec308k)
+	expect(res308k["branch"] == "city_failed" and res308k["z_present"] == false and res308k["z_in"] == null and res308k["cz_present"] == null and res308k["dx_out"] == null, "308k1 absent z fails after first difference")
+	var rec308l: Dictionary = {"x_in": 0, "z_in": "bad308z", "city_in": {"x": 3, "z": 4}}
+	var res308l: Dictionary = game._cityd_plan_v308(rec308l)
+	expect(res308l["branch"] == "city_failed" and res308l["z_present"] == true and res308l["z_in"] == null and res308l["cz_present"] == null, "308l1 non-numeric z fails closed")
+	var rec308m: Dictionary = {"x_in": 0, "z_in": 0, "city_in": {"x": 3}}
+	var res308m: Dictionary = game._cityd_plan_v308(rec308m)
+	expect(res308m["branch"] == "city_failed" and res308m["cz_present"] == false and res308m["cz_in"] == null and res308m["dz_out"] == null, "308m1 absent city z fails closed")
+	var rec308n: Dictionary = {"x_in": 0, "z_in": 0, "city_in": {"x": 3, "z": "bad308cz"}}
+	var res308n: Dictionary = game._cityd_plan_v308(rec308n)
+	expect(res308n["branch"] == "city_failed" and res308n["cz_present"] == true and res308n["cz_in"] == null and res308n["dz_out"] == null, "308n1 non-numeric city z fails closed")
+	var rec308o: Dictionary = {"x_in": 1e200, "z_in": 0, "city_in": {"x": 0, "z": 0}}
+	var res308o: Dictionary = game._cityd_plan_v308(rec308o)
+	expect(res308o["branch"] == "city_failed" and res308o["cx_present"] == true and res308o["sumsq_out"] == null and res308o["distance_out"] == null, "308o1 non-finite squared sum fails closed")
+	var rec308p: Dictionary = {"x_in": 1e308, "city_in": {"x": -1e308, "z": 0}}
+	var res308p: Dictionary = game._cityd_plan_v308(rec308p)
+	expect(res308p["branch"] == "city_failed" and res308p["cx_present"] == true and res308p["z_present"] == null and res308p["dx_out"] == null, "308p1 non-finite first difference fails before z")
+	var res308y1: Dictionary = game._cityd_plan_v308(null)
+	expect(res308y1["branch"] == "no_record" and res308y1["ok"] == false and res308y1["result"] == false and res308y1.size() == 20, "308y1 null record")
+	var res308y2: Dictionary = game._cityd_plan_v308([1, 2])
+	expect(res308y2["branch"] == "no_record" and res308y2["ok"] == false, "308y2 array record")
+	var res308y3: Dictionary = game._cityd_plan_v308("bad308")
+	expect(res308y3["branch"] == "no_record" and res308y3["ok"] == false, "308y3 string record")

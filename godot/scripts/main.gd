@@ -34078,6 +34078,226 @@ func _vild_plan_v307(rec307) -> Dictionary:
  out307["actions"] = acts307
  return out307
 
+func _cityd_copy_v308(v308):
+ if typeof(v308) == TYPE_DICTIONARY:
+  return (v308 as Dictionary).duplicate(true)
+ if typeof(v308) == TYPE_ARRAY:
+  return (v308 as Array).duplicate(true)
+ return v308
+
+func _cityd_is_num_v308(v308) -> bool:
+ if typeof(v308) == TYPE_INT:
+  return true
+ if typeof(v308) == TYPE_FLOAT:
+  return is_finite(v308)
+ return false
+
+func _cityd_plan_v308(rec308) -> Dictionary:
+ # CityDistance arrow part-002:1347 as caller-record data plan, batch 308.
+ # Preceding bounds: vilD :1346 (batch 307) as the preceding executed bound, roadD :1344-1345 (batch 306), rgBuild :1341-1343 (batch 305), play :1336-1338 (batch 304), inst :1329-1335 (batch 303), mkTpl :1318-1328 (batch 302), fixMats36 :1314-1317 (batch 301), fixMats :1308-1313 (batch 300), need :1307 (batch 299), fire :1306 (batch 298), pump2 :1300-1305 (batch 297), the lazy-loading section comment :1299 as a bound note, rngF :1298 (batch 296), hash :1297 (batch 295), H :1296 (batch 294), the fauna F initial record :1295 (batch 293), the crow table additions :1294 (batch 292), KB :1293 (batch 291), the F36 model-name table :1290-1292 (batch 290), the v36 section comment :1289 as a bound note, the FAUNA IIFE opening block :1282-1288 (batch 289) and every earlier bound. The helper-maps section comment at :1339 and the road grid declaration line at :1340 are bound notes only in this batch. Following bound: the dry function at :1348 and everything from :1348 onward, never executed here.
+ # Executor decision: cityD alone as one caller-record plan on the single-statement pattern, because the declaration, the first hypot operand, the second hypot operand and the implicit return form one literal statement with no seam; no grouping with dry at :1348 is taken. No cityD binding substitute is taken and the declaration step is recorded in words only in declaration_wording, following the wording-only declaration precedents; any cityD name in the caller record is therefore unconsulted garbage, and the function body is never executed against production values. No CITY substitute under that exported name is taken either; the city record is modelled only through the caller substitute city_in below.
+ # Argument and city steps, in literal hypot evaluation order: the x argument is the caller substitute x_in consulted first at the first hypot operand, with presence flag x_present and modelled only on a present finite numeric receiver, so an absent or present non-numeric or non-finite x fails closed at that consultation only as a documented deviation. The city record is the caller substitute city_in consulted next at the first city access, with presence flag city_present and modelled only on a dictionary receiver, so an absent or present non-dictionary city record fails closed at that consultation only as a documented deviation, because the city field accesses are modelled on a dictionary receiver only. The city x field is consulted next with presence flag cx_present on the same finite numeric rule as x, failing closed at its consultation only as a documented deviation. The first axis difference is computed on caller substitutes only and any non-finite difference fails closed at its computation point only as a documented deviation instead of publishing a non-finite result.
+ # Second operand steps: the z argument is the caller substitute z_in consulted next on the same finite numeric rule with presence flag z_present, then the city z field with presence flag cz_present on the same rule, each failing closed at its consultation only as a documented deviation. The second axis difference, the sum of the squared differences and the hypot distance computed from them on caller substitutes only are recorded as data, and any non-finite difference, squared sum or distance fails closed at its computation point only as a documented deviation instead of publishing a non-finite result.
+ # Return steps: the final return stays wording only in return_wording, with the recorded hypot distance returned as data in distance_out. No cityD, vilD or hypot execution against production values occurs, and no production read or write on CITY, Math.hypot or any exported name beyond recorded caller data occurs. The failed template retains only the scalar presence fields recorded up to the consultation point, with actions empty and every record, value and wording field null, as a documented decision following the recent fail-closed patterns.
+ var failed308: Dictionary = {}
+ failed308["branch"] = "city_failed"
+ failed308["ok"] = true
+ failed308["result"] = false
+ failed308["declaration_wording"] = null
+ failed308["x_present"] = null
+ failed308["x_in"] = null
+ failed308["city_present"] = null
+ failed308["city_in"] = null
+ failed308["cx_present"] = null
+ failed308["cx_in"] = null
+ failed308["dx_out"] = null
+ failed308["z_present"] = null
+ failed308["z_in"] = null
+ failed308["cz_present"] = null
+ failed308["cz_in"] = null
+ failed308["dz_out"] = null
+ failed308["sumsq_out"] = null
+ failed308["distance_out"] = null
+ failed308["return_wording"] = null
+ failed308["actions"] = []
+ if typeof(rec308) != TYPE_DICTIONARY:
+  var nr308: Dictionary = failed308.duplicate(true)
+  nr308["ok"] = false
+  nr308["branch"] = "no_record"
+  return nr308
+ var rd308: Dictionary = rec308 as Dictionary
+ var out308: Dictionary = failed308.duplicate(true)
+ out308["branch"] = "city_recorded"
+ out308["result"] = true
+ var acts308: Array = []
+ var xpres308 = null
+ var citypres308 = null
+ var cxpres308 = null
+ var zpres308 = null
+ var czpres308 = null
+ out308["declaration_wording"] = "cityD declaration wording only; binding recorded in words only, never executed against production values and no binding substitute taken"
+ acts308.append("declaration_wording")
+ xpres308 = rd308.has("x_in")
+ if not xpres308:
+  var fail308x: Dictionary = failed308.duplicate(true)
+  fail308x["x_present"] = xpres308
+  fail308x["city_present"] = citypres308
+  fail308x["cx_present"] = cxpres308
+  fail308x["z_present"] = zpres308
+  fail308x["cz_present"] = czpres308
+  return fail308x
+ var xraw308 = _cityd_copy_v308(rd308["x_in"])
+ if not _cityd_is_num_v308(xraw308):
+  var fail308xb: Dictionary = failed308.duplicate(true)
+  fail308xb["x_present"] = xpres308
+  fail308xb["city_present"] = citypres308
+  fail308xb["cx_present"] = cxpres308
+  fail308xb["z_present"] = zpres308
+  fail308xb["cz_present"] = czpres308
+  return fail308xb
+ out308["x_present"] = true
+ acts308.append("x_present")
+ out308["x_in"] = xraw308
+ acts308.append("x_in")
+ var xf308: float = float(xraw308)
+ citypres308 = rd308.has("city_in")
+ if not citypres308:
+  var fail308city: Dictionary = failed308.duplicate(true)
+  fail308city["x_present"] = xpres308
+  fail308city["city_present"] = citypres308
+  fail308city["cx_present"] = cxpres308
+  fail308city["z_present"] = zpres308
+  fail308city["cz_present"] = czpres308
+  return fail308city
+ if typeof(rd308["city_in"]) != TYPE_DICTIONARY:
+  var fail308cityb: Dictionary = failed308.duplicate(true)
+  fail308cityb["x_present"] = xpres308
+  fail308cityb["city_present"] = citypres308
+  fail308cityb["cx_present"] = cxpres308
+  fail308cityb["z_present"] = zpres308
+  fail308cityb["cz_present"] = czpres308
+  return fail308cityb
+ out308["city_present"] = true
+ acts308.append("city_present")
+ out308["city_in"] = _cityd_copy_v308(rd308["city_in"])
+ acts308.append("city_in")
+ var cityd308: Dictionary = rd308["city_in"] as Dictionary
+ cxpres308 = cityd308.has("x")
+ if not cxpres308:
+  var fail308cx: Dictionary = failed308.duplicate(true)
+  fail308cx["x_present"] = xpres308
+  fail308cx["city_present"] = citypres308
+  fail308cx["cx_present"] = cxpres308
+  fail308cx["z_present"] = zpres308
+  fail308cx["cz_present"] = czpres308
+  return fail308cx
+ var cxraw308 = _cityd_copy_v308(cityd308["x"])
+ if not _cityd_is_num_v308(cxraw308):
+  var fail308cxb: Dictionary = failed308.duplicate(true)
+  fail308cxb["x_present"] = xpres308
+  fail308cxb["city_present"] = citypres308
+  fail308cxb["cx_present"] = cxpres308
+  fail308cxb["z_present"] = zpres308
+  fail308cxb["cz_present"] = czpres308
+  return fail308cxb
+ out308["cx_present"] = true
+ acts308.append("cx_present")
+ out308["cx_in"] = cxraw308
+ acts308.append("cx_in")
+ var dx308: float = xf308 - float(cxraw308)
+ if not is_finite(dx308):
+  var fail308dx: Dictionary = failed308.duplicate(true)
+  fail308dx["x_present"] = xpres308
+  fail308dx["city_present"] = citypres308
+  fail308dx["cx_present"] = cxpres308
+  fail308dx["z_present"] = zpres308
+  fail308dx["cz_present"] = czpres308
+  return fail308dx
+ out308["dx_out"] = dx308
+ acts308.append("dx_out")
+ zpres308 = rd308.has("z_in")
+ if not zpres308:
+  var fail308z: Dictionary = failed308.duplicate(true)
+  fail308z["x_present"] = xpres308
+  fail308z["city_present"] = citypres308
+  fail308z["cx_present"] = cxpres308
+  fail308z["z_present"] = zpres308
+  fail308z["cz_present"] = czpres308
+  return fail308z
+ var zraw308 = _cityd_copy_v308(rd308["z_in"])
+ if not _cityd_is_num_v308(zraw308):
+  var fail308zb: Dictionary = failed308.duplicate(true)
+  fail308zb["x_present"] = xpres308
+  fail308zb["city_present"] = citypres308
+  fail308zb["cx_present"] = cxpres308
+  fail308zb["z_present"] = zpres308
+  fail308zb["cz_present"] = czpres308
+  return fail308zb
+ out308["z_present"] = true
+ acts308.append("z_present")
+ out308["z_in"] = zraw308
+ acts308.append("z_in")
+ var zf308: float = float(zraw308)
+ czpres308 = cityd308.has("z")
+ if not czpres308:
+  var fail308cz: Dictionary = failed308.duplicate(true)
+  fail308cz["x_present"] = xpres308
+  fail308cz["city_present"] = citypres308
+  fail308cz["cx_present"] = cxpres308
+  fail308cz["z_present"] = zpres308
+  fail308cz["cz_present"] = czpres308
+  return fail308cz
+ var czraw308 = _cityd_copy_v308(cityd308["z"])
+ if not _cityd_is_num_v308(czraw308):
+  var fail308czb: Dictionary = failed308.duplicate(true)
+  fail308czb["x_present"] = xpres308
+  fail308czb["city_present"] = citypres308
+  fail308czb["cx_present"] = cxpres308
+  fail308czb["z_present"] = zpres308
+  fail308czb["cz_present"] = czpres308
+  return fail308czb
+ out308["cz_present"] = true
+ acts308.append("cz_present")
+ out308["cz_in"] = czraw308
+ acts308.append("cz_in")
+ var dz308: float = zf308 - float(czraw308)
+ if not is_finite(dz308):
+  var fail308dz: Dictionary = failed308.duplicate(true)
+  fail308dz["x_present"] = xpres308
+  fail308dz["city_present"] = citypres308
+  fail308dz["cx_present"] = cxpres308
+  fail308dz["z_present"] = zpres308
+  fail308dz["cz_present"] = czpres308
+  return fail308dz
+ out308["dz_out"] = dz308
+ acts308.append("dz_out")
+ var sumsq308: float = dx308 * dx308 + dz308 * dz308
+ if not is_finite(sumsq308):
+  var fail308sq: Dictionary = failed308.duplicate(true)
+  fail308sq["x_present"] = xpres308
+  fail308sq["city_present"] = citypres308
+  fail308sq["cx_present"] = cxpres308
+  fail308sq["z_present"] = zpres308
+  fail308sq["cz_present"] = czpres308
+  return fail308sq
+ out308["sumsq_out"] = sumsq308
+ acts308.append("sumsq_out")
+ var dist308: float = sqrt(sumsq308)
+ if not is_finite(dist308):
+  var fail308dist: Dictionary = failed308.duplicate(true)
+  fail308dist["x_present"] = xpres308
+  fail308dist["city_present"] = citypres308
+  fail308dist["cx_present"] = cxpres308
+  fail308dist["z_present"] = zpres308
+  fail308dist["cz_present"] = czpres308
+  return fail308dist
+ out308["distance_out"] = dist308
+ acts308.append("distance_out")
+ out308["return_wording"] = "return wording only; the recorded hypot distance is returned as data and no production distance is returned"
+ acts308.append("return_wording")
+ out308["actions"] = acts308
+ return out308
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
