@@ -57965,6 +57965,133 @@ func _tocanvas_plan_v355(rec355) -> Dictionary:
  out355["actions"] = acts355
  return out355
 
+func _landbox_copy_v356(v356):
+ if typeof(v356) == TYPE_DICTIONARY:
+  return (v356 as Dictionary).duplicate(true)
+ if typeof(v356) == TYPE_ARRAY:
+  return (v356 as Array).duplicate(true)
+ return v356
+func _landbox_fail_v356(failed356: Dictionary, pres356: Dictionary) -> Dictionary:
+ var out356f: Dictionary = failed356.duplicate(true)
+ var keys356: Array = ["cfg_present", "hw_present", "hh_present"]
+ for k356 in keys356:
+  if pres356.has(k356):
+   out356f[k356] = pres356[k356]
+ out356f["actions"] = []
+ return out356f
+func _landbox_plan_v356(rec356) -> Dictionary:
+ # landBox alone at part-002:1815-1821 as one caller-record connected plan, batch 356, slice 248.
+ # Prior bounds: toCanvas alone at :1812 (batch 355, slice 247), terrRun alone at :1779-1811 (batch 354, slice 246), the light constants line at :1776 grouped with terrNew at :1777 and hRow at :1778 (batch 353, slice 245), mapRelief at :1754 grouped with the MAP20 IIFE opening at :1755-1773 (batch 352, slice 244), GOLD20 at :1744 grouped with goldSave20 at :1745-1747 (batch 351, slice 243), the window export, return and IIFE closing alone at :1742 (batch 350, slice 242), tick alone at :1741 (batch 349, slice 241), crowdUpdate alone at :1739-1740 (batch 348, slice 240), and every earlier bound preserved. The blank line at :1813 and the L0 layer comment at :1814 are boundary notes only. Following bound if this alone scope is adopted: L0Start from :1822 onward, never executed here.
+ # Executor decision on grouping, settled before writing: landBox alone at :1815-1821 is adopted as proposed, because it is one complete function declaration with no declaration line bound immediately before it and its running bounds initialization, world extent bindings, grid scan, empty run replacement, tight record build and clamped return form one literal function statement with no separator, on the function-alone precedents of batches 333, 337, 346, 347, 348, 349, 354 and 355; grouping landBox with L0Start at :1822-1825 onward is declined with this reason recorded before writing as the documented alternative, because landBox never reads L0Start and L0Start belongs to the L0 startup step that consumes its box, with the following bound remaining L0Start from :1822 on the adopted alone scope.
+ # Executor decision on binding substitutes, settled before writing: no substitute is taken for landBox, CFG, LIB, Math, M, window, terrNew, toCanvas, the light constants or any exported name, and every production step stays wording only in literal order except the recorded caller substitute cfg_in consulted only at the literal points below; any such production name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349 and batch 331 precedents. Every modelling step is on recorded copies only and never modifies the caller record. No grid scan, coast distance call, bounds expansion, empty run replacement, tight record build or clamped return runs against production values.
+ # World extent decision: the CFG record is consulted from the cfg_in dictionary substitute at the literal binding point, within the same literal line as the running bounds initialization and after it in literal order, on a dictionary receiver only, that receiver closure being the sole documented deviation in this slice; inside it the HW field is consulted at the HW binding point and the HH field at the HH binding point, each with presence and deep copy only and no shape or finiteness rule at storage, because every computational use of them stays wording only in this plan and no scan bound, scan point or clamped bound is ever computed from them here.
+ # Scan decision: the grid scan, the coast distance calls, the running bounds expansion from kept points and the empty run replacement stay wording only in literal order, with the literal initial bounds, the literal scan offset, the literal scan step and the literal keeping threshold recorded as data only at their literal points and no scan, coast test or expansion executed against production values and no coast result, kept point or replaced bound invented.
+ # Return decision: the tight record build and the clamped return stay wording only in literal order, with the literal expansion, the literal tight keys, the literal margin and the literal return keys recorded as data only at their literal points and no tight record built, no Math max or min call executed and no clamped bound computed or recorded against production values.
+ # Failed-template decision: the failed template keeps only the presence scalars registered to the consultation point with empty actions, reachable solely on the documented CFG receiver closure above (an absent or non-dictionary cfg_in at the binding point), with bad_field_out recorded as cfg_in; the sole other failure-shaped return is the no_record branch for a non-dictionary caller record. No production read or write on landBox, L0Start, LIB, MAP20, M, CFG, window, toCanvas, the light constants or any exported name beyond recorded caller data occurs, and nothing from L0Start at :1822 onward is included.
+ var failed356: Dictionary = {}
+ failed356["branch"] = "landbox_failed"
+ failed356["ok"] = true
+ failed356["result"] = false
+ failed356["decl_wording"] = null
+ failed356["init_wording"] = null
+ failed356["x0_init_out"] = null
+ failed356["x1_init_out"] = null
+ failed356["z0_init_out"] = null
+ failed356["z1_init_out"] = null
+ failed356["cfg_present"] = null
+ failed356["cfg_in"] = null
+ failed356["bind_wording"] = null
+ failed356["hw_present"] = null
+ failed356["hw_in"] = null
+ failed356["hh_present"] = null
+ failed356["hh_in"] = null
+ failed356["scan_wording"] = null
+ failed356["scan_offset_out"] = null
+ failed356["scan_step_out"] = null
+ failed356["keep_threshold_out"] = null
+ failed356["expand_wording"] = null
+ failed356["empty_wording"] = null
+ failed356["tight_wording"] = null
+ failed356["tight_expand_out"] = null
+ failed356["tight_keys_out"] = null
+ failed356["margin_out"] = null
+ failed356["clamp_wording"] = null
+ failed356["return_wording"] = null
+ failed356["return_keys_out"] = null
+ failed356["bad_field_out"] = null
+ failed356["actions"] = []
+ if typeof(rec356) != TYPE_DICTIONARY:
+  var nr356: Dictionary = failed356.duplicate(true)
+  nr356["ok"] = false
+  nr356["branch"] = "no_record"
+  nr356["actions"] = []
+  return nr356
+ var rd356: Dictionary = rec356 as Dictionary
+ var pres356: Dictionary = {}
+ var out356: Dictionary = failed356.duplicate(true)
+ out356["branch"] = "landbox_recorded"
+ out356["ok"] = true
+ out356["result"] = true
+ out356["decl_wording"] = "landBox declaration wording only; the declaration binds the land box function in words and its body never runs against production values"
+ var acts356: Array = ["decl_wording"]
+ out356["init_wording"] = "running bounds initialization wording only at the literal initial bounds step; no bounds variable is created against production values and the four literal initial bound values are recorded as data only"
+ acts356.append("init_wording")
+ out356["x0_init_out"] = 1000000000
+ out356["x1_init_out"] = -1000000000
+ out356["z0_init_out"] = 1000000000
+ out356["z1_init_out"] = -1000000000
+ var cfgpres356: bool = rd356.has("cfg_in")
+ pres356["cfg_present"] = cfgpres356
+ out356["cfg_present"] = cfgpres356
+ if not cfgpres356:
+  var fcfg356: Dictionary = _landbox_fail_v356(failed356, pres356)
+  fcfg356["bad_field_out"] = "cfg_in"
+  return fcfg356
+ if typeof(rd356["cfg_in"]) != TYPE_DICTIONARY:
+  var fcfg356b: Dictionary = _landbox_fail_v356(failed356, pres356)
+  fcfg356b["bad_field_out"] = "cfg_in"
+  return fcfg356b
+ var cfg356: Dictionary = rd356["cfg_in"] as Dictionary
+ out356["cfg_in"] = _landbox_copy_v356(cfg356)
+ out356["bind_wording"] = "world extent binding wording only at the literal CFG binding step; no world extent is bound against production values and the HW and HH data are re-recorded as caller data only there"
+ acts356.append("bind_wording")
+ var hwpres356: bool = cfg356.has("HW")
+ var hwrec356 = null
+ if hwpres356:
+  hwrec356 = _landbox_copy_v356(cfg356["HW"])
+ pres356["hw_present"] = hwpres356
+ out356["hw_present"] = hwpres356
+ out356["hw_in"] = hwrec356
+ var hhpres356: bool = cfg356.has("HH")
+ var hhrec356 = null
+ if hhpres356:
+  hhrec356 = _landbox_copy_v356(cfg356["HH"])
+ pres356["hh_present"] = hhpres356
+ out356["hh_present"] = hhpres356
+ out356["hh_in"] = hhrec356
+ out356["scan_wording"] = "grid scan wording only at the literal nested scan step; no grid point is scanned and no coast distance call runs against production values and the scan offset, step and keeping threshold are recorded as data only"
+ acts356.append("scan_wording")
+ out356["scan_offset_out"] = 50
+ out356["scan_step_out"] = 100
+ out356["keep_threshold_out"] = -40
+ out356["expand_wording"] = "running bounds expansion wording only at the literal kept point expansion step; no running bound is expanded against production values and no kept point or coast result is recorded or invented"
+ acts356.append("expand_wording")
+ out356["empty_wording"] = "empty run replacement wording only at the literal empty run step; no running bound is replaced against production values and no world extent replacement is recorded or invented"
+ acts356.append("empty_wording")
+ out356["tight_wording"] = "tight record build wording only at the literal tight record step; no tight record is built against production values and the expansion, keys and margin are recorded as data only"
+ acts356.append("tight_wording")
+ out356["tight_expand_out"] = 60
+ out356["tight_keys_out"] = ["x0", "x1", "z0", "z1"]
+ out356["margin_out"] = 460
+ out356["clamp_wording"] = "clamped return wording only at the literal Math max and Math min return step; no clamp call runs against production values and no clamped bound is computed or recorded"
+ acts356.append("clamp_wording")
+ out356["return_wording"] = "return wording only; the tight and clamped bounds return stays in words and no production record is returned or recorded and the return keys are recorded as data only"
+ acts356.append("return_wording")
+ out356["return_keys_out"] = ["tight", "x0", "x1", "z0", "z1"]
+ out356["bad_field_out"] = null
+ out356["actions"] = acts356
+ return out356
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
