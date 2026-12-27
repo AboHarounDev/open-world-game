@@ -34657,6 +34657,891 @@ func _dry_plan_v309(rec309) -> Dictionary:
  out309["actions"] = acts309
  return out309
 
+func _solidhit_copy_v310(v310):
+ if typeof(v310) == TYPE_DICTIONARY:
+  return (v310 as Dictionary).duplicate(true)
+ if typeof(v310) == TYPE_ARRAY:
+  return (v310 as Array).duplicate(true)
+ return v310
+func _solidhit_is_num_v310(v310) -> bool:
+ if typeof(v310) == TYPE_INT:
+  return true
+ if typeof(v310) == TYPE_FLOAT:
+  return is_finite(v310)
+ return false
+func _solidhit_plan_v310(rec310) -> Dictionary:
+ # Solid-hit predicate part-002:1349-1351 as caller-record data plan, batch 310.
+ # Preceding bounds: dry :1348 (batch 309) as the preceding executed bound, cityD :1347 (batch 308), vilD :1346 (batch 307), roadD :1344-1345 (batch 306), rgBuild :1341-1343 (batch 305), play :1336-1338 (batch 304), inst :1329-1335 (batch 303), mkTpl :1318-1328 (batch 302), fixMats36 :1314-1317 (batch 301), fixMats :1308-1313 (batch 300), need :1307 (batch 299), fire :1306 (batch 298), pump2 :1300-1305 (batch 297), the lazy-loading section comment :1299 as a bound note, rngF :1298 (batch 296), hash :1297 (batch 295), H :1296 (batch 294), the fauna F initial record :1295 (batch 293), the crow table additions :1294 (batch 292), KB :1293 (batch 291), the F36 model-name table :1290-1292 (batch 290), the v36 section comment :1289 as a bound note, the FAUNA IIFE opening block :1282-1288 (batch 289) and every earlier bound. The helper-maps section comment at :1339 and the road grid declaration line at :1340 are bound notes only in this batch. Following bound: the groups section comment at :1352 as a bound note and the group function at :1353 and everything from :1353 onward, never executed here.
+ # Executor decision: solidHit alone as one caller-record plan on the single-statement pattern, because the declaration, the villages loop with its live and radius gates, the solids loop with its axis gates and sdist test, the tree gather try with its empty catch, the tree loop and the final return form one literal function statement with no seam; no grouping with the groups comment at :1352 or the group function at :1353 is taken. No solidHit binding substitute is taken and the declaration step is recorded in words only in declaration_wording, following the wording-only declaration precedents; any solidHit name in the caller record is therefore unconsulted garbage, and the function body is never executed against production values. No VILLAGES, sdist, gatherTreeSolids or Math.hypot substitute under those exported names is taken either; every list, record, call result and distance is modelled only through the caller substitutes below.
+ # Village steps: the x, z and m arguments are caller substitutes consulted only at their first literal use, in literal evaluation order, each with its presence flag and modelled only on a present finite numeric receiver, so an absent or present non-numeric or non-finite argument fails closed at that consultation only as a documented deviation. The villages list is the caller substitute villages_in consulted at the loop entrance with presence flag villages_present and modelled only on an array receiver, so a present non-array fails closed at that consultation only as a documented deviation, while an absent list records an empty loop with no iterations, following the absent-list pattern. Each village element is modelled only on a dictionary receiver, so a non-dictionary element fails closed at its iteration point only as a documented deviation. The live field of each village is consulted once per village with JS truthiness recorded through the proven twin; a falsy live records the skip-no-live outcome exactly as the literal short-circuit skips the distance and radius steps, while a truthy live is modelled only on a dictionary receiver so a truthy non-dictionary live fails closed at that consultation only as a documented deviation. On a truthy live the village centre fields are consulted in literal hypot order (village x, then the x argument, then village z, then the z argument) each on the finite numeric rule, the axis differences, their squared sum and the hypot distance are recorded as data with any non-finite intermediate failing closed as a documented deviation, and only then is the city field consulted with its JS truthiness recorded through the proven twin to select the literal radius 280 or 140 recorded as data; a distance beyond that radius records the skip-radius outcome with no solids consultation, exactly as the literal continue does.
+ # Solid steps: the live solid list is consulted only on a searched village, modelled only on an array receiver when present so a present non-array fails closed as a documented deviation, while an absent list records an empty solids loop. Each solid entry is modelled only on an array receiver, so a non-array entry fails closed at its iteration point only as a documented deviation. The entry x coordinate is consulted first at the literal absolute-difference gate on the finite numeric rule with a missing index failing closed as a documented deviation, the absolute difference is recorded as data with a non-finite value failing closed, and a difference beyond the literal 25 records the axis-skip outcome with no z-coordinate consultation, exactly as the literal short-circuit does; otherwise the entry z coordinate and its absolute difference are consulted on the same rules. Only an entry passing both axis gates reaches the sdist step: the sdist call stays wording only in the per-entry sdist_call_wording and is never executed, its result is the caller substitute list sdist_in consulted in consultation order through a running index across all villages, modelled only on a present finite numeric element so an absent list, a present non-array list, an exhausted index or a non-numeric element fails closed at that consultation only as a documented deviation, and the margin argument is consulted next at the below-margin comparison on the finite numeric rule with the below result recorded as data. A below result records the hit-solid outcome, appends the records built so far and returns through solid_return_wording with the literal true mirrored in the result field.
+ # Tree steps: after the villages loop the empty tree list is recorded as data in trees_start_out. The gather attempt consults the x and z arguments and then the margin argument at their first literal uses, records the margin-plus-literal-3 sum as data in margin_plus_out with a non-finite sum failing closed as a documented deviation, and records the gather call wording only in gather_wording, never executing it. The gathered entries are the caller substitute trees_in consulted at the attempt on an array receiver when present so a present non-array fails closed as a documented deviation, while an absent substitute records an empty gathered list; the error substitute gather_error_in is consulted next with JS truthiness recorded through the proven twin in gather_failed_out, an absent substitute recording no failure, and a truthy error records the empty catch wording only in catch_wording while the modelled gathered list stands as the partial list. Each gathered entry is modelled only on an array receiver with its coordinates consulted in literal hypot order on the finite numeric rule, the differences, squared sum and hypot distance recorded as data with non-finite intermediates failing closed, the radius operand taken from the entry third element when present and JS-truthy through the proven twin (modelled only on a finite numeric receiver then) and otherwise the literal fallback 0.5 recorded as data, and the radius-plus-margin threshold recorded as data with a non-finite sum failing closed; a distance below that threshold records the hit-tree outcome and returns through tree_return_wording with the literal true mirrored in the result field. Otherwise the final return stays wording only in return_wording with the literal false mirrored in the result field. No solidHit, dry, sdist, hypot or gather execution against production values occurs, and no production read or write on VILLAGES, sdist, gatherTreeSolids, Math.hypot or any exported name beyond recorded caller data occurs. The failed template retains only the scalar presence fields recorded up to the consultation point, with actions empty and every record, list, value and wording field null, as a documented decision following the recent fail-closed patterns.
+ var failed310: Dictionary = {}
+ failed310["branch"] = "solidhit_failed"
+ failed310["ok"] = true
+ failed310["result"] = false
+ failed310["declaration_wording"] = null
+ failed310["x_present"] = null
+ failed310["x_in"] = null
+ failed310["z_present"] = null
+ failed310["z_in"] = null
+ failed310["m_present"] = null
+ failed310["m_in"] = null
+ failed310["villages_present"] = null
+ failed310["villages_in"] = null
+ failed310["sdist_present"] = null
+ failed310["sdist_in"] = null
+ failed310["villages_out"] = null
+ failed310["trees_start_out"] = null
+ failed310["gather_wording"] = null
+ failed310["margin_plus_out"] = null
+ failed310["trees_present"] = null
+ failed310["trees_in"] = null
+ failed310["gather_error_present"] = null
+ failed310["gather_error_in"] = null
+ failed310["gather_failed_out"] = null
+ failed310["catch_wording"] = null
+ failed310["trees_out"] = null
+ failed310["tree_entries_out"] = null
+ failed310["solid_return_wording"] = null
+ failed310["tree_return_wording"] = null
+ failed310["return_wording"] = null
+ failed310["actions"] = []
+ if typeof(rec310) != TYPE_DICTIONARY:
+  var nr310: Dictionary = failed310.duplicate(true)
+  nr310["ok"] = false
+  nr310["branch"] = "no_record"
+  return nr310
+ var rd310: Dictionary = rec310 as Dictionary
+ var out310: Dictionary = failed310.duplicate(true)
+ out310["branch"] = "solid_no_hit"
+ out310["result"] = true
+ var acts310: Array = []
+ var xpres310 = null
+ var zpres310 = null
+ var mpres310 = null
+ var vilpres310 = null
+ var sdistpres310 = null
+ var treespres310 = null
+ var gathpres310 = null
+ var xconsulted310: bool = false
+ var zconsulted310: bool = false
+ var mconsulted310: bool = false
+ var sdistconsulted310: bool = false
+ var xf310: float = 0.0
+ var zf310: float = 0.0
+ var mf310: float = 0.0
+ var sdistlist310: Array = []
+ var sdistidx310: int = 0
+ out310["declaration_wording"] = "solidHit declaration wording only; binding recorded in words only, never executed against production values and no binding substitute taken"
+ acts310.append("declaration_wording")
+ vilpres310 = rd310.has("villages_in")
+ var vils310: Array = []
+ if vilpres310:
+  if typeof(rd310["villages_in"]) != TYPE_ARRAY:
+   var fail310vils: Dictionary = failed310.duplicate(true)
+   fail310vils["x_present"] = xpres310
+   fail310vils["z_present"] = zpres310
+   fail310vils["m_present"] = mpres310
+   fail310vils["villages_present"] = vilpres310
+   fail310vils["sdist_present"] = sdistpres310
+   fail310vils["trees_present"] = treespres310
+   fail310vils["gather_error_present"] = gathpres310
+   return fail310vils
+  out310["villages_present"] = true
+  acts310.append("villages_present")
+  out310["villages_in"] = _solidhit_copy_v310(rd310["villages_in"])
+  acts310.append("villages_in")
+  vils310 = rd310["villages_in"] as Array
+ else:
+  out310["villages_present"] = false
+  acts310.append("villages_present")
+  out310["villages_in"] = null
+  acts310.append("villages_in")
+ var vilsout310: Array = []
+ for vi310 in range(vils310.size()):
+  var vel310 = vils310[vi310]
+  if typeof(vel310) != TYPE_DICTIONARY:
+   var fail310vel: Dictionary = failed310.duplicate(true)
+   fail310vel["x_present"] = xpres310
+   fail310vel["z_present"] = zpres310
+   fail310vel["m_present"] = mpres310
+   fail310vel["villages_present"] = vilpres310
+   fail310vel["sdist_present"] = sdistpres310
+   fail310vel["trees_present"] = treespres310
+   fail310vel["gather_error_present"] = gathpres310
+   return fail310vel
+  var veld310: Dictionary = vel310 as Dictionary
+  var vrec310: Dictionary = {}
+  vrec310["index"] = vi310
+  vrec310["village"] = _solidhit_copy_v310(veld310)
+  vrec310["live_present"] = null
+  vrec310["live_in"] = null
+  vrec310["live_truthy_out"] = null
+  vrec310["outcome"] = null
+  vrec310["vx_present"] = null
+  vrec310["vx_in"] = null
+  vrec310["dx_out"] = null
+  vrec310["vz_present"] = null
+  vrec310["vz_in"] = null
+  vrec310["dz_out"] = null
+  vrec310["dist_out"] = null
+  vrec310["city_present"] = null
+  vrec310["city_in"] = null
+  vrec310["city_truthy_out"] = null
+  vrec310["radius_out"] = null
+  vrec310["solids_present"] = null
+  vrec310["solids_in"] = null
+  vrec310["solids_out"] = null
+  var livepres310: bool = veld310.has("live")
+  var liveraw310 = null
+  var livet310: bool = false
+  if livepres310:
+   liveraw310 = _solidhit_copy_v310(veld310["live"])
+   livet310 = _hp_paint_truthy_v279(veld310["live"])
+  vrec310["live_present"] = livepres310
+  vrec310["live_in"] = liveraw310
+  vrec310["live_truthy_out"] = livet310
+  if not livet310:
+   vrec310["outcome"] = "skip_no_live"
+   vilsout310.append(vrec310)
+   continue
+  if typeof(liveraw310) != TYPE_DICTIONARY:
+   var fail310live: Dictionary = failed310.duplicate(true)
+   fail310live["x_present"] = xpres310
+   fail310live["z_present"] = zpres310
+   fail310live["m_present"] = mpres310
+   fail310live["villages_present"] = vilpres310
+   fail310live["sdist_present"] = sdistpres310
+   fail310live["trees_present"] = treespres310
+   fail310live["gather_error_present"] = gathpres310
+   return fail310live
+  var lived310: Dictionary = liveraw310 as Dictionary
+  var vxpres310: bool = veld310.has("x")
+  if not vxpres310:
+   var fail310vx: Dictionary = failed310.duplicate(true)
+   fail310vx["x_present"] = xpres310
+   fail310vx["z_present"] = zpres310
+   fail310vx["m_present"] = mpres310
+   fail310vx["villages_present"] = vilpres310
+   fail310vx["sdist_present"] = sdistpres310
+   fail310vx["trees_present"] = treespres310
+   fail310vx["gather_error_present"] = gathpres310
+   return fail310vx
+  var vxraw310 = _solidhit_copy_v310(veld310["x"])
+  if not _solidhit_is_num_v310(vxraw310):
+   var fail310vxb: Dictionary = failed310.duplicate(true)
+   fail310vxb["x_present"] = xpres310
+   fail310vxb["z_present"] = zpres310
+   fail310vxb["m_present"] = mpres310
+   fail310vxb["villages_present"] = vilpres310
+   fail310vxb["sdist_present"] = sdistpres310
+   fail310vxb["trees_present"] = treespres310
+   fail310vxb["gather_error_present"] = gathpres310
+   return fail310vxb
+  if not xconsulted310:
+   xpres310 = rd310.has("x_in")
+   if not xpres310:
+    var fail310xa: Dictionary = failed310.duplicate(true)
+    fail310xa["x_present"] = xpres310
+    fail310xa["z_present"] = zpres310
+    fail310xa["m_present"] = mpres310
+    fail310xa["villages_present"] = vilpres310
+    fail310xa["sdist_present"] = sdistpres310
+    fail310xa["trees_present"] = treespres310
+    fail310xa["gather_error_present"] = gathpres310
+    return fail310xa
+   var xraw310a = _solidhit_copy_v310(rd310["x_in"])
+   if not _solidhit_is_num_v310(xraw310a):
+    var fail310xba: Dictionary = failed310.duplicate(true)
+    fail310xba["x_present"] = xpres310
+    fail310xba["z_present"] = zpres310
+    fail310xba["m_present"] = mpres310
+    fail310xba["villages_present"] = vilpres310
+    fail310xba["sdist_present"] = sdistpres310
+    fail310xba["trees_present"] = treespres310
+    fail310xba["gather_error_present"] = gathpres310
+    return fail310xba
+   out310["x_present"] = true
+   acts310.append("x_present")
+   out310["x_in"] = xraw310a
+   acts310.append("x_in")
+   xf310 = float(xraw310a)
+   xconsulted310 = true
+  vrec310["vx_present"] = true
+  vrec310["vx_in"] = vxraw310
+  var dx310: float = float(vxraw310) - xf310
+  if not is_finite(dx310):
+   var fail310dx: Dictionary = failed310.duplicate(true)
+   fail310dx["x_present"] = xpres310
+   fail310dx["z_present"] = zpres310
+   fail310dx["m_present"] = mpres310
+   fail310dx["villages_present"] = vilpres310
+   fail310dx["sdist_present"] = sdistpres310
+   fail310dx["trees_present"] = treespres310
+   fail310dx["gather_error_present"] = gathpres310
+   return fail310dx
+  vrec310["dx_out"] = dx310
+  var vzpres310: bool = veld310.has("z")
+  if not vzpres310:
+   var fail310vz: Dictionary = failed310.duplicate(true)
+   fail310vz["x_present"] = xpres310
+   fail310vz["z_present"] = zpres310
+   fail310vz["m_present"] = mpres310
+   fail310vz["villages_present"] = vilpres310
+   fail310vz["sdist_present"] = sdistpres310
+   fail310vz["trees_present"] = treespres310
+   fail310vz["gather_error_present"] = gathpres310
+   return fail310vz
+  var vzraw310 = _solidhit_copy_v310(veld310["z"])
+  if not _solidhit_is_num_v310(vzraw310):
+   var fail310vzb: Dictionary = failed310.duplicate(true)
+   fail310vzb["x_present"] = xpres310
+   fail310vzb["z_present"] = zpres310
+   fail310vzb["m_present"] = mpres310
+   fail310vzb["villages_present"] = vilpres310
+   fail310vzb["sdist_present"] = sdistpres310
+   fail310vzb["trees_present"] = treespres310
+   fail310vzb["gather_error_present"] = gathpres310
+   return fail310vzb
+  if not zconsulted310:
+   zpres310 = rd310.has("z_in")
+   if not zpres310:
+    var fail310za: Dictionary = failed310.duplicate(true)
+    fail310za["x_present"] = xpres310
+    fail310za["z_present"] = zpres310
+    fail310za["m_present"] = mpres310
+    fail310za["villages_present"] = vilpres310
+    fail310za["sdist_present"] = sdistpres310
+    fail310za["trees_present"] = treespres310
+    fail310za["gather_error_present"] = gathpres310
+    return fail310za
+   var zraw310a = _solidhit_copy_v310(rd310["z_in"])
+   if not _solidhit_is_num_v310(zraw310a):
+    var fail310zba: Dictionary = failed310.duplicate(true)
+    fail310zba["x_present"] = xpres310
+    fail310zba["z_present"] = zpres310
+    fail310zba["m_present"] = mpres310
+    fail310zba["villages_present"] = vilpres310
+    fail310zba["sdist_present"] = sdistpres310
+    fail310zba["trees_present"] = treespres310
+    fail310zba["gather_error_present"] = gathpres310
+    return fail310zba
+   out310["z_present"] = true
+   acts310.append("z_present")
+   out310["z_in"] = zraw310a
+   acts310.append("z_in")
+   zf310 = float(zraw310a)
+   zconsulted310 = true
+  vrec310["vz_present"] = true
+  vrec310["vz_in"] = vzraw310
+  var dz310: float = float(vzraw310) - zf310
+  if not is_finite(dz310):
+   var fail310dz: Dictionary = failed310.duplicate(true)
+   fail310dz["x_present"] = xpres310
+   fail310dz["z_present"] = zpres310
+   fail310dz["m_present"] = mpres310
+   fail310dz["villages_present"] = vilpres310
+   fail310dz["sdist_present"] = sdistpres310
+   fail310dz["trees_present"] = treespres310
+   fail310dz["gather_error_present"] = gathpres310
+   return fail310dz
+  vrec310["dz_out"] = dz310
+  var sumsq310: float = dx310 * dx310 + dz310 * dz310
+  if not is_finite(sumsq310):
+   var fail310sq: Dictionary = failed310.duplicate(true)
+   fail310sq["x_present"] = xpres310
+   fail310sq["z_present"] = zpres310
+   fail310sq["m_present"] = mpres310
+   fail310sq["villages_present"] = vilpres310
+   fail310sq["sdist_present"] = sdistpres310
+   fail310sq["trees_present"] = treespres310
+   fail310sq["gather_error_present"] = gathpres310
+   return fail310sq
+  var dist310: float = sqrt(sumsq310)
+  if not is_finite(dist310):
+   var fail310dist: Dictionary = failed310.duplicate(true)
+   fail310dist["x_present"] = xpres310
+   fail310dist["z_present"] = zpres310
+   fail310dist["m_present"] = mpres310
+   fail310dist["villages_present"] = vilpres310
+   fail310dist["sdist_present"] = sdistpres310
+   fail310dist["trees_present"] = treespres310
+   fail310dist["gather_error_present"] = gathpres310
+   return fail310dist
+  vrec310["dist_out"] = dist310
+  var citypres310: bool = veld310.has("city")
+  var cityraw310 = null
+  var cityt310: bool = false
+  if citypres310:
+   cityraw310 = _solidhit_copy_v310(veld310["city"])
+   cityt310 = _hp_paint_truthy_v279(veld310["city"])
+  vrec310["city_present"] = citypres310
+  vrec310["city_in"] = cityraw310
+  vrec310["city_truthy_out"] = cityt310
+  var radius310: float = 140.0
+  if cityt310:
+   radius310 = 280.0
+  vrec310["radius_out"] = radius310
+  if not (radius310 >= dist310):
+   vrec310["outcome"] = "skip_radius"
+   vilsout310.append(vrec310)
+   continue
+  var solidpres310: bool = lived310.has("solid")
+  var solids310: Array = []
+  var solout310: Array = []
+  if solidpres310:
+   if typeof(lived310["solid"]) != TYPE_ARRAY:
+    var fail310sols: Dictionary = failed310.duplicate(true)
+    fail310sols["x_present"] = xpres310
+    fail310sols["z_present"] = zpres310
+    fail310sols["m_present"] = mpres310
+    fail310sols["villages_present"] = vilpres310
+    fail310sols["sdist_present"] = sdistpres310
+    fail310sols["trees_present"] = treespres310
+    fail310sols["gather_error_present"] = gathpres310
+    return fail310sols
+   vrec310["solids_present"] = true
+   vrec310["solids_in"] = _solidhit_copy_v310(lived310["solid"])
+   solids310 = lived310["solid"] as Array
+  else:
+   vrec310["solids_present"] = false
+   vrec310["solids_in"] = null
+  vrec310["outcome"] = "searched"
+  for oi310 in range(solids310.size()):
+   var oel310 = solids310[oi310]
+   if typeof(oel310) != TYPE_ARRAY:
+    var fail310oel: Dictionary = failed310.duplicate(true)
+    fail310oel["x_present"] = xpres310
+    fail310oel["z_present"] = zpres310
+    fail310oel["m_present"] = mpres310
+    fail310oel["villages_present"] = vilpres310
+    fail310oel["sdist_present"] = sdistpres310
+    fail310oel["trees_present"] = treespres310
+    fail310oel["gather_error_present"] = gathpres310
+    return fail310oel
+   var oea310: Array = oel310 as Array
+   var erec310: Dictionary = {}
+   erec310["index"] = oi310
+   erec310["entry"] = _solidhit_copy_v310(oea310)
+   erec310["o0_present"] = null
+   erec310["o0_in"] = null
+   erec310["x_absdiff_out"] = null
+   erec310["o1_present"] = null
+   erec310["o1_in"] = null
+   erec310["z_absdiff_out"] = null
+   erec310["skipped_axis"] = null
+   erec310["sdist_index"] = null
+   erec310["sdist_call_wording"] = null
+   erec310["sdist_present"] = null
+   erec310["sdist_in"] = null
+   erec310["sdist_below_out"] = null
+   erec310["skipped_axis"] = false
+   if not (oea310.size() > 0):
+    var fail310o0p: Dictionary = failed310.duplicate(true)
+    fail310o0p["x_present"] = xpres310
+    fail310o0p["z_present"] = zpres310
+    fail310o0p["m_present"] = mpres310
+    fail310o0p["villages_present"] = vilpres310
+    fail310o0p["sdist_present"] = sdistpres310
+    fail310o0p["trees_present"] = treespres310
+    fail310o0p["gather_error_present"] = gathpres310
+    return fail310o0p
+   var o0raw310 = _solidhit_copy_v310(oea310[0])
+   if not _solidhit_is_num_v310(o0raw310):
+    var fail310o0: Dictionary = failed310.duplicate(true)
+    fail310o0["x_present"] = xpres310
+    fail310o0["z_present"] = zpres310
+    fail310o0["m_present"] = mpres310
+    fail310o0["villages_present"] = vilpres310
+    fail310o0["sdist_present"] = sdistpres310
+    fail310o0["trees_present"] = treespres310
+    fail310o0["gather_error_present"] = gathpres310
+    return fail310o0
+   erec310["o0_present"] = true
+   erec310["o0_in"] = o0raw310
+   var xad310: float = absf(xf310 - float(o0raw310))
+   if not is_finite(xad310):
+    var fail310xad: Dictionary = failed310.duplicate(true)
+    fail310xad["x_present"] = xpres310
+    fail310xad["z_present"] = zpres310
+    fail310xad["m_present"] = mpres310
+    fail310xad["villages_present"] = vilpres310
+    fail310xad["sdist_present"] = sdistpres310
+    fail310xad["trees_present"] = treespres310
+    fail310xad["gather_error_present"] = gathpres310
+    return fail310xad
+   erec310["x_absdiff_out"] = xad310
+   if not (25.0 >= xad310):
+    erec310["skipped_axis"] = true
+    solout310.append(erec310)
+    continue
+   if not (oea310.size() > 1):
+    var fail310o1p: Dictionary = failed310.duplicate(true)
+    fail310o1p["x_present"] = xpres310
+    fail310o1p["z_present"] = zpres310
+    fail310o1p["m_present"] = mpres310
+    fail310o1p["villages_present"] = vilpres310
+    fail310o1p["sdist_present"] = sdistpres310
+    fail310o1p["trees_present"] = treespres310
+    fail310o1p["gather_error_present"] = gathpres310
+    return fail310o1p
+   var o1raw310 = _solidhit_copy_v310(oea310[1])
+   if not _solidhit_is_num_v310(o1raw310):
+    var fail310o1: Dictionary = failed310.duplicate(true)
+    fail310o1["x_present"] = xpres310
+    fail310o1["z_present"] = zpres310
+    fail310o1["m_present"] = mpres310
+    fail310o1["villages_present"] = vilpres310
+    fail310o1["sdist_present"] = sdistpres310
+    fail310o1["trees_present"] = treespres310
+    fail310o1["gather_error_present"] = gathpres310
+    return fail310o1
+   erec310["o1_present"] = true
+   erec310["o1_in"] = o1raw310
+   var zad310: float = absf(zf310 - float(o1raw310))
+   if not is_finite(zad310):
+    var fail310zad: Dictionary = failed310.duplicate(true)
+    fail310zad["x_present"] = xpres310
+    fail310zad["z_present"] = zpres310
+    fail310zad["m_present"] = mpres310
+    fail310zad["villages_present"] = vilpres310
+    fail310zad["sdist_present"] = sdistpres310
+    fail310zad["trees_present"] = treespres310
+    fail310zad["gather_error_present"] = gathpres310
+    return fail310zad
+   erec310["z_absdiff_out"] = zad310
+   if not (25.0 >= zad310):
+    erec310["skipped_axis"] = true
+    solout310.append(erec310)
+    continue
+   erec310["sdist_call_wording"] = "sdist call wording only at the entry and the x and z arguments; the call is never executed and its result is modelled only through the sdist_in substitute"
+   if not sdistconsulted310:
+    sdistpres310 = rd310.has("sdist_in")
+    if not sdistpres310:
+     var fail310sdp: Dictionary = failed310.duplicate(true)
+     fail310sdp["x_present"] = xpres310
+     fail310sdp["z_present"] = zpres310
+     fail310sdp["m_present"] = mpres310
+     fail310sdp["villages_present"] = vilpres310
+     fail310sdp["sdist_present"] = sdistpres310
+     fail310sdp["trees_present"] = treespres310
+     fail310sdp["gather_error_present"] = gathpres310
+     return fail310sdp
+    if typeof(rd310["sdist_in"]) != TYPE_ARRAY:
+     var fail310sdl: Dictionary = failed310.duplicate(true)
+     fail310sdl["x_present"] = xpres310
+     fail310sdl["z_present"] = zpres310
+     fail310sdl["m_present"] = mpres310
+     fail310sdl["villages_present"] = vilpres310
+     fail310sdl["sdist_present"] = sdistpres310
+     fail310sdl["trees_present"] = treespres310
+     fail310sdl["gather_error_present"] = gathpres310
+     return fail310sdl
+    out310["sdist_present"] = true
+    acts310.append("sdist_present")
+    out310["sdist_in"] = _solidhit_copy_v310(rd310["sdist_in"])
+    acts310.append("sdist_in")
+    sdistlist310 = rd310["sdist_in"] as Array
+    sdistconsulted310 = true
+   erec310["sdist_index"] = sdistidx310
+   var sdpres310: bool = sdistlist310.size() > sdistidx310
+   erec310["sdist_present"] = sdpres310
+   if not sdpres310:
+    var fail310sde: Dictionary = failed310.duplicate(true)
+    fail310sde["x_present"] = xpres310
+    fail310sde["z_present"] = zpres310
+    fail310sde["m_present"] = mpres310
+    fail310sde["villages_present"] = vilpres310
+    fail310sde["sdist_present"] = sdistpres310
+    fail310sde["trees_present"] = treespres310
+    fail310sde["gather_error_present"] = gathpres310
+    return fail310sde
+   var sdraw310 = _solidhit_copy_v310(sdistlist310[sdistidx310])
+   sdistidx310 = sdistidx310 + 1
+   if not _solidhit_is_num_v310(sdraw310):
+    var fail310sd: Dictionary = failed310.duplicate(true)
+    fail310sd["x_present"] = xpres310
+    fail310sd["z_present"] = zpres310
+    fail310sd["m_present"] = mpres310
+    fail310sd["villages_present"] = vilpres310
+    fail310sd["sdist_present"] = sdistpres310
+    fail310sd["trees_present"] = treespres310
+    fail310sd["gather_error_present"] = gathpres310
+    return fail310sd
+   erec310["sdist_in"] = sdraw310
+   if not mconsulted310:
+    mpres310 = rd310.has("m_in")
+    if not mpres310:
+     var fail310ma: Dictionary = failed310.duplicate(true)
+     fail310ma["x_present"] = xpres310
+     fail310ma["z_present"] = zpres310
+     fail310ma["m_present"] = mpres310
+     fail310ma["villages_present"] = vilpres310
+     fail310ma["sdist_present"] = sdistpres310
+     fail310ma["trees_present"] = treespres310
+     fail310ma["gather_error_present"] = gathpres310
+     return fail310ma
+    var mraw310a = _solidhit_copy_v310(rd310["m_in"])
+    if not _solidhit_is_num_v310(mraw310a):
+     var fail310mba: Dictionary = failed310.duplicate(true)
+     fail310mba["x_present"] = xpres310
+     fail310mba["z_present"] = zpres310
+     fail310mba["m_present"] = mpres310
+     fail310mba["villages_present"] = vilpres310
+     fail310mba["sdist_present"] = sdistpres310
+     fail310mba["trees_present"] = treespres310
+     fail310mba["gather_error_present"] = gathpres310
+     return fail310mba
+    out310["m_present"] = true
+    acts310.append("m_present")
+    out310["m_in"] = mraw310a
+    acts310.append("m_in")
+    mf310 = float(mraw310a)
+    mconsulted310 = true
+   var sdbelow310: bool = not (float(sdraw310) >= mf310)
+   erec310["sdist_below_out"] = sdbelow310
+   solout310.append(erec310)
+   if sdbelow310:
+    vrec310["solids_out"] = solout310
+    vrec310["outcome"] = "hit_solid"
+    vilsout310.append(vrec310)
+    out310["villages_out"] = vilsout310
+    acts310.append("villages_out")
+    out310["solid_return_wording"] = "solid return wording only; the sdist value is below the margin, the literal true is mirrored in the result field and no tree step is consulted"
+    acts310.append("solid_return_wording")
+    out310["branch"] = "solid_hit"
+    out310["actions"] = acts310
+    return out310
+  vrec310["solids_out"] = solout310
+  vilsout310.append(vrec310)
+ out310["villages_out"] = vilsout310
+ acts310.append("villages_out")
+ out310["trees_start_out"] = []
+ acts310.append("trees_start_out")
+ if not xconsulted310:
+  xpres310 = rd310.has("x_in")
+  if not xpres310:
+   var fail310xb: Dictionary = failed310.duplicate(true)
+   fail310xb["x_present"] = xpres310
+   fail310xb["z_present"] = zpres310
+   fail310xb["m_present"] = mpres310
+   fail310xb["villages_present"] = vilpres310
+   fail310xb["sdist_present"] = sdistpres310
+   fail310xb["trees_present"] = treespres310
+   fail310xb["gather_error_present"] = gathpres310
+   return fail310xb
+  var xraw310b = _solidhit_copy_v310(rd310["x_in"])
+  if not _solidhit_is_num_v310(xraw310b):
+   var fail310xbb: Dictionary = failed310.duplicate(true)
+   fail310xbb["x_present"] = xpres310
+   fail310xbb["z_present"] = zpres310
+   fail310xbb["m_present"] = mpres310
+   fail310xbb["villages_present"] = vilpres310
+   fail310xbb["sdist_present"] = sdistpres310
+   fail310xbb["trees_present"] = treespres310
+   fail310xbb["gather_error_present"] = gathpres310
+   return fail310xbb
+  out310["x_present"] = true
+  acts310.append("x_present")
+  out310["x_in"] = xraw310b
+  acts310.append("x_in")
+  xf310 = float(xraw310b)
+  xconsulted310 = true
+ if not zconsulted310:
+  zpres310 = rd310.has("z_in")
+  if not zpres310:
+   var fail310zb: Dictionary = failed310.duplicate(true)
+   fail310zb["x_present"] = xpres310
+   fail310zb["z_present"] = zpres310
+   fail310zb["m_present"] = mpres310
+   fail310zb["villages_present"] = vilpres310
+   fail310zb["sdist_present"] = sdistpres310
+   fail310zb["trees_present"] = treespres310
+   fail310zb["gather_error_present"] = gathpres310
+   return fail310zb
+  var zraw310b = _solidhit_copy_v310(rd310["z_in"])
+  if not _solidhit_is_num_v310(zraw310b):
+   var fail310zbb: Dictionary = failed310.duplicate(true)
+   fail310zbb["x_present"] = xpres310
+   fail310zbb["z_present"] = zpres310
+   fail310zbb["m_present"] = mpres310
+   fail310zbb["villages_present"] = vilpres310
+   fail310zbb["sdist_present"] = sdistpres310
+   fail310zbb["trees_present"] = treespres310
+   fail310zbb["gather_error_present"] = gathpres310
+   return fail310zbb
+  out310["z_present"] = true
+  acts310.append("z_present")
+  out310["z_in"] = zraw310b
+  acts310.append("z_in")
+  zf310 = float(zraw310b)
+  zconsulted310 = true
+ if not mconsulted310:
+  mpres310 = rd310.has("m_in")
+  if not mpres310:
+   var fail310mb: Dictionary = failed310.duplicate(true)
+   fail310mb["x_present"] = xpres310
+   fail310mb["z_present"] = zpres310
+   fail310mb["m_present"] = mpres310
+   fail310mb["villages_present"] = vilpres310
+   fail310mb["sdist_present"] = sdistpres310
+   fail310mb["trees_present"] = treespres310
+   fail310mb["gather_error_present"] = gathpres310
+   return fail310mb
+  var mraw310b = _solidhit_copy_v310(rd310["m_in"])
+  if not _solidhit_is_num_v310(mraw310b):
+   var fail310mbb: Dictionary = failed310.duplicate(true)
+   fail310mbb["x_present"] = xpres310
+   fail310mbb["z_present"] = zpres310
+   fail310mbb["m_present"] = mpres310
+   fail310mbb["villages_present"] = vilpres310
+   fail310mbb["sdist_present"] = sdistpres310
+   fail310mbb["trees_present"] = treespres310
+   fail310mbb["gather_error_present"] = gathpres310
+   return fail310mbb
+  out310["m_present"] = true
+  acts310.append("m_present")
+  out310["m_in"] = mraw310b
+  acts310.append("m_in")
+  mf310 = float(mraw310b)
+  mconsulted310 = true
+ var mplus310: float = mf310 + 3.0
+ if not is_finite(mplus310):
+  var fail310mplus: Dictionary = failed310.duplicate(true)
+  fail310mplus["x_present"] = xpres310
+  fail310mplus["z_present"] = zpres310
+  fail310mplus["m_present"] = mpres310
+  fail310mplus["villages_present"] = vilpres310
+  fail310mplus["sdist_present"] = sdistpres310
+  fail310mplus["trees_present"] = treespres310
+  fail310mplus["gather_error_present"] = gathpres310
+  return fail310mplus
+ out310["margin_plus_out"] = mplus310
+ acts310.append("margin_plus_out")
+ out310["gather_wording"] = "gather tree solids call wording only at the x and z arguments and the margin plus three into the empty tree list; the call is never executed and its entries are modelled only through the trees_in substitute"
+ acts310.append("gather_wording")
+ treespres310 = rd310.has("trees_in")
+ var trees310: Array = []
+ if treespres310:
+  if typeof(rd310["trees_in"]) != TYPE_ARRAY:
+   var fail310trees: Dictionary = failed310.duplicate(true)
+   fail310trees["x_present"] = xpres310
+   fail310trees["z_present"] = zpres310
+   fail310trees["m_present"] = mpres310
+   fail310trees["villages_present"] = vilpres310
+   fail310trees["sdist_present"] = sdistpres310
+   fail310trees["trees_present"] = treespres310
+   fail310trees["gather_error_present"] = gathpres310
+   return fail310trees
+  out310["trees_present"] = true
+  acts310.append("trees_present")
+  out310["trees_in"] = _solidhit_copy_v310(rd310["trees_in"])
+  acts310.append("trees_in")
+  trees310 = rd310["trees_in"] as Array
+ else:
+  out310["trees_present"] = false
+  acts310.append("trees_present")
+  out310["trees_in"] = null
+  acts310.append("trees_in")
+ gathpres310 = rd310.has("gather_error_in")
+ var gathfailed310: bool = false
+ if gathpres310:
+  out310["gather_error_present"] = true
+  acts310.append("gather_error_present")
+  out310["gather_error_in"] = _solidhit_copy_v310(rd310["gather_error_in"])
+  acts310.append("gather_error_in")
+  gathfailed310 = _hp_paint_truthy_v279(rd310["gather_error_in"])
+ else:
+  out310["gather_error_present"] = false
+  acts310.append("gather_error_present")
+  out310["gather_error_in"] = null
+  acts310.append("gather_error_in")
+ out310["gather_failed_out"] = gathfailed310
+ acts310.append("gather_failed_out")
+ if gathfailed310:
+  out310["catch_wording"] = "catch wording only; the modelled gather failure is swallowed by the empty catch and the gathered list stands as modelled"
+  acts310.append("catch_wording")
+ out310["trees_out"] = _solidhit_copy_v310(trees310)
+ acts310.append("trees_out")
+ var trecout310: Array = []
+ for ti310 in range(trees310.size()):
+  var tel310 = trees310[ti310]
+  if typeof(tel310) != TYPE_ARRAY:
+   var fail310tel: Dictionary = failed310.duplicate(true)
+   fail310tel["x_present"] = xpres310
+   fail310tel["z_present"] = zpres310
+   fail310tel["m_present"] = mpres310
+   fail310tel["villages_present"] = vilpres310
+   fail310tel["sdist_present"] = sdistpres310
+   fail310tel["trees_present"] = treespres310
+   fail310tel["gather_error_present"] = gathpres310
+   return fail310tel
+  var tea310: Array = tel310 as Array
+  var trec310: Dictionary = {}
+  trec310["index"] = ti310
+  trec310["entry"] = _solidhit_copy_v310(tea310)
+  trec310["o0_present"] = null
+  trec310["o0_in"] = null
+  trec310["dx_out"] = null
+  trec310["o1_present"] = null
+  trec310["o1_in"] = null
+  trec310["dz_out"] = null
+  trec310["dist_out"] = null
+  trec310["radius_present"] = null
+  trec310["radius_in"] = null
+  trec310["radius_truthy_out"] = null
+  trec310["radius_fallback_out"] = null
+  trec310["radius_out"] = null
+  trec310["threshold_out"] = null
+  trec310["below_out"] = null
+  if not (tea310.size() > 0):
+   var fail310to0p: Dictionary = failed310.duplicate(true)
+   fail310to0p["x_present"] = xpres310
+   fail310to0p["z_present"] = zpres310
+   fail310to0p["m_present"] = mpres310
+   fail310to0p["villages_present"] = vilpres310
+   fail310to0p["sdist_present"] = sdistpres310
+   fail310to0p["trees_present"] = treespres310
+   fail310to0p["gather_error_present"] = gathpres310
+   return fail310to0p
+  var to0raw310 = _solidhit_copy_v310(tea310[0])
+  if not _solidhit_is_num_v310(to0raw310):
+   var fail310to0: Dictionary = failed310.duplicate(true)
+   fail310to0["x_present"] = xpres310
+   fail310to0["z_present"] = zpres310
+   fail310to0["m_present"] = mpres310
+   fail310to0["villages_present"] = vilpres310
+   fail310to0["sdist_present"] = sdistpres310
+   fail310to0["trees_present"] = treespres310
+   fail310to0["gather_error_present"] = gathpres310
+   return fail310to0
+  trec310["o0_present"] = true
+  trec310["o0_in"] = to0raw310
+  var tdx310: float = xf310 - float(to0raw310)
+  if not is_finite(tdx310):
+   var fail310tdx: Dictionary = failed310.duplicate(true)
+   fail310tdx["x_present"] = xpres310
+   fail310tdx["z_present"] = zpres310
+   fail310tdx["m_present"] = mpres310
+   fail310tdx["villages_present"] = vilpres310
+   fail310tdx["sdist_present"] = sdistpres310
+   fail310tdx["trees_present"] = treespres310
+   fail310tdx["gather_error_present"] = gathpres310
+   return fail310tdx
+  trec310["dx_out"] = tdx310
+  if not (tea310.size() > 1):
+   var fail310to1p: Dictionary = failed310.duplicate(true)
+   fail310to1p["x_present"] = xpres310
+   fail310to1p["z_present"] = zpres310
+   fail310to1p["m_present"] = mpres310
+   fail310to1p["villages_present"] = vilpres310
+   fail310to1p["sdist_present"] = sdistpres310
+   fail310to1p["trees_present"] = treespres310
+   fail310to1p["gather_error_present"] = gathpres310
+   return fail310to1p
+  var to1raw310 = _solidhit_copy_v310(tea310[1])
+  if not _solidhit_is_num_v310(to1raw310):
+   var fail310to1: Dictionary = failed310.duplicate(true)
+   fail310to1["x_present"] = xpres310
+   fail310to1["z_present"] = zpres310
+   fail310to1["m_present"] = mpres310
+   fail310to1["villages_present"] = vilpres310
+   fail310to1["sdist_present"] = sdistpres310
+   fail310to1["trees_present"] = treespres310
+   fail310to1["gather_error_present"] = gathpres310
+   return fail310to1
+  trec310["o1_present"] = true
+  trec310["o1_in"] = to1raw310
+  var tdz310: float = zf310 - float(to1raw310)
+  if not is_finite(tdz310):
+   var fail310tdz: Dictionary = failed310.duplicate(true)
+   fail310tdz["x_present"] = xpres310
+   fail310tdz["z_present"] = zpres310
+   fail310tdz["m_present"] = mpres310
+   fail310tdz["villages_present"] = vilpres310
+   fail310tdz["sdist_present"] = sdistpres310
+   fail310tdz["trees_present"] = treespres310
+   fail310tdz["gather_error_present"] = gathpres310
+   return fail310tdz
+  trec310["dz_out"] = tdz310
+  var tsq310: float = tdx310 * tdx310 + tdz310 * tdz310
+  if not is_finite(tsq310):
+   var fail310tsq: Dictionary = failed310.duplicate(true)
+   fail310tsq["x_present"] = xpres310
+   fail310tsq["z_present"] = zpres310
+   fail310tsq["m_present"] = mpres310
+   fail310tsq["villages_present"] = vilpres310
+   fail310tsq["sdist_present"] = sdistpres310
+   fail310tsq["trees_present"] = treespres310
+   fail310tsq["gather_error_present"] = gathpres310
+   return fail310tsq
+  var tdist310: float = sqrt(tsq310)
+  if not is_finite(tdist310):
+   var fail310tdist: Dictionary = failed310.duplicate(true)
+   fail310tdist["x_present"] = xpres310
+   fail310tdist["z_present"] = zpres310
+   fail310tdist["m_present"] = mpres310
+   fail310tdist["villages_present"] = vilpres310
+   fail310tdist["sdist_present"] = sdistpres310
+   fail310tdist["trees_present"] = treespres310
+   fail310tdist["gather_error_present"] = gathpres310
+   return fail310tdist
+  trec310["dist_out"] = tdist310
+  var tradpres310: bool = tea310.size() > 2
+  trec310["radius_present"] = tradpres310
+  var trad310: float = 0.5
+  var tradtruthy310: bool = false
+  var tradfallback310: bool = true
+  if tradpres310:
+   trec310["radius_in"] = _solidhit_copy_v310(tea310[2])
+   tradtruthy310 = _hp_paint_truthy_v279(tea310[2])
+   if tradtruthy310:
+    if not _solidhit_is_num_v310(tea310[2]):
+     var fail310trad: Dictionary = failed310.duplicate(true)
+     fail310trad["x_present"] = xpres310
+     fail310trad["z_present"] = zpres310
+     fail310trad["m_present"] = mpres310
+     fail310trad["villages_present"] = vilpres310
+     fail310trad["sdist_present"] = sdistpres310
+     fail310trad["trees_present"] = treespres310
+     fail310trad["gather_error_present"] = gathpres310
+     return fail310trad
+    trad310 = float(tea310[2])
+    tradfallback310 = false
+  trec310["radius_truthy_out"] = tradtruthy310
+  trec310["radius_fallback_out"] = tradfallback310
+  trec310["radius_out"] = trad310
+  var tthr310: float = trad310 + mf310
+  if not is_finite(tthr310):
+   var fail310tthr: Dictionary = failed310.duplicate(true)
+   fail310tthr["x_present"] = xpres310
+   fail310tthr["z_present"] = zpres310
+   fail310tthr["m_present"] = mpres310
+   fail310tthr["villages_present"] = vilpres310
+   fail310tthr["sdist_present"] = sdistpres310
+   fail310tthr["trees_present"] = treespres310
+   fail310tthr["gather_error_present"] = gathpres310
+   return fail310tthr
+  trec310["threshold_out"] = tthr310
+  var tbelow310: bool = not (tdist310 >= tthr310)
+  trec310["below_out"] = tbelow310
+  trecout310.append(trec310)
+  if tbelow310:
+   out310["tree_entries_out"] = trecout310
+   acts310.append("tree_entries_out")
+   out310["tree_return_wording"] = "tree return wording only; the tree distance is below the radius plus margin threshold, the literal true is mirrored in the result field"
+   acts310.append("tree_return_wording")
+   out310["branch"] = "tree_hit"
+   out310["actions"] = acts310
+   return out310
+ out310["tree_entries_out"] = trecout310
+ acts310.append("tree_entries_out")
+ out310["result"] = false
+ out310["return_wording"] = "return wording only; no solid or tree entry is within its margin, the literal false is mirrored in the result field and no production result is returned"
+ acts310.append("return_wording")
+ out310["actions"] = acts310
+ return out310
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and

@@ -19756,3 +19756,123 @@ func _run() -> void:
 	expect(res309y2["branch"] == "no_record" and res309y2["ok"] == false, "309y2 array record")
 	var res309y3: Dictionary = game._dry_plan_v309("bad309")
 	expect(res309y3["branch"] == "no_record" and res309y3["ok"] == false, "309y3 string record")
+	var rec310a: Dictionary = {"x_in": 0, "z_in": 0, "m_in": 1, "villages_in": [], "trees_in": [[3, 4, 0]]}
+	var res310a: Dictionary = game._solidhit_plan_v310(rec310a)
+	expect(res310a["branch"] == "solid_no_hit" and res310a["ok"] and res310a["result"] == false and res310a.size() == 30, "310a1 no hit size30")
+	expect(res310a["actions"].size() == 21 and res310a["actions"][20] == "return_wording" and res310a["margin_plus_out"] == 4.0 and res310a["gather_failed_out"] == false and res310a["catch_wording"] == null, "310a2 actions and gather")
+	expect(res310a["tree_entries_out"][0]["dist_out"] == 5.0 and res310a["tree_entries_out"][0]["radius_present"] == true and res310a["tree_entries_out"][0]["radius_in"] == 0 and res310a["tree_entries_out"][0]["radius_fallback_out"] == true and res310a["tree_entries_out"][0]["radius_out"] == 0.5 and res310a["tree_entries_out"][0]["threshold_out"] == 1.5 and res310a["tree_entries_out"][0]["below_out"] == false, "310a3 tree fallback radius")
+	expect(rec310a["trees_in"][0][2] == 0 and rec310a["x_in"] == 0, "310a4 caller untouched")
+	var rec310b: Dictionary = {"x_in": 0, "z_in": 0, "m_in": 2, "villages_in": [{"x": 0, "z": 0, "city": false, "live": {"solid": [[1, 1]]}}], "sdist_in": [1], "trees_in": [[0, 0, 9]]}
+	var res310b: Dictionary = game._solidhit_plan_v310(rec310b)
+	expect(res310b["branch"] == "solid_hit" and res310b["result"] == true and res310b["actions"].size() == 13 and res310b["actions"][12] == "solid_return_wording", "310b1 solid hit actions")
+	expect(res310b["villages_out"][0]["outcome"] == "hit_solid" and res310b["villages_out"][0]["radius_out"] == 140.0 and res310b["villages_out"][0]["dist_out"] == 0.0 and res310b["trees_present"] == null and res310b["margin_plus_out"] == null, "310b2 hit village no tree consultation")
+	expect(res310b["villages_out"][0]["solids_out"][0]["sdist_index"] == 0 and res310b["villages_out"][0]["solids_out"][0]["sdist_in"] == 1 and res310b["villages_out"][0]["solids_out"][0]["sdist_below_out"] == true and res310b["villages_out"][0]["solids_out"][0]["skipped_axis"] == false, "310b3 sdist below")
+	var rec310c: Dictionary = {"x_in": 10, "z_in": 10, "m_in": 1, "villages_in": [{"x": 0, "z": 0}, {"x": 1000, "z": 1000, "city": true, "live": {"solid": [[10, 10]]}}], "trees_in": [[12, 10, 5]]}
+	var res310c: Dictionary = game._solidhit_plan_v310(rec310c)
+	expect(res310c["branch"] == "tree_hit" and res310c["result"] == true and res310c["actions"].size() == 21 and res310c["actions"][20] == "tree_return_wording" and res310c["margin_plus_out"] == 4.0, "310c1 tree hit actions")
+	expect(res310c["villages_out"][0]["outcome"] == "skip_no_live" and res310c["villages_out"][0]["live_present"] == false and res310c["villages_out"][0]["vx_present"] == null, "310c2 no live skip short circuit")
+	expect(res310c["villages_out"][1]["outcome"] == "skip_radius" and res310c["villages_out"][1]["radius_out"] == 280.0 and res310c["villages_out"][1]["city_truthy_out"] == true and res310c["villages_out"][1]["solids_present"] == null, "310c3 city radius skip no solids")
+	expect(res310c["tree_entries_out"][0]["dist_out"] == 2.0 and res310c["tree_entries_out"][0]["radius_fallback_out"] == false and res310c["tree_entries_out"][0]["radius_out"] == 5.0 and res310c["tree_entries_out"][0]["threshold_out"] == 6.0 and res310c["tree_entries_out"][0]["below_out"] == true, "310c4 tree radius hit")
+	var rec310d: Dictionary = {"x_in": 0, "z_in": 0, "m_in": 0.5, "villages_in": [{"x": 0, "z": 0, "live": {"solid": [[100, 0], [0, 100]]}}], "trees_in": [[10, 0, 1]], "gather_error_in": true}
+	var res310d: Dictionary = game._solidhit_plan_v310(rec310d)
+	expect(res310d["branch"] == "solid_no_hit" and res310d["result"] == false and res310d["actions"].size() == 22 and res310d["actions"][21] == "return_wording" and res310d["margin_plus_out"] == 3.5, "310d1 axis skips then no hit actions")
+	expect(res310d["villages_out"][0]["solids_out"][0]["skipped_axis"] == true and res310d["villages_out"][0]["solids_out"][0]["o1_in"] == null and res310d["villages_out"][0]["solids_out"][0]["sdist_index"] == null and res310d["villages_out"][0]["solids_out"][1]["z_absdiff_out"] == 100.0 and res310d["sdist_present"] == null, "310d2 axis short circuits")
+	expect(res310d["gather_failed_out"] == true and res310d["catch_wording"] != null and res310d["tree_entries_out"][0]["below_out"] == false, "310d3 gather failure catch stands")
+	var rec310e: Dictionary = {"x_in": 0, "z_in": 0, "m_in": 2, "villages_in": [{"x": 3, "z": 4, "city": 0, "live": {"solid": [[0, 0], [1, 0]]}}], "sdist_in": [5, 1]}
+	var res310e: Dictionary = game._solidhit_plan_v310(rec310e)
+	expect(res310e["branch"] == "solid_hit" and res310e["villages_out"][0]["dist_out"] == 5.0 and res310e["villages_out"][0]["city_truthy_out"] == false and res310e["villages_out"][0]["radius_out"] == 140.0, "310e1 second entry hit village")
+	expect(res310e["villages_out"][0]["solids_out"][0]["sdist_below_out"] == false and res310e["villages_out"][0]["solids_out"][1]["sdist_index"] == 1 and res310e["villages_out"][0]["solids_out"][1]["sdist_below_out"] == true, "310e2 sdist order")
+	var rec310f: Dictionary = {"x_in": 0, "z_in": 0, "m_in": 1, "villages_in": [], "trees_in": [], "solidHit": "bad310sh", "VILLAGES": "bad310vil", "sdist": "bad310sdname", "gatherTreeSolids": "bad310gts", "Math": "bad310math"}
+	var res310f: Dictionary = game._solidhit_plan_v310(rec310f)
+	expect(res310f["branch"] == "solid_no_hit" and rec310f["solidHit"] == "bad310sh" and rec310f["VILLAGES"] == "bad310vil" and rec310f["sdist"] == "bad310sdname" and rec310f["gatherTreeSolids"] == "bad310gts", "310f1 garbage names unconsulted")
+	var res310f2: Dictionary = game._solidhit_plan_v310(rec310f)
+	res310f["actions"].append("bad310acts")
+	res310f["x_in"] = 999
+	var res310f3: Dictionary = game._solidhit_plan_v310(rec310f)
+	expect(res310f3["x_in"] == 0 and res310f3["actions"].size() == 21 and res310f2["branch"] == "solid_no_hit" and rec310f["x_in"] == 0, "310f2 fresh results per call")
+	var rec310g: Dictionary = {"x_in": 0, "z_in": 0, "m_in": 1, "villages_in": "bad310v"}
+	var res310g: Dictionary = game._solidhit_plan_v310(rec310g)
+	expect(res310g["branch"] == "solidhit_failed" and res310g["villages_present"] == true and res310g["x_present"] == null and res310g["villages_out"] == null and res310g["actions"] == [], "310g1 non array villages fails")
+	var rec310h: Dictionary = {"x_in": 0, "z_in": 0, "m_in": 1, "villages_in": ["bad310vel"]}
+	var res310h: Dictionary = game._solidhit_plan_v310(rec310h)
+	expect(res310h["branch"] == "solidhit_failed" and res310h["villages_present"] == true and res310h["x_present"] == null, "310h1 non dictionary village fails")
+	var rec310i: Dictionary = {"x_in": 0, "z_in": 0, "m_in": 1, "villages_in": [{"z": 0, "live": {"solid": []}}]}
+	var res310i: Dictionary = game._solidhit_plan_v310(rec310i)
+	expect(res310i["branch"] == "solidhit_failed" and res310i["x_present"] == null and res310i["villages_present"] == true, "310i1 absent village x fails before x argument")
+	var rec310j: Dictionary = {"x_in": "bad310x", "z_in": 0, "m_in": 1, "villages_in": [{"x": 0, "z": 0, "live": {"solid": []}}]}
+	var res310j: Dictionary = game._solidhit_plan_v310(rec310j)
+	expect(res310j["branch"] == "solidhit_failed" and res310j["x_present"] == true and res310j["x_in"] == null and res310j["z_present"] == null, "310j1 bad x fails at hypot")
+	var rec310k: Dictionary = {"x_in": 0, "z_in": 0, "m_in": 1, "villages_in": [{"x": 0, "live": {"solid": []}}]}
+	var res310k: Dictionary = game._solidhit_plan_v310(rec310k)
+	expect(res310k["branch"] == "solidhit_failed" and res310k["x_present"] == true and res310k["z_present"] == null, "310k1 absent village z fails")
+	var rec310l: Dictionary = {"x_in": 0, "z_in": 0, "m_in": 1, "villages_in": [{"x": 140, "z": 0, "live": {"solid": []}}], "trees_in": []}
+	var res310l: Dictionary = game._solidhit_plan_v310(rec310l)
+	expect(res310l["branch"] == "solid_no_hit" and res310l["villages_out"][0]["outcome"] == "searched" and res310l["villages_out"][0]["dist_out"] == 140.0 and res310l["villages_out"][0]["radius_out"] == 140.0 and res310l["villages_out"][0]["solids_out"].size() == 0, "310l1 radius exact searched")
+	var rec310l2: Dictionary = {"x_in": 0, "z_in": 0, "m_in": 1, "villages_in": [], "trees_in": [[0, 0]]}
+	var res310l2: Dictionary = game._solidhit_plan_v310(rec310l2)
+	expect(res310l2["branch"] == "tree_hit" and res310l2["tree_entries_out"][0]["radius_present"] == false and res310l2["tree_entries_out"][0]["radius_in"] == null and res310l2["tree_entries_out"][0]["radius_fallback_out"] == true and res310l2["tree_entries_out"][0]["below_out"] == true, "310l2 absent tree radius fallback hit")
+	var rec310m: Dictionary = {"x_in": 0, "z_in": 0, "m_in": 1, "villages_in": [{"x": 0, "z": 0, "live": "bad310live"}]}
+	var res310m: Dictionary = game._solidhit_plan_v310(rec310m)
+	expect(res310m["branch"] == "solidhit_failed" and res310m["villages_present"] == true and res310m["x_present"] == null, "310m1 truthy non dictionary live fails")
+	var rec310n: Dictionary = {"x_in": "bad310x", "z_in": 0, "m_in": 1, "villages_in": [{"x": 0, "z": 0}], "trees_in": []}
+	var res310n: Dictionary = game._solidhit_plan_v310(rec310n)
+	expect(res310n["branch"] == "solidhit_failed" and res310n["x_present"] == true and res310n["trees_present"] == null and res310n["villages_out"] == null, "310n1 bad x consulted at gather after no live skip")
+	var rec310o: Dictionary = {"x_in": 0, "z_in": 0, "m_in": 1, "villages_in": [{"x": 0, "z": 0, "live": {"solid": ["bad310entry"]}}]}
+	var res310o: Dictionary = game._solidhit_plan_v310(rec310o)
+	expect(res310o["branch"] == "solidhit_failed" and res310o["x_present"] == true and res310o["z_present"] == true, "310o1 non array solid entry fails")
+	var rec310p: Dictionary = {"x_in": 0, "z_in": 0, "m_in": 1, "villages_in": [{"x": 0, "z": 0, "live": {"solid": [[]]}}]}
+	var res310p: Dictionary = game._solidhit_plan_v310(rec310p)
+	expect(res310p["branch"] == "solidhit_failed" and res310p["x_present"] == true and res310p["z_present"] == true, "310p1 absent entry x fails")
+	var rec310q: Dictionary = {"x_in": 0, "z_in": 0, "m_in": 1, "villages_in": [{"x": 0, "z": 0, "live": {"solid": [[0]]}}]}
+	var res310q: Dictionary = game._solidhit_plan_v310(rec310q)
+	expect(res310q["branch"] == "solidhit_failed" and res310q["x_present"] == true and res310q["z_present"] == true, "310q1 absent entry z fails")
+	var rec310r: Dictionary = {"x_in": 0, "z_in": 0, "m_in": 1, "villages_in": [{"x": 0, "z": 0, "live": {"solid": [[0, 0]]}}]}
+	var res310r: Dictionary = game._solidhit_plan_v310(rec310r)
+	expect(res310r["branch"] == "solidhit_failed" and res310r["sdist_present"] == false and res310r["m_present"] == null, "310r1 absent sdist list fails before margin")
+	var rec310s: Dictionary = {"x_in": 0, "z_in": 0, "m_in": 1, "villages_in": [{"x": 0, "z": 0, "live": {"solid": [[0, 0]]}}], "sdist_in": ["bad310sd"]}
+	var res310s: Dictionary = game._solidhit_plan_v310(rec310s)
+	expect(res310s["branch"] == "solidhit_failed" and res310s["sdist_present"] == true and res310s["m_present"] == null, "310s1 bad sdist value fails")
+	var rec310t: Dictionary = {"x_in": 0, "z_in": 0, "villages_in": [{"x": 0, "z": 0, "live": {"solid": [[0, 0]]}}], "sdist_in": [1]}
+	var res310t: Dictionary = game._solidhit_plan_v310(rec310t)
+	expect(res310t["branch"] == "solidhit_failed" and res310t["m_present"] == false and res310t["sdist_present"] == true, "310t1 absent margin fails at sdist test")
+	var rec310u: Dictionary = {"x_in": 0, "z_in": 0, "m_in": "bad310m", "villages_in": [], "trees_in": []}
+	var res310u: Dictionary = game._solidhit_plan_v310(rec310u)
+	expect(res310u["branch"] == "solidhit_failed" and res310u["m_present"] == true and res310u["trees_present"] == null and res310u["margin_plus_out"] == null, "310u1 bad margin fails at gather")
+	var rec310v: Dictionary = {"x_in": 0, "z_in": 0, "m_in": 1, "villages_in": [], "trees_in": "bad310trees"}
+	var res310v: Dictionary = game._solidhit_plan_v310(rec310v)
+	expect(res310v["branch"] == "solidhit_failed" and res310v["trees_present"] == true and res310v["gather_error_present"] == null, "310v1 non array trees fails before error substitute")
+	var rec310w: Dictionary = {"x_in": 0, "z_in": 0, "m_in": 1, "villages_in": [], "trees_in": ["bad310te"]}
+	var res310w: Dictionary = game._solidhit_plan_v310(rec310w)
+	expect(res310w["branch"] == "solidhit_failed" and res310w["trees_present"] == true and res310w["gather_error_present"] == false, "310w1 non array tree entry fails")
+	var rec310x: Dictionary = {"x_in": 0, "z_in": 0, "m_in": 1, "villages_in": [], "trees_in": [[0, 0, "bad310rad"]]}
+	var res310x: Dictionary = game._solidhit_plan_v310(rec310x)
+	expect(res310x["branch"] == "solidhit_failed" and res310x["trees_present"] == true and res310x["gather_error_present"] == false, "310x1 bad truthy tree radius fails")
+	var rec310ff: Dictionary = {"x_in": -1e308, "z_in": 0, "m_in": 1, "villages_in": [{"x": 1e308, "z": 0, "live": {"solid": []}}]}
+	var res310ff: Dictionary = game._solidhit_plan_v310(rec310ff)
+	expect(res310ff["branch"] == "solidhit_failed" and res310ff["x_present"] == true and res310ff["z_present"] == null, "310ff1 non finite dx fails")
+	var rec310z: Dictionary = {"x_in": 0, "z_in": 0, "m_in": 1, "villages_in": [{"x": 0, "z": 0, "live": {"solid": [[25, 26]]}}], "trees_in": []}
+	var res310z: Dictionary = game._solidhit_plan_v310(rec310z)
+	expect(res310z["villages_out"][0]["solids_out"][0]["x_absdiff_out"] == 25.0 and res310z["villages_out"][0]["solids_out"][0]["o1_in"] == 26 and res310z["villages_out"][0]["solids_out"][0]["z_absdiff_out"] == 26.0 and res310z["villages_out"][0]["solids_out"][0]["skipped_axis"] == true, "310z1 axis exact twenty five passes then z skips")
+	expect(res310z["branch"] == "solid_no_hit" and res310z["sdist_present"] == null and res310z["villages_out"][0]["solids_out"][0]["sdist_index"] == null, "310z2 axis skip never reaches sdist")
+	var rec310aa: Dictionary = {"x_in": 0, "z_in": 0, "m_in": 1, "villages_in": [], "trees_in": [[0, 0, 2]], "gather_error_in": ""}
+	var res310aa: Dictionary = game._solidhit_plan_v310(rec310aa)
+	expect(res310aa["branch"] == "tree_hit" and res310aa["gather_failed_out"] == false and res310aa["catch_wording"] == null, "310aa1 falsy gather error no catch")
+	var rec310ab: Dictionary = {"x_in": 0, "z_in": 0, "m_in": 10, "villages_in": [{"x": 0, "z": 0, "live": {"solid": [[0, 0], [0, 0]]}}], "sdist_in": [15]}
+	var res310ab: Dictionary = game._solidhit_plan_v310(rec310ab)
+	expect(res310ab["branch"] == "solidhit_failed" and res310ab["sdist_present"] == true and res310ab["m_present"] == true, "310ab1 exhausted sdist list fails at second entry")
+	var rec310ac: Dictionary = {"x_in": 0, "z_in": 0, "m_in": 1, "villages_in": [{"x": "bad310vx", "z": 0, "live": 0}], "trees_in": [[0, 0, 1]]}
+	var res310ac: Dictionary = game._solidhit_plan_v310(rec310ac)
+	expect(res310ac["branch"] == "tree_hit" and res310ac["villages_out"][0]["outcome"] == "skip_no_live" and res310ac["villages_out"][0]["vx_in"] == null, "310ac1 falsy live skips bad village x")
+	expect(res310ac["tree_entries_out"][0]["below_out"] == true and res310ac["villages_out"][0]["live_in"] == 0, "310ac2 falsy live then tree hit")
+	var rec310ae: Dictionary = {"x_in": 0, "z_in": 0, "m_in": 1, "trees_in": []}
+	var res310ae: Dictionary = game._solidhit_plan_v310(rec310ae)
+	expect(res310ae["branch"] == "solid_no_hit" and res310ae["villages_present"] == false and res310ae["villages_in"] == null and res310ae["villages_out"] == [], "310ae1 absent villages empty loop")
+	var rec310af: Dictionary = {"x_in": 0, "z_in": 0, "m_in": 1, "villages_in": []}
+	var res310af: Dictionary = game._solidhit_plan_v310(rec310af)
+	expect(res310af["branch"] == "solid_no_hit" and res310af["trees_present"] == false and res310af["trees_in"] == null and res310af["trees_out"] == [], "310af1 absent trees empty gathered")
+	var res310y1: Dictionary = game._solidhit_plan_v310(null)
+	expect(res310y1["branch"] == "no_record" and res310y1["ok"] == false and res310y1["result"] == false and res310y1.size() == 30, "310y1 null record")
+	var res310y2: Dictionary = game._solidhit_plan_v310([1, 2])
+	expect(res310y2["branch"] == "no_record" and res310y2["ok"] == false, "310y2 array record")
+	var res310y3: Dictionary = game._solidhit_plan_v310("bad310")
+	expect(res310y3["branch"] == "no_record" and res310y3["ok"] == false, "310y3 string record")
