@@ -58939,6 +58939,153 @@ func _tilereq_plan_v361(rec361) -> Dictionary:
  out361["actions"] = acts361
  return out361
 
+func _tilestrim_copy_v362(v362):
+ if typeof(v362) == TYPE_DICTIONARY:
+  return (v362 as Dictionary).duplicate(true)
+ if typeof(v362) == TYPE_ARRAY:
+  return (v362 as Array).duplicate(true)
+ return v362
+func _tilestrim_plan_v362(rec362) -> Dictionary:
+ # Tile trim helper alone at part-002:1861-1865 as one caller-record connected plan, batch 362, slice 254.
+ # Prior bounds: tileReq alone at :1856-1860 (batch 361, slice 253), tile size declarations alone at :1855 (batch 360, slice 252), regionLabels alone at :1831-1853 (batch 359, slice 251), L0Finish alone at :1826-1829 (batch 358, slice 250), L0Start alone at :1822-1825 (batch 357, slice 249), landBox alone at :1815-1821 (batch 356, slice 248), toCanvas alone at :1812 (batch 355, slice 247), terrRun alone at :1779-1811 (batch 354, slice 246), the light constants line at :1776 grouped with terrNew at :1777 and hRow at :1778 (batch 353, slice 245), mapRelief at :1754 grouped with the MAP20 IIFE opening at :1755-1773 (batch 352, slice 244), and every earlier bound preserved. The detailed tiles comment at :1854 is a boundary note only. Following bound: the tile run helper at :1866 onward, never executed here.
+ # Executor decision on grouping, settled before writing: the tile trim helper at :1861-1865 stays alone as proposed, because it is one complete function declaration with no declaration line bound immediately before it apart from the already recorded tile request helper, on the function-alone precedents of batches 358, 359 and 361; grouping with the tile run helper from :1866 onward is declined with this reason recorded before writing as the documented alternative, because the tile trim helper never reads the tile run helper and that run helper belongs to the separate tile generation step that creates the tile job through the terrain constructor and converts it to canvas on a true terrain run result, with the following bound remaining the tile run helper from :1866 on the adopted alone scope (the world canvas comment at :1870 and the world blit helper from :1871 on the grouped scope).
+ # Executor decision on binding substitutes, settled before writing: no substitute is taken for TS, TN, tileReq, tilesTrim, tileRun, blitWorld, drawTerrain, M, MAP20, CFG, window, now, terrNew, terrRun, toCanvas, bump, landBox, the light constants or any exported name, and every production step stays wording only in literal order; any such name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349 and batch 331 precedents. The only recorded caller substitutes are tiles_in at the size test point, tiles_size_in at the same literal size point, and want_in at the per-entry want test point on the non-early path only, each consulted only at its literal point on recorded copies only and never modifying the caller record.
+ # Store and size modelling, settled before writing: tiles_in is consulted once at the literal size test step by presence and deep copy only, present non-dictionary closing fail-closed at that consultation only as a documented deviation, with no production tile store read and no size taken from the recorded copy. The size result is represented only by the tiles_size_in substitute consulted once at that same literal point, present integer only, absent or non-integer closing fail-closed at that consultation only as documented deviations, because the size gate is modelled on a caller substitute only. The early gate is recorded as data from that substitute through the not-greater form against the literal threshold, with the threshold datum recorded as data only.
+ # Computation modelling, settled before writing: the early size gate, the used-ascending sort step, the excess loop derivation, the per-entry delete step, the per-entry comma key build, the want index test and the splice step stay wording only in literal order with every literal datum recorded as data only at its literal point; no sorted list is built, no excess count is derived, no entry key is built, no want index is searched, no entry is spliced, and no terrain job or canvas conversion result is computed or invented against production values. The want_in substitute is consulted once at the literal per-entry want test wording point only on the non-early path, on an array receiver only, present non-array closing fail-closed at that consultation only as a documented deviation; on the early path it is never consulted even when present.
+ # Failed-template decision: the failed template preserves only the presence scalars recorded up to the consultation point with empty actions, reachable solely on the documented receiver closures above (present non-dictionary tiles_in at the size step, absent or non-integer tiles_size_in at the size step, present non-array want_in at the want step on the non-early path), each with its recorded bad_field_out, plus the no_record branch for a non-dictionary caller record, following the batch 348 and batch 349 patterns. No tile store size read, value sort, excess deletion, comma key build, want search or splice, terrain job creation or canvas conversion occurs against production values, and no production read or write on TS, TN, tileReq, tilesTrim, tileRun, blitWorld, drawTerrain, M, MAP20, CFG, window, now, terrNew, terrRun, toCanvas, bump, landBox, the light constants or any exported name beyond recorded caller data occurs. The tile run helper from :1866 onward stays unexecuted in this slice.
+ var failed362: Dictionary = {}
+ failed362["branch"] = "tilestrim_failed"
+ failed362["ok"] = true
+ failed362["result"] = false
+ failed362["declaration_wording"] = null
+ failed362["tiles_present"] = null
+ failed362["tiles_in"] = null
+ failed362["size_wording"] = null
+ failed362["tiles_size_present"] = null
+ failed362["tiles_size_in"] = null
+ failed362["threshold_out"] = null
+ failed362["early_out"] = null
+ failed362["sort_wording"] = null
+ failed362["loop_wording"] = null
+ failed362["delete_wording"] = null
+ failed362["key_wording"] = null
+ failed362["key_sep_out"] = null
+ failed362["want_present"] = null
+ failed362["want_in"] = null
+ failed362["want_wording"] = null
+ failed362["splice_wording"] = null
+ failed362["return_wording"] = null
+ failed362["next_wording"] = null
+ failed362["path_out"] = null
+ failed362["bad_field_out"] = null
+ failed362["actions"] = []
+ if typeof(rec362) != TYPE_DICTIONARY:
+  var nr362: Dictionary = failed362.duplicate(true)
+  nr362["ok"] = false
+  nr362["branch"] = "no_record"
+  return nr362
+ var rd362: Dictionary = rec362 as Dictionary
+ var out362: Dictionary = failed362.duplicate(true)
+ out362["branch"] = "tilestrim_recorded"
+ out362["result"] = true
+ out362["ok"] = true
+ var acts362: Array = []
+ out362["declaration_wording"] = "tile trim helper declaration wording only at part-002:1861-1865; tilesTrim binding is never executed against production values and no binding substitute taken"
+ acts362.append("declaration_wording")
+ var tilespres362: bool = false
+ var tilesval362 = null
+ if rd362.has("tiles_in"):
+  if typeof(rd362["tiles_in"]) != TYPE_DICTIONARY:
+   var fail362t: Dictionary = failed362.duplicate(true)
+   fail362t["tiles_present"] = true
+   fail362t["bad_field_out"] = "tiles_in"
+   return fail362t
+  tilespres362 = true
+  tilesval362 = _tilestrim_copy_v362(rd362["tiles_in"])
+ out362["tiles_present"] = tilespres362
+ acts362.append("tiles_present")
+ out362["tiles_in"] = tilesval362
+ acts362.append("tiles_in")
+ out362["size_wording"] = "tile store size wording only at the literal size test step; no production tile store is read and no size is taken from the recorded copy"
+ acts362.append("size_wording")
+ if not rd362.has("tiles_size_in"):
+  var fail362sa: Dictionary = failed362.duplicate(true)
+  fail362sa["tiles_present"] = tilespres362
+  fail362sa["tiles_in"] = _tilestrim_copy_v362(tilesval362)
+  fail362sa["tiles_size_present"] = false
+  fail362sa["bad_field_out"] = "tiles_size_in"
+  return fail362sa
+ if typeof(rd362["tiles_size_in"]) != TYPE_INT:
+  var fail362s: Dictionary = failed362.duplicate(true)
+  fail362s["tiles_present"] = tilespres362
+  fail362s["tiles_in"] = _tilestrim_copy_v362(tilesval362)
+  fail362s["tiles_size_present"] = true
+  fail362s["bad_field_out"] = "tiles_size_in"
+  return fail362s
+ var size362: int = int(rd362["tiles_size_in"])
+ out362["tiles_size_present"] = true
+ acts362.append("tiles_size_present")
+ out362["tiles_size_in"] = size362
+ acts362.append("tiles_size_in")
+ out362["threshold_out"] = 28
+ acts362.append("threshold_out")
+ var early362: bool = not (size362 > 28)
+ out362["early_out"] = early362
+ acts362.append("early_out")
+ if early362:
+  out362["path_out"] = "trim_early"
+  acts362.append("path_out")
+  out362["return_wording"] = "tile trim early return wording only at the literal size gate step; no sort, deletion, key build, want test or splice is recorded on this path"
+  acts362.append("return_wording")
+  out362["next_wording"] = "following bound wording only; the tile run helper from part-002:1866 onward stays unexecuted in this slice and no terrain job or canvas conversion is built or recorded"
+  acts362.append("next_wording")
+  out362["bad_field_out"] = null
+  out362["actions"] = acts362
+  return out362
+ out362["sort_wording"] = "tile values sort wording only at the literal ascending used step; no tile values list is copied, sorted or read against production values and no ordering is recorded"
+ acts362.append("sort_wording")
+ out362["loop_wording"] = "tile trim loop wording only at the literal excess loop step; the excess count is never derived and no projected loop count is recorded"
+ acts362.append("loop_wording")
+ out362["delete_wording"] = "tile store delete wording only at the literal delete step; no production tile store entry is deleted"
+ acts362.append("delete_wording")
+ out362["key_wording"] = "tile key build wording only at the literal per-entry concatenation step; no key string is built for any entry"
+ acts362.append("key_wording")
+ out362["key_sep_out"] = ","
+ acts362.append("key_sep_out")
+ var wantpres362: bool = false
+ var wantval362 = null
+ if rd362.has("want_in"):
+  if typeof(rd362["want_in"]) != TYPE_ARRAY:
+   var fail362w: Dictionary = failed362.duplicate(true)
+   fail362w["tiles_present"] = tilespres362
+   fail362w["tiles_in"] = _tilestrim_copy_v362(tilesval362)
+   fail362w["tiles_size_present"] = true
+   fail362w["tiles_size_in"] = size362
+   fail362w["threshold_out"] = 28
+   fail362w["early_out"] = false
+   fail362w["want_present"] = true
+   fail362w["bad_field_out"] = "want_in"
+   return fail362w
+  wantpres362 = true
+  wantval362 = _tilestrim_copy_v362(rd362["want_in"])
+ out362["want_present"] = wantpres362
+ acts362.append("want_present")
+ out362["want_in"] = wantval362
+ acts362.append("want_in")
+ out362["want_wording"] = "want index test wording only at the literal per-entry lookup step; no production want list is searched and no index result is recorded"
+ acts362.append("want_wording")
+ out362["splice_wording"] = "want splice wording only at the literal removal step; no production want entry is spliced or removed"
+ acts362.append("splice_wording")
+ out362["path_out"] = "trim_full"
+ acts362.append("path_out")
+ out362["return_wording"] = "tile trim implicit return wording only at the literal function end step; no production tile trim is executed"
+ acts362.append("return_wording")
+ out362["next_wording"] = "following bound wording only; the tile run helper from part-002:1866 onward stays unexecuted in this slice and no terrain job or canvas conversion is built or recorded"
+ acts362.append("next_wording")
+ out362["bad_field_out"] = null
+ out362["actions"] = acts362
+ return out362
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
