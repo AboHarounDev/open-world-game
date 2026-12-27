@@ -50391,6 +50391,398 @@ func _mergec_plan_v339(rec339) -> Dictionary:
  out339["actions"] = ["declaration_wording", "map_wording", "total_wording", "copy_wording", "geometry_wording", "bounding_wording", "return_wording"]
  return out339
 
+func _smallgeo_copy_v340(v340):
+ if typeof(v340) == TYPE_DICTIONARY:
+  return (v340 as Dictionary).duplicate(true)
+ if typeof(v340) == TYPE_ARRAY:
+  return (v340 as Array).duplicate(true)
+ return v340
+func _smallgeo_is_num_v340(v340) -> bool:
+ if typeof(v340) == TYPE_INT:
+  return true
+ if typeof(v340) == TYPE_FLOAT:
+  return is_finite(v340)
+ return false
+func _smallgeo_num_v340(d340: Dictionary, key340: String) -> Array:
+ if not d340.has(key340):
+  return [false, false, null, 0.0]
+ var raw340 = _smallgeo_copy_v340(d340[key340])
+ if not _smallgeo_is_num_v340(raw340):
+  return [false, true, raw340, 0.0]
+ return [true, true, raw340, float(raw340)]
+func _smallgeo_fail_v340(failed340: Dictionary, pres340: Dictionary) -> Dictionary:
+ var out340: Dictionary = failed340.duplicate(true)
+ var keys340: Array = ["bx_present", "sph_present", "cyl_present", "jar_present", "bad_factory_out", "bad_field_out"]
+ for k340 in keys340:
+  if pres340.has(k340):
+   out340[k340] = pres340[k340]
+ out340["actions"] = []
+ return out340
+func _smallgeo_plan_v340(rec340) -> Dictionary:
+ # BX, SPH, CYL and JAR declarations together at part-002:1615-1618 as one caller-record data plan, batch 340, slice 232.
+ # Prior bounds: mergeC alone at :1611-1614 (batch 339, slice 231), the small geometry tools section comment at :1610 as a bound note, the CROWD_FILL declaration at :1602 grouped with vatMat at :1603-1609 (batch 338, slice 230), vatPaint alone at :1596-1601 (batch 337, slice 229), the blank line at :1595 as a bound note, vatLoad alone at :1585-1594 (batch 336, slice 228), the CW declaration at :1581 grouped with rs20 at :1582 and lin at :1583 and the CLO table at :1584 (batch 335, slice 227), the blank line at :1579 as a bound note, the crowd section comment at :1580 as a bound note, the NB declaration at :1565 grouped with nearBuild at :1566-1578 (batch 334, slice 226), the blank line at :1563 as a bound note, the near-plane section comment at :1564 as a bound note, golden alone at :1554-1562 (batch 333, slice 225), the V20 opener at :1546 grouped with the initial assignments and tables at :1548-1550 and timeFlow at :1551-1553 (batch 332), and every earlier bound preserved. Following bound: the WD, WD2 and CAN tables at :1619 onward including stallGeo from :1620, benchGeo at :1639 and basketGeo at :1640, never executed here.
+ # Executor decision on grouping, settled before writing: the four declarations at :1615-1618 stay grouped as proposed, because they are one contiguous block of four small geometry factory declarations with no separator between them, each on a single physical line with no declaration line bound to it, and each follows the same literal pattern of constructing a THREE geometry, optionally rotating or scaling it in words, translating it and returning it, on the batch 334 declaration-with-function and batch 318 declarations-with-function grouping precedents. Grouping them further with the WD, WD2 and CAN tables at :1619 is declined with this reason recorded before writing: those tables are one separate data-table statement following the factory block, not a fifth geometry factory, the factories themselves never read the tables inside their own bodies, and the literal source supplies no reason to record the tables in a factory slice, so the following bound remains the WD tables at :1619. Taking any one factory alone is likewise declined because the four single-line declarations form one opening block.
+ # Executor decision on binding substitutes, settled before writing: no substitute is taken for BX, SPH, CYL, JAR, THREE, Vector2, Math or any exported name, and every production step stays wording only in literal order; any such name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests. The only caller substitutes are bx_in, sph_in, cyl_in and jar_in modelling one call argument record per factory, each consulted on a dictionary receiver only at its own factory, failing closed there as a documented deviation because the factory argument records are modelled on present dictionary receivers only, each consulted only at the literal points below and never modified, with all modelling on recorded copies only and every expected numeric, truthiness, fallback and offset rule settled at its literal point in the factory paragraphs below.
+ # BX decision: bx_in models the w, h, d, x, y, z, ry arguments in literal parameter order. The w, h and d fields are consulted at the box construction point in words as present finite numeric receivers, failing closed there as a documented deviation because those construction arguments are modelled on present finite numeric values only. The ry field is consulted next at the literal if point with presence, deep copy and JS truthiness through the proven batch 279 twin, an absent or falsy ry recording no rotation exactly as the literal if does, and the rotate step stays wording only with no numeric rule on ry. The x, y and z fields are consulted next at the translate point as present finite numeric receivers, failing closed there as a documented deviation, the y plus half-height offset is computed on caller substitutes only with finiteness checked at the division and the addition, and the box construction, rotate, translate and return steps stay wording only in literal order.
+ # SPH decision: sph_in models the r, x, y, z, sy arguments in literal parameter order. The r field is consulted at the icosahedron construction point in words as a present finite numeric receiver, failing closed there as a documented deviation, and the literal detail zero is recorded as data only. The sy field is consulted next at the literal scale point with presence, deep copy and JS truthiness through the proven batch 279 twin, the effective sy recording a deep copy of the sy value when truthy and the literal one when falsy or absent exactly as the literal sy-or-one fallback does, with no numeric rule on sy because the scale step itself stays wording only. The x, y and z fields are consulted next at the translate point as present finite numeric receivers, failing closed there as a documented deviation, and the construction, scale, translate and return steps stay wording only in literal order with only the literal scale arguments one, effective sy and one recorded as data.
+ # CYL decision: cyl_in models the r0, r1, h, x, y, z, seg arguments in literal parameter order. The r0, r1 and h fields are consulted at the cylinder construction point in words as present finite numeric receivers, failing closed there as a documented deviation. The seg field is consulted next at the same construction point with presence, deep copy and JS truthiness through the proven batch 279 twin, the effective seg recording a deep copy of the seg value when truthy and the literal seven when falsy or absent exactly as the literal seg-or-seven fallback does, with no numeric rule on seg because the construction step itself stays wording only, and the literal height segments one is recorded as data only. The x, y and z fields are consulted next at the translate point as present finite numeric receivers, failing closed there as a documented deviation, the y plus half-height offset is computed on caller substitutes only with finiteness checked at the division and the addition, and the construction, translate and return steps stay wording only in literal order.
+ # JAR decision: jar_in models the x, z, s, y arguments in literal parameter order. The s field is consulted first at the profile map point as a present finite numeric receiver, failing closed there as a documented deviation, and the seven literal profile pairs are recorded as data only in literal order with each scaled pair computed on caller substitutes only, both products checked for finiteness at their literal multiplication points, while the scaled vector pair construction itself stays wording only. The x field is consulted next at the translate point as a present finite numeric receiver, failing closed there as a documented deviation. The y field is consulted next at the same translate point with presence, deep copy and JS truthiness through the proven batch 279 twin, the effective y recording a deep copy of the y value when truthy and the literal zero when falsy or absent exactly as the literal y-or-zero fallback does, with no numeric rule on y because the lathe and translate steps themselves stay wording only. The z field is consulted last at the translate point as a present finite numeric receiver, failing closed there as a documented deviation, and the lathe construction with only its literal eight segments recorded as data, the translate and the return stay wording only in literal order.
+ # No geometry construction, rotation, scale, translation or lathe building against production values occurs; no production read or write on BX, SPH, CYL, JAR, THREE, Vector2, Math or any exported name beyond recorded caller data occurs, and no geometry outcome, scaled coordinate or offset is invented outside the recorded caller substitutes. The failed template keeps only the recorded presence scalars bx_present, sph_present, cyl_present, jar_present, bad_factory_out and bad_field_out to the consultation point with empty actions, and the sole documented deviations are the dictionary receiver and present-finite-numeric closures at the consultation points and the finiteness checks at the calculation points listed above.
+ var failed340: Dictionary = {}
+ failed340["branch"] = "smallgeo_failed"
+ failed340["ok"] = true
+ failed340["result"] = false
+ failed340["declaration_wording"] = null
+ failed340["bx_present"] = null
+ failed340["bx_out"] = null
+ failed340["sph_present"] = null
+ failed340["sph_out"] = null
+ failed340["cyl_present"] = null
+ failed340["cyl_out"] = null
+ failed340["jar_present"] = null
+ failed340["jar_out"] = null
+ failed340["bad_factory_out"] = null
+ failed340["bad_field_out"] = null
+ failed340["actions"] = null
+ if typeof(rec340) != TYPE_DICTIONARY:
+  var nr340: Dictionary = failed340.duplicate(true)
+  nr340["ok"] = false
+  nr340["branch"] = "no_record"
+  return nr340
+ var rd340: Dictionary = rec340 as Dictionary
+ var pres340: Dictionary = {}
+ var bxpres340: bool = rd340.has("bx_in")
+ pres340["bx_present"] = bxpres340
+ if not bxpres340:
+  pres340["bad_factory_out"] = "bx"
+  pres340["bad_field_out"] = "bx_in"
+  return _smallgeo_fail_v340(failed340, pres340)
+ var bxraw340 = _smallgeo_copy_v340(rd340["bx_in"])
+ if typeof(bxraw340) != TYPE_DICTIONARY:
+  pres340["bad_factory_out"] = "bx"
+  pres340["bad_field_out"] = "bx_in"
+  return _smallgeo_fail_v340(failed340, pres340)
+ var bxd340: Dictionary = bxraw340 as Dictionary
+ var bw340: Array = _smallgeo_num_v340(bxd340, "w")
+ if not bool(bw340[0]):
+  pres340["bad_factory_out"] = "bx"
+  pres340["bad_field_out"] = "w"
+  return _smallgeo_fail_v340(failed340, pres340)
+ var bh340: Array = _smallgeo_num_v340(bxd340, "h")
+ if not bool(bh340[0]):
+  pres340["bad_factory_out"] = "bx"
+  pres340["bad_field_out"] = "h"
+  return _smallgeo_fail_v340(failed340, pres340)
+ var bd340: Array = _smallgeo_num_v340(bxd340, "d")
+ if not bool(bd340[0]):
+  pres340["bad_factory_out"] = "bx"
+  pres340["bad_field_out"] = "d"
+  return _smallgeo_fail_v340(failed340, pres340)
+ var rypres340: bool = bxd340.has("ry")
+ var ryraw340 = null
+ var rytruthy340: bool = false
+ if rypres340:
+  ryraw340 = _smallgeo_copy_v340(bxd340["ry"])
+  rytruthy340 = _hp_paint_truthy_v279(ryraw340)
+ var bx340: Array = _smallgeo_num_v340(bxd340, "x")
+ if not bool(bx340[0]):
+  pres340["bad_factory_out"] = "bx"
+  pres340["bad_field_out"] = "x"
+  return _smallgeo_fail_v340(failed340, pres340)
+ var by340: Array = _smallgeo_num_v340(bxd340, "y")
+ if not bool(by340[0]):
+  pres340["bad_factory_out"] = "bx"
+  pres340["bad_field_out"] = "y"
+  return _smallgeo_fail_v340(failed340, pres340)
+ var bz340: Array = _smallgeo_num_v340(bxd340, "z")
+ if not bool(bz340[0]):
+  pres340["bad_factory_out"] = "bx"
+  pres340["bad_field_out"] = "z"
+  return _smallgeo_fail_v340(failed340, pres340)
+ var bhalf340: float = float(bh340[3]) / 2.0
+ if not is_finite(bhalf340):
+  pres340["bad_factory_out"] = "bx"
+  pres340["bad_field_out"] = "y"
+  return _smallgeo_fail_v340(failed340, pres340)
+ var btransy340: float = float(by340[3]) + bhalf340
+ if not is_finite(btransy340):
+  pres340["bad_factory_out"] = "bx"
+  pres340["bad_field_out"] = "y"
+  return _smallgeo_fail_v340(failed340, pres340)
+ var bxrec340: Dictionary = {}
+ bxrec340["w_present"] = true
+ bxrec340["w_in"] = _smallgeo_copy_v340(bw340[2])
+ bxrec340["w_out"] = float(bw340[3])
+ bxrec340["h_present"] = true
+ bxrec340["h_in"] = _smallgeo_copy_v340(bh340[2])
+ bxrec340["h_out"] = float(bh340[3])
+ bxrec340["d_present"] = true
+ bxrec340["d_in"] = _smallgeo_copy_v340(bd340[2])
+ bxrec340["d_out"] = float(bd340[3])
+ bxrec340["x_present"] = true
+ bxrec340["x_in"] = _smallgeo_copy_v340(bx340[2])
+ bxrec340["x_out"] = float(bx340[3])
+ bxrec340["y_present"] = true
+ bxrec340["y_in"] = _smallgeo_copy_v340(by340[2])
+ bxrec340["y_out"] = float(by340[3])
+ bxrec340["half_h_out"] = bhalf340
+ bxrec340["y_trans_out"] = btransy340
+ bxrec340["z_present"] = true
+ bxrec340["z_in"] = _smallgeo_copy_v340(bz340[2])
+ bxrec340["z_out"] = float(bz340[3])
+ bxrec340["ry_present"] = rypres340
+ bxrec340["ry_in"] = _smallgeo_copy_v340(ryraw340)
+ bxrec340["ry_truthy_out"] = rytruthy340
+ bxrec340["box_wording"] = "box wording only; the box geometry construction from width, height and depth stays in words and no geometry is built against production values"
+ bxrec340["rotate_wording"] = "rotate wording only; the rotate around Y step stays in words and runs only on a truthy ry in the literal, and no geometry is rotated against production values"
+ bxrec340["translate_wording"] = "translate wording only; the translate step with the y plus half height offset stays in words and no geometry is translated against production values"
+ bxrec340["return_wording"] = "box return wording only; the translated geometry return stays in words and no geometry is returned against production values"
+ var sphpres340: bool = rd340.has("sph_in")
+ pres340["sph_present"] = sphpres340
+ if not sphpres340:
+  pres340["bad_factory_out"] = "sph"
+  pres340["bad_field_out"] = "sph_in"
+  return _smallgeo_fail_v340(failed340, pres340)
+ var sphraw340 = _smallgeo_copy_v340(rd340["sph_in"])
+ if typeof(sphraw340) != TYPE_DICTIONARY:
+  pres340["bad_factory_out"] = "sph"
+  pres340["bad_field_out"] = "sph_in"
+  return _smallgeo_fail_v340(failed340, pres340)
+ var sphd340: Dictionary = sphraw340 as Dictionary
+ var sr340: Array = _smallgeo_num_v340(sphd340, "r")
+ if not bool(sr340[0]):
+  pres340["bad_factory_out"] = "sph"
+  pres340["bad_field_out"] = "r"
+  return _smallgeo_fail_v340(failed340, pres340)
+ var sypres340: bool = sphd340.has("sy")
+ var syraw340 = null
+ var sytruthy340: bool = false
+ if sypres340:
+  syraw340 = _smallgeo_copy_v340(sphd340["sy"])
+  sytruthy340 = _hp_paint_truthy_v279(syraw340)
+ var syeff340 = 1.0
+ if sytruthy340:
+  syeff340 = _smallgeo_copy_v340(syraw340)
+ var sx340: Array = _smallgeo_num_v340(sphd340, "x")
+ if not bool(sx340[0]):
+  pres340["bad_factory_out"] = "sph"
+  pres340["bad_field_out"] = "x"
+  return _smallgeo_fail_v340(failed340, pres340)
+ var sy340: Array = _smallgeo_num_v340(sphd340, "y")
+ if not bool(sy340[0]):
+  pres340["bad_factory_out"] = "sph"
+  pres340["bad_field_out"] = "y"
+  return _smallgeo_fail_v340(failed340, pres340)
+ var sz340: Array = _smallgeo_num_v340(sphd340, "z")
+ if not bool(sz340[0]):
+  pres340["bad_factory_out"] = "sph"
+  pres340["bad_field_out"] = "z"
+  return _smallgeo_fail_v340(failed340, pres340)
+ var sphrec340: Dictionary = {}
+ sphrec340["r_present"] = true
+ sphrec340["r_in"] = _smallgeo_copy_v340(sr340[2])
+ sphrec340["r_out"] = float(sr340[3])
+ sphrec340["detail_out"] = 0.0
+ sphrec340["x_present"] = true
+ sphrec340["x_in"] = _smallgeo_copy_v340(sx340[2])
+ sphrec340["x_out"] = float(sx340[3])
+ sphrec340["y_present"] = true
+ sphrec340["y_in"] = _smallgeo_copy_v340(sy340[2])
+ sphrec340["y_out"] = float(sy340[3])
+ sphrec340["z_present"] = true
+ sphrec340["z_in"] = _smallgeo_copy_v340(sz340[2])
+ sphrec340["z_out"] = float(sz340[3])
+ sphrec340["sy_present"] = sypres340
+ sphrec340["sy_in"] = _smallgeo_copy_v340(syraw340)
+ sphrec340["sy_truthy_out"] = sytruthy340
+ sphrec340["sy_effective_out"] = _smallgeo_copy_v340(syeff340)
+ sphrec340["scale_args_out"] = [1.0, _smallgeo_copy_v340(syeff340), 1.0]
+ sphrec340["construct_wording"] = "icosahedron wording only; the icosahedron construction with the literal detail zero stays in words and no geometry is built against production values"
+ sphrec340["scale_wording"] = "scale wording only; the scale step with the literal one, sy-or-one and one arguments stays in words and no geometry is scaled against production values"
+ sphrec340["translate_wording"] = "translate wording only; the translate step to x, y and z stays in words and no geometry is translated against production values"
+ sphrec340["return_wording"] = "sphere return wording only; the scaled and translated geometry return stays in words and no geometry is returned against production values"
+ var cylpres340: bool = rd340.has("cyl_in")
+ pres340["cyl_present"] = cylpres340
+ if not cylpres340:
+  pres340["bad_factory_out"] = "cyl"
+  pres340["bad_field_out"] = "cyl_in"
+  return _smallgeo_fail_v340(failed340, pres340)
+ var cylraw340 = _smallgeo_copy_v340(rd340["cyl_in"])
+ if typeof(cylraw340) != TYPE_DICTIONARY:
+  pres340["bad_factory_out"] = "cyl"
+  pres340["bad_field_out"] = "cyl_in"
+  return _smallgeo_fail_v340(failed340, pres340)
+ var cyld340: Dictionary = cylraw340 as Dictionary
+ var cr0340: Array = _smallgeo_num_v340(cyld340, "r0")
+ if not bool(cr0340[0]):
+  pres340["bad_factory_out"] = "cyl"
+  pres340["bad_field_out"] = "r0"
+  return _smallgeo_fail_v340(failed340, pres340)
+ var cr1340: Array = _smallgeo_num_v340(cyld340, "r1")
+ if not bool(cr1340[0]):
+  pres340["bad_factory_out"] = "cyl"
+  pres340["bad_field_out"] = "r1"
+  return _smallgeo_fail_v340(failed340, pres340)
+ var ch340: Array = _smallgeo_num_v340(cyld340, "h")
+ if not bool(ch340[0]):
+  pres340["bad_factory_out"] = "cyl"
+  pres340["bad_field_out"] = "h"
+  return _smallgeo_fail_v340(failed340, pres340)
+ var segpres340: bool = cyld340.has("seg")
+ var segraw340 = null
+ var segtruthy340: bool = false
+ if segpres340:
+  segraw340 = _smallgeo_copy_v340(cyld340["seg"])
+  segtruthy340 = _hp_paint_truthy_v279(segraw340)
+ var segeff340 = 7.0
+ if segtruthy340:
+  segeff340 = _smallgeo_copy_v340(segraw340)
+ var cx340: Array = _smallgeo_num_v340(cyld340, "x")
+ if not bool(cx340[0]):
+  pres340["bad_factory_out"] = "cyl"
+  pres340["bad_field_out"] = "x"
+  return _smallgeo_fail_v340(failed340, pres340)
+ var cy340: Array = _smallgeo_num_v340(cyld340, "y")
+ if not bool(cy340[0]):
+  pres340["bad_factory_out"] = "cyl"
+  pres340["bad_field_out"] = "y"
+  return _smallgeo_fail_v340(failed340, pres340)
+ var cz340: Array = _smallgeo_num_v340(cyld340, "z")
+ if not bool(cz340[0]):
+  pres340["bad_factory_out"] = "cyl"
+  pres340["bad_field_out"] = "z"
+  return _smallgeo_fail_v340(failed340, pres340)
+ var chalf340: float = float(ch340[3]) / 2.0
+ if not is_finite(chalf340):
+  pres340["bad_factory_out"] = "cyl"
+  pres340["bad_field_out"] = "y"
+  return _smallgeo_fail_v340(failed340, pres340)
+ var ctransy340: float = float(cy340[3]) + chalf340
+ if not is_finite(ctransy340):
+  pres340["bad_factory_out"] = "cyl"
+  pres340["bad_field_out"] = "y"
+  return _smallgeo_fail_v340(failed340, pres340)
+ var cylrec340: Dictionary = {}
+ cylrec340["r0_present"] = true
+ cylrec340["r0_in"] = _smallgeo_copy_v340(cr0340[2])
+ cylrec340["r0_out"] = float(cr0340[3])
+ cylrec340["r1_present"] = true
+ cylrec340["r1_in"] = _smallgeo_copy_v340(cr1340[2])
+ cylrec340["r1_out"] = float(cr1340[3])
+ cylrec340["h_present"] = true
+ cylrec340["h_in"] = _smallgeo_copy_v340(ch340[2])
+ cylrec340["h_out"] = float(ch340[3])
+ cylrec340["x_present"] = true
+ cylrec340["x_in"] = _smallgeo_copy_v340(cx340[2])
+ cylrec340["x_out"] = float(cx340[3])
+ cylrec340["y_present"] = true
+ cylrec340["y_in"] = _smallgeo_copy_v340(cy340[2])
+ cylrec340["y_out"] = float(cy340[3])
+ cylrec340["z_present"] = true
+ cylrec340["z_in"] = _smallgeo_copy_v340(cz340[2])
+ cylrec340["z_out"] = float(cz340[3])
+ cylrec340["half_h_out"] = chalf340
+ cylrec340["y_trans_out"] = ctransy340
+ cylrec340["seg_present"] = segpres340
+ cylrec340["seg_in"] = _smallgeo_copy_v340(segraw340)
+ cylrec340["seg_truthy_out"] = segtruthy340
+ cylrec340["seg_effective_out"] = _smallgeo_copy_v340(segeff340)
+ cylrec340["height_segments_out"] = 1.0
+ cylrec340["construct_wording"] = "cylinder wording only; the cylinder construction with the seg-or-seven argument and the literal height segments one stays in words and no geometry is built against production values"
+ cylrec340["translate_wording"] = "translate wording only; the translate step with the y plus half height offset stays in words and no geometry is translated against production values"
+ cylrec340["return_wording"] = "cylinder return wording only; the translated geometry return stays in words and no geometry is returned against production values"
+ var jarpres340: bool = rd340.has("jar_in")
+ pres340["jar_present"] = jarpres340
+ if not jarpres340:
+  pres340["bad_factory_out"] = "jar"
+  pres340["bad_field_out"] = "jar_in"
+  return _smallgeo_fail_v340(failed340, pres340)
+ var jarraw340 = _smallgeo_copy_v340(rd340["jar_in"])
+ if typeof(jarraw340) != TYPE_DICTIONARY:
+  pres340["bad_factory_out"] = "jar"
+  pres340["bad_field_out"] = "jar_in"
+  return _smallgeo_fail_v340(failed340, pres340)
+ var jard340: Dictionary = jarraw340 as Dictionary
+ var js340: Array = _smallgeo_num_v340(jard340, "s")
+ if not bool(js340[0]):
+  pres340["bad_factory_out"] = "jar"
+  pres340["bad_field_out"] = "s"
+  return _smallgeo_fail_v340(failed340, pres340)
+ var sval340: float = float(js340[3])
+ var profile340: Array = [[0.0, 0.0], [0.12, 0.0], [0.2, 0.08], [0.24, 0.22], [0.2, 0.38], [0.1, 0.46], [0.11, 0.52]]
+ var scaled340: Array = []
+ var bads340: bool = false
+ for pp340 in profile340:
+  var pair340: Array = pp340 as Array
+  var prodx340: float = float(pair340[0]) * sval340
+  var prody340: float = float(pair340[1]) * sval340
+  if not is_finite(prodx340):
+   bads340 = true
+  if not is_finite(prody340):
+   bads340 = true
+  scaled340.append([prodx340, prody340])
+ if bads340:
+  pres340["bad_factory_out"] = "jar"
+  pres340["bad_field_out"] = "s"
+  return _smallgeo_fail_v340(failed340, pres340)
+ var jx340: Array = _smallgeo_num_v340(jard340, "x")
+ if not bool(jx340[0]):
+  pres340["bad_factory_out"] = "jar"
+  pres340["bad_field_out"] = "x"
+  return _smallgeo_fail_v340(failed340, pres340)
+ var jypres340: bool = jard340.has("y")
+ var jyraw340 = null
+ var jytruthy340: bool = false
+ if jypres340:
+  jyraw340 = _smallgeo_copy_v340(jard340["y"])
+  jytruthy340 = _hp_paint_truthy_v279(jyraw340)
+ var jyeff340 = 0.0
+ if jytruthy340:
+  jyeff340 = _smallgeo_copy_v340(jyraw340)
+ var jz340: Array = _smallgeo_num_v340(jard340, "z")
+ if not bool(jz340[0]):
+  pres340["bad_factory_out"] = "jar"
+  pres340["bad_field_out"] = "z"
+  return _smallgeo_fail_v340(failed340, pres340)
+ var jarrec340: Dictionary = {}
+ jarrec340["x_present"] = true
+ jarrec340["x_in"] = _smallgeo_copy_v340(jx340[2])
+ jarrec340["x_out"] = float(jx340[3])
+ jarrec340["z_present"] = true
+ jarrec340["z_in"] = _smallgeo_copy_v340(jz340[2])
+ jarrec340["z_out"] = float(jz340[3])
+ jarrec340["s_present"] = true
+ jarrec340["s_in"] = _smallgeo_copy_v340(js340[2])
+ jarrec340["s_out"] = sval340
+ jarrec340["y_present"] = jypres340
+ jarrec340["y_in"] = _smallgeo_copy_v340(jyraw340)
+ jarrec340["y_truthy_out"] = jytruthy340
+ jarrec340["y_effective_out"] = _smallgeo_copy_v340(jyeff340)
+ jarrec340["profile_pairs_out"] = _smallgeo_copy_v340(profile340)
+ jarrec340["scaled_points_out"] = _smallgeo_copy_v340(scaled340)
+ jarrec340["segments_out"] = 8.0
+ jarrec340["map_wording"] = "profile map wording only; the seven literal profile pairs mapped through the scaled pair step stay in words and no profile point is scaled against production values beyond the recorded caller substitutes"
+ jarrec340["vector_wording"] = "vector wording only; the scaled vector pair construction stays in words and no vector is built against production values"
+ jarrec340["lathe_wording"] = "lathe wording only; the lathe construction with the literal eight segments stays in words and no geometry is built against production values"
+ jarrec340["translate_wording"] = "translate wording only; the translate step with the y-or-zero argument stays in words and no geometry is translated against production values"
+ jarrec340["return_wording"] = "jar return wording only; the lathe and translated geometry return stays in words and no geometry is returned against production values"
+ var out340: Dictionary = failed340.duplicate(true)
+ out340["branch"] = "smallgeo_recorded"
+ out340["result"] = true
+ out340["declaration_wording"] = "small geometry declarations wording only; the BX, SPH, CYL and JAR declarations are never bound or called against production values"
+ out340["bx_present"] = true
+ out340["bx_out"] = _smallgeo_copy_v340(bxrec340)
+ out340["sph_present"] = true
+ out340["sph_out"] = _smallgeo_copy_v340(sphrec340)
+ out340["cyl_present"] = true
+ out340["cyl_out"] = _smallgeo_copy_v340(cylrec340)
+ out340["jar_present"] = true
+ out340["jar_out"] = _smallgeo_copy_v340(jarrec340)
+ out340["bad_factory_out"] = null
+ out340["bad_field_out"] = null
+ out340["actions"] = ["declaration_wording", "bx_wording", "sph_wording", "cyl_wording", "jar_wording"]
+ return out340
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
