@@ -58670,6 +58670,49 @@ func _regionlabels_plan_v359(rec359) -> Dictionary:
  out359["actions"] = acts359
  return out359
 
+func _tilesize_copy_v360(v360):
+ if typeof(v360) == TYPE_DICTIONARY:
+  return (v360 as Dictionary).duplicate(true)
+ if typeof(v360) == TYPE_ARRAY:
+  return (v360 as Array).duplicate(true)
+ return v360
+func _tilesize_plan_v360(rec360) -> Dictionary:
+ # tile size declarations alone at part-002:1855 as one caller-record data plan, batch 360, slice 252.
+ # Prior bounds: regionLabels alone at :1831-1853 (batch 359, slice 251), L0Finish alone at :1826-1829 (batch 358, slice 250), L0Start alone at :1822-1825 (batch 357, slice 249), landBox alone at :1815-1821 (batch 356, slice 248), toCanvas alone at :1812 (batch 355, slice 247), terrRun alone at :1779-1811 (batch 354, slice 246), the light constants line at :1776 grouped with terrNew at :1777 and hRow at :1778 (batch 353, slice 245), mapRelief at :1754 grouped with the MAP20 IIFE opening at :1755-1773 (batch 352, slice 244), and every earlier bound preserved. The region labels comment at :1830 and the detailed tiles comment at :1854 are boundary notes only. Following bound: the tile request helper at :1856 onward, never executed here.
+ # Executor decision on grouping, settled before writing: the tile size declarations at :1855 stay alone as proposed, because TS=640 and TN=256 form one literal declaration statement with no separator and no declaration line bound immediately before them apart from the detailed tiles comment, on the constant-declaration precedents of batches 353 and 245-style grouped constant lines and the function-alone precedents that follow them; grouping with the tile request helper from :1856 onward is declined with this reason recorded before writing as the documented alternative, because the declarations never read the tile request helper and that helper belongs to the separate tile request step that reads the tile store and the want list, with the following bound remaining the tile request helper from :1856 on the adopted alone scope.
+ # Executor decision on binding substitutes, settled before writing: no substitute is taken for TS, TN, tileReq, tilesTrim, tileRun, M, MAP20, CFG, window, now, terrNew, terrRun, toCanvas, bump, the light constants or any exported name, and every production step stays wording only in literal order; any such name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349 and batch 331 precedents. No caller substitute is taken at all, because the declaration line reads no caller data: the only record check is the dictionary-record branch itself, every dictionary record including an empty one records the same literal data, and every modelling step is on recorded copies only and never modifies the caller record, on the batch 350 window-export and batch 342 no-substitute precedents.
+ # Declaration decision: the two literal datums 640 and 256 are recorded as data only at their literal declaration point, with the two declaration names recorded as a fresh copy in literal order, and no tile size or pixel count is computed, divided or applied against caller substitutes or production values; the detailed tiles comment stays a boundary-note wording only and no tile coordinates, tile key, store entry, terrain job or canvas result is derived here. The following-bound wording records only that the tile request helper from :1856 onward stays unexecuted in this slice.
+ # Failed-template decision: with no consulted substitute and no documented receiver closure in this declarations-alone scope, there is no fail-closed consultation point, so the failed template is kept only as the base copied for the no-record branch, with no presence scalars to preserve, bad_field_out staying null on the recorded path, empty actions on any failed return through that base, and the sole other failure-shaped return is the no_record branch for a non-dictionary caller record, following the batch 350 no-substitute pattern and the batch 348 and batch 349 failed-template shapes. No tile size application, tile key build, tile store read or write, fresh tile record creation, clock stamp, want list test or append, or terrain job creation against production values occurs, and no production read or write on TS, TN, tileReq, tilesTrim, tileRun, M, MAP20, CFG, window, terrNew, terrRun, toCanvas, bump, the light constants or any exported name beyond recorded literal data occurs. The sole documented deviation is none at any consultation point, because no caller value is consulted at all beyond the dictionary-record branch itself.
+ var failed360: Dictionary = {}
+ failed360["branch"] = "tilesize_failed"
+ failed360["ok"] = true
+ failed360["result"] = false
+ failed360["comment_wording"] = null
+ failed360["decl_wording"] = null
+ failed360["tile_size_out"] = null
+ failed360["tile_pixels_out"] = null
+ failed360["declaration_names_out"] = null
+ failed360["next_wording"] = null
+ failed360["bad_field_out"] = null
+ failed360["actions"] = []
+ if typeof(rec360) != TYPE_DICTIONARY:
+  var nr360: Dictionary = failed360.duplicate(true)
+  nr360["ok"] = false
+  nr360["branch"] = "no_record"
+  return nr360
+ var out360: Dictionary = failed360.duplicate(true)
+ out360["branch"] = "tilesize_recorded"
+ out360["result"] = true
+ out360["comment_wording"] = "detailed tiles comment wording only as boundary note at part-002:1854; the comment is never executed and no following tile helper runs in this slice"
+ out360["decl_wording"] = "tile size declarations wording only at part-002:1855; TS and TN are never bound against production values and the literal datums are recorded as data only"
+ out360["tile_size_out"] = 640
+ out360["tile_pixels_out"] = 256
+ out360["declaration_names_out"] = _tilesize_copy_v360(["TS", "TN"])
+ out360["next_wording"] = "following bound wording only; the tile request helper from part-002:1856 onward stays unexecuted in this slice and no tile key, store, record, clock stamp or want entry is built or recorded"
+ out360["bad_field_out"] = null
+ out360["actions"] = ["comment_wording", "decl_wording", "next_wording"]
+ return out360
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
