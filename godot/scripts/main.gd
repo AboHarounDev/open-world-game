@@ -59648,6 +59648,233 @@ func _treesopen_plan_v366(rec366) -> Dictionary:
  out366["actions"] = acts366
  return out366
 
+func _oldtree_copy_v367(v367):
+ if typeof(v367) == TYPE_DICTIONARY:
+  return (v367 as Dictionary).duplicate(true)
+ if typeof(v367) == TYPE_ARRAY:
+  return (v367 as Array).duplicate(true)
+ return v367
+func _oldtree_plan_v367(rec367) -> Dictionary:
+ # Old tree helper alone at part-002:1895-1910 as one caller-record connected plan, batch 367, slice 259.
+ # Prior bounds: the trees section opening alone at :1891-1894 (batch 366, slice 258), the terrain drawing helper alone at :1877-1889 (batch 365, slice 257), the world blit helper alone at :1871-1876 (batch 364, slice 256), tileRun alone at :1866-1869 (batch 363, slice 255), tilesTrim alone at :1861-1865 (batch 362, slice 254), tileReq alone at :1856-1860 (batch 361, slice 253), the tile size declarations alone at :1855 (batch 360, slice 252), regionLabels alone at :1831-1853 (batch 359, slice 251), L0Finish alone at :1826-1829 (batch 358, slice 250), L0Start alone at :1822-1825 (batch 357, slice 249), landBox alone at :1815-1821 (batch 356, slice 248), toCanvas alone at :1812 (batch 355, slice 247), terrRun alone at :1779-1811 (batch 354, slice 246), the light constants line at :1776 grouped with terrNew at :1777 and hRow at :1778 (batch 353, slice 245), mapRelief at :1754 grouped with the MAP20 IIFE opening at :1755-1773 (batch 352, slice 244), and every earlier bound preserved. The world canvas section comment at :1870 and the detailed tiles comment at :1854 remain boundary notes only. Following bound: the GC and BK declarations at :1911 onward, never executed here.
+ # Executor decision on grouping, settled before writing: the old tree helper at :1895-1910 stays alone as proposed, because it is one complete function declaration with no declaration line bound immediately before it apart from the already recorded trees section opening at :1891-1894, on the function-alone precedents of batches 358, 359, 361, 362, 363, 364 and 365 and the declarations-alone precedent of batch 366; grouping with the GC and BK declarations at :1911 is declined with this reason recorded before writing as the documented alternative, because the old tree helper never reads the GC or BK constants and those constants belong to the separate tree density initialisation step that builds the grid and the old tree scan bounds, with the following bound remaining the GC and BK declarations at :1911 on the adopted alone scope (the tdInit helper from :1912 on the grouped scope).
+ # Executor decision on binding substitutes, settled before writing: no substitute is taken for GC, BK, tdInit, tdAdd, tdOld, M, LIB, CFG, window, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, Math, oldTree as a production binding, NKIND, CROWN or any exported name, and every production step stays wording only in literal order; any such name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349 and batch 331 precedents. The only recorded caller substitutes are ix_in and iz_in, the two helper arguments, consulted once at the literal declaration and position step by presence and deep copy only with no shape, numeric or finiteness rule and no dictionary receiver, each consulted only at its literal point on a recorded copy only and never modifying the caller record.
+ # Computation modelling, settled before writing: the in-cell position derivation with the literal 14 cell datum, the literal plus one half datum, the literal minus one half datum, the literal 4 spread datum and the literal 17 and 31 hash seeds recorded as data only at that point, the world margin test with the literal 100 datum, the height hash density test with the literal 49 seed and the literal 0.34 bound, the dominant region scan starting at the literal 1 region datum scanning upward from the literal 2 datum while the index stays below the literal 6 datum, the region and weight gate with the literal 1, 2 and 4 region datums and the literal 0.92 weight datum, the nature flag with its false datum, the density ternary with the literal 0.34, 0.025 and 0.0015 datums, the literal 0.5 factor under the nature, region 1 and quality-not-high condition with its high datum and the literal 1 factor otherwise, and the quality clamp with the literal 1 cap datum and the literal 0.35 floor datum, the density times quality gate, the height and coast gate with the literal 2.6 and 80 datums, the mountain gate with the literal 0 datum, the literal 70 base datum, the literal 45 datum and the literal 53 hash seed, the bank lookup, the village proximity test with the literal 300 bound, the model pick with the literal 71 hash seed, the radius derivation with the literal 0.86 datum, the literal 89 hash seed and the literal 0.22 datum plus its exclusion test, and the candidate record with its literal 1 pine category datum, its literal 0 other category datum, its literal 1 size datum and its four keys in literal order stay wording only in literal order; no tree candidate, region choice, density value, radius or model result is computed or invented against production values, apart from the wording inside the old tree helper itself. The GC and BK declarations at :1911 onward stay unexecuted in this slice.
+ # Failed-template decision: with no dictionary receiver consulted in this helper scope, there is no fail-closed consultation point, so the failed template is kept only as the base copied for the no-record branch, with no presence scalars to preserve beyond the recorded path, bad_field_out staying null on the recorded path, empty actions on any failed return through that base, and the sole other failure-shaped return is the no_record branch for a non-dictionary caller record, following the batch 366 no-receiver pattern and the batch 348 and batch 349 failed-template shapes. No production read or write on GC, BK, tdInit, tdAdd, tdOld, M, LIB, CFG, window, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, Math or any exported name beyond recorded caller data occurs. The sole documented deviation is none at any consultation point, because no caller value is consulted beyond presence and deep copy of the two helper arguments.
+ var failed367: Dictionary = {}
+ failed367["branch"] = "oldtree_failed"
+ failed367["ok"] = true
+ failed367["result"] = false
+ failed367["declaration_wording"] = null
+ failed367["ix_present"] = null
+ failed367["ix_in"] = null
+ failed367["iz_present"] = null
+ failed367["iz_in"] = null
+ failed367["position_wording"] = null
+ failed367["datum_cell_out"] = null
+ failed367["datum_plus_half_out"] = null
+ failed367["datum_minus_half_out"] = null
+ failed367["datum_spread_out"] = null
+ failed367["datum_seed_x_out"] = null
+ failed367["datum_seed_z_out"] = null
+ failed367["margin_wording"] = null
+ failed367["datum_margin_out"] = null
+ failed367["hash_density_wording"] = null
+ failed367["datum_seed_hd_out"] = null
+ failed367["datum_hd_bound_out"] = null
+ failed367["region_wording"] = null
+ failed367["datum_region_start_out"] = null
+ failed367["datum_region_from_out"] = null
+ failed367["datum_region_until_out"] = null
+ failed367["region_gate_wording"] = null
+ failed367["datum_region_a_out"] = null
+ failed367["datum_region_b_out"] = null
+ failed367["datum_region_c_out"] = null
+ failed367["datum_weight_out"] = null
+ failed367["nature_wording"] = null
+ failed367["datum_density_r1_out"] = null
+ failed367["datum_density_r4_out"] = null
+ failed367["datum_density_other_out"] = null
+ failed367["datum_nat_false_out"] = null
+ failed367["datum_nature_factor_out"] = null
+ failed367["datum_factor_out"] = null
+ failed367["datum_quality_word_out"] = null
+ failed367["datum_quality_cap_out"] = null
+ failed367["datum_quality_floor_out"] = null
+ failed367["density_gate_wording"] = null
+ failed367["height_coast_wording"] = null
+ failed367["datum_height_out"] = null
+ failed367["datum_coast_out"] = null
+ failed367["mountain_wording"] = null
+ failed367["datum_mtn_zero_out"] = null
+ failed367["datum_mtn_base_out"] = null
+ failed367["datum_mtn_slope_out"] = null
+ failed367["datum_seed_mtn_out"] = null
+ failed367["bank_wording"] = null
+ failed367["village_wording"] = null
+ failed367["datum_village_out"] = null
+ failed367["model_wording"] = null
+ failed367["datum_seed_model_out"] = null
+ failed367["radius_wording"] = null
+ failed367["datum_radius_base_out"] = null
+ failed367["datum_seed_radius_out"] = null
+ failed367["datum_radius_slope_out"] = null
+ failed367["candidate_wording"] = null
+ failed367["datum_pine_cat_out"] = null
+ failed367["datum_other_cat_out"] = null
+ failed367["datum_size_out"] = null
+ failed367["candidate_keys_out"] = null
+ failed367["return_wording"] = null
+ failed367["next_wording"] = null
+ failed367["bad_field_out"] = null
+ failed367["actions"] = []
+ if typeof(rec367) != TYPE_DICTIONARY:
+  var nr367: Dictionary = failed367.duplicate(true)
+  nr367["ok"] = false
+  nr367["branch"] = "no_record"
+  return nr367
+ var rd367: Dictionary = rec367 as Dictionary
+ var out367: Dictionary = failed367.duplicate(true)
+ out367["branch"] = "oldtree_recorded"
+ out367["result"] = true
+ out367["ok"] = true
+ var acts367: Array = []
+ out367["declaration_wording"] = "old tree helper declaration wording only at part-002:1895-1910; the oldTree binding is never executed against production values and no binding substitute is taken for it"
+ acts367.append("declaration_wording")
+ var ixpres367: bool = false
+ var ixval367 = null
+ if rd367.has("ix_in"):
+  ixpres367 = true
+  ixval367 = _oldtree_copy_v367(rd367["ix_in"])
+ out367["ix_present"] = ixpres367
+ acts367.append("ix_present")
+ out367["ix_in"] = ixval367
+ acts367.append("ix_in")
+ var izpres367: bool = false
+ var izval367 = null
+ if rd367.has("iz_in"):
+  izpres367 = true
+  izval367 = _oldtree_copy_v367(rd367["iz_in"])
+ out367["iz_present"] = izpres367
+ acts367.append("iz_present")
+ out367["iz_in"] = izval367
+ acts367.append("iz_in")
+ out367["position_wording"] = "in-cell position wording only at the literal position derivation step; no in-cell position is derived against production values and the tree hash seeds, cell size, half datums and spread are recorded as data only"
+ acts367.append("position_wording")
+ out367["datum_cell_out"] = 14
+ acts367.append("datum_cell_out")
+ out367["datum_plus_half_out"] = 0.5
+ acts367.append("datum_plus_half_out")
+ out367["datum_minus_half_out"] = 0.5
+ acts367.append("datum_minus_half_out")
+ out367["datum_spread_out"] = 4
+ acts367.append("datum_spread_out")
+ out367["datum_seed_x_out"] = 17
+ acts367.append("datum_seed_x_out")
+ out367["datum_seed_z_out"] = 31
+ acts367.append("datum_seed_z_out")
+ out367["margin_wording"] = "world margin wording only at the literal margin rejection step; no absolute position comparison is evaluated against production values"
+ acts367.append("margin_wording")
+ out367["datum_margin_out"] = 100
+ acts367.append("datum_margin_out")
+ out367["hash_density_wording"] = "hash density wording only at the literal height hash rejection step; no height hash is taken and no density rejection is evaluated against production values"
+ acts367.append("hash_density_wording")
+ out367["datum_seed_hd_out"] = 49
+ acts367.append("datum_seed_hd_out")
+ out367["datum_hd_bound_out"] = 0.34
+ acts367.append("datum_hd_bound_out")
+ out367["region_wording"] = "dominant region wording only at the literal region weight scan step; no region weight record is read and no dominant region is chosen against production values"
+ acts367.append("region_wording")
+ out367["datum_region_start_out"] = 1
+ acts367.append("datum_region_start_out")
+ out367["datum_region_from_out"] = 2
+ acts367.append("datum_region_from_out")
+ out367["datum_region_until_out"] = 6
+ acts367.append("datum_region_until_out")
+ out367["region_gate_wording"] = "region and weight gate wording only at the literal region and weight rejection step; no region membership or weight comparison is evaluated against production values"
+ acts367.append("region_gate_wording")
+ out367["datum_region_a_out"] = 1
+ acts367.append("datum_region_a_out")
+ out367["datum_region_b_out"] = 2
+ acts367.append("datum_region_b_out")
+ out367["datum_region_c_out"] = 4
+ acts367.append("datum_region_c_out")
+ out367["datum_weight_out"] = 0.92
+ acts367.append("datum_weight_out")
+ out367["nature_wording"] = "nature, density and quality wording only at the literal nature flag, density ternary and quality clamp step; no nature flag is read, no density or quality value is derived and no clamp call runs against production values"
+ acts367.append("nature_wording")
+ out367["datum_density_r1_out"] = 0.34
+ acts367.append("datum_density_r1_out")
+ out367["datum_density_r4_out"] = 0.025
+ acts367.append("datum_density_r4_out")
+ out367["datum_density_other_out"] = 0.0015
+ acts367.append("datum_density_other_out")
+ out367["datum_nat_false_out"] = false
+ acts367.append("datum_nat_false_out")
+ out367["datum_nature_factor_out"] = 0.5
+ acts367.append("datum_nature_factor_out")
+ out367["datum_factor_out"] = 1
+ acts367.append("datum_factor_out")
+ out367["datum_quality_word_out"] = "high"
+ acts367.append("datum_quality_word_out")
+ out367["datum_quality_cap_out"] = 1
+ acts367.append("datum_quality_cap_out")
+ out367["datum_quality_floor_out"] = 0.35
+ acts367.append("datum_quality_floor_out")
+ out367["density_gate_wording"] = "density and quality gate wording only at the literal density rejection step; no density times quality comparison is evaluated against production values"
+ acts367.append("density_gate_wording")
+ out367["height_coast_wording"] = "height and coast wording only at the literal height and coast distance rejection step; no height or coast distance call runs and no comparison is evaluated against production values"
+ acts367.append("height_coast_wording")
+ out367["datum_height_out"] = 2.6
+ acts367.append("datum_height_out")
+ out367["datum_coast_out"] = 80
+ acts367.append("datum_coast_out")
+ out367["mountain_wording"] = "mountain wording only at the literal mountain height rejection step; no mountain height call runs, no tree hash is taken and no comparison is evaluated against production values"
+ acts367.append("mountain_wording")
+ out367["datum_mtn_zero_out"] = 0
+ acts367.append("datum_mtn_zero_out")
+ out367["datum_mtn_base_out"] = 70
+ acts367.append("datum_mtn_base_out")
+ out367["datum_mtn_slope_out"] = 45
+ acts367.append("datum_mtn_slope_out")
+ out367["datum_seed_mtn_out"] = 53
+ acts367.append("datum_seed_mtn_out")
+ out367["bank_wording"] = "bank wording only at the literal bank lookup rejection step; no bank is looked up and no bank presence test is evaluated against production values"
+ acts367.append("bank_wording")
+ out367["village_wording"] = "village proximity wording only at the literal village rejection step; no village record is scanned and no axis or hypot comparison is evaluated against production values"
+ acts367.append("village_wording")
+ out367["datum_village_out"] = 300
+ acts367.append("datum_village_out")
+ out367["model_wording"] = "model wording only at the literal model pick rejection step; no model pick call runs, no tree hash is taken and no model absence test is evaluated against production values"
+ acts367.append("model_wording")
+ out367["datum_seed_model_out"] = 71
+ acts367.append("datum_seed_model_out")
+ out367["radius_wording"] = "radius and exclusion wording only at the literal radius derivation and exclusion rejection step; no radius is derived, no tree hash is taken and no exclusion test is evaluated against production values"
+ acts367.append("radius_wording")
+ out367["datum_radius_base_out"] = 0.86
+ acts367.append("datum_radius_base_out")
+ out367["datum_seed_radius_out"] = 89
+ acts367.append("datum_seed_radius_out")
+ out367["datum_radius_slope_out"] = 0.22
+ acts367.append("datum_radius_slope_out")
+ out367["candidate_wording"] = "candidate record wording only at the literal candidate return step; no candidate record is built against production values, the pine kind test stays wording only and the category and size datums and candidate keys are recorded as data only"
+ acts367.append("candidate_wording")
+ out367["datum_pine_cat_out"] = 1
+ acts367.append("datum_pine_cat_out")
+ out367["datum_other_cat_out"] = 0
+ acts367.append("datum_other_cat_out")
+ out367["datum_size_out"] = 1
+ acts367.append("datum_size_out")
+ out367["candidate_keys_out"] = _oldtree_copy_v367(["x", "z", "c", "s"])
+ acts367.append("candidate_keys_out")
+ out367["return_wording"] = "old tree helper return wording only at the literal return and closing steps; no production candidate is returned in this slice"
+ acts367.append("return_wording")
+ out367["next_wording"] = "following bound wording only; the GC and BK declarations at part-002:1911 onward stay unexecuted in this slice and no tree density material is built or recorded"
+ acts367.append("next_wording")
+ out367["bad_field_out"] = null
+ out367["actions"] = acts367
+ return out367
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
