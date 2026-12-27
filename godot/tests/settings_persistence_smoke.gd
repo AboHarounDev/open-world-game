@@ -21681,3 +21681,38 @@ func _run() -> void:
 	expect(res337y2["branch"] == "no_record" and res337y2["ok"] == false, "337y2 array record")
 	var res337y3: Dictionary = game._vat_paint_plan_v337("bad337")
 	expect(res337y3["branch"] == "no_record" and res337y3["ok"] == false, "337y3 string record")
+	var tp338a: Dictionary = {"tex": "tp338a"}
+	var tn338a: Dictionary = {"tex": "tn338a"}
+	var rec338a: Dictionary = {"v_in": {"tp": tp338a, "tn": tn338a}, "cw_in": {"uT": {"value": 338.0}}, "map_in": "map338a-junk", "map": "bad338map", "CROWD_FILL": "bad338fill", "window": "bad338win", "THREE": "bad338three", "CW": "bad338cw", "vatMat": "bad338vatmat", "MeshStandardMaterial": "bad338msm", "onBeforeCompile": "bad338obc"}
+	var res338a: Dictionary = game._crowdfill_vatmat_plan_v338(rec338a)
+	expect(res338a["branch"] == "crowdfill_recorded" and res338a["ok"] == true and res338a["result"] == true and res338a.size() == 45 and res338a["v_present"] == true and res338a["tp_present"] == true and res338a["tn_present"] == true and res338a["cw_present"] == true and res338a["ut_present"] == true and res338a["actions"].size() == 18, "338a1 full recorded size presences actions")
+	expect(res338a["crowd_fill_out"] == {"value": 0.5} and float(res338a["crowd_fill_value_out"]) == 0.5 and res338a["crowd_fill_keys_out"] == ["value"] and res338a["material_keys_out"] == ["vertexColors", "roughness", "metalness", "color"] and res338a["vertex_colors_out"] == true and float(res338a["roughness_out"]) == 0.84 and float(res338a["metalness_out"]) == 0.0 and res338a["color_triple_out"] == [2.5, 2.5, 2.5] and res338a["cache_key_out"] == "vat22", "338a2 fill record material params cache key")
+	expect(res338a["tp_in"] == {"tex": "tp338a"} and res338a["uvp_uniform_out"] == {"value": {"tex": "tp338a"}} and res338a["tn_in"] == {"tex": "tn338a"} and res338a["uvn_uniform_out"] == {"value": {"tex": "tn338a"}} and res338a["ut_in"] == {"value": 338.0} and res338a["ut_uniform_out"] == {"value": 338.0} and res338a["ufill_uniform_out"] == {"value": 0.5}, "338a3 uniform wraps and copies")
+	expect(res338a["declaration_wording"] != null and res338a["window_wording"] != null and res338a["vatmat_declaration_wording"] != null and res338a["material_wording"] != null and res338a["onbefore_wording"] != null and res338a["uvp_wording"] != null and res338a["uvn_wording"] != null and res338a["ut_wording"] != null and res338a["vertex_common_wording"] != null and res338a["beginnormal_wording"] != null and res338a["begin_vertex_wording"] != null and res338a["fragment_common_wording"] != null and res338a["color_fragment_wording"] != null and res338a["emissivemap_wording"] != null and res338a["ufill_wording"] != null and res338a["frag_prepend_wording"] != null and res338a["cachekey_wording"] != null and res338a["return_wording"] != null, "338a4 all wordings present")
+	res338a["tp_in"]["tex"] = "mut338tp"
+	res338a["uvp_uniform_out"]["value"]["tex"] = "mut338uvp"
+	res338a["crowd_fill_out"]["value"] = 999.0
+	var res338a2: Dictionary = game._crowdfill_vatmat_plan_v338(rec338a)
+	expect(res338a2["tp_in"] == {"tex": "tp338a"} and res338a2["uvp_uniform_out"] == {"value": {"tex": "tp338a"}} and float(res338a2["crowd_fill_value_out"]) == 0.5 and rec338a["v_in"]["tp"]["tex"] == "tp338a" and rec338a["map_in"] == "map338a-junk" and rec338a["CROWD_FILL"] == "bad338fill" and rec338a["window"] == "bad338win" and rec338a["THREE"] == "bad338three" and rec338a["CW"] == "bad338cw" and rec338a["vatMat"] == "bad338vatmat", "338a5 fresh copies garbage untouched")
+	var res338b: Dictionary = game._crowdfill_vatmat_plan_v338({})
+	expect(res338b["branch"] == "crowdfill_failed" and res338b["ok"] == true and res338b["result"] == false and res338b.size() == 45 and res338b["v_present"] == false and res338b["tp_present"] == null and res338b["actions"].size() == 0, "338b1 empty record v absent fails")
+	var res338c: Dictionary = game._crowdfill_vatmat_plan_v338({"v_in": "bad338v"})
+	expect(res338c["branch"] == "crowdfill_failed" and res338c["v_present"] == true and res338c["v_in"] == null and res338c["tp_present"] == null and res338c["actions"].size() == 0, "338c1 non dict v fails")
+	var res338d: Dictionary = game._crowdfill_vatmat_plan_v338({"v_in": {"tn": "tn338d"}})
+	expect(res338d["branch"] == "crowdfill_failed" and res338d["tp_present"] == false and res338d["tn_present"] == null and res338d["actions"].size() == 0, "338d1 absent tp fails before tn")
+	var res338e: Dictionary = game._crowdfill_vatmat_plan_v338({"v_in": {"tp": "tp338e"}})
+	expect(res338e["branch"] == "crowdfill_failed" and res338e["tn_present"] == false and res338e["cw_present"] == null and res338e["actions"].size() == 0, "338e1 absent tn fails")
+	var res338f: Dictionary = game._crowdfill_vatmat_plan_v338({"v_in": {"tp": "tp338f", "tn": "tn338f"}})
+	expect(res338f["branch"] == "crowdfill_failed" and res338f["cw_present"] == false and res338f["ut_present"] == null and res338f["actions"].size() == 0, "338f1 absent cw fails")
+	var res338g: Dictionary = game._crowdfill_vatmat_plan_v338({"v_in": {"tp": "tp338g", "tn": "tn338g"}, "cw_in": "bad338cw2"})
+	expect(res338g["branch"] == "crowdfill_failed" and res338g["cw_present"] == true and res338g["cw_in"] == null and res338g["ut_present"] == null and res338g["actions"].size() == 0, "338g1 non dict cw fails")
+	var res338h: Dictionary = game._crowdfill_vatmat_plan_v338({"v_in": {"tp": "tp338h", "tn": "tn338h"}, "cw_in": {"other": 1}})
+	expect(res338h["branch"] == "crowdfill_failed" and res338h["ut_present"] == false and res338h["ut_in"] == null and res338h["actions"].size() == 0, "338h1 absent uT fails")
+	var res338i: Dictionary = game._crowdfill_vatmat_plan_v338({"v_in": {"tp": "tp338i", "tn": [1, 2]}, "cw_in": {"uT": [338]}, "map_in": "map338i-junk"})
+	expect(res338i["branch"] == "crowdfill_recorded" and res338i["tp_in"] == "tp338i" and res338i["uvp_uniform_out"] == {"value": "tp338i"} and res338i["tn_in"] == [1, 2] and res338i["uvn_uniform_out"] == {"value": [1, 2]} and res338i["ut_in"] == [338] and res338i["ut_uniform_out"] == [338], "338i1 any shape substitutes recorded map junk ignored")
+	var res338y1: Dictionary = game._crowdfill_vatmat_plan_v338(null)
+	expect(res338y1["branch"] == "no_record" and res338y1["ok"] == false and res338y1["result"] == false and res338y1.size() == 45, "338y1 null record")
+	var res338y2: Dictionary = game._crowdfill_vatmat_plan_v338([1, 2])
+	expect(res338y2["branch"] == "no_record" and res338y2["ok"] == false, "338y2 array record")
+	var res338y3: Dictionary = game._crowdfill_vatmat_plan_v338("bad338")
+	expect(res338y3["branch"] == "no_record" and res338y3["ok"] == false, "338y3 string record")

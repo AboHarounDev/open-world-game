@@ -49984,6 +49984,163 @@ func _vat_paint_plan_v337(rec337) -> Dictionary:
  return out337
 
 
+func _crowdfill_copy_v338(v338):
+ if typeof(v338) == TYPE_DICTIONARY:
+  return (v338 as Dictionary).duplicate(true)
+ if typeof(v338) == TYPE_ARRAY:
+  return (v338 as Array).duplicate(true)
+ return v338
+func _crowdfill_fail_v338(failed338: Dictionary, pres338: Dictionary) -> Dictionary:
+ var out338: Dictionary = failed338.duplicate(true)
+ var keys338: Array = ["v_present", "tp_present", "tn_present", "cw_present", "ut_present"]
+ for k338 in keys338:
+  if pres338.has(k338):
+   out338[k338] = pres338[k338]
+ out338["actions"] = []
+ return out338
+func _crowdfill_vatmat_plan_v338(rec338) -> Dictionary:
+ # CROWD_FILL declaration at part-002:1602 grouped with vatMat at :1603-1609 as caller-record data plan, batch 338, slice 230.
+ # Prior bounds: vatPaint alone at :1596-1601 (batch 337, slice 229), the blank line at :1595 as a bound note, vatLoad alone at :1585-1594 (batch 336, slice 228), the CW declaration at :1581 grouped with rs20 at :1582 and lin at :1583 and the CLO table at :1584 (batch 335, slice 227), the blank line at :1579 as a bound note, the crowd section comment at :1580 as a bound note, the NB declaration at :1565 grouped with nearBuild at :1566-1578 (batch 334, slice 226), golden alone at :1554-1562 (batch 333, slice 225) with its literal extent through the renderer closing line at :1562, the blank line at :1563 as a bound note, the near-plane section comment at :1564 as a bound note, the V20 opener at :1546 grouped with the initial assignments and tables at :1548-1550 and timeFlow at :1551-1553 (batch 332), and every earlier bound preserved. Following bound: the small geometry tools section comment at :1610 as a bound note, then mergeC from :1611 onward, never executed here.
+ # Executor decision on grouping, settled before writing: CROWD_FILL is grouped with vatMat as proposed, because the var declaration binds the shared fill uniform record that vatMat assigns by reference into its shader uniforms inside onBeforeCompile, and vatMat is the immediate following function statement with no separator, on the batch 334 declaration-with-function and batch 332 V20 opener precedents; the preceding vatPaint block is not read anywhere inside vatMat.
+ # Executor decision on binding substitutes, settled before writing: no substitute is taken for CROWD_FILL, vatMat, window, THREE, CW or any exported name, and every production step stays wording only in literal order; any such name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests. The only caller substitutes are v_in modelling the view argument at the onBeforeCompile uniform points, with its tp field modelled at the uVP wrap point and its tn field modelled at the uVN wrap point, and cw_in modelling the crowd record at the uT uniform point, with its uT field modelled at that point, each consulted only at its literal point below and never modified, with all modelling on recorded copies only.
+ # CROWD_FILL and material decisions: the initial CROWD_FILL record with its single literal 0.5 value is recorded as data in a fresh copy with its key list, and the window export of the same record stays wording only, because no production window is read or written. The material construction stays wording only, while its literal parameters are recorded as data constants only: vertexColors true, roughness 0.84, metalness 0 and the colour triple 2.5 in each channel, with their key list, because no material is constructed against production values. The map argument is never read in the literal body after its declaration, so no map substitute is taken at all and any map name in the caller record is unconsulted garbage, proven by discarded values in the tests, on the batch 333 unconsulted-argument precedent.
+ # onBeforeCompile and shader decisions: the onBeforeCompile definition and every uniform assignment inside it stay wording only, with the uVP and uVN uniform records modelled as fresh single-value records wrapping deep copies of the caller tp and tn substitutes, and the uT uniform modelled as the caller uT substitute itself recorded as data, because no shader compiles and no production uniform is assigned. The vertex and fragment shader replacement steps, the uFill uniform assignment which carries the CROWD_FILL record itself, and the fragment prepend of the uFill declaration all stay wording only in literal order, and no replacement text is recorded as data, because every replacement acts on production shader strings. The custom program cache key step stays wording in words with only its literal key recorded as data, and the return of the material record stays wording only.
+ # No material construction, onBeforeCompile execution, shader string replacement or uniform assignment against production values occurs; no production read or write on window, THREE, CW, CROWD_FILL, any material record or any shader string beyond recorded caller data occurs, and no uniform value, shader text or material outcome is invented outside the recorded caller substitutes. The failed template keeps only the recorded presence scalars to the consultation point with empty actions, and the sole documented deviations are the dictionary-receiver closures for the view and crowd substitutes at their consultation points listed above.
+ var failed338: Dictionary = {}
+ failed338["branch"] = "crowdfill_failed"
+ failed338["ok"] = true
+ failed338["result"] = false
+ failed338["declaration_wording"] = null
+ failed338["crowd_fill_out"] = null
+ failed338["crowd_fill_value_out"] = null
+ failed338["crowd_fill_keys_out"] = null
+ failed338["window_wording"] = null
+ failed338["vatmat_declaration_wording"] = null
+ failed338["material_wording"] = null
+ failed338["material_keys_out"] = null
+ failed338["vertex_colors_out"] = null
+ failed338["roughness_out"] = null
+ failed338["metalness_out"] = null
+ failed338["color_triple_out"] = null
+ failed338["onbefore_wording"] = null
+ failed338["uvp_wording"] = null
+ failed338["v_present"] = null
+ failed338["v_in"] = null
+ failed338["tp_present"] = null
+ failed338["tp_in"] = null
+ failed338["uvp_uniform_out"] = null
+ failed338["uvn_wording"] = null
+ failed338["tn_present"] = null
+ failed338["tn_in"] = null
+ failed338["uvn_uniform_out"] = null
+ failed338["ut_wording"] = null
+ failed338["cw_present"] = null
+ failed338["cw_in"] = null
+ failed338["ut_present"] = null
+ failed338["ut_in"] = null
+ failed338["ut_uniform_out"] = null
+ failed338["vertex_common_wording"] = null
+ failed338["beginnormal_wording"] = null
+ failed338["begin_vertex_wording"] = null
+ failed338["fragment_common_wording"] = null
+ failed338["color_fragment_wording"] = null
+ failed338["emissivemap_wording"] = null
+ failed338["ufill_wording"] = null
+ failed338["ufill_uniform_out"] = null
+ failed338["frag_prepend_wording"] = null
+ failed338["cachekey_wording"] = null
+ failed338["cache_key_out"] = null
+ failed338["return_wording"] = null
+ failed338["actions"] = null
+ if typeof(rec338) != TYPE_DICTIONARY:
+  var nr338: Dictionary = failed338.duplicate(true)
+  nr338["ok"] = false
+  nr338["branch"] = "no_record"
+  return nr338
+ var rd338: Dictionary = rec338 as Dictionary
+ var pres338: Dictionary = {}
+ var vpres338: bool = rd338.has("v_in")
+ pres338["v_present"] = vpres338
+ if not vpres338:
+  return _crowdfill_fail_v338(failed338, pres338)
+ var vraw338 = _crowdfill_copy_v338(rd338["v_in"])
+ if typeof(vraw338) != TYPE_DICTIONARY:
+  return _crowdfill_fail_v338(failed338, pres338)
+ var vd338: Dictionary = vraw338 as Dictionary
+ var tppres338: bool = vd338.has("tp")
+ pres338["tp_present"] = tppres338
+ if not tppres338:
+  return _crowdfill_fail_v338(failed338, pres338)
+ var tpraw338 = _crowdfill_copy_v338(vd338["tp"])
+ var tnpres338: bool = vd338.has("tn")
+ pres338["tn_present"] = tnpres338
+ if not tnpres338:
+  return _crowdfill_fail_v338(failed338, pres338)
+ var tnraw338 = _crowdfill_copy_v338(vd338["tn"])
+ var cwpres338: bool = rd338.has("cw_in")
+ pres338["cw_present"] = cwpres338
+ if not cwpres338:
+  return _crowdfill_fail_v338(failed338, pres338)
+ var cwraw338 = _crowdfill_copy_v338(rd338["cw_in"])
+ if typeof(cwraw338) != TYPE_DICTIONARY:
+  return _crowdfill_fail_v338(failed338, pres338)
+ var cwd338: Dictionary = cwraw338 as Dictionary
+ var utpres338: bool = cwd338.has("uT")
+ pres338["ut_present"] = utpres338
+ if not utpres338:
+  return _crowdfill_fail_v338(failed338, pres338)
+ var utraw338 = _crowdfill_copy_v338(cwd338["uT"])
+ var fill338: Dictionary = {"value": 0.5}
+ var uvp338: Dictionary = {"value": _crowdfill_copy_v338(tpraw338)}
+ var uvn338: Dictionary = {"value": _crowdfill_copy_v338(tnraw338)}
+ var ufill338: Dictionary = {"value": 0.5}
+ var out338: Dictionary = failed338.duplicate(true)
+ out338["branch"] = "crowdfill_recorded"
+ out338["result"] = true
+ out338["declaration_wording"] = "CROWD_FILL declaration wording only; the shared fill record declaration is never bound against production values"
+ out338["crowd_fill_out"] = fill338
+ out338["crowd_fill_value_out"] = 0.5
+ out338["crowd_fill_keys_out"] = ["value"]
+ out338["window_wording"] = "window export wording only; the assignment of the fill record to the window export stays in words and no production window is read or written"
+ out338["vatmat_declaration_wording"] = "vatMat declaration wording only; the material factory declaration is never bound or called against production values and its map argument is never read in the literal body"
+ out338["material_wording"] = "material construction wording only; the literal parameters are recorded as data constants and no material is constructed against production values"
+ out338["material_keys_out"] = ["vertexColors", "roughness", "metalness", "color"]
+ out338["vertex_colors_out"] = true
+ out338["roughness_out"] = 0.84
+ out338["metalness_out"] = 0.0
+ out338["color_triple_out"] = [2.5, 2.5, 2.5]
+ out338["onbefore_wording"] = "onBeforeCompile definition wording only; the compile hook is defined in words and never executed against production shader values"
+ out338["uvp_wording"] = "uVP uniform wording only; a fresh record wrapping the caller tp substitute is recorded as data and no production uniform is assigned"
+ out338["v_present"] = true
+ out338["v_in"] = vraw338
+ out338["tp_present"] = true
+ out338["tp_in"] = tpraw338
+ out338["uvp_uniform_out"] = uvp338
+ out338["uvn_wording"] = "uVN uniform wording only; a fresh record wrapping the caller tn substitute is recorded as data and no production uniform is assigned"
+ out338["tn_present"] = true
+ out338["tn_in"] = tnraw338
+ out338["uvn_uniform_out"] = uvn338
+ out338["ut_wording"] = "uT uniform wording only; the caller uT substitute is recorded as data as the assigned uniform value and no production uniform is assigned"
+ out338["cw_present"] = true
+ out338["cw_in"] = cwraw338
+ out338["ut_present"] = true
+ out338["ut_in"] = utraw338
+ out338["ut_uniform_out"] = _crowdfill_copy_v338(utraw338)
+ out338["vertex_common_wording"] = "vertex common replacement wording only; the vertex shader common replacement stays in words and no production shader string is replaced"
+ out338["beginnormal_wording"] = "beginnormal replacement wording only; the frame blend and texture fetch replacement stays in words and no shader code is executed"
+ out338["begin_vertex_wording"] = "begin vertex replacement wording only; the transformed assignment replacement stays in words and no production shader string is replaced"
+ out338["fragment_common_wording"] = "fragment common replacement wording only; the fragment shader common replacement stays in words and no production shader string is replaced"
+ out338["color_fragment_wording"] = "color fragment replacement wording only; the luminance and diffuse mix replacement stays in words and no shader code is executed"
+ out338["emissivemap_wording"] = "emissive replacement wording only; the emissive addition replacement stays in words and no production shader string is replaced"
+ out338["ufill_wording"] = "uFill assignment wording only; the assignment of the CROWD_FILL record itself to the uFill uniform stays in words and no production uniform is assigned"
+ out338["ufill_uniform_out"] = ufill338
+ out338["frag_prepend_wording"] = "fragment prepend wording only; the uFill declaration prepend to the fragment shader stays in words and no production shader string is modified"
+ out338["cachekey_wording"] = "cache key wording only; the custom program cache key function stays in words with only its literal key recorded as data"
+ out338["cache_key_out"] = "vat22"
+ out338["return_wording"] = "return wording only; the material record return stays in words and no material is returned against production values"
+ out338["actions"] = ["declaration_wording", "window_wording", "vatmat_declaration_wording", "material_wording", "onbefore_wording", "uvp_wording", "uvn_wording", "ut_wording", "vertex_common_wording", "beginnormal_wording", "begin_vertex_wording", "fragment_common_wording", "color_fragment_wording", "emissivemap_wording", "ufill_wording", "frag_prepend_wording", "cachekey_wording", "return_wording"]
+ return out338
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
