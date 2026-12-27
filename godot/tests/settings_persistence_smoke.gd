@@ -20550,3 +20550,71 @@ func _run() -> void:
 	expect(res321y2["branch"] == "no_record" and res321y2["ok"] == false, "321y2 array record")
 	var res321y3: Dictionary = game._wolftick_plan_v321("bad321")
 	expect(res321y3["branch"] == "no_record" and res321y3["ok"] == false, "321y3 string record")
+	var plans322a: Array = []
+	for i322a in range(25):
+		plans322a.append({})
+	plans322a[12] = {"deer1": {"x": 10, "z": 0, "type": "deer"}, "wolf1": {"x": 20, "z": 0, "type": "wolf"}, "far1": {"x": 600, "z": 0, "type": "deer"}}
+	var rec322a: Dictionary = {"pl_in": {"x": 0, "z": 0}, "villages_in": [{"city": true}, {"x": 100, "z": 0, "seed": 7}, {"x": 600, "z": 0, "seed": 8}, {"x": 900, "z": 0, "seed": 9}], "live_in": {"V8": ["old8"], "OLD1": ["g1", "g2"], "C": ["oldc"]}, "farm_in": ["farmV7"], "cityd_in": 300, "city_in": {"live": {"solid": 1}}, "crows_in": ["crowg"], "huntsite_in": [100, 0], "spawnhunt_in": "huntg", "peacocks_in": null, "cell_in": 420, "wolfok_in": false, "wildplans_in": plans322a, "spawnwild_in": ["sw:W0,0:deer1"], "groups_in": [{"wolves": [{"x": 800, "z": 0, "g": "wg1"}, {"x": 10, "z": 0, "g": "wg2"}]}, {"wolves": []}, {"tag": "nog322"}], "wolfind_in": [5], "manage": "bad322m", "spT": "bad322spt", "live": "bad322live", "farmFor": "bad322farm", "F": "bad322f", "scene": "bad322scene", "err": "bad322err"}
+	var res322a: Dictionary = game._manage_plan_v322(rec322a)
+	expect(res322a["branch"] == "manage_recorded" and res322a["ok"] == true and res322a["result"] == true and res322a.size() == 65 and res322a["sp_out"] == 0 and res322a["vis_out"] == 0, "322a1 recorded full path")
+	expect(res322a["village_records_out"].size() == 4 and res322a["village_records_out"][0]["skipped_out"] == true and res322a["village_records_out"][0]["x_present"] == null and res322a["village_records_out"][1]["key_out"] == "V7" and res322a["village_records_out"][1]["d_out"] == 100.0 and res322a["village_records_out"][1]["gate_live_has_out"] == null and res322a["village_records_out"][1]["farm_index_out"] == 0 and res322a["village_records_out"][1]["created_out"] == true, "322a2 village skip and create")
+	expect(res322a["village_records_out"][2]["key_out"] == "V8" and res322a["village_records_out"][2]["gate_d_lt430_out"] == false and res322a["village_records_out"][2]["gate_live_has_out"] == true and res322a["village_records_out"][2]["gate_d_lt650_out"] == true and res322a["village_records_out"][2]["create_has_out"] == true and res322a["village_records_out"][2]["farm_index_out"] == null, "322a3 village far live gate")
+	expect(res322a["village_records_out"][3]["gate_out"] == false and res322a["village_records_out"][3]["want_out"] == false and res322a["village_records_out"][3]["gate_live_has_out"] == false and res322a["village_records_out"][3]["create_has_out"] == null, "322a4 village far gate")
+	expect(res322a["city_out"]["c_out"]["gate_out"] == true and res322a["city_out"]["c_out"]["live_has_out"] == null and res322a["city_out"]["c_out"]["create_has_out"] == true and res322a["city_out"]["c_out"]["created_out"] == false and res322a["cityfarm_present"] == null, "322a5 city C live")
+	expect(res322a["city_out"]["k_out"]["left_out"] == true and res322a["city_out"]["k_out"]["d_lt380_out"] == true and res322a["city_out"]["k_out"]["gate_live_has_out"] == null and res322a["city_out"]["k_out"]["created_out"] == true and res322a["city_out"]["k_out"]["final_want_out"] == true and res322a["crows_truthy_out"] == true, "322a6 city K precedence left")
+	expect(res322a["city_out"]["h0_out"]["dh_out"] == 100.0 and res322a["city_out"]["h0_out"]["gate_out"] == true and res322a["city_out"]["h0_out"]["created_out"] == true and res322a["huntsite_truthy_out"] == true and res322a["spawnhunt_in"] == "huntg", "322a7 hunt site created")
+	expect(res322a["city_out"]["p_out"]["left_out"] == true and res322a["city_out"]["p_out"]["gate_out"] == true and res322a["city_out"]["p_out"]["created_out"] == false and res322a["city_out"]["p_out"]["want_deleted_out"] == true and res322a["city_out"]["p_out"]["final_want_out"] == false and res322a["peacocks_truthy_out"] == false, "322a8 peacocks falsy deletes want")
+	expect(res322a["ci_out"] == 0 and res322a["cj_out"] == 0 and res322a["wild_records_out"].size() == 3 and res322a["wild_records_out"][0]["key_out"] == "W0,0:deer1" and res322a["wild_records_out"][0]["created_out"] == true and res322a["wild_records_out"][0]["spawn_in"] == "sw:W0,0:deer1" and res322a["wild_records_out"][1]["wolf_eq_out"] == true and res322a["wild_records_out"][1]["spawn_blocked_out"] == true and res322a["wild_records_out"][1]["created_out"] == false and res322a["wild_records_out"][2]["gate_out"] == false, "322a9 wild scan")
+	expect(res322a["wanted_out"] == ["V7", "V8", "C", "K", "H0", "W0,0:deer1", "W0,0:wolf1"], "322a10 wanted order")
+	expect(res322a["live_after_out"].keys() == ["V8", "C", "V7", "K", "H0", "W0,0:deer1"] and res322a["live_after_out"]["V7"] == "farmV7" and res322a["live_after_out"]["H0"] == ["huntg"] and res322a["live_after_out"]["K"] == ["crowg"], "322a11 live after")
+	expect(res322a["sweep_records_out"].size() == 7 and res322a["sweep_records_out"][1]["key_in"] == "OLD1" and res322a["sweep_records_out"][1]["wanted_out"] == false and res322a["sweep_records_out"][1]["groups_count_out"] == 2 and res322a["sweep_records_out"][1]["killed_count_out"] == 2 and res322a["sweep_records_out"][1]["deleted_out"] == true and res322a["sweep_records_out"][0]["deleted_out"] == false and res322a["sweep_records_out"][0]["groups_in"] == null, "322a12 sweep")
+	expect(res322a["cull_records_out"].size() == 2 and res322a["cull_records_out"][0]["beyond_out"] == true and res322a["cull_records_out"][0]["wolfind_index_out"] == 5 and res322a["cull_records_out"][0]["wolfind_ge_zero_out"] == true and res322a["cull_records_out"][0]["group_removed_out"] == true and res322a["cull_records_out"][1]["beyond_out"] == false and res322a["cull_records_out"][1]["wolfind_index_out"] == null and res322a["groups_after_out"][0]["wolves"].size() == 1 and res322a["groups_after_out"][2] == {"tag": "nog322"}, "322a13 cull")
+	expect(rec322a["manage"] == "bad322m" and rec322a["spT"] == "bad322spt" and rec322a["live_in"].has("OLD1") and rec322a["villages_in"][1]["x"] == 100 and rec322a["groups_in"][0]["wolves"].size() == 2, "322a14 garbage and caller untouched")
+	res322a["wanted_out"].append("x322")
+	res322a["live_after_out"].erase("V8")
+	var res322a2: Dictionary = game._manage_plan_v322(rec322a)
+	expect(res322a2["wanted_out"].size() == 7 and res322a2["live_after_out"].has("V8") and res322a2["village_records_out"].size() == 4, "322a15 fresh second call")
+	var plans322b: Array = []
+	for i322b in range(25):
+		plans322b.append({})
+	var rec322b: Dictionary = {"pl_in": {"x": 840, "z": 840}, "live_in": {"C": ["c"]}, "cityd_in": 1000, "huntsite_in": null, "cell_in": 420, "wildplans_in": plans322b}
+	var res322b: Dictionary = game._manage_plan_v322(rec322b)
+	expect(res322b["branch"] == "manage_recorded" and res322b["villages_present"] == false and res322b["villages_in"] == [] and res322b["village_records_out"] == [] and res322b["ci_out"] == 2 and res322b["cj_out"] == 2, "322b1 absent villages cells")
+	expect(res322b["city_out"]["c_out"]["gate_out"] == false and res322b["city_out"]["c_out"]["live_has_out"] == true and res322b["city_out"]["c_out"]["d_lt750_out"] == false and res322b["city_out"]["k_out"]["gate_out"] == false and res322b["city_out"]["k_out"]["d_lt380_out"] == null and res322b["citylive_present"] == false and res322b["citylive_truthy_out"] == false and res322b["city_out"]["h0_out"]["gate_out"] == false and res322b["city_out"]["h0_out"]["dh_out"] == null, "322b2 city gates absent live")
+	expect(res322b["wanted_out"] == [] and res322b["live_after_out"] == {} and res322b["sweep_records_out"].size() == 1 and res322b["sweep_records_out"][0]["killed_count_out"] == 1 and res322b["sweep_records_out"][0]["deleted_out"] == true, "322b3 sweep empties live")
+	expect(res322b["wolfok_present"] == null and res322b["wild_records_out"] == [] and res322b["groups_present"] == false and res322b["groups_after_out"] == [] and res322b["cull_records_out"] == [], "322b4 absent groups wolfok")
+	var res322e1: Dictionary = game._manage_plan_v322({"pl_in": {"x": 0, "z": 0}, "live_in": {}, "villages_in": "bad322villages"})
+	expect(res322e1["branch"] == "manage_failed" and res322e1["ok"] == true and res322e1["result"] == false and res322e1["villages_present"] == true and res322e1["village_records_out"] == null and res322e1["actions"] == [], "322e1 non-array villages fails")
+	var res322e2: Dictionary = game._manage_plan_v322({"pl_in": {"x": 0, "z": 0}, "live_in": {}, "villages_in": ["bad322village"]})
+	expect(res322e2["branch"] == "manage_failed" and res322e2["villages_present"] == true and res322e2["village_records_out"] == null, "322e2 non-dictionary village fails")
+	var res322e3: Dictionary = game._manage_plan_v322({"pl_in": {"x": 0, "z": 0}, "live_in": {}, "villages_in": [{"x": "bad322x", "z": 0, "seed": 1}]})
+	expect(res322e3["branch"] == "manage_failed" and res322e3["village_records_out"] == null, "322e3 non-numeric village x fails")
+	var res322e4: Dictionary = game._manage_plan_v322({"villages_in": [{"x": 1, "z": 2, "seed": 1}]})
+	expect(res322e4["branch"] == "manage_failed" and res322e4["px_present"] == false and res322e4["village_records_out"] == null, "322e4 absent player px fails at village distance")
+	var res322e5: Dictionary = game._manage_plan_v322({"pl_in": {"x": 0, "z": 0}, "live_in": {}, "villages_in": [], "cityd_in": "bad322cityd"})
+	expect(res322e5["branch"] == "manage_failed" and res322e5["cityd_present"] == true and res322e5["city_out"] == null, "322e5 non-numeric city distance fails")
+	var res322e6: Dictionary = game._manage_plan_v322({"pl_in": {"x": 0, "z": 0}, "live_in": {}, "villages_in": [], "cityd_in": 1000, "huntsite_in": "bad322hs"})
+	expect(res322e6["branch"] == "manage_failed" and res322e6["huntsite_present"] == true and res322e6["city_out"] == null, "322e6 non-array hunt site fails")
+	var plans322e7: Array = []
+	for i322e7 in range(24):
+		plans322e7.append({})
+	var res322e7: Dictionary = game._manage_plan_v322({"pl_in": {"x": 0, "z": 0}, "live_in": {}, "villages_in": [], "cityd_in": 1000, "huntsite_in": null, "cell_in": 420, "wildplans_in": plans322e7})
+	expect(res322e7["branch"] == "manage_failed" and res322e7["wildplans_present"] == true and res322e7["wild_records_out"] == null, "322e7 exhausted wild plans fails")
+	var plans322e8: Array = []
+	for i322e8 in range(25):
+		plans322e8.append({})
+	var res322e8: Dictionary = game._manage_plan_v322({"pl_in": {"x": 0, "z": 0}, "live_in": {"OLD1": "bad322gs"}, "villages_in": [], "cityd_in": 1000, "huntsite_in": null, "cell_in": 420, "wildplans_in": plans322e8})
+	expect(res322e8["branch"] == "manage_failed" and res322e8["live_present"] == true and res322e8["sweep_records_out"] == null, "322e8 non-array sweep groups fails")
+	var plans322e9: Array = []
+	for i322e9 in range(25):
+		plans322e9.append({})
+	var res322e9: Dictionary = game._manage_plan_v322({"pl_in": {"x": 0, "z": 0}, "live_in": {}, "villages_in": [], "cityd_in": 1000, "huntsite_in": null, "cell_in": 420, "wildplans_in": plans322e9, "groups_in": [{"wolves": [{"x": 800, "z": 0, "g": "wg"}]}], "wolfind_in": ["bad322idx"]})
+	expect(res322e9["branch"] == "manage_failed" and res322e9["wolfind_present"] == true and res322e9["cull_records_out"] == null, "322e9 non-integer wolves index fails")
+	var res322e10: Dictionary = game._manage_plan_v322({"pl_in": {"x": 0, "z": 0}, "live_in": {}, "villages_in": [], "cityd_in": 300, "city_in": {"live": true}, "cityfarm_in": "cf322", "huntsite_in": null, "cell_in": 420, "wildplans_in": plans322e9})
+	expect(res322e10["branch"] == "manage_failed" and res322e10["crows_present"] == false and res322e10["city_out"] == null, "322e10 absent crows result fails")
+	var res322y1: Dictionary = game._manage_plan_v322(null)
+	expect(res322y1["branch"] == "no_record" and res322y1["ok"] == false and res322y1["result"] == false and res322y1.size() == 65, "322y1 null record")
+	var res322y2: Dictionary = game._manage_plan_v322([1, 2])
+	expect(res322y2["branch"] == "no_record" and res322y2["ok"] == false, "322y2 array record")
+	var res322y3: Dictionary = game._manage_plan_v322("bad322")
+	expect(res322y3["branch"] == "no_record" and res322y3["ok"] == false, "322y3 string record")

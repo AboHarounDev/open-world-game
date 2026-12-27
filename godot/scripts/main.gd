@@ -40598,6 +40598,996 @@ func _wolftick_plan_v321(rec321) -> Dictionary:
  out321["actions"] = acts321
  return out321
 
+func _manage_copy_v322(v322):
+ if typeof(v322) == TYPE_DICTIONARY:
+  return (v322 as Dictionary).duplicate(true)
+ if typeof(v322) == TYPE_ARRAY:
+  return (v322 as Array).duplicate(true)
+ return v322
+func _manage_is_num_v322(v322) -> bool:
+ if typeof(v322) == TYPE_INT or typeof(v322) == TYPE_FLOAT:
+  return is_finite(float(v322))
+ return false
+func _manage_dist_v322(ax322: float, bx322: float, az322: float, bz322: float) -> float:
+ var dx322: float = ax322 - bx322
+ var dz322: float = az322 - bz322
+ var sq322: float = dx322 * dx322 + dz322 * dz322
+ if not is_finite(sq322):
+  return INF
+ return sqrt(sq322)
+func _manage_fail_v322(failed322: Dictionary, pres322: Dictionary) -> Dictionary:
+ var out322: Dictionary = failed322.duplicate(true)
+ var keys322: Array = ["pl_present", "px_present", "pz_present", "villages_present", "live_present", "cityd_present", "citylive_present", "cityfarm_present", "crows_present", "huntsite_present", "spawnhunt_present", "peacocks_present", "cell_present", "wolfok_present", "wildplans_present", "farm_present", "spawnwild_present", "groups_present", "wolfind_present"]
+ for k322 in keys322:
+  if pres322.has(k322):
+   out322[k322] = pres322[k322]
+ return out322
+func _manage_plan_v322(rec322) -> Dictionary:
+ # Manage visibility function part-002:1428-1441 as caller-record data plan, batch 322: the spT, visT and live declarations :1428 together with manage :1429-1441 as one caller plan on the modern single-function pattern, grouped because the declaration line binds the literal zero timers and the empty live map that manage reads and writes throughout, so the declaration line and manage form one contiguous statement block with no separator, on the batch 318 declarations precedent; no grouping with the following v36 section is taken.
+ # Preceding bounds: wolfTick :1422-1426 (batch 321) as the preceding executed bound, the visibility-management section comment :1427 as a bound note, reskinWolves :1418-1421 (batch 320), the existing-wolves section comment :1417 as a bound note, spawnWild :1410-1416 (batch 319), wildPlan with the CELL and WILD declarations :1397-1409 (batch 318), the wilderness section comment :1396 as a bound note, and every earlier bound. Following bound: the blank line :1442 as a bound note, then the v36 crows and hunt section comment :1443, the HROOT, HUNTS, HMOD and hReq declarations :1444, the RC36 and V36 declarations :1445, and crows from :1446 onward, never executed here.
+ # Executor decision: no binding substitute is taken for manage, spT, visT, live, farmFor, cityFarm, crows, huntSite, spawnHunt, peacocks, wildPlan, spawnWild, killGroup, PL, VILLAGES, CITYV, CELL, F, groups or scene, and every such production step stays wording only in declaration_wording, creation_wording, sweep_wording and cull_wording; any such name in the caller record is therefore unconsulted garbage, and the function body and every creation call are never executed against production values. The only caller substitutes taken are pl_in for the player record, villages_in for the villages list, live_in for the initial live map, cityd_in for the city distance, city_in for the city record, cell_in for the cell size, wolfok_in for the wolfOk flag, farm_in and spawnwild_in as running result lists, single cityfarm_in, crows_in, huntsite_in, spawnhunt_in and peacocks_in results, wildplans_in as the running cell-plan list, groups_in for the groups list, and wolfind_in as the running wolves index list. The caller record is never mutated; modelled live and wanted updates are recorded as data on deep copies only.
+ # Declaration and player steps: the declaration records the literal zero timers sp_out and vis_out with no invented update, because the literal manage never assigns spT or visT anywhere. The player record is consulted first at the px read: an absent pl_in records false presence with null px and pz fields and defers the failure to the first arithmetic use, while a present non-dictionary pl_in fails closed at that read only as a documented deviation because the position fields are modelled only on a dictionary receiver. The px and pz fields are then consulted in literal order with presence flags and deep-copied values and no shape rule at the read itself; their finite receiver rule applies at their first arithmetic uses in literal operand order (the village hypot operands, then the hunt hypot operands when no village arithmetic preceded them, then the cell flooring division, after which the wild and cull distances reuse the validated values), failing closed at the failing consultation only as documented deviations.
+ # Villages and live steps: the modelled live map is consulted once before the villages loop with presence flag and a deep copy; an absent live_in records false presence and an empty modelled map, while a present non-dictionary live_in fails closed only as a documented deviation because the map is modelled only on a dictionary receiver. The villages list follows the empty-loop pattern: an absent villages_in records false presence and an empty loop, a present non-array fails closed at that consultation only as a documented deviation, and each element must be a dictionary at its city read, failing closed there only as a documented deviation. The city field is consulted per element with presence flag, a deep-copied value and JS truthiness through the proven twin; an absent or falsy city proceeds exactly as the literal continue does not skip it, and a truthy city records a skip with every later per-village field null. On a proceeded village x then px then z then pz are consulted in literal hypot evaluation order, each present finite numeric or failing closed only as a documented deviation, and the distance is computed on caller substitutes only through the distance helper with any non-finite intermediate failing closed at the distance calculation. The seed is consulted next at the key building with presence flag and a deep-copied value and no shape rule, the suffix being the string form for a present seed and the empty string for an absent seed as a documented modelling choice. The village gate records the literal short-circuit: the below-430 test first, the live-has test only when that test is false, and the below-650 test only when the key is live. On a taken gate the key is wanted and the creation step re-consults live-has in literal order; only when absent is the next farm_in running result consulted, recorded as data and stored into the modelled live map, with an absent, non-array or exhausted farm list failing closed at that consultation only as a documented deviation.
+ # City steps: the city distance substitute is consulted once at the cityD call wording step with presence flag and a finite receiver rule, failing closed there only as a documented deviation, and recorded as city_d_out. The C gate records the same short-circuit shape with its literal 520 and 750 bounds, wants C on a taken gate, and creates through the single cityfarm_in substitute only when C is not modelled-live at the creation consultation. The citylive flag is consulted lazily at the K gate: an absent city_in records false presence and follows the falsy path, a present non-dictionary city_in fails closed at that consultation only as a documented deviation, and a present live field is recorded with presence flag, a deep-copied value and JS truthiness, then reused at every later literal read. The K and P gates record the literal operator-precedence shape as data: the left conjunction is the live flag and the below-bound test in short-circuit order, the right conjunction is live-has then the below-bound test then the live flag again in short-circuit order, and the gate is their or, with every unconsulted component null exactly as the literal short-circuit leaves it unevaluated. On a taken K or P gate the key is first wanted, then at the creation consultation a live key keeps it wanted without consulting the result, while an absent key consults the single crows_in or peacocks_in result: a truthy result is stored into the modelled live map, and a falsy result deletes the key from the modelled wanted set, recorded per gate. The hunt site substitute is consulted once unconditionally at its gate: a falsy result records an untaken hunt block with every later hunt field null, while a truthy result must be an array receiver with both pair elements present finite numeric in hypot operand order or it fails closed at that consultation only as a documented deviation. The hunt distance and gate follow the village shape with literal 420 and 650 bounds, and creation stores the single spawnhunt_in result wrapped in a one-element modelled list exactly as the literal array wrapper does.
+ # Wild, sweep and cull steps: the cell size substitute is consulted at the flooring division after the px validation, present finite numeric and nonzero or failing closed only as a documented deviation because the division is modelled only on such a receiver, then pz is validated and both cell coordinates are recorded. The five-by-five scan consults the wildplans_in running list once per cell in literal loop order with presence recorded at the first cell; an absent, non-array, exhausted or non-dictionary cell plan fails closed at that cell consultation only as a documented deviation. Each entry name and entry record are consulted in plan order; the record must be a dictionary at its x read, failing closed only as a documented deviation, and x, z are present finite numeric in hypot operand order against the already validated player fields. The key is built from the cell coordinates and the entry name as data, and the gate follows the village shape with literal 480 and 700 bounds. Only on a taken gate at the creation step is the entry type consulted, with presence flag, a deep-copied value and no shape rule, the wolf test being a strict text equality with the literal wolf word; the wolfok flag substitute is consulted once at the first wolf-typed creation step and reused thereafter, an absent flag recording the falsy path exactly as the literal flag does, and spawnwild_in running results are consulted only when the literal creation conjunction passes, stored wrapped in a one-element modelled list. The sweep snapshot walks the modelled live keys in insertion order: a wanted key is recorded kept with its groups never consulted, while an unwanted key must hold an array receiver or it fails closed at that consultation only as a documented deviation, its group copies are recorded as data with the kill steps wording only, and the key is deleted from the modelled live map. The cull consults groups_in with the empty-loop pattern for an absent list, a non-array failing closed, and each group must be a dictionary at its wolves read; an absent wolves field records an empty modelled list, a present non-array fails closed at the length consultation as a documented deviation, and each snapshot wolf must be a dictionary at its x read with x and z present finite numeric against the validated player fields. Only beyond the literal 720 bound is the wolf consulted for scene wording and the wolfind_in running index consulted, present integer only or failing closed as a documented deviation, with the three removal steps wording only and the modelled group wolves list spliced at the recorded current index. The closing implicit return stays wording only in return_wording with result true on the recorded path.
+ # No manage, creation, kill or removal operation against production values occurs, and no production read or write on the live map, wanted set, groups, wolves lists, scene or any exported name beyond recorded caller data occurs. The failed template retains only the presence scalars recorded up to the consultation point, with actions empty and every value, list, record and wording field null, as a documented decision following the recent fail-closed patterns; the function has no try block of its own, so no err substitute is taken.
+ var failed322: Dictionary = {}
+ failed322["branch"] = "manage_failed"
+ failed322["ok"] = true
+ failed322["result"] = false
+ failed322["declaration_wording"] = null
+ failed322["sp_out"] = null
+ failed322["vis_out"] = null
+ failed322["pl_present"] = null
+ failed322["pl_in"] = null
+ failed322["px_present"] = null
+ failed322["px_in"] = null
+ failed322["pz_present"] = null
+ failed322["pz_in"] = null
+ failed322["villages_present"] = null
+ failed322["villages_in"] = null
+ failed322["village_records_out"] = null
+ failed322["live_present"] = null
+ failed322["live_in"] = null
+ failed322["cityd_present"] = null
+ failed322["cityd_in"] = null
+ failed322["city_d_out"] = null
+ failed322["city_out"] = null
+ failed322["citylive_present"] = null
+ failed322["citylive_in"] = null
+ failed322["citylive_truthy_out"] = null
+ failed322["cityfarm_present"] = null
+ failed322["cityfarm_in"] = null
+ failed322["crows_present"] = null
+ failed322["crows_in"] = null
+ failed322["crows_truthy_out"] = null
+ failed322["huntsite_present"] = null
+ failed322["huntsite_in"] = null
+ failed322["huntsite_truthy_out"] = null
+ failed322["spawnhunt_present"] = null
+ failed322["spawnhunt_in"] = null
+ failed322["peacocks_present"] = null
+ failed322["peacocks_in"] = null
+ failed322["peacocks_truthy_out"] = null
+ failed322["cell_present"] = null
+ failed322["cell_in"] = null
+ failed322["ci_out"] = null
+ failed322["cj_out"] = null
+ failed322["wolfok_present"] = null
+ failed322["wolfok_in"] = null
+ failed322["wolfok_truthy_out"] = null
+ failed322["wildplans_present"] = null
+ failed322["wildplans_in"] = null
+ failed322["wild_records_out"] = null
+ failed322["farm_present"] = null
+ failed322["farm_in"] = null
+ failed322["spawnwild_present"] = null
+ failed322["spawnwild_in"] = null
+ failed322["sweep_records_out"] = null
+ failed322["groups_present"] = null
+ failed322["groups_in"] = null
+ failed322["groups_after_out"] = null
+ failed322["wolfind_present"] = null
+ failed322["wolfind_in"] = null
+ failed322["cull_records_out"] = null
+ failed322["creation_wording"] = null
+ failed322["sweep_wording"] = null
+ failed322["cull_wording"] = null
+ failed322["wanted_out"] = null
+ failed322["live_after_out"] = null
+ failed322["return_wording"] = null
+ failed322["actions"] = []
+ if typeof(rec322) != TYPE_DICTIONARY:
+  var nr322: Dictionary = failed322.duplicate(true)
+  nr322["ok"] = false
+  nr322["branch"] = "no_record"
+  return nr322
+ var rd322: Dictionary = rec322 as Dictionary
+ var out322: Dictionary = failed322.duplicate(true)
+ out322["branch"] = "manage_recorded"
+ out322["result"] = true
+ var acts322: Array = []
+ var pres322: Dictionary = {}
+ out322["declaration_wording"] = "declaration wording only at literal zero timers and an empty modelled live map; no binding substitute taken for spT, visT, live, manage or any creation helper and never executed against production values"
+ acts322.append("declaration_wording")
+ out322["sp_out"] = 0
+ acts322.append("sp_out")
+ out322["vis_out"] = 0
+ acts322.append("vis_out")
+ var plpres322: bool = rd322.has("pl_in")
+ pres322["pl_present"] = plpres322
+ out322["pl_present"] = plpres322
+ acts322.append("pl_present")
+ var pldict322: Dictionary = {}
+ if plpres322:
+  var plraw322 = rd322["pl_in"]
+  if typeof(plraw322) != TYPE_DICTIONARY:
+   return _manage_fail_v322(failed322, pres322)
+  pldict322 = _manage_copy_v322(plraw322)
+  out322["pl_in"] = _manage_copy_v322(pldict322)
+ acts322.append("pl_in")
+ var pxpres322: bool = pldict322.has("x") if plpres322 else false
+ var pxraw322 = null
+ if pxpres322:
+  pxraw322 = _manage_copy_v322(pldict322["x"])
+ pres322["px_present"] = pxpres322
+ out322["px_present"] = pxpres322
+ acts322.append("px_present")
+ out322["px_in"] = _manage_copy_v322(pxraw322)
+ acts322.append("px_in")
+ var pzpres322: bool = pldict322.has("z") if plpres322 else false
+ var pzraw322 = null
+ if pzpres322:
+  pzraw322 = _manage_copy_v322(pldict322["z"])
+ pres322["pz_present"] = pzpres322
+ out322["pz_present"] = pzpres322
+ acts322.append("pz_present")
+ out322["pz_in"] = _manage_copy_v322(pzraw322)
+ acts322.append("pz_in")
+ var pxdone322: bool = false
+ var pzdone322: bool = false
+ var pxf322: float = 0.0
+ var pzf322: float = 0.0
+ var livepres322: bool = rd322.has("live_in")
+ pres322["live_present"] = livepres322
+ out322["live_present"] = livepres322
+ acts322.append("live_present")
+ var modellive322: Dictionary = {}
+ if livepres322:
+  var liveraw322 = rd322["live_in"]
+  if typeof(liveraw322) != TYPE_DICTIONARY:
+   return _manage_fail_v322(failed322, pres322)
+  modellive322 = _manage_copy_v322(liveraw322)
+  out322["live_in"] = _manage_copy_v322(modellive322)
+ else:
+  out322["live_in"] = {}
+ acts322.append("live_in")
+ var wantset322: Dictionary = {}
+ var wantlist322: Array = []
+ var vilpres322: bool = rd322.has("villages_in")
+ pres322["villages_present"] = vilpres322
+ out322["villages_present"] = vilpres322
+ acts322.append("villages_present")
+ var vilsnap322: Array = []
+ if vilpres322:
+  var vilraw322 = rd322["villages_in"]
+  if typeof(vilraw322) != TYPE_ARRAY:
+   return _manage_fail_v322(failed322, pres322)
+  vilsnap322 = _manage_copy_v322(vilraw322)
+ out322["villages_in"] = _manage_copy_v322(vilsnap322)
+ acts322.append("villages_in")
+ var vrecs322: Array = []
+ var farmidx322: int = 0
+ var farmcons322: bool = false
+ for vi322 in range(vilsnap322.size()):
+  var vel322 = vilsnap322[vi322]
+  var vrec322: Dictionary = {}
+  vrec322["index_out"] = vi322
+  vrec322["city_present"] = null
+  vrec322["city_in"] = null
+  vrec322["city_truthy_out"] = null
+  vrec322["skipped_out"] = null
+  vrec322["x_present"] = null
+  vrec322["x_in"] = null
+  vrec322["z_present"] = null
+  vrec322["z_in"] = null
+  vrec322["d_out"] = null
+  vrec322["seed_present"] = null
+  vrec322["seed_in"] = null
+  vrec322["key_out"] = null
+  vrec322["gate_d_lt430_out"] = null
+  vrec322["gate_live_has_out"] = null
+  vrec322["gate_d_lt650_out"] = null
+  vrec322["gate_out"] = null
+  vrec322["want_out"] = null
+  vrec322["create_has_out"] = null
+  vrec322["farm_index_out"] = null
+  vrec322["farm_in"] = null
+  vrec322["created_out"] = null
+  if typeof(vel322) != TYPE_DICTIONARY:
+   return _manage_fail_v322(failed322, pres322)
+  var veldict322: Dictionary = vel322
+  var vcitypres322: bool = veldict322.has("city")
+  var vcityraw322 = null
+  var vcitytruth322: bool = false
+  if vcitypres322:
+   vcityraw322 = _manage_copy_v322(veldict322["city"])
+   vcitytruth322 = _hp_paint_truthy_v279(vcityraw322)
+  vrec322["city_present"] = vcitypres322
+  vrec322["city_in"] = _manage_copy_v322(vcityraw322)
+  vrec322["city_truthy_out"] = vcitytruth322
+  vrec322["skipped_out"] = vcitytruth322
+  if vcitytruth322:
+   vrecs322.append(vrec322)
+   continue
+  var vxpres322: bool = veldict322.has("x")
+  if not vxpres322:
+   return _manage_fail_v322(failed322, pres322)
+  var vxraw322 = _manage_copy_v322(veldict322["x"])
+  if not _manage_is_num_v322(vxraw322):
+   return _manage_fail_v322(failed322, pres322)
+  var vxf322: float = float(vxraw322)
+  vrec322["x_present"] = vxpres322
+  vrec322["x_in"] = _manage_copy_v322(vxraw322)
+  if not pxdone322:
+   if not pxpres322 or not _manage_is_num_v322(pxraw322):
+    return _manage_fail_v322(failed322, pres322)
+   pxf322 = float(pxraw322)
+   pxdone322 = true
+  var vzpres322: bool = veldict322.has("z")
+  if not vzpres322:
+   return _manage_fail_v322(failed322, pres322)
+  var vzraw322 = _manage_copy_v322(veldict322["z"])
+  if not _manage_is_num_v322(vzraw322):
+   return _manage_fail_v322(failed322, pres322)
+  var vzf322: float = float(vzraw322)
+  vrec322["z_present"] = vzpres322
+  vrec322["z_in"] = _manage_copy_v322(vzraw322)
+  if not pzdone322:
+   if not pzpres322 or not _manage_is_num_v322(pzraw322):
+    return _manage_fail_v322(failed322, pres322)
+   pzf322 = float(pzraw322)
+   pzdone322 = true
+  var vd322: float = _manage_dist_v322(vxf322, pxf322, vzf322, pzf322)
+  if not is_finite(vd322):
+   return _manage_fail_v322(failed322, pres322)
+  vrec322["d_out"] = vd322
+  var vseedpres322: bool = veldict322.has("seed")
+  var vseedraw322 = null
+  if vseedpres322:
+   vseedraw322 = _manage_copy_v322(veldict322["seed"])
+  vrec322["seed_present"] = vseedpres322
+  vrec322["seed_in"] = _manage_copy_v322(vseedraw322)
+  var vseedpart322: String = ""
+  if vseedpres322:
+   if typeof(vseedraw322) == TYPE_STRING:
+    vseedpart322 = String(vseedraw322)
+   else:
+    vseedpart322 = str(vseedraw322)
+  var vkey322: String = "V" + vseedpart322
+  vrec322["key_out"] = vkey322
+  var vlt430322: bool = not (vd322 >= 430.0)
+  vrec322["gate_d_lt430_out"] = vlt430322
+  var vgate322: bool = false
+  if vlt430322:
+   vgate322 = true
+  else:
+   var vhas322: bool = modellive322.has(vkey322)
+   vrec322["gate_live_has_out"] = vhas322
+   var vlt650322: bool = false
+   if vhas322:
+    vlt650322 = not (vd322 >= 650.0)
+    vrec322["gate_d_lt650_out"] = vlt650322
+   vgate322 = vhas322 and vlt650322
+  vrec322["gate_out"] = vgate322
+  vrec322["want_out"] = vgate322
+  if vgate322:
+   if not wantset322.has(vkey322):
+    wantset322[vkey322] = true
+    wantlist322.append(vkey322)
+   var vcreatehas322: bool = modellive322.has(vkey322)
+   vrec322["create_has_out"] = vcreatehas322
+   if not vcreatehas322:
+    if not farmcons322:
+     farmcons322 = true
+     var farmpres322: bool = rd322.has("farm_in")
+     pres322["farm_present"] = farmpres322
+     out322["farm_present"] = farmpres322
+     if farmpres322:
+      var farmraw322 = rd322["farm_in"]
+      if typeof(farmraw322) != TYPE_ARRAY:
+       return _manage_fail_v322(failed322, pres322)
+      out322["farm_in"] = _manage_copy_v322(farmraw322)
+     else:
+      out322["farm_in"] = []
+    var farmarr322: Array = out322["farm_in"]
+    if farmidx322 >= farmarr322.size():
+     return _manage_fail_v322(failed322, pres322)
+    var farmval322 = _manage_copy_v322(farmarr322[farmidx322])
+    vrec322["farm_index_out"] = farmidx322
+    vrec322["farm_in"] = _manage_copy_v322(farmval322)
+    farmidx322 += 1
+    modellive322[vkey322] = _manage_copy_v322(farmval322)
+    vrec322["created_out"] = true
+   else:
+    vrec322["created_out"] = false
+  vrecs322.append(vrec322)
+ out322["village_records_out"] = vrecs322
+ acts322.append("village_records_out")
+ var citydpres322: bool = rd322.has("cityd_in")
+ pres322["cityd_present"] = citydpres322
+ out322["cityd_present"] = citydpres322
+ acts322.append("cityd_present")
+ if not citydpres322:
+  return _manage_fail_v322(failed322, pres322)
+ var citydraw322 = _manage_copy_v322(rd322["cityd_in"])
+ if not _manage_is_num_v322(citydraw322):
+  return _manage_fail_v322(failed322, pres322)
+ var citydf322: float = float(citydraw322)
+ out322["cityd_in"] = _manage_copy_v322(citydraw322)
+ acts322.append("cityd_in")
+ out322["city_d_out"] = citydf322
+ acts322.append("city_d_out")
+ out322["creation_wording"] = "creation wording only for farmFor, cityFarm, crows, huntSite pair use, spawnHunt, peacocks, wildPlan entries and spawnWild; no creation call is executed against production values and modelled live stores record caller substitute results as data only"
+ acts322.append("creation_wording")
+ var crec322: Dictionary = {}
+ var crec_c322: Dictionary = {}
+ crec_c322["d_lt520_out"] = null
+ crec_c322["live_has_out"] = null
+ crec_c322["d_lt750_out"] = null
+ crec_c322["gate_out"] = null
+ crec_c322["want_out"] = null
+ crec_c322["create_has_out"] = null
+ crec_c322["created_out"] = null
+ var crec_k322: Dictionary = {}
+ crec_k322["d_lt380_out"] = null
+ crec_k322["left_out"] = null
+ crec_k322["gate_live_has_out"] = null
+ crec_k322["gate_d_lt600_out"] = null
+ crec_k322["right_live_truthy_out"] = null
+ crec_k322["right_out"] = null
+ crec_k322["gate_out"] = null
+ crec_k322["want_out"] = null
+ crec_k322["create_has_out"] = null
+ crec_k322["created_out"] = null
+ crec_k322["want_deleted_out"] = null
+ crec_k322["final_want_out"] = null
+ var crec_h322: Dictionary = {}
+ crec_h322["hs0_in"] = null
+ crec_h322["hs1_in"] = null
+ crec_h322["dh_out"] = null
+ crec_h322["d_lt420_out"] = null
+ crec_h322["live_has_out"] = null
+ crec_h322["d_lt650_out"] = null
+ crec_h322["gate_out"] = null
+ crec_h322["want_out"] = null
+ crec_h322["create_has_out"] = null
+ crec_h322["created_out"] = null
+ var crec_p322: Dictionary = {}
+ crec_p322["d_lt420_out"] = null
+ crec_p322["left_out"] = null
+ crec_p322["gate_live_has_out"] = null
+ crec_p322["gate_d_lt650_out"] = null
+ crec_p322["right_live_truthy_out"] = null
+ crec_p322["right_out"] = null
+ crec_p322["gate_out"] = null
+ crec_p322["want_out"] = null
+ crec_p322["create_has_out"] = null
+ crec_p322["created_out"] = null
+ crec_p322["want_deleted_out"] = null
+ crec_p322["final_want_out"] = null
+ crec322["c_out"] = crec_c322
+ crec322["k_out"] = crec_k322
+ crec322["h0_out"] = crec_h322
+ crec322["p_out"] = crec_p322
+ var clt520322: bool = not (citydf322 >= 520.0)
+ crec_c322["d_lt520_out"] = clt520322
+ var cgate322: bool = false
+ if clt520322:
+  cgate322 = true
+ else:
+  var chas322: bool = modellive322.has("C")
+  crec_c322["live_has_out"] = chas322
+  var clt750322: bool = false
+  if chas322:
+   clt750322 = not (citydf322 >= 750.0)
+   crec_c322["d_lt750_out"] = clt750322
+  cgate322 = chas322 and clt750322
+ crec_c322["gate_out"] = cgate322
+ crec_c322["want_out"] = cgate322
+ if cgate322:
+  if not wantset322.has("C"):
+   wantset322["C"] = true
+   wantlist322.append("C")
+  var ccreatehas322: bool = modellive322.has("C")
+  crec_c322["create_has_out"] = ccreatehas322
+  if not ccreatehas322:
+   var cfpres322: bool = rd322.has("cityfarm_in")
+   pres322["cityfarm_present"] = cfpres322
+   out322["cityfarm_present"] = cfpres322
+   if not cfpres322:
+    return _manage_fail_v322(failed322, pres322)
+   var cfraw322 = _manage_copy_v322(rd322["cityfarm_in"])
+   out322["cityfarm_in"] = _manage_copy_v322(cfraw322)
+   modellive322["C"] = _manage_copy_v322(cfraw322)
+   crec_c322["created_out"] = true
+  else:
+   crec_c322["created_out"] = false
+ var citylivecons322: bool = false
+ var citylivetruth322: bool = false
+ if not citylivecons322:
+  citylivecons322 = true
+  var citypres322: bool = rd322.has("city_in")
+  pres322["citylive_present"] = citypres322
+  out322["citylive_present"] = citypres322
+  acts322.append("citylive_present")
+  if citypres322:
+   var cityraw322 = rd322["city_in"]
+   if typeof(cityraw322) != TYPE_DICTIONARY:
+    return _manage_fail_v322(failed322, pres322)
+   var citydict322: Dictionary = _manage_copy_v322(cityraw322)
+   out322["citylive_in"] = _manage_copy_v322(citydict322)
+   if citydict322.has("live"):
+    var cityliveraw322 = _manage_copy_v322(citydict322["live"])
+    citylivetruth322 = _hp_paint_truthy_v279(cityliveraw322)
+  out322["citylive_truthy_out"] = citylivetruth322
+  acts322.append("citylive_truthy_out")
+ var kleft322: bool = false
+ var klt380322: bool = false
+ if citylivetruth322:
+  klt380322 = not (citydf322 >= 380.0)
+  crec_k322["d_lt380_out"] = klt380322
+  kleft322 = citylivetruth322 and klt380322
+ crec_k322["left_out"] = kleft322
+ var kgate322: bool = false
+ var kright322: bool = false
+ if kleft322:
+  kgate322 = true
+ else:
+  var khas322: bool = modellive322.has("K")
+  crec_k322["gate_live_has_out"] = khas322
+  var klt600322: bool = false
+  if khas322:
+   klt600322 = not (citydf322 >= 600.0)
+   crec_k322["gate_d_lt600_out"] = klt600322
+   if klt600322:
+    crec_k322["right_live_truthy_out"] = citylivetruth322
+    kright322 = citylivetruth322
+  crec_k322["right_out"] = kright322
+  kgate322 = kright322
+ crec_k322["gate_out"] = kgate322
+ crec_k322["want_out"] = kgate322
+ if kgate322:
+  if not wantset322.has("K"):
+   wantset322["K"] = true
+   wantlist322.append("K")
+  var kcreatehas322: bool = modellive322.has("K")
+  crec_k322["create_has_out"] = kcreatehas322
+  if not kcreatehas322:
+   var crowpres322: bool = rd322.has("crows_in")
+   pres322["crows_present"] = crowpres322
+   out322["crows_present"] = crowpres322
+   if not crowpres322:
+    return _manage_fail_v322(failed322, pres322)
+   var crowraw322 = _manage_copy_v322(rd322["crows_in"])
+   var crowtruth322: bool = _hp_paint_truthy_v279(crowraw322)
+   out322["crows_in"] = _manage_copy_v322(crowraw322)
+   out322["crows_truthy_out"] = crowtruth322
+   crec_k322["created_out"] = crowtruth322
+   if crowtruth322:
+    modellive322["K"] = _manage_copy_v322(crowraw322)
+    crec_k322["want_deleted_out"] = false
+    crec_k322["final_want_out"] = true
+   else:
+    if wantset322.has("K"):
+     wantset322.erase("K")
+     wantlist322.erase("K")
+    crec_k322["want_deleted_out"] = true
+    crec_k322["final_want_out"] = false
+  else:
+   crec_k322["created_out"] = false
+   crec_k322["want_deleted_out"] = false
+   crec_k322["final_want_out"] = true
+ var hspres322: bool = rd322.has("huntsite_in")
+ pres322["huntsite_present"] = hspres322
+ out322["huntsite_present"] = hspres322
+ acts322.append("huntsite_present")
+ var hstruth322: bool = false
+ var hsraw322 = null
+ if hspres322:
+  hsraw322 = _manage_copy_v322(rd322["huntsite_in"])
+  hstruth322 = _hp_paint_truthy_v279(hsraw322)
+  out322["huntsite_in"] = _manage_copy_v322(hsraw322)
+ out322["huntsite_truthy_out"] = hstruth322
+ acts322.append("huntsite_truthy_out")
+ if hstruth322:
+  if typeof(hsraw322) != TYPE_ARRAY:
+   return _manage_fail_v322(failed322, pres322)
+  var hsarr322: Array = hsraw322
+  if hsarr322.size() >= 2:
+   pass
+  else:
+   return _manage_fail_v322(failed322, pres322)
+  var hs0raw322 = _manage_copy_v322(hsarr322[0])
+  if not _manage_is_num_v322(hs0raw322):
+   return _manage_fail_v322(failed322, pres322)
+  var hs0f322: float = float(hs0raw322)
+  crec_h322["hs0_in"] = _manage_copy_v322(hs0raw322)
+  if not pxdone322:
+   if not pxpres322 or not _manage_is_num_v322(pxraw322):
+    return _manage_fail_v322(failed322, pres322)
+   pxf322 = float(pxraw322)
+   pxdone322 = true
+  var hs1raw322 = _manage_copy_v322(hsarr322[1])
+  if not _manage_is_num_v322(hs1raw322):
+   return _manage_fail_v322(failed322, pres322)
+  var hs1f322: float = float(hs1raw322)
+  crec_h322["hs1_in"] = _manage_copy_v322(hs1raw322)
+  if not pzdone322:
+   if not pzpres322 or not _manage_is_num_v322(pzraw322):
+    return _manage_fail_v322(failed322, pres322)
+   pzf322 = float(pzraw322)
+   pzdone322 = true
+  var dh322: float = _manage_dist_v322(hs0f322, pxf322, hs1f322, pzf322)
+  if not is_finite(dh322):
+   return _manage_fail_v322(failed322, pres322)
+  crec_h322["dh_out"] = dh322
+  var hlt420322: bool = not (dh322 >= 420.0)
+  crec_h322["d_lt420_out"] = hlt420322
+  var hgate322: bool = false
+  if hlt420322:
+   hgate322 = true
+  else:
+   var hhas322: bool = modellive322.has("H0")
+   crec_h322["live_has_out"] = hhas322
+   var hlt650322: bool = false
+   if hhas322:
+    hlt650322 = not (dh322 >= 650.0)
+    crec_h322["d_lt650_out"] = hlt650322
+   hgate322 = hhas322 and hlt650322
+  crec_h322["gate_out"] = hgate322
+  crec_h322["want_out"] = hgate322
+  if hgate322:
+   if not wantset322.has("H0"):
+    wantset322["H0"] = true
+    wantlist322.append("H0")
+   var hcreatehas322: bool = modellive322.has("H0")
+   crec_h322["create_has_out"] = hcreatehas322
+   if not hcreatehas322:
+    var shpres322: bool = rd322.has("spawnhunt_in")
+    pres322["spawnhunt_present"] = shpres322
+    out322["spawnhunt_present"] = shpres322
+    if not shpres322:
+     return _manage_fail_v322(failed322, pres322)
+    var shraw322 = _manage_copy_v322(rd322["spawnhunt_in"])
+    out322["spawnhunt_in"] = _manage_copy_v322(shraw322)
+    modellive322["H0"] = [_manage_copy_v322(shraw322)]
+    crec_h322["created_out"] = true
+   else:
+    crec_h322["created_out"] = false
+ else:
+  crec_h322["gate_out"] = false
+  crec_h322["want_out"] = false
+ var pleft322: bool = false
+ var plt420322: bool = false
+ if citylivetruth322:
+  plt420322 = not (citydf322 >= 420.0)
+  crec_p322["d_lt420_out"] = plt420322
+  pleft322 = citylivetruth322 and plt420322
+ crec_p322["left_out"] = pleft322
+ var pgate322: bool = false
+ var pright322: bool = false
+ if pleft322:
+  pgate322 = true
+ else:
+  var phas322: bool = modellive322.has("P")
+  crec_p322["gate_live_has_out"] = phas322
+  var plt650322: bool = false
+  if phas322:
+   plt650322 = not (citydf322 >= 650.0)
+   crec_p322["gate_d_lt650_out"] = plt650322
+   if plt650322:
+    crec_p322["right_live_truthy_out"] = citylivetruth322
+    pright322 = citylivetruth322
+  crec_p322["right_out"] = pright322
+  pgate322 = pright322
+ crec_p322["gate_out"] = pgate322
+ crec_p322["want_out"] = pgate322
+ if pgate322:
+  if not wantset322.has("P"):
+   wantset322["P"] = true
+   wantlist322.append("P")
+  var pcreatehas322: bool = modellive322.has("P")
+  crec_p322["create_has_out"] = pcreatehas322
+  if not pcreatehas322:
+   var pcpres322: bool = rd322.has("peacocks_in")
+   pres322["peacocks_present"] = pcpres322
+   out322["peacocks_present"] = pcpres322
+   if not pcpres322:
+    return _manage_fail_v322(failed322, pres322)
+   var pcraw322 = _manage_copy_v322(rd322["peacocks_in"])
+   var pctruth322: bool = _hp_paint_truthy_v279(pcraw322)
+   out322["peacocks_in"] = _manage_copy_v322(pcraw322)
+   out322["peacocks_truthy_out"] = pctruth322
+   crec_p322["created_out"] = pctruth322
+   if pctruth322:
+    modellive322["P"] = _manage_copy_v322(pcraw322)
+    crec_p322["want_deleted_out"] = false
+    crec_p322["final_want_out"] = true
+   else:
+    if wantset322.has("P"):
+     wantset322.erase("P")
+     wantlist322.erase("P")
+    crec_p322["want_deleted_out"] = true
+    crec_p322["final_want_out"] = false
+  else:
+   crec_p322["created_out"] = false
+   crec_p322["want_deleted_out"] = false
+   crec_p322["final_want_out"] = true
+ out322["city_out"] = crec322
+ acts322.append("city_out")
+ var cellpres322: bool = rd322.has("cell_in")
+ pres322["cell_present"] = cellpres322
+ out322["cell_present"] = cellpres322
+ acts322.append("cell_present")
+ if not pxdone322:
+  if not pxpres322 or not _manage_is_num_v322(pxraw322):
+   return _manage_fail_v322(failed322, pres322)
+  pxf322 = float(pxraw322)
+  pxdone322 = true
+ if not cellpres322:
+  return _manage_fail_v322(failed322, pres322)
+ var cellraw322 = _manage_copy_v322(rd322["cell_in"])
+ if not _manage_is_num_v322(cellraw322):
+  return _manage_fail_v322(failed322, pres322)
+ var cellf322: float = float(cellraw322)
+ if cellf322 == 0.0:
+  return _manage_fail_v322(failed322, pres322)
+ out322["cell_in"] = _manage_copy_v322(cellraw322)
+ acts322.append("cell_in")
+ var ciq322: float = pxf322 / cellf322
+ if not is_finite(ciq322):
+  return _manage_fail_v322(failed322, pres322)
+ var ci322: int = int(floor(ciq322))
+ out322["ci_out"] = ci322
+ acts322.append("ci_out")
+ if not pzdone322:
+  if not pzpres322 or not _manage_is_num_v322(pzraw322):
+   return _manage_fail_v322(failed322, pres322)
+  pzf322 = float(pzraw322)
+  pzdone322 = true
+ var cjq322: float = pzf322 / cellf322
+ if not is_finite(cjq322):
+  return _manage_fail_v322(failed322, pres322)
+ var cj322: int = int(floor(cjq322))
+ out322["cj_out"] = cj322
+ acts322.append("cj_out")
+ var wildrecs322: Array = []
+ var planidx322: int = 0
+ var wolfcons322: bool = false
+ var wolftruth322: bool = false
+ var spawnidx322: int = 0
+ var spawncons322: bool = false
+ for ii322 in range(ci322 - 2, ci322 + 3):
+  for jj322 in range(cj322 - 2, cj322 + 3):
+   if not spawncons322 and planidx322 == 0 and wildrecs322.is_empty():
+    var wppres322: bool = rd322.has("wildplans_in")
+    pres322["wildplans_present"] = wppres322
+    out322["wildplans_present"] = wppres322
+    acts322.append("wildplans_present")
+    if not wppres322:
+     return _manage_fail_v322(failed322, pres322)
+    var wpraw322 = rd322["wildplans_in"]
+    if typeof(wpraw322) != TYPE_ARRAY:
+     return _manage_fail_v322(failed322, pres322)
+    out322["wildplans_in"] = _manage_copy_v322(wpraw322)
+    acts322.append("wildplans_in")
+   var wparr322: Array = out322["wildplans_in"]
+   if planidx322 >= wparr322.size():
+    return _manage_fail_v322(failed322, pres322)
+   var planraw322 = wparr322[planidx322]
+   if typeof(planraw322) != TYPE_DICTIONARY:
+    return _manage_fail_v322(failed322, pres322)
+   var plandict322: Dictionary = _manage_copy_v322(planraw322)
+   var curplanidx322: int = planidx322
+   planidx322 += 1
+   for wname322 in plandict322.keys():
+    var pentry322 = plandict322[wname322]
+    var wrec322: Dictionary = {}
+    wrec322["cell_i_out"] = ii322
+    wrec322["cell_j_out"] = jj322
+    wrec322["plan_index_out"] = curplanidx322
+    wrec322["name_in"] = _manage_copy_v322(wname322)
+    wrec322["key_out"] = null
+    wrec322["p_in"] = null
+    wrec322["x_present"] = null
+    wrec322["x_in"] = null
+    wrec322["z_present"] = null
+    wrec322["z_in"] = null
+    wrec322["d_out"] = null
+    wrec322["d_lt480_out"] = null
+    wrec322["live_has_out"] = null
+    wrec322["d_lt700_out"] = null
+    wrec322["gate_out"] = null
+    wrec322["want_out"] = null
+    wrec322["create_has_out"] = null
+    wrec322["type_present"] = null
+    wrec322["type_in"] = null
+    wrec322["wolf_eq_out"] = null
+    wrec322["wolfok_truthy_out"] = null
+    wrec322["spawn_blocked_out"] = null
+    wrec322["spawn_index_out"] = null
+    wrec322["spawn_in"] = null
+    wrec322["created_out"] = null
+    var wkey322: String = "W" + str(ii322) + "," + str(jj322) + ":" + str(wname322)
+    wrec322["key_out"] = wkey322
+    wrec322["p_in"] = _manage_copy_v322(pentry322)
+    if typeof(pentry322) != TYPE_DICTIONARY:
+     return _manage_fail_v322(failed322, pres322)
+    var pdict322: Dictionary = pentry322
+    var wxpres322: bool = pdict322.has("x")
+    if not wxpres322:
+     return _manage_fail_v322(failed322, pres322)
+    var wxraw322 = _manage_copy_v322(pdict322["x"])
+    if not _manage_is_num_v322(wxraw322):
+     return _manage_fail_v322(failed322, pres322)
+    var wxf322: float = float(wxraw322)
+    wrec322["x_present"] = wxpres322
+    wrec322["x_in"] = _manage_copy_v322(wxraw322)
+    var wzpres322: bool = pdict322.has("z")
+    if not wzpres322:
+     return _manage_fail_v322(failed322, pres322)
+    var wzraw322 = _manage_copy_v322(pdict322["z"])
+    if not _manage_is_num_v322(wzraw322):
+     return _manage_fail_v322(failed322, pres322)
+    var wzf322: float = float(wzraw322)
+    wrec322["z_present"] = wzpres322
+    wrec322["z_in"] = _manage_copy_v322(wzraw322)
+    var wd322: float = _manage_dist_v322(wxf322, pxf322, wzf322, pzf322)
+    if not is_finite(wd322):
+     return _manage_fail_v322(failed322, pres322)
+    wrec322["d_out"] = wd322
+    var wlt480322: bool = not (wd322 >= 480.0)
+    wrec322["d_lt480_out"] = wlt480322
+    var wgate322: bool = false
+    if wlt480322:
+     wgate322 = true
+    else:
+     var whas322: bool = modellive322.has(wkey322)
+     wrec322["live_has_out"] = whas322
+     var wlt700322: bool = false
+     if whas322:
+      wlt700322 = not (wd322 >= 700.0)
+      wrec322["d_lt700_out"] = wlt700322
+     wgate322 = whas322 and wlt700322
+    wrec322["gate_out"] = wgate322
+    wrec322["want_out"] = wgate322
+    if wgate322:
+     if not wantset322.has(wkey322):
+      wantset322[wkey322] = true
+      wantlist322.append(wkey322)
+     var wcreatehas322: bool = modellive322.has(wkey322)
+     wrec322["create_has_out"] = wcreatehas322
+     if not wcreatehas322:
+      var wtypepres322: bool = pdict322.has("type")
+      var wtyperaw322 = null
+      if wtypepres322:
+       wtyperaw322 = _manage_copy_v322(pdict322["type"])
+      wrec322["type_present"] = wtypepres322
+      wrec322["type_in"] = _manage_copy_v322(wtyperaw322)
+      var wwolf322: bool = typeof(wtyperaw322) == TYPE_STRING and String(wtyperaw322) == "wolf"
+      wrec322["wolf_eq_out"] = wwolf322
+      var wblocked322: bool = false
+      if wwolf322:
+       if not wolfcons322:
+        wolfcons322 = true
+        var wokpres322: bool = rd322.has("wolfok_in")
+        pres322["wolfok_present"] = wokpres322
+        out322["wolfok_present"] = wokpres322
+        var wokraw322 = null
+        if wokpres322:
+         wokraw322 = _manage_copy_v322(rd322["wolfok_in"])
+         wolftruth322 = _hp_paint_truthy_v279(wokraw322)
+         out322["wolfok_in"] = _manage_copy_v322(wokraw322)
+        out322["wolfok_truthy_out"] = wolftruth322
+       wrec322["wolfok_truthy_out"] = wolftruth322
+       wblocked322 = not wolftruth322
+      wrec322["spawn_blocked_out"] = wblocked322
+      if not wblocked322:
+       if not spawncons322:
+        spawncons322 = true
+        var sppres322: bool = rd322.has("spawnwild_in")
+        pres322["spawnwild_present"] = sppres322
+        out322["spawnwild_present"] = sppres322
+        if sppres322:
+         var spraw322 = rd322["spawnwild_in"]
+         if typeof(spraw322) != TYPE_ARRAY:
+          return _manage_fail_v322(failed322, pres322)
+         out322["spawnwild_in"] = _manage_copy_v322(spraw322)
+        else:
+         out322["spawnwild_in"] = []
+       var sparr322: Array = out322["spawnwild_in"]
+       if spawnidx322 >= sparr322.size():
+        return _manage_fail_v322(failed322, pres322)
+       var spval322 = _manage_copy_v322(sparr322[spawnidx322])
+       wrec322["spawn_index_out"] = spawnidx322
+       wrec322["spawn_in"] = _manage_copy_v322(spval322)
+       spawnidx322 += 1
+       modellive322[wkey322] = [_manage_copy_v322(spval322)]
+       wrec322["created_out"] = true
+      else:
+       wrec322["created_out"] = false
+     else:
+      wrec322["created_out"] = false
+    wildrecs322.append(wrec322)
+ out322["wild_records_out"] = wildrecs322
+ acts322.append("wild_records_out")
+ out322["sweep_wording"] = "sweep wording only; killGroup steps for unwanted modelled live entries are never executed against production values and modelled deletions record caller data only"
+ acts322.append("sweep_wording")
+ var sweeprecs322: Array = []
+ var livekeys322: Array = modellive322.keys()
+ for si322 in range(livekeys322.size()):
+  var skey322 = livekeys322[si322]
+  var srec322: Dictionary = {}
+  srec322["index_out"] = si322
+  srec322["key_in"] = _manage_copy_v322(skey322)
+  srec322["wanted_out"] = null
+  srec322["groups_in"] = null
+  srec322["groups_count_out"] = null
+  srec322["killed_count_out"] = null
+  srec322["deleted_out"] = null
+  var sw322: bool = wantset322.has(skey322)
+  srec322["wanted_out"] = sw322
+  if sw322:
+   srec322["deleted_out"] = false
+  else:
+   var gsraw322 = modellive322[skey322]
+   if typeof(gsraw322) != TYPE_ARRAY:
+    return _manage_fail_v322(failed322, pres322)
+   var gsarr322: Array = _manage_copy_v322(gsraw322)
+   srec322["groups_in"] = _manage_copy_v322(gsarr322)
+   srec322["groups_count_out"] = gsarr322.size()
+   srec322["killed_count_out"] = gsarr322.size()
+   srec322["deleted_out"] = true
+   modellive322.erase(skey322)
+  sweeprecs322.append(srec322)
+ out322["sweep_records_out"] = sweeprecs322
+ acts322.append("sweep_records_out")
+ out322["cull_wording"] = "cull wording only for wolves list splice, scene removal and group wolves splice beyond the literal far bound; no removal is executed against production values"
+ acts322.append("cull_wording")
+ var grpres322: bool = rd322.has("groups_in")
+ pres322["groups_present"] = grpres322
+ out322["groups_present"] = grpres322
+ acts322.append("groups_present")
+ var grsnap322: Array = []
+ if grpres322:
+  var grraw322 = rd322["groups_in"]
+  if typeof(grraw322) != TYPE_ARRAY:
+   return _manage_fail_v322(failed322, pres322)
+  grsnap322 = _manage_copy_v322(grraw322)
+ out322["groups_in"] = _manage_copy_v322(grsnap322)
+ acts322.append("groups_in")
+ var grmodel322: Array = _manage_copy_v322(grsnap322)
+ var cullrecs322: Array = []
+ var wolfindidx322: int = 0
+ var wolfindcons322: bool = false
+ for gi322 in range(grsnap322.size()):
+  var gel322 = grsnap322[gi322]
+  if typeof(gel322) != TYPE_DICTIONARY:
+   return _manage_fail_v322(failed322, pres322)
+  var geldict322: Dictionary = gel322
+  var gwolpres322: bool = geldict322.has("wolves")
+  var gwolsnap322: Array = []
+  if gwolpres322:
+   var gwolraw322 = geldict322["wolves"]
+   if typeof(gwolraw322) != TYPE_ARRAY:
+    return _manage_fail_v322(failed322, pres322)
+   gwolsnap322 = _manage_copy_v322(gwolraw322)
+  var removed322: int = 0
+  for wi322 in range(gwolsnap322.size()):
+   var wel322 = gwolsnap322[wi322]
+   var crec322b: Dictionary = {}
+   crec322b["group_index_out"] = gi322
+   crec322b["wolf_index_out"] = wi322
+   crec322b["g_present"] = null
+   crec322b["g_in"] = null
+   crec322b["x_present"] = null
+   crec322b["x_in"] = null
+   crec322b["z_present"] = null
+   crec322b["z_in"] = null
+   crec322b["d_out"] = null
+   crec322b["beyond_out"] = null
+   crec322b["wolfind_index_out"] = null
+   crec322b["wolfind_ge_zero_out"] = null
+   crec322b["wolves_removed_out"] = null
+   crec322b["group_splice_index_out"] = null
+   crec322b["group_removed_out"] = null
+   if typeof(wel322) != TYPE_DICTIONARY:
+    return _manage_fail_v322(failed322, pres322)
+   var wdict322: Dictionary = wel322
+   var wxpres322: bool = wdict322.has("x")
+   if not wxpres322:
+    return _manage_fail_v322(failed322, pres322)
+   var wxraw322 = _manage_copy_v322(wdict322["x"])
+   if not _manage_is_num_v322(wxraw322):
+    return _manage_fail_v322(failed322, pres322)
+   var wxf322: float = float(wxraw322)
+   crec322b["x_present"] = wxpres322
+   crec322b["x_in"] = _manage_copy_v322(wxraw322)
+   var wzpres322: bool = wdict322.has("z")
+   if not wzpres322:
+    return _manage_fail_v322(failed322, pres322)
+   var wzraw322 = _manage_copy_v322(wdict322["z"])
+   if not _manage_is_num_v322(wzraw322):
+    return _manage_fail_v322(failed322, pres322)
+   var wzf322: float = float(wzraw322)
+   crec322b["z_present"] = wzpres322
+   crec322b["z_in"] = _manage_copy_v322(wzraw322)
+   var wd322b: float = _manage_dist_v322(wxf322, pxf322, wzf322, pzf322)
+   if not is_finite(wd322b):
+    return _manage_fail_v322(failed322, pres322)
+   crec322b["d_out"] = wd322b
+   var wbeyond322: bool = wd322b > 720.0
+   crec322b["beyond_out"] = wbeyond322
+   if wbeyond322:
+    var wgpres322: bool = wdict322.has("g")
+    var wgraw322 = null
+    if wgpres322:
+     wgraw322 = _manage_copy_v322(wdict322["g"])
+    crec322b["g_present"] = wgpres322
+    crec322b["g_in"] = _manage_copy_v322(wgraw322)
+    if not wolfindcons322:
+     wolfindcons322 = true
+     var wippres322: bool = rd322.has("wolfind_in")
+     pres322["wolfind_present"] = wippres322
+     out322["wolfind_present"] = wippres322
+     if not wippres322:
+      return _manage_fail_v322(failed322, pres322)
+     var wipraw322 = rd322["wolfind_in"]
+     if typeof(wipraw322) != TYPE_ARRAY:
+      return _manage_fail_v322(failed322, pres322)
+     out322["wolfind_in"] = _manage_copy_v322(wipraw322)
+    var wiparr322: Array = out322["wolfind_in"]
+    if wolfindidx322 >= wiparr322.size():
+     return _manage_fail_v322(failed322, pres322)
+    var wipval322 = wiparr322[wolfindidx322]
+    if typeof(wipval322) != TYPE_INT:
+     return _manage_fail_v322(failed322, pres322)
+    var wipint322: int = int(wipval322)
+    wolfindidx322 += 1
+    var wge322: bool = wipint322 >= 0
+    crec322b["wolfind_index_out"] = wipint322
+    crec322b["wolfind_ge_zero_out"] = wge322
+    crec322b["wolves_removed_out"] = wge322
+    var curidx322: int = wi322 - removed322
+    crec322b["group_splice_index_out"] = curidx322
+    var gmodel322: Dictionary = grmodel322[gi322]
+    if gmodel322.has("wolves"):
+     var gmwol322: Array = gmodel322["wolves"]
+     if curidx322 >= 0 and not (curidx322 >= gmwol322.size()):
+      gmwol322.remove_at(curidx322)
+      gmodel322["wolves"] = gmwol322
+      grmodel322[gi322] = gmodel322
+      crec322b["group_removed_out"] = true
+      removed322 += 1
+     else:
+      crec322b["group_removed_out"] = false
+    else:
+     crec322b["group_removed_out"] = false
+   cullrecs322.append(crec322b)
+ out322["groups_after_out"] = grmodel322
+ acts322.append("groups_after_out")
+ out322["cull_records_out"] = cullrecs322
+ acts322.append("cull_records_out")
+ out322["wanted_out"] = _manage_copy_v322(wantlist322)
+ acts322.append("wanted_out")
+ out322["live_after_out"] = _manage_copy_v322(modellive322)
+ acts322.append("live_after_out")
+ out322["return_wording"] = "return wording only; the manage function has no literal return value and no production result is returned"
+ acts322.append("return_wording")
+ out322["actions"] = acts322
+ return out322
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
