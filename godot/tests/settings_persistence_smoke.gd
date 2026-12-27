@@ -19876,3 +19876,49 @@ func _run() -> void:
 	expect(res310y2["branch"] == "no_record" and res310y2["ok"] == false, "310y2 array record")
 	var res310y3: Dictionary = game._solidhit_plan_v310("bad310")
 	expect(res310y3["branch"] == "no_record" and res310y3["ok"] == false, "310y3 string record")
+	var rec311a: Dictionary = {"kind_in": "wolves311", "x_in": 3, "z_in": 4, "rad_in": 9, "ok_in": "okfunc311", "key_in": "k311", "groups_in": [{"seed": 1}]}
+	var res311a: Dictionary = game._group_plan_v311(rec311a)
+	expect(res311a["branch"] == "group_recorded" and res311a["ok"] and res311a["result"] == true and res311a.size() == 27, "311a1 recorded size27")
+	expect(res311a["actions"].size() == 23 and res311a["actions"][22] == "return_wording" and res311a["actions"][0] == "declaration_wording" and res311a["push_wording"] != null, "311a2 actions order")
+	expect(res311a["record_out"] == {"kind": "wolves311", "x": 3, "z": 4, "rad": 9, "ok": "okfunc311", "key": "k311", "mem": [], "wolves": [], "dead": false} and res311a["record_keys"] == ["kind", "x", "z", "rad", "ok", "key", "mem", "wolves", "dead"] and res311a["mem_out"] == [] and res311a["wolves_out"] == [] and res311a["dead_out"] == false, "311a3 record fields literal")
+	expect(res311a["groups_present"] == true and res311a["groups_after_out"].size() == 2 and res311a["groups_after_out"][0] == {"seed": 1} and res311a["groups_after_out"][1]["kind"] == "wolves311" and rec311a["groups_in"].size() == 1 and rec311a["kind_in"] == "wolves311", "311a4 push modelled caller untouched")
+	var rec311b: Dictionary = {"groups_in": []}
+	var res311b: Dictionary = game._group_plan_v311(rec311b)
+	expect(res311b["branch"] == "group_recorded" and res311b["kind_present"] == false and res311b["kind_in"] == null and res311b["x_present"] == false and res311b["rad_present"] == false and res311b["ok_present"] == false and res311b["ok_in"] == null and res311b["key_present"] == false, "311b1 absent args flags null")
+	expect(res311b["record_out"]["kind"] == null and res311b["record_out"]["ok"] == null and res311b["record_out"]["mem"] == [] and res311b["record_out"]["dead"] == false and res311b["actions"].size() == 23 and res311b["groups_after_out"].size() == 1, "311b2 absent args record and actions")
+	var rec311c: Dictionary = {"kind_in": "deer311", "x_in": 1, "z_in": 2, "rad_in": 5, "ok_in": 0, "key_in": "kc311", "groups_in": [], "group": "bad311g", "F": "bad311F", "groups": "bad311gs", "fill": "bad311fill"}
+	var res311c: Dictionary = game._group_plan_v311(rec311c)
+	expect(res311c["branch"] == "group_recorded" and res311c["record_out"]["kind"] == "deer311" and rec311c["group"] == "bad311g" and rec311c["F"] == "bad311F" and rec311c["groups"] == "bad311gs" and rec311c["fill"] == "bad311fill", "311c1 garbage names unconsulted")
+	var rec311d: Dictionary = {"kind_in": {"a": [1, 2]}, "x_in": [3], "z_in": 4, "rad_in": {"r": [5]}, "ok_in": "ok311d", "key_in": "kd311", "groups_in": [{"seed": [1]}]}
+	var res311d: Dictionary = game._group_plan_v311(rec311d)
+	expect(rec311d["kind_in"] == {"a": [1, 2]} and res311d["record_out"]["kind"] == {"a": [1, 2]} and res311d["record_out"]["rad"] == {"r": [5]} and res311d["kind_in"] == {"a": [1, 2]}, "311d1 deep copied values")
+	res311d["record_out"]["kind"]["a"].append(99)
+	res311d["groups_after_out"][1]["kind"]["a"].append(100)
+	expect(rec311d["kind_in"]["a"] == [1, 2] and res311d["record_out"]["kind"]["a"] == [1, 2, 99] and res311d["groups_after_out"][1]["kind"]["a"] == [1, 2, 100] and rec311d["groups_in"][0]["seed"] == [1], "311d2 separate copies no caller mutation")
+	var rec311e: Dictionary = {"kind_in": "boar311", "x_in": 0, "z_in": 0, "rad_in": 2, "ok_in": "oke311", "key_in": "ke311", "groups_in": []}
+	var res311e1: Dictionary = game._group_plan_v311(rec311e)
+	var res311e2: Dictionary = game._group_plan_v311(rec311e)
+	res311e1["record_out"]["mem"].append("m311")
+	expect(res311e1["record_out"]["mem"] == ["m311"] and res311e2["record_out"]["mem"] == [] and res311e2["record_out"]["wolves"] == [] and res311e1["record_out"]["wolves"] == [] and res311e2["groups_after_out"][0]["mem"] == [], "311e1 fresh lists per call")
+	expect(rec311e["groups_in"].size() == 0 and res311e2["groups_after_out"].size() == 1 and res311e2["mem_out"] == [] and res311e2["wolves_out"] == [], "311e2 caller groups untouched fresh outs")
+	var rec311f: Dictionary = {"kind_in": "kf311", "x_in": 0, "z_in": 0, "rad_in": 1, "ok_in": "okf311", "key_in": "kkf311"}
+	var res311f: Dictionary = game._group_plan_v311(rec311f)
+	expect(res311f["branch"] == "group_failed" and res311f["ok"] and res311f["result"] == false and res311f["kind_present"] == true and res311f["key_present"] == true and res311f["groups_present"] == false and res311f["groups_in"] == null and res311f["record_out"] == null and res311f["actions"] == [], "311f1 absent groups fails at push")
+	var rec311g: Dictionary = {"kind_in": "kg311", "x_in": 0, "z_in": 0, "rad_in": 1, "ok_in": "okg311", "key_in": "kkg311", "groups_in": "bad311gs2"}
+	var res311g: Dictionary = game._group_plan_v311(rec311g)
+	expect(res311g["branch"] == "group_failed" and res311g["groups_present"] == true and res311g["kind_present"] == true and res311g["record_out"] == null and res311g["groups_after_out"] == null, "311g1 non array groups fails at push")
+	var rec311h: Dictionary = {"kind_in": "k311h", "key_in": 7, "groups_in": []}
+	var res311h: Dictionary = game._group_plan_v311(rec311h)
+	expect(res311h["kind_present"] == true and res311h["x_present"] == false and res311h["z_in"] == null and res311h["ok_present"] == false and res311h["key_present"] == true and res311h["record_out"]["x"] == null and res311h["record_out"]["ok"] == null and res311h["record_out"]["kind"] == "k311h" and res311h["record_out"]["key"] == 7, "311h1 partial args stored nulls")
+	var rec311i: Dictionary = {"kind_in": "ki311", "x_in": 0, "z_in": 0, "rad_in": {"r": [5]}, "ok_in": "notcall311", "key_in": "ki2", "groups_in": []}
+	var res311i: Dictionary = game._group_plan_v311(rec311i)
+	expect(res311i["branch"] == "group_recorded" and res311i["record_out"]["ok"] == "notcall311" and res311i["ok_in"] == "notcall311" and res311i["record_out"]["rad"] == {"r": [5]}, "311i1 stored ok never executed")
+	var rec311j: Dictionary = {}
+	var res311j: Dictionary = game._group_plan_v311(rec311j)
+	expect(res311j["branch"] == "group_failed" and res311j["kind_present"] == false and res311j["x_present"] == false and res311j["ok_present"] == false and res311j["key_present"] == false and res311j["groups_present"] == false and res311j["actions"] == [], "311j1 empty record fails only at groups")
+	var res311k1: Dictionary = game._group_plan_v311(null)
+	expect(res311k1["branch"] == "no_record" and res311k1["ok"] == false and res311k1["result"] == false and res311k1.size() == 27, "311k1 null record")
+	var res311k2: Dictionary = game._group_plan_v311([1, 2])
+	expect(res311k2["branch"] == "no_record" and res311k2["ok"] == false, "311k2 array record")
+	var res311k3: Dictionary = game._group_plan_v311("bad311")
+	expect(res311k3["branch"] == "no_record" and res311k3["ok"] == false, "311k3 string record")

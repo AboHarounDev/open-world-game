@@ -35542,6 +35542,204 @@ func _solidhit_plan_v310(rec310) -> Dictionary:
  acts310.append("return_wording")
  out310["actions"] = acts310
  return out310
+
+func _group_copy_v311(v311):
+ if typeof(v311) == TYPE_DICTIONARY:
+  return (v311 as Dictionary).duplicate(true)
+ if typeof(v311) == TYPE_ARRAY:
+  return (v311 as Array).duplicate(true)
+ return v311
+func _group_plan_v311(rec311) -> Dictionary:
+ # Group record builder part-002:1353 as caller-record data plan, batch 311.
+ # Preceding bounds: solidHit :1349-1351 (batch 310) as the preceding executed bound, dry :1348 (batch 309), cityD :1347 (batch 308), vilD :1346 (batch 307), roadD :1344-1345 (batch 306), rgBuild :1341-1343 (batch 305), play :1336-1338 (batch 304), inst :1329-1335 (batch 303), mkTpl :1318-1328 (batch 302), fixMats36 :1314-1317 (batch 301), fixMats :1308-1313 (batch 300), need :1307 (batch 299), fire :1306 (batch 298), pump2 :1300-1305 (batch 297), the lazy-loading section comment :1299 as a bound note, rngF :1298 (batch 296), hash :1297 (batch 295), H :1296 (batch 294), the fauna F initial record :1295 (batch 293), the crow table additions :1294 (batch 292), KB :1293 (batch 291), the F36 model-name table :1290-1292 (batch 290), the v36 section comment :1289 as a bound note, the FAUNA IIFE opening block :1282-1288 (batch 289) and every earlier bound. The helper-maps section comment at :1339 and the road grid declaration line at :1340 are bound notes only in this batch. Following bound: the fill function at :1354-1356 as a bound note and the killGroup function at :1357 and everything from :1357 onward, never executed here. The groups section comment at :1352 is a bound note only in this batch.
+ # Executor decision: group alone as one caller-record plan on the single-statement pattern, because the declaration, the record build storing the six arguments literally followed by the two empty lists and the false dead flag, the push into the groups list and the return of the built record form one literal function statement on one physical line with no seam; no grouping with the groups comment at :1352 or the fill function at :1354-1356 is taken, the comment being a section bound note and fill being the following separate statement. No group binding substitute is taken and the declaration step is recorded in words only in declaration_wording, following the wording-only declaration precedents; any group, fill or F name in the caller record is therefore unconsulted garbage, and the function body is never executed against production values. No F or groups substitute under those exported names is taken either; the receiving list is modelled only through the caller substitute below.
+ # Argument steps: the six arguments kind, x, z, rad, ok and key are caller substitutes consulted at the record-build storage step in that exact literal order, each with its presence flag, so an absent argument records presence false and a null value at that same consultation point exactly as the literal storage of an absent argument stores an undefined value and takes no failing path, and a present value is recorded as data deep-copied when it is a dictionary or an array with no shape or finiteness rule for any argument, because the literal body only stores each argument literally and examines none of them in this slice. The ok argument is a stored validity-function value consulted here only as stored caller data at its storage point and never executed in this slice, its later execution inside fill being excluded with the following bound; any shape under an unconsulted name stays unconsulted garbage.
+ # Record steps: the built record stores the six consulted argument values literally in literal field order, then a fresh empty list for mem, then a fresh empty list for wolves, then the literal false value for dead, all recorded as data in record_out with the literal key order recorded in record_keys and the two fresh lists and the false flag also recorded as data in mem_out, wolves_out and dead_out; the two lists are created fresh on every call and are never shared between calls, exactly as the literal list literals behave.
+ # Receiving-list and push steps: the groups list is the caller substitute groups_in consulted only at the push step with presence flag groups_present and modelled only on an array receiver, so an absent list or a present non-array list fails closed at that consultation point only as a documented deviation because the push is modelled only on an array receiver. On a present array the modelled list starts from a deep copy of the substitute so the caller record is never modified, the push step itself stays wording only in push_wording with no production push executed and no exported name read or written, and a deep copy of the built record is appended to the modelled copy and recorded as data in groups_after_out exactly as the literal push appends the built record. The return step stays wording only in return_wording, with the built record itself returned as data in record_out and the recorded path marked true in the result field following the recent recorded-path patterns.
+ # Catch and failure handling: the function has no try block of its own, so no err substitute is taken and any err name in the caller record is unconsulted garbage; the failed template is reachable only on the receiving-list consultation paths above and retains only the scalar presence fields recorded up to the consultation point, with actions empty and every record, list, value and wording field null, as a documented decision following the recent fail-closed patterns. No group, fill or killGroup execution against production values occurs, the stored ok validity value is never executed, and no production read or write on F, groups or any exported name beyond recorded caller data occurs.
+ var failed311: Dictionary = {}
+ failed311["branch"] = "group_failed"
+ failed311["ok"] = true
+ failed311["result"] = false
+ failed311["declaration_wording"] = null
+ failed311["kind_present"] = null
+ failed311["kind_in"] = null
+ failed311["x_present"] = null
+ failed311["x_in"] = null
+ failed311["z_present"] = null
+ failed311["z_in"] = null
+ failed311["rad_present"] = null
+ failed311["rad_in"] = null
+ failed311["ok_present"] = null
+ failed311["ok_in"] = null
+ failed311["key_present"] = null
+ failed311["key_in"] = null
+ failed311["record_out"] = null
+ failed311["record_keys"] = null
+ failed311["mem_out"] = null
+ failed311["wolves_out"] = null
+ failed311["dead_out"] = null
+ failed311["groups_present"] = null
+ failed311["groups_in"] = null
+ failed311["groups_after_out"] = null
+ failed311["push_wording"] = null
+ failed311["return_wording"] = null
+ failed311["actions"] = []
+ if typeof(rec311) != TYPE_DICTIONARY:
+  var nr311: Dictionary = failed311.duplicate(true)
+  nr311["ok"] = false
+  nr311["branch"] = "no_record"
+  return nr311
+ var rd311: Dictionary = rec311 as Dictionary
+ var out311: Dictionary = failed311.duplicate(true)
+ out311["branch"] = "group_recorded"
+ out311["result"] = true
+ var acts311: Array = []
+ var kindpres311 = null
+ var xpres311 = null
+ var zpres311 = null
+ var radpres311 = null
+ var okpres311 = null
+ var keypres311 = null
+ var groupspres311 = null
+ var kindraw311 = null
+ var xraw311 = null
+ var zraw311 = null
+ var radraw311 = null
+ var okraw311 = null
+ var keyraw311 = null
+ out311["declaration_wording"] = "group declaration wording only; binding recorded in words only, never executed against production values and no binding substitute taken"
+ acts311.append("declaration_wording")
+ kindpres311 = rd311.has("kind_in")
+ if kindpres311:
+  kindraw311 = _group_copy_v311(rd311["kind_in"])
+  out311["kind_present"] = true
+  acts311.append("kind_present")
+  out311["kind_in"] = kindraw311
+  acts311.append("kind_in")
+ else:
+  out311["kind_present"] = false
+  acts311.append("kind_present")
+  out311["kind_in"] = null
+  acts311.append("kind_in")
+ xpres311 = rd311.has("x_in")
+ if xpres311:
+  xraw311 = _group_copy_v311(rd311["x_in"])
+  out311["x_present"] = true
+  acts311.append("x_present")
+  out311["x_in"] = xraw311
+  acts311.append("x_in")
+ else:
+  out311["x_present"] = false
+  acts311.append("x_present")
+  out311["x_in"] = null
+  acts311.append("x_in")
+ zpres311 = rd311.has("z_in")
+ if zpres311:
+  zraw311 = _group_copy_v311(rd311["z_in"])
+  out311["z_present"] = true
+  acts311.append("z_present")
+  out311["z_in"] = zraw311
+  acts311.append("z_in")
+ else:
+  out311["z_present"] = false
+  acts311.append("z_present")
+  out311["z_in"] = null
+  acts311.append("z_in")
+ radpres311 = rd311.has("rad_in")
+ if radpres311:
+  radraw311 = _group_copy_v311(rd311["rad_in"])
+  out311["rad_present"] = true
+  acts311.append("rad_present")
+  out311["rad_in"] = radraw311
+  acts311.append("rad_in")
+ else:
+  out311["rad_present"] = false
+  acts311.append("rad_present")
+  out311["rad_in"] = null
+  acts311.append("rad_in")
+ okpres311 = rd311.has("ok_in")
+ if okpres311:
+  okraw311 = _group_copy_v311(rd311["ok_in"])
+  out311["ok_present"] = true
+  acts311.append("ok_present")
+  out311["ok_in"] = okraw311
+  acts311.append("ok_in")
+ else:
+  out311["ok_present"] = false
+  acts311.append("ok_present")
+  out311["ok_in"] = null
+  acts311.append("ok_in")
+ keypres311 = rd311.has("key_in")
+ if keypres311:
+  keyraw311 = _group_copy_v311(rd311["key_in"])
+  out311["key_present"] = true
+  acts311.append("key_present")
+  out311["key_in"] = keyraw311
+  acts311.append("key_in")
+ else:
+  out311["key_present"] = false
+  acts311.append("key_present")
+  out311["key_in"] = null
+  acts311.append("key_in")
+ var mem311: Array = []
+ var wolves311: Array = []
+ var grec311: Dictionary = {}
+ grec311["kind"] = _group_copy_v311(kindraw311)
+ grec311["x"] = _group_copy_v311(xraw311)
+ grec311["z"] = _group_copy_v311(zraw311)
+ grec311["rad"] = _group_copy_v311(radraw311)
+ grec311["ok"] = _group_copy_v311(okraw311)
+ grec311["key"] = _group_copy_v311(keyraw311)
+ grec311["mem"] = mem311
+ grec311["wolves"] = wolves311
+ grec311["dead"] = false
+ out311["record_out"] = grec311
+ acts311.append("record_out")
+ out311["record_keys"] = ["kind", "x", "z", "rad", "ok", "key", "mem", "wolves", "dead"]
+ acts311.append("record_keys")
+ out311["mem_out"] = mem311
+ acts311.append("mem_out")
+ out311["wolves_out"] = wolves311
+ acts311.append("wolves_out")
+ out311["dead_out"] = false
+ acts311.append("dead_out")
+ groupspres311 = rd311.has("groups_in")
+ if not groupspres311:
+  var fail311g: Dictionary = failed311.duplicate(true)
+  fail311g["kind_present"] = kindpres311
+  fail311g["x_present"] = xpres311
+  fail311g["z_present"] = zpres311
+  fail311g["rad_present"] = radpres311
+  fail311g["ok_present"] = okpres311
+  fail311g["key_present"] = keypres311
+  fail311g["groups_present"] = groupspres311
+  return fail311g
+ var groupsraw311 = rd311["groups_in"]
+ if typeof(groupsraw311) != TYPE_ARRAY:
+  var fail311gb: Dictionary = failed311.duplicate(true)
+  fail311gb["kind_present"] = kindpres311
+  fail311gb["x_present"] = xpres311
+  fail311gb["z_present"] = zpres311
+  fail311gb["rad_present"] = radpres311
+  fail311gb["ok_present"] = okpres311
+  fail311gb["key_present"] = keypres311
+  fail311gb["groups_present"] = groupspres311
+  return fail311gb
+ out311["groups_present"] = true
+ acts311.append("groups_present")
+ out311["groups_in"] = _group_copy_v311(groupsraw311)
+ acts311.append("groups_in")
+ out311["push_wording"] = "push wording only; the built record is appended to the modelled copy of the caller groups list in literal order after the record build and no production groups push is executed and no exported name is read or written"
+ acts311.append("push_wording")
+ var groupsmodel311: Array = _group_copy_v311(groupsraw311)
+ groupsmodel311.append(_group_copy_v311(grec311))
+ out311["groups_after_out"] = groupsmodel311
+ acts311.append("groups_after_out")
+ out311["return_wording"] = "return wording only; the built record itself is returned as data in record_out and no production group result is returned"
+ acts311.append("return_wording")
+ out311["actions"] = acts311
+ return out311
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
