@@ -38428,6 +38428,1170 @@ func _peacocks_plan_v317(rec317) -> Dictionary:
  acts317.append("return_wording")
  out317["actions"] = acts317
  return out317
+func _wild_copy_v318(v318):
+ if typeof(v318) == TYPE_DICTIONARY:
+  return (v318 as Dictionary).duplicate(true)
+ if typeof(v318) == TYPE_ARRAY:
+  return (v318 as Array).duplicate(true)
+ return v318
+func _wild_is_num_v318(v318) -> bool:
+ if typeof(v318) == TYPE_INT:
+  return true
+ if typeof(v318) == TYPE_FLOAT:
+  return is_finite(v318)
+ return false
+func _wild_fail_v318(failed318: Dictionary, pres318: Dictionary) -> Dictionary:
+ var out318: Dictionary = failed318.duplicate(true)
+ if pres318.has("i_present"):
+  out318["i_present"] = pres318["i_present"]
+ if pres318.has("j_present"):
+  out318["j_present"] = pres318["j_present"]
+ if pres318.has("wild_present"):
+  out318["wild_present"] = pres318["wild_present"]
+ if pres318.has("hash_present"):
+  out318["hash_present"] = pres318["hash_present"]
+ if pres318.has("cfg_present"):
+  out318["cfg_present"] = pres318["cfg_present"]
+ if pres318.has("hw_present"):
+  out318["hw_present"] = pres318["hw_present"]
+ if pres318.has("hh_present"):
+  out318["hh_present"] = pres318["hh_present"]
+ if pres318.has("cityzone_present"):
+  out318["cityzone_present"] = pres318["cityzone_present"]
+ if pres318.has("citywr_present"):
+  out318["citywr_present"] = pres318["citywr_present"]
+ if pres318.has("spawn_present"):
+  out318["spawn_present"] = pres318["spawn_present"]
+ if pres318.has("spawnx_present"):
+  out318["spawnx_present"] = pres318["spawnx_present"]
+ if pres318.has("spawnz_present"):
+  out318["spawnz_present"] = pres318["spawnz_present"]
+ if pres318.has("nat_present"):
+  out318["nat_present"] = pres318["nat_present"]
+ if pres318.has("dry_present"):
+  out318["dry_present"] = pres318["dry_present"]
+ if pres318.has("coast_present"):
+  out318["coast_present"] = pres318["coast_present"]
+ if pres318.has("road_present"):
+  out318["road_present"] = pres318["road_present"]
+ if pres318.has("vil_present"):
+  out318["vil_present"] = pres318["vil_present"]
+ if pres318.has("cityd_present"):
+  out318["cityd_present"] = pres318["cityd_present"]
+ if pres318.has("camps_present"):
+  out318["camps_present"] = pres318["camps_present"]
+ if pres318.has("camperr_present"):
+  out318["camperr_present"] = pres318["camperr_present"]
+ return out318
+func _wild_numdraw_v318(st318: Dictionary, rd318: Dictionary, key318: String) -> Array:
+ if not st318["ready"]:
+  if not rd318.has(key318):
+   return [false, 0.0, null, false, -1]
+  var praw318 = rd318[key318]
+  if typeof(praw318) != TYPE_ARRAY:
+   return [false, 0.0, null, true, -1]
+  st318["list"] = (praw318 as Array).duplicate(true)
+  st318["ready"] = true
+ if st318["idx"] >= st318["list"].size():
+  return [false, 0.0, null, true, -1]
+ var i318: int = st318["idx"]
+ st318["idx"] = i318 + 1
+ var vraw318 = st318["list"][i318]
+ if not _wild_is_num_v318(vraw318):
+  return [false, 0.0, vraw318, true, i318]
+ var vf318: float = float(vraw318)
+ if not is_finite(vf318):
+  return [false, 0.0, vraw318, true, i318]
+ return [true, vf318, vraw318, true, i318]
+func _wild_anydraw_v318(st318: Dictionary, rd318: Dictionary, key318: String) -> Array:
+ if not st318["ready"]:
+  if not rd318.has(key318):
+   return [false, null, false, -1]
+  var praw318 = rd318[key318]
+  if typeof(praw318) != TYPE_ARRAY:
+   return [false, null, true, -1]
+  st318["list"] = (praw318 as Array).duplicate(true)
+  st318["ready"] = true
+ if st318["idx"] >= st318["list"].size():
+  return [false, null, true, -1]
+ var i318: int = st318["idx"]
+ st318["idx"] = i318 + 1
+ return [true, st318["list"][i318], true, i318]
+func _wildplan_plan_v318(rec318) -> Dictionary:
+ # WildPlan function part-002:1397-1409 as caller-record data plan, batch 318: the CELL and WILD declarations together with wildPlan alone as one caller plan on the modern single-function pattern.
+ # Preceding bounds: peacocks :1391-1395 (batch 317) as the preceding executed bound, the peacocks section comment :1390 as a bound note, the wilderness section comment :1396 as a bound note in this batch, cityFarm :1377-1389 (batch 316), the city-outskirts section comment :1376 as a bound note, farmFor :1362-1375 (batch 315), the village-livestock section comment :1361 as a bound note, POP :1360 (batch 314), killGroup :1357-1359 (batch 313), fill :1354-1356 (batch 312), group :1353 (batch 311), the groups section comment :1352 as a bound note, solidHit :1349-1351 (batch 310), dry :1348 (batch 309), cityD :1347 (batch 308), vilD :1346 (batch 307), roadD :1344-1345 (batch 306) and every earlier bound. Following bound: spawnWild from :1410 onward, never executed here.
+ # Executor decision: the CELL and WILD declarations grouped with wildPlan alone as one plan, because the declaration line binds the literal cell size and the empty wilderness map that wildPlan reads and writes as one contiguous statement block with no seam, and the preferred ordering in the h318 specification is this grouping; no grouping with spawnWild from :1410 onward is taken. No binding substitute is taken for CELL, WILD, wildPlan, hash, LIB, CFG, CAMPS, CITY_ZONE_R, CITY_WR, SPAWN, dry, roadD, vilD or cityD, and the declaration steps stay wording only in declaration_wording with the literal cell size recorded as data in cell_out; any such name in the caller record is therefore unconsulted garbage, and the function body is never executed against production values.
+ # Key and cache steps: the cell arguments are modelled by the i_in and j_in caller substitutes consulted first, in literal order, at the key build with presence flags i_present and j_present and no shape rule at that consultation; an absent argument fails closed at that consultation only as a documented deviation because the key is modelled only on present operands. The key string is recorded as data in key_out. The wilderness map is modelled only through the optional dictionary substitute wild_in consulted next at the cache test with presence flag wild_present; an absent map records a miss, a present non-dictionary map fails closed at that consultation only as a documented deviation, and a hit records the stored value as data in wild_cached_out on a recorded cached-result path with branch wild_cached following the recorded early-return precedent of batch 303, with no hash draw consumed and every later field never consulted; the map store and the cached return stay wording only. The cell arguments are required on present finite numeric receivers only at the first find point derivation, failing closed there as a documented deviation, because the point arithmetic and the hash draws are modelled only on numeric receivers.
+ # Hash draws: every literal hash call is modelled through the single hash_in substitute list at running indexes in literal order, each element on a present finite numeric receiver, with the literal salt recorded as data per draw in draws_out: the first draw at salt 11 for the branch value recorded in r0_out, then per find attempt the two draws at the base salt plus twice the try index and plus one, then the branch count draws at salts 13, 17 and 19 and the bird draws at salts 23, 29 and 31, each consumed only at its literal consultation point. An absent, non-array, exhausted or non-numeric hash list fails closed at its consultation point as a documented deviation.
+ # Inner predicates: the inner nature predicate definition and the inner camp predicate definition and the inner find helper definition stay wording only inside declaration_wording and are never executed as callbacks. The nature test is modelled per point through the nat_in numeric substitute list at its running index, recording the region-weight second component as data and its gate against the literal 0.85 through the negated at-most form. The camp test is modelled per point by scanning the camps_in substitute list of centre records in order, computing each centre distance as data and stopping at the first centre below the caller margin exactly as the some-scan does, with the literal margin recorded as data; an absent camps list records an empty scan and a present non-array list or a non-dictionary centre or an absent or non-numeric or non-finite centre coordinate fails closed at its consultation only as documented deviations. The camp catch is modelled through the camperr_in substitute list consulted per camp call after the scan, with JS truthiness through the proven twin _hp_paint_truthy_v279: an absent list records no error, a truthy value records the empty-catch fallback with the camp result false as data, and a present non-array or exhausted list fails closed at that consultation only as a documented deviation.
+ # Find steps: per branch, up to the literal 16 tries are recorded as data in the branch find record, each computing its cell-relative point from the two hash draws at the literal 0.1 offset and the literal 0.8 scale and the literal cell size 420, with any non-finite intermediate failing closed at its computation point. The world bounds are modelled through the cfg_in dictionary substitute first consulted at the first try bound gate, its HW field then its HH field on present finite numeric receivers, recording each bound minus the literal 150 as data; the x bound gate is recorded first and the z bound gate only when the x gate passes, in literal short-circuit order, and a bound-gated try records a null test and consults no test gate, while both hash draws of that try are still consumed exactly as the literal point derivation consumes them.
+ # Branch gates: the deer gate records whether the first draw lies below the literal 0.42 through the negated at-least form; the wolf gate is the else-if below the literal 0.62 and records null when the deer branch was taken. Deer test gates in literal short-circuit order: nature, dry through the dry_in substitute list with JS truthiness through the proven twin, coast above the literal 90, road above the literal 35, village above the literal 170, city above the consulted CITY_ZONE_R substitute plus the literal 40 through the cityzone_in flat numeric substitute first consulted at the first deer or wolf city gate, and negated camp at the literal 120 margin. Wolf test gates: nature, dry, coast above the literal 90, road above the literal 60, village above the literal 260, city above CITY_ZONE_R plus the literal 100, the SPAWN centre distance above the literal 300 through the spawn_in dictionary substitute whose x then z fields are first consulted in hypot order at the first wolf spawn gate on present finite numeric receivers, and negated camp at the literal 150 margin. Bird test gates, independent after the deer and wolf branches and gated by its salt 23 draw below the literal 0.3: dry, coast above the literal 60, road above the literal 12, village above the literal 120, and city above the consulted CITY_WR substitute plus the literal 60 through the citywr_in flat numeric substitute first consulted at the first bird city gate. Every distance substitute list is consulted only at its literal call points in one running order across the whole plan; absent, non-array or exhausted lists and non-numeric elements fail closed at their consultation point as documented deviations, and unconsulted gates record null in literal short-circuit order.
+ # Output steps: per found point the deer record pushes its type word, point and count of the literal 3 plus the truncated salt 13 draw scaled by the literal 3; the wolf record pushes its type word, point, count of the literal 2 plus one when the salt 17 draw lies below the literal 0.5 through the negated at-least form, and its variant value from the salt 19 draw as data; the bird record pushes its type choice from the salt 29 draw against the literal 0.5, its point, and its count of the literal 1 plus one when the salt 31 draw lies below the literal 0.4 through the negated at-least form; all as data in outputs_out. The map store and the return stay wording only. No wildPlan, spawnWild, inner predicate, inner find helper, hash, region-weight, coast-distance, dry, roadD, vilD, cityD or camp scan execution against production values occurs, the stored find tests are never executed, and no production read or write on CELL, WILD, LIB, CFG, CAMPS, CITY_ZONE_R, CITY_WR, SPAWN or any exported name beyond recorded caller data occurs. The failed template retains only the presence scalars recorded up to the consultation point, with actions empty and every value, list and wording field null, as a documented decision following the recent fail-closed patterns; wildPlan has no try block of its own outside the inner camp predicate, so no top-level err substitute is taken.
+ var failed318: Dictionary = {}
+ failed318["branch"] = "wild_failed"
+ failed318["ok"] = true
+ failed318["result"] = false
+ failed318["declaration_wording"] = null
+ failed318["cell_out"] = null
+ failed318["i_present"] = null
+ failed318["i_in"] = null
+ failed318["j_present"] = null
+ failed318["j_in"] = null
+ failed318["key_out"] = null
+ failed318["wild_present"] = null
+ failed318["wild_in"] = null
+ failed318["wild_hit_out"] = null
+ failed318["wild_cached_out"] = null
+ failed318["hash_present"] = null
+ failed318["r0_out"] = null
+ failed318["deer_gate_out"] = null
+ failed318["wolf_gate_out"] = null
+ failed318["bird_gate_out"] = null
+ failed318["cfg_present"] = null
+ failed318["cfg_in"] = null
+ failed318["hw_present"] = null
+ failed318["hw_in"] = null
+ failed318["hh_present"] = null
+ failed318["hh_in"] = null
+ failed318["hw_minus_out"] = null
+ failed318["hh_minus_out"] = null
+ failed318["cityzone_present"] = null
+ failed318["cityzone_in"] = null
+ failed318["citywr_present"] = null
+ failed318["citywr_in"] = null
+ failed318["spawn_present"] = null
+ failed318["spawn_in"] = null
+ failed318["spawnx_present"] = null
+ failed318["spawnx_in"] = null
+ failed318["spawnz_present"] = null
+ failed318["spawnz_in"] = null
+ failed318["draws_out"] = null
+ failed318["deer_find_out"] = null
+ failed318["wolf_find_out"] = null
+ failed318["bird_find_out"] = null
+ failed318["outputs_out"] = null
+ failed318["map_store_wording"] = null
+ failed318["return_wording"] = null
+ failed318["actions"] = []
+ if typeof(rec318) != TYPE_DICTIONARY:
+  var nr318: Dictionary = failed318.duplicate(true)
+  nr318["ok"] = false
+  nr318["branch"] = "no_record"
+  return nr318
+ var rd318: Dictionary = rec318 as Dictionary
+ var out318: Dictionary = failed318.duplicate(true)
+ out318["branch"] = "wild_recorded"
+ out318["result"] = true
+ var acts318: Array = []
+ var pres318: Dictionary = {}
+ out318["declaration_wording"] = "CELL and WILD declarations and wildPlan declaration wording only; no binding substitute taken for CELL, WILD, wildPlan, hash, LIB, CFG, CAMPS, CITY_ZONE_R, CITY_WR, SPAWN, dry, roadD, vilD or cityD and never executed against production values"
+ acts318.append("declaration_wording")
+ out318["cell_out"] = 420
+ acts318.append("cell_out")
+ var ipres318: bool = rd318.has("i_in")
+ pres318["i_present"] = ipres318
+ if not ipres318:
+  return _wild_fail_v318(failed318, pres318)
+ var iraw318 = _wild_copy_v318(rd318["i_in"])
+ out318["i_present"] = true
+ acts318.append("i_present")
+ out318["i_in"] = _wild_copy_v318(iraw318)
+ acts318.append("i_in")
+ var jpres318: bool = rd318.has("j_in")
+ pres318["j_present"] = jpres318
+ if not jpres318:
+  return _wild_fail_v318(failed318, pres318)
+ var jraw318 = _wild_copy_v318(rd318["j_in"])
+ out318["j_present"] = true
+ acts318.append("j_present")
+ out318["j_in"] = _wild_copy_v318(jraw318)
+ acts318.append("j_in")
+ out318["key_out"] = str(iraw318) + "," + str(jraw318)
+ acts318.append("key_out")
+ var wpres318: bool = rd318.has("wild_in")
+ pres318["wild_present"] = wpres318
+ if not wpres318:
+  out318["wild_present"] = false
+  acts318.append("wild_present")
+  out318["wild_in"] = null
+  acts318.append("wild_in")
+  out318["wild_hit_out"] = false
+  acts318.append("wild_hit_out")
+ else:
+  var wraw318 = rd318["wild_in"]
+  if typeof(wraw318) != TYPE_DICTIONARY:
+   return _wild_fail_v318(failed318, pres318)
+  var wdict318: Dictionary = (wraw318 as Dictionary).duplicate(true)
+  out318["wild_present"] = true
+  acts318.append("wild_present")
+  out318["wild_in"] = wdict318.duplicate(true)
+  acts318.append("wild_in")
+  var whit318: bool = wdict318.has(out318["key_out"])
+  out318["wild_hit_out"] = whit318
+  acts318.append("wild_hit_out")
+  if whit318:
+   out318["wild_cached_out"] = _wild_copy_v318(wdict318[out318["key_out"]])
+   acts318.append("wild_cached_out")
+   out318["branch"] = "wild_cached"
+   out318["return_wording"] = "cached return wording only; the stored wilderness entry is returned as data in wild_cached_out in words and no production map read occurs"
+   acts318.append("return_wording")
+   out318["actions"] = acts318
+   return out318
+ var hst318: Dictionary = {"ready": false, "idx": 0, "list": []}
+ var natst318: Dictionary = {"ready": false, "idx": 0, "list": []}
+ var dryst318: Dictionary = {"ready": false, "idx": 0, "list": []}
+ var coastst318: Dictionary = {"ready": false, "idx": 0, "list": []}
+ var roadst318: Dictionary = {"ready": false, "idx": 0, "list": []}
+ var vilst318: Dictionary = {"ready": false, "idx": 0, "list": []}
+ var citydst318: Dictionary = {"ready": false, "idx": 0, "list": []}
+ var camperrst318: Dictionary = {"ready": false, "idx": 0, "list": []}
+ var draws318: Array = []
+ var outputs318: Array = []
+ var deerfind318 = null
+ var wolffind318 = null
+ var birdfind318 = null
+ var cfgready318: bool = false
+ var hwminus318: float = 0.0
+ var hhminus318: float = 0.0
+ var cityzoneready318: bool = false
+ var cityzonef318: float = 0.0
+ var citywrready318: bool = false
+ var citywrf318: float = 0.0
+ var spawnready318: bool = false
+ var spawnxf318: float = 0.0
+ var spawnzf318: float = 0.0
+ var campsready318: bool = false
+ var campslist318: Array = []
+ var ijready318: bool = false
+ var ifloat318: float = 0.0
+ var jfloat318: float = 0.0
+ var dr0_318: Array = _wild_numdraw_v318(hst318, rd318, "hash_in")
+ pres318["hash_present"] = bool(dr0_318[3])
+ if not bool(dr0_318[0]):
+  return _wild_fail_v318(failed318, pres318)
+ out318["hash_present"] = true
+ acts318.append("hash_present")
+ var r0318: float = float(dr0_318[1])
+ draws318.append({"idx": int(dr0_318[4]), "salt": 11, "value": r0318})
+ out318["r0_out"] = r0318
+ acts318.append("r0_out")
+ var deergate318: bool = not (r0318 >= 0.42)
+ out318["deer_gate_out"] = deergate318
+ acts318.append("deer_gate_out")
+ if deergate318:
+  out318["wolf_gate_out"] = null
+  acts318.append("wolf_gate_out")
+  var atts318d: Array = []
+  var found318d: bool = false
+  var point318d = null
+  for t318d in range(16):
+   if not ijready318:
+    if not _wild_is_num_v318(iraw318):
+     return _wild_fail_v318(failed318, pres318)
+    if not _wild_is_num_v318(jraw318):
+     return _wild_fail_v318(failed318, pres318)
+    ifloat318 = float(iraw318)
+    if not is_finite(ifloat318):
+     return _wild_fail_v318(failed318, pres318)
+    jfloat318 = float(jraw318)
+    if not is_finite(jfloat318):
+     return _wild_fail_v318(failed318, pres318)
+    ijready318 = true
+   var drhxd318: Array = _wild_numdraw_v318(hst318, rd318, "hash_in")
+   pres318["hash_present"] = bool(drhxd318[3])
+   if not bool(drhxd318[0]):
+    return _wild_fail_v318(failed318, pres318)
+   var hxd318: float = float(drhxd318[1])
+   draws318.append({"idx": int(drhxd318[4]), "salt": 100 + t318d * 2, "value": hxd318})
+   var drhzd318: Array = _wild_numdraw_v318(hst318, rd318, "hash_in")
+   pres318["hash_present"] = bool(drhzd318[3])
+   if not bool(drhzd318[0]):
+    return _wild_fail_v318(failed318, pres318)
+   var hzd318: float = float(drhzd318[1])
+   draws318.append({"idx": int(drhzd318[4]), "salt": 100 + t318d * 2 + 1, "value": hzd318})
+   var px318d: float = (ifloat318 + 0.1 + 0.8 * hxd318) * 420.0
+   var pz318d: float = (jfloat318 + 0.1 + 0.8 * hzd318) * 420.0
+   if not is_finite(px318d):
+    return _wild_fail_v318(failed318, pres318)
+   if not is_finite(pz318d):
+    return _wild_fail_v318(failed318, pres318)
+   var att318d: Dictionary = {}
+   att318d["t"] = t318d
+   att318d["salt_x_out"] = 100 + t318d * 2
+   att318d["salt_z_out"] = 100 + t318d * 2 + 1
+   att318d["hash_x_out"] = hxd318
+   att318d["hash_z_out"] = hzd318
+   att318d["x_out"] = px318d
+   att318d["z_out"] = pz318d
+   att318d["x_bound_out"] = null
+   att318d["z_bound_out"] = null
+   att318d["test_out"] = null
+   att318d["nat_in"] = null
+   att318d["nat_gate_out"] = null
+   att318d["dry_out"] = null
+   att318d["coast_in"] = null
+   att318d["coast_gate_out"] = null
+   att318d["road_in"] = null
+   att318d["road_gate_out"] = null
+   att318d["vil_in"] = null
+   att318d["vil_gate_out"] = null
+   att318d["cityd_in"] = null
+   att318d["city_threshold_out"] = null
+   att318d["city_gate_out"] = null
+   att318d["spawn_dist_out"] = null
+   att318d["spawn_gate_out"] = null
+   att318d["camp_margin_out"] = null
+   att318d["camp_scan_out"] = null
+   att318d["camp_err_out"] = null
+   att318d["camp_out"] = null
+   att318d["camp_gate_out"] = null
+   if not cfgready318:
+    var cpres318: bool = rd318.has("cfg_in")
+    pres318["cfg_present"] = cpres318
+    if not cpres318:
+     return _wild_fail_v318(failed318, pres318)
+    var craw318 = rd318["cfg_in"]
+    if typeof(craw318) != TYPE_DICTIONARY:
+     return _wild_fail_v318(failed318, pres318)
+    var cfgdict318: Dictionary = (craw318 as Dictionary).duplicate(true)
+    cfgready318 = true
+    out318["cfg_present"] = true
+    acts318.append("cfg_present")
+    out318["cfg_in"] = cfgdict318.duplicate(true)
+    acts318.append("cfg_in")
+    var hwpres318: bool = cfgdict318.has("HW")
+    pres318["hw_present"] = hwpres318
+    if not hwpres318:
+     return _wild_fail_v318(failed318, pres318)
+    var hwraw318 = _wild_copy_v318(cfgdict318["HW"])
+    if not _wild_is_num_v318(hwraw318):
+     return _wild_fail_v318(failed318, pres318)
+    var hwf318: float = float(hwraw318)
+    if not is_finite(hwf318):
+     return _wild_fail_v318(failed318, pres318)
+    out318["hw_present"] = true
+    acts318.append("hw_present")
+    out318["hw_in"] = hwraw318
+    acts318.append("hw_in")
+    var hwminusloc318: float = hwf318 - 150.0
+    if not is_finite(hwminusloc318):
+     return _wild_fail_v318(failed318, pres318)
+    hwminus318 = hwminusloc318
+    out318["hw_minus_out"] = hwminus318
+    acts318.append("hw_minus_out")
+    var hhpres318: bool = cfgdict318.has("HH")
+    pres318["hh_present"] = hhpres318
+    if not hhpres318:
+     return _wild_fail_v318(failed318, pres318)
+    var hhraw318 = _wild_copy_v318(cfgdict318["HH"])
+    if not _wild_is_num_v318(hhraw318):
+     return _wild_fail_v318(failed318, pres318)
+    var hhf318: float = float(hhraw318)
+    if not is_finite(hhf318):
+     return _wild_fail_v318(failed318, pres318)
+    out318["hh_present"] = true
+    acts318.append("hh_present")
+    out318["hh_in"] = hhraw318
+    acts318.append("hh_in")
+    var hhminusloc318: float = hhf318 - 150.0
+    if not is_finite(hhminusloc318):
+     return _wild_fail_v318(failed318, pres318)
+    hhminus318 = hhminusloc318
+    out318["hh_minus_out"] = hhminus318
+    acts318.append("hh_minus_out")
+   var xabs318d: float = absf(px318d)
+   if not is_finite(xabs318d):
+    return _wild_fail_v318(failed318, pres318)
+   var xbound318d: bool = xabs318d > hwminus318
+   att318d["x_bound_out"] = xbound318d
+   var skip318d: bool = xbound318d
+   if not skip318d:
+    var zabs318d: float = absf(pz318d)
+    if not is_finite(zabs318d):
+     return _wild_fail_v318(failed318, pres318)
+    var zbound318d: bool = zabs318d > hhminus318
+    att318d["z_bound_out"] = zbound318d
+    skip318d = zbound318d
+   if not skip318d:
+    var good318d: bool = true
+    if good318d:
+     var drnatd318: Array = _wild_numdraw_v318(natst318, rd318, "nat_in")
+     pres318["nat_present"] = bool(drnatd318[3])
+     if not bool(drnatd318[0]):
+      return _wild_fail_v318(failed318, pres318)
+     att318d["nat_in"] = _wild_copy_v318(drnatd318[2])
+     var vnatd318: float = float(drnatd318[1])
+     var gnatd318: bool = vnatd318 > 0.85
+     att318d["nat_gate_out"] = gnatd318
+     good318d = gnatd318
+    if good318d:
+     var drdry318: Array = _wild_anydraw_v318(dryst318, rd318, "dry_in")
+     pres318["dry_present"] = bool(drdry318[2])
+     if not bool(drdry318[0]):
+      return _wild_fail_v318(failed318, pres318)
+     var dtruth318: bool = _hp_paint_truthy_v279(drdry318[1])
+     att318d["dry_out"] = dtruth318
+     good318d = dtruth318
+    if good318d:
+     var drcoastd318: Array = _wild_numdraw_v318(coastst318, rd318, "coast_in")
+     pres318["coast_present"] = bool(drcoastd318[3])
+     if not bool(drcoastd318[0]):
+      return _wild_fail_v318(failed318, pres318)
+     att318d["coast_in"] = _wild_copy_v318(drcoastd318[2])
+     var vcoastd318: float = float(drcoastd318[1])
+     var gcoastd318: bool = vcoastd318 > 90.0
+     att318d["coast_gate_out"] = gcoastd318
+     good318d = gcoastd318
+    if good318d:
+     var drroadd318: Array = _wild_numdraw_v318(roadst318, rd318, "road_in")
+     pres318["road_present"] = bool(drroadd318[3])
+     if not bool(drroadd318[0]):
+      return _wild_fail_v318(failed318, pres318)
+     att318d["road_in"] = _wild_copy_v318(drroadd318[2])
+     var vroadd318: float = float(drroadd318[1])
+     var groadd318: bool = vroadd318 > 35.0
+     att318d["road_gate_out"] = groadd318
+     good318d = groadd318
+    if good318d:
+     var drvild318: Array = _wild_numdraw_v318(vilst318, rd318, "vil_in")
+     pres318["vil_present"] = bool(drvild318[3])
+     if not bool(drvild318[0]):
+      return _wild_fail_v318(failed318, pres318)
+     att318d["vil_in"] = _wild_copy_v318(drvild318[2])
+     var vvild318: float = float(drvild318[1])
+     var gvild318: bool = vvild318 > 170.0
+     att318d["vil_gate_out"] = gvild318
+     good318d = gvild318
+    if good318d:
+     if not cityzoneready318:
+      var czpres318: bool = rd318.has("cityzone_in")
+      pres318["cityzone_present"] = czpres318
+      if not czpres318:
+       return _wild_fail_v318(failed318, pres318)
+      var czraw318 = _wild_copy_v318(rd318["cityzone_in"])
+      if not _wild_is_num_v318(czraw318):
+       return _wild_fail_v318(failed318, pres318)
+      cityzonef318 = float(czraw318)
+      if not is_finite(cityzonef318):
+       return _wild_fail_v318(failed318, pres318)
+      cityzoneready318 = true
+      out318["cityzone_present"] = true
+      acts318.append("cityzone_present")
+      out318["cityzone_in"] = czraw318
+      acts318.append("cityzone_in")
+     var cthr318d: float = cityzonef318 + 40.0
+     if not is_finite(cthr318d):
+      return _wild_fail_v318(failed318, pres318)
+     att318d["city_threshold_out"] = cthr318d
+     var drcity318: Array = _wild_numdraw_v318(citydst318, rd318, "cityd_in")
+     pres318["cityd_present"] = bool(drcity318[3])
+     if not bool(drcity318[0]):
+      return _wild_fail_v318(failed318, pres318)
+     att318d["cityd_in"] = _wild_copy_v318(drcity318[2])
+     var cityv318d: float = float(drcity318[1])
+     var citygate318d: bool = cityv318d > cthr318d
+     att318d["city_gate_out"] = citygate318d
+     good318d = citygate318d
+    if good318d:
+     att318d["camp_margin_out"] = 120.0
+     if not campsready318:
+      var cmpres318: bool = rd318.has("camps_in")
+      pres318["camps_present"] = cmpres318
+      if cmpres318:
+       var cmraw318 = rd318["camps_in"]
+       if typeof(cmraw318) != TYPE_ARRAY:
+        return _wild_fail_v318(failed318, pres318)
+       campslist318 = (cmraw318 as Array).duplicate(true)
+      campsready318 = true
+     var scan318d: bool = false
+     for c318d in campslist318:
+      if typeof(c318d) != TYPE_DICTIONARY:
+       return _wild_fail_v318(failed318, pres318)
+      var cdict318d: Dictionary = c318d as Dictionary
+      if not cdict318d.has("x"):
+       return _wild_fail_v318(failed318, pres318)
+      var cx318d = cdict318d["x"]
+      if not _wild_is_num_v318(cx318d):
+       return _wild_fail_v318(failed318, pres318)
+      if not cdict318d.has("z"):
+       return _wild_fail_v318(failed318, pres318)
+      var cz318d = cdict318d["z"]
+      if not _wild_is_num_v318(cz318d):
+       return _wild_fail_v318(failed318, pres318)
+      var cdx318d: float = px318d - float(cx318d)
+      var cdz318d: float = pz318d - float(cz318d)
+      if not is_finite(cdx318d):
+       return _wild_fail_v318(failed318, pres318)
+      if not is_finite(cdz318d):
+       return _wild_fail_v318(failed318, pres318)
+      var csq318d: float = cdx318d * cdx318d + cdz318d * cdz318d
+      if not is_finite(csq318d):
+       return _wild_fail_v318(failed318, pres318)
+      var cdist318d: float = sqrt(csq318d)
+      if not is_finite(cdist318d):
+       return _wild_fail_v318(failed318, pres318)
+      if not (cdist318d >= 120.0):
+       scan318d = true
+       break
+     att318d["camp_scan_out"] = scan318d
+     var edr318: Array = _wild_anydraw_v318(camperrst318, rd318, "camperr_in")
+     pres318["camperr_present"] = bool(edr318[2])
+     var etruth318d: bool = false
+     if bool(edr318[2]):
+      if not bool(edr318[0]):
+       return _wild_fail_v318(failed318, pres318)
+      etruth318d = _hp_paint_truthy_v279(edr318[1])
+     att318d["camp_err_out"] = etruth318d
+     var campout318d: bool = scan318d
+     if etruth318d:
+      campout318d = false
+     att318d["camp_out"] = campout318d
+     var cgate318d: bool = not campout318d
+     att318d["camp_gate_out"] = cgate318d
+     good318d = cgate318d
+    att318d["test_out"] = good318d
+    atts318d.append(att318d)
+    if good318d:
+     found318d = true
+     point318d = [px318d, pz318d]
+     break
+   else:
+    atts318d.append(att318d)
+  var fr318d: Dictionary = {}
+  fr318d["salt_in"] = 100
+  fr318d["attempts_out"] = atts318d
+  fr318d["found_out"] = found318d
+  fr318d["point_out"] = point318d
+  deerfind318 = fr318d.duplicate(true)
+  if found318d:
+   var drdn318: Array = _wild_numdraw_v318(hst318, rd318, "hash_in")
+   pres318["hash_present"] = bool(drdn318[3])
+   if not bool(drdn318[0]):
+    return _wild_fail_v318(failed318, pres318)
+   var dn318: float = float(drdn318[1])
+   draws318.append({"idx": int(drdn318[4]), "salt": 13, "value": dn318})
+   var n318d: int = 3 + int(dn318 * 3.0)
+   outputs318.append({"type": "deer", "x": float(point318d[0]), "z": float(point318d[1]), "n": n318d})
+ else:
+  var wolfgate318: bool = not (r0318 >= 0.62)
+  out318["wolf_gate_out"] = wolfgate318
+  acts318.append("wolf_gate_out")
+  if wolfgate318:
+   var atts318w: Array = []
+   var found318w: bool = false
+   var point318w = null
+   for t318w in range(16):
+    if not ijready318:
+     if not _wild_is_num_v318(iraw318):
+      return _wild_fail_v318(failed318, pres318)
+     if not _wild_is_num_v318(jraw318):
+      return _wild_fail_v318(failed318, pres318)
+     ifloat318 = float(iraw318)
+     if not is_finite(ifloat318):
+      return _wild_fail_v318(failed318, pres318)
+     jfloat318 = float(jraw318)
+     if not is_finite(jfloat318):
+      return _wild_fail_v318(failed318, pres318)
+     ijready318 = true
+    var drhxw318: Array = _wild_numdraw_v318(hst318, rd318, "hash_in")
+    pres318["hash_present"] = bool(drhxw318[3])
+    if not bool(drhxw318[0]):
+     return _wild_fail_v318(failed318, pres318)
+    var hxw318: float = float(drhxw318[1])
+    draws318.append({"idx": int(drhxw318[4]), "salt": 200 + t318w * 2, "value": hxw318})
+    var drhzw318: Array = _wild_numdraw_v318(hst318, rd318, "hash_in")
+    pres318["hash_present"] = bool(drhzw318[3])
+    if not bool(drhzw318[0]):
+     return _wild_fail_v318(failed318, pres318)
+    var hzw318: float = float(drhzw318[1])
+    draws318.append({"idx": int(drhzw318[4]), "salt": 200 + t318w * 2 + 1, "value": hzw318})
+    var px318w: float = (ifloat318 + 0.1 + 0.8 * hxw318) * 420.0
+    var pz318w: float = (jfloat318 + 0.1 + 0.8 * hzw318) * 420.0
+    if not is_finite(px318w):
+     return _wild_fail_v318(failed318, pres318)
+    if not is_finite(pz318w):
+     return _wild_fail_v318(failed318, pres318)
+    var att318w: Dictionary = {}
+    att318w["t"] = t318w
+    att318w["salt_x_out"] = 200 + t318w * 2
+    att318w["salt_z_out"] = 200 + t318w * 2 + 1
+    att318w["hash_x_out"] = hxw318
+    att318w["hash_z_out"] = hzw318
+    att318w["x_out"] = px318w
+    att318w["z_out"] = pz318w
+    att318w["x_bound_out"] = null
+    att318w["z_bound_out"] = null
+    att318w["test_out"] = null
+    att318w["nat_in"] = null
+    att318w["nat_gate_out"] = null
+    att318w["dry_out"] = null
+    att318w["coast_in"] = null
+    att318w["coast_gate_out"] = null
+    att318w["road_in"] = null
+    att318w["road_gate_out"] = null
+    att318w["vil_in"] = null
+    att318w["vil_gate_out"] = null
+    att318w["cityd_in"] = null
+    att318w["city_threshold_out"] = null
+    att318w["city_gate_out"] = null
+    att318w["spawn_dist_out"] = null
+    att318w["spawn_gate_out"] = null
+    att318w["camp_margin_out"] = null
+    att318w["camp_scan_out"] = null
+    att318w["camp_err_out"] = null
+    att318w["camp_out"] = null
+    att318w["camp_gate_out"] = null
+    if not cfgready318:
+     var cpres318: bool = rd318.has("cfg_in")
+     pres318["cfg_present"] = cpres318
+     if not cpres318:
+      return _wild_fail_v318(failed318, pres318)
+     var craw318 = rd318["cfg_in"]
+     if typeof(craw318) != TYPE_DICTIONARY:
+      return _wild_fail_v318(failed318, pres318)
+     var cfgdict318: Dictionary = (craw318 as Dictionary).duplicate(true)
+     cfgready318 = true
+     out318["cfg_present"] = true
+     acts318.append("cfg_present")
+     out318["cfg_in"] = cfgdict318.duplicate(true)
+     acts318.append("cfg_in")
+     var hwpres318: bool = cfgdict318.has("HW")
+     pres318["hw_present"] = hwpres318
+     if not hwpres318:
+      return _wild_fail_v318(failed318, pres318)
+     var hwraw318 = _wild_copy_v318(cfgdict318["HW"])
+     if not _wild_is_num_v318(hwraw318):
+      return _wild_fail_v318(failed318, pres318)
+     var hwf318: float = float(hwraw318)
+     if not is_finite(hwf318):
+      return _wild_fail_v318(failed318, pres318)
+     out318["hw_present"] = true
+     acts318.append("hw_present")
+     out318["hw_in"] = hwraw318
+     acts318.append("hw_in")
+     var hwminusloc318: float = hwf318 - 150.0
+     if not is_finite(hwminusloc318):
+      return _wild_fail_v318(failed318, pres318)
+     hwminus318 = hwminusloc318
+     out318["hw_minus_out"] = hwminus318
+     acts318.append("hw_minus_out")
+     var hhpres318: bool = cfgdict318.has("HH")
+     pres318["hh_present"] = hhpres318
+     if not hhpres318:
+      return _wild_fail_v318(failed318, pres318)
+     var hhraw318 = _wild_copy_v318(cfgdict318["HH"])
+     if not _wild_is_num_v318(hhraw318):
+      return _wild_fail_v318(failed318, pres318)
+     var hhf318: float = float(hhraw318)
+     if not is_finite(hhf318):
+      return _wild_fail_v318(failed318, pres318)
+     out318["hh_present"] = true
+     acts318.append("hh_present")
+     out318["hh_in"] = hhraw318
+     acts318.append("hh_in")
+     var hhminusloc318: float = hhf318 - 150.0
+     if not is_finite(hhminusloc318):
+      return _wild_fail_v318(failed318, pres318)
+     hhminus318 = hhminusloc318
+     out318["hh_minus_out"] = hhminus318
+     acts318.append("hh_minus_out")
+    var xabs318w: float = absf(px318w)
+    if not is_finite(xabs318w):
+     return _wild_fail_v318(failed318, pres318)
+    var xbound318w: bool = xabs318w > hwminus318
+    att318w["x_bound_out"] = xbound318w
+    var skip318w: bool = xbound318w
+    if not skip318w:
+     var zabs318w: float = absf(pz318w)
+     if not is_finite(zabs318w):
+      return _wild_fail_v318(failed318, pres318)
+     var zbound318w: bool = zabs318w > hhminus318
+     att318w["z_bound_out"] = zbound318w
+     skip318w = zbound318w
+    if not skip318w:
+     var good318w: bool = true
+     if good318w:
+      var drnatw318: Array = _wild_numdraw_v318(natst318, rd318, "nat_in")
+      pres318["nat_present"] = bool(drnatw318[3])
+      if not bool(drnatw318[0]):
+       return _wild_fail_v318(failed318, pres318)
+      att318w["nat_in"] = _wild_copy_v318(drnatw318[2])
+      var vnatw318: float = float(drnatw318[1])
+      var gnatw318: bool = vnatw318 > 0.85
+      att318w["nat_gate_out"] = gnatw318
+      good318w = gnatw318
+     if good318w:
+      var drdry318: Array = _wild_anydraw_v318(dryst318, rd318, "dry_in")
+      pres318["dry_present"] = bool(drdry318[2])
+      if not bool(drdry318[0]):
+       return _wild_fail_v318(failed318, pres318)
+      var dtruth318: bool = _hp_paint_truthy_v279(drdry318[1])
+      att318w["dry_out"] = dtruth318
+      good318w = dtruth318
+     if good318w:
+      var drcoastw318: Array = _wild_numdraw_v318(coastst318, rd318, "coast_in")
+      pres318["coast_present"] = bool(drcoastw318[3])
+      if not bool(drcoastw318[0]):
+       return _wild_fail_v318(failed318, pres318)
+      att318w["coast_in"] = _wild_copy_v318(drcoastw318[2])
+      var vcoastw318: float = float(drcoastw318[1])
+      var gcoastw318: bool = vcoastw318 > 90.0
+      att318w["coast_gate_out"] = gcoastw318
+      good318w = gcoastw318
+     if good318w:
+      var drroadw318: Array = _wild_numdraw_v318(roadst318, rd318, "road_in")
+      pres318["road_present"] = bool(drroadw318[3])
+      if not bool(drroadw318[0]):
+       return _wild_fail_v318(failed318, pres318)
+      att318w["road_in"] = _wild_copy_v318(drroadw318[2])
+      var vroadw318: float = float(drroadw318[1])
+      var groadw318: bool = vroadw318 > 60.0
+      att318w["road_gate_out"] = groadw318
+      good318w = groadw318
+     if good318w:
+      var drvilw318: Array = _wild_numdraw_v318(vilst318, rd318, "vil_in")
+      pres318["vil_present"] = bool(drvilw318[3])
+      if not bool(drvilw318[0]):
+       return _wild_fail_v318(failed318, pres318)
+      att318w["vil_in"] = _wild_copy_v318(drvilw318[2])
+      var vvilw318: float = float(drvilw318[1])
+      var gvilw318: bool = vvilw318 > 260.0
+      att318w["vil_gate_out"] = gvilw318
+      good318w = gvilw318
+     if good318w:
+      if not cityzoneready318:
+       var czpres318: bool = rd318.has("cityzone_in")
+       pres318["cityzone_present"] = czpres318
+       if not czpres318:
+        return _wild_fail_v318(failed318, pres318)
+       var czraw318 = _wild_copy_v318(rd318["cityzone_in"])
+       if not _wild_is_num_v318(czraw318):
+        return _wild_fail_v318(failed318, pres318)
+       cityzonef318 = float(czraw318)
+       if not is_finite(cityzonef318):
+        return _wild_fail_v318(failed318, pres318)
+       cityzoneready318 = true
+       out318["cityzone_present"] = true
+       acts318.append("cityzone_present")
+       out318["cityzone_in"] = czraw318
+       acts318.append("cityzone_in")
+      var cthr318w: float = cityzonef318 + 100.0
+      if not is_finite(cthr318w):
+       return _wild_fail_v318(failed318, pres318)
+      att318w["city_threshold_out"] = cthr318w
+      var drcity318: Array = _wild_numdraw_v318(citydst318, rd318, "cityd_in")
+      pres318["cityd_present"] = bool(drcity318[3])
+      if not bool(drcity318[0]):
+       return _wild_fail_v318(failed318, pres318)
+      att318w["cityd_in"] = _wild_copy_v318(drcity318[2])
+      var cityv318w: float = float(drcity318[1])
+      var citygate318w: bool = cityv318w > cthr318w
+      att318w["city_gate_out"] = citygate318w
+      good318w = citygate318w
+     if good318w:
+      if not spawnready318:
+       var sppres318: bool = rd318.has("spawn_in")
+       pres318["spawn_present"] = sppres318
+       if not sppres318:
+        return _wild_fail_v318(failed318, pres318)
+       var spraw318 = rd318["spawn_in"]
+       if typeof(spraw318) != TYPE_DICTIONARY:
+        return _wild_fail_v318(failed318, pres318)
+       var spdict318: Dictionary = (spraw318 as Dictionary).duplicate(true)
+       spawnready318 = true
+       out318["spawn_present"] = true
+       acts318.append("spawn_present")
+       out318["spawn_in"] = spdict318.duplicate(true)
+       acts318.append("spawn_in")
+       var spawnxpres318: bool = spdict318.has("x")
+       pres318["spawnx_present"] = spawnxpres318
+       if not spawnxpres318:
+        return _wild_fail_v318(failed318, pres318)
+       var spawnxraw318 = _wild_copy_v318(spdict318["x"])
+       if not _wild_is_num_v318(spawnxraw318):
+        return _wild_fail_v318(failed318, pres318)
+       spawnxf318 = float(spawnxraw318)
+       if not is_finite(spawnxf318):
+        return _wild_fail_v318(failed318, pres318)
+       out318["spawnx_present"] = true
+       acts318.append("spawnx_present")
+       out318["spawnx_in"] = spawnxraw318
+       acts318.append("spawnx_in")
+       var spawnzpres318: bool = spdict318.has("z")
+       pres318["spawnz_present"] = spawnzpres318
+       if not spawnzpres318:
+        return _wild_fail_v318(failed318, pres318)
+       var spawnzraw318 = _wild_copy_v318(spdict318["z"])
+       if not _wild_is_num_v318(spawnzraw318):
+        return _wild_fail_v318(failed318, pres318)
+       spawnzf318 = float(spawnzraw318)
+       if not is_finite(spawnzf318):
+        return _wild_fail_v318(failed318, pres318)
+       out318["spawnz_present"] = true
+       acts318.append("spawnz_present")
+       out318["spawnz_in"] = spawnzraw318
+       acts318.append("spawnz_in")
+      var sdx318w: float = px318w - spawnxf318
+      var sdz318w: float = pz318w - spawnzf318
+      if not is_finite(sdx318w):
+       return _wild_fail_v318(failed318, pres318)
+      if not is_finite(sdz318w):
+       return _wild_fail_v318(failed318, pres318)
+      var sdsq318w: float = sdx318w * sdx318w + sdz318w * sdz318w
+      if not is_finite(sdsq318w):
+       return _wild_fail_v318(failed318, pres318)
+      var sdist318w: float = sqrt(sdsq318w)
+      if not is_finite(sdist318w):
+       return _wild_fail_v318(failed318, pres318)
+      att318w["spawn_dist_out"] = sdist318w
+      var spgate318w: bool = sdist318w > 300.0
+      att318w["spawn_gate_out"] = spgate318w
+      good318w = spgate318w
+     if good318w:
+      att318w["camp_margin_out"] = 150.0
+      if not campsready318:
+       var cmpres318: bool = rd318.has("camps_in")
+       pres318["camps_present"] = cmpres318
+       if cmpres318:
+        var cmraw318 = rd318["camps_in"]
+        if typeof(cmraw318) != TYPE_ARRAY:
+         return _wild_fail_v318(failed318, pres318)
+        campslist318 = (cmraw318 as Array).duplicate(true)
+       campsready318 = true
+      var scan318w: bool = false
+      for c318w in campslist318:
+       if typeof(c318w) != TYPE_DICTIONARY:
+        return _wild_fail_v318(failed318, pres318)
+       var cdict318w: Dictionary = c318w as Dictionary
+       if not cdict318w.has("x"):
+        return _wild_fail_v318(failed318, pres318)
+       var cx318w = cdict318w["x"]
+       if not _wild_is_num_v318(cx318w):
+        return _wild_fail_v318(failed318, pres318)
+       if not cdict318w.has("z"):
+        return _wild_fail_v318(failed318, pres318)
+       var cz318w = cdict318w["z"]
+       if not _wild_is_num_v318(cz318w):
+        return _wild_fail_v318(failed318, pres318)
+       var cdx318w: float = px318w - float(cx318w)
+       var cdz318w: float = pz318w - float(cz318w)
+       if not is_finite(cdx318w):
+        return _wild_fail_v318(failed318, pres318)
+       if not is_finite(cdz318w):
+        return _wild_fail_v318(failed318, pres318)
+       var csq318w: float = cdx318w * cdx318w + cdz318w * cdz318w
+       if not is_finite(csq318w):
+        return _wild_fail_v318(failed318, pres318)
+       var cdist318w: float = sqrt(csq318w)
+       if not is_finite(cdist318w):
+        return _wild_fail_v318(failed318, pres318)
+       if not (cdist318w >= 150.0):
+        scan318w = true
+        break
+      att318w["camp_scan_out"] = scan318w
+      var edr318: Array = _wild_anydraw_v318(camperrst318, rd318, "camperr_in")
+      pres318["camperr_present"] = bool(edr318[2])
+      var etruth318w: bool = false
+      if bool(edr318[2]):
+       if not bool(edr318[0]):
+        return _wild_fail_v318(failed318, pres318)
+       etruth318w = _hp_paint_truthy_v279(edr318[1])
+      att318w["camp_err_out"] = etruth318w
+      var campout318w: bool = scan318w
+      if etruth318w:
+       campout318w = false
+      att318w["camp_out"] = campout318w
+      var cgate318w: bool = not campout318w
+      att318w["camp_gate_out"] = cgate318w
+      good318w = cgate318w
+     att318w["test_out"] = good318w
+     atts318w.append(att318w)
+     if good318w:
+      found318w = true
+      point318w = [px318w, pz318w]
+      break
+    else:
+     atts318w.append(att318w)
+   var fr318w: Dictionary = {}
+   fr318w["salt_in"] = 200
+   fr318w["attempts_out"] = atts318w
+   fr318w["found_out"] = found318w
+   fr318w["point_out"] = point318w
+   wolffind318 = fr318w.duplicate(true)
+   if found318w:
+    var drwn318: Array = _wild_numdraw_v318(hst318, rd318, "hash_in")
+    pres318["hash_present"] = bool(drwn318[3])
+    if not bool(drwn318[0]):
+     return _wild_fail_v318(failed318, pres318)
+    var wn318: float = float(drwn318[1])
+    draws318.append({"idx": int(drwn318[4]), "salt": 17, "value": wn318})
+    var wngate318: bool = not (wn318 >= 0.5)
+    var n318w: int = 2 + (1 if wngate318 else 0)
+    var drwv318: Array = _wild_numdraw_v318(hst318, rd318, "hash_in")
+    pres318["hash_present"] = bool(drwv318[3])
+    if not bool(drwv318[0]):
+     return _wild_fail_v318(failed318, pres318)
+    var wv318: float = float(drwv318[1])
+    draws318.append({"idx": int(drwv318[4]), "salt": 19, "value": wv318})
+    outputs318.append({"type": "wolf", "x": float(point318w[0]), "z": float(point318w[1]), "n": n318w, "v": wv318})
+ var drbg318: Array = _wild_numdraw_v318(hst318, rd318, "hash_in")
+ pres318["hash_present"] = bool(drbg318[3])
+ if not bool(drbg318[0]):
+  return _wild_fail_v318(failed318, pres318)
+ var bg318: float = float(drbg318[1])
+ draws318.append({"idx": int(drbg318[4]), "salt": 23, "value": bg318})
+ var birdgate318: bool = not (bg318 >= 0.3)
+ out318["bird_gate_out"] = birdgate318
+ acts318.append("bird_gate_out")
+ if birdgate318:
+  var atts318b: Array = []
+  var found318b: bool = false
+  var point318b = null
+  for t318b in range(16):
+   if not ijready318:
+    if not _wild_is_num_v318(iraw318):
+     return _wild_fail_v318(failed318, pres318)
+    if not _wild_is_num_v318(jraw318):
+     return _wild_fail_v318(failed318, pres318)
+    ifloat318 = float(iraw318)
+    if not is_finite(ifloat318):
+     return _wild_fail_v318(failed318, pres318)
+    jfloat318 = float(jraw318)
+    if not is_finite(jfloat318):
+     return _wild_fail_v318(failed318, pres318)
+    ijready318 = true
+   var drhxb318: Array = _wild_numdraw_v318(hst318, rd318, "hash_in")
+   pres318["hash_present"] = bool(drhxb318[3])
+   if not bool(drhxb318[0]):
+    return _wild_fail_v318(failed318, pres318)
+   var hxb318: float = float(drhxb318[1])
+   draws318.append({"idx": int(drhxb318[4]), "salt": 300 + t318b * 2, "value": hxb318})
+   var drhzb318: Array = _wild_numdraw_v318(hst318, rd318, "hash_in")
+   pres318["hash_present"] = bool(drhzb318[3])
+   if not bool(drhzb318[0]):
+    return _wild_fail_v318(failed318, pres318)
+   var hzb318: float = float(drhzb318[1])
+   draws318.append({"idx": int(drhzb318[4]), "salt": 300 + t318b * 2 + 1, "value": hzb318})
+   var px318b: float = (ifloat318 + 0.1 + 0.8 * hxb318) * 420.0
+   var pz318b: float = (jfloat318 + 0.1 + 0.8 * hzb318) * 420.0
+   if not is_finite(px318b):
+    return _wild_fail_v318(failed318, pres318)
+   if not is_finite(pz318b):
+    return _wild_fail_v318(failed318, pres318)
+   var att318b: Dictionary = {}
+   att318b["t"] = t318b
+   att318b["salt_x_out"] = 300 + t318b * 2
+   att318b["salt_z_out"] = 300 + t318b * 2 + 1
+   att318b["hash_x_out"] = hxb318
+   att318b["hash_z_out"] = hzb318
+   att318b["x_out"] = px318b
+   att318b["z_out"] = pz318b
+   att318b["x_bound_out"] = null
+   att318b["z_bound_out"] = null
+   att318b["test_out"] = null
+   att318b["nat_in"] = null
+   att318b["nat_gate_out"] = null
+   att318b["dry_out"] = null
+   att318b["coast_in"] = null
+   att318b["coast_gate_out"] = null
+   att318b["road_in"] = null
+   att318b["road_gate_out"] = null
+   att318b["vil_in"] = null
+   att318b["vil_gate_out"] = null
+   att318b["cityd_in"] = null
+   att318b["city_threshold_out"] = null
+   att318b["city_gate_out"] = null
+   att318b["spawn_dist_out"] = null
+   att318b["spawn_gate_out"] = null
+   att318b["camp_margin_out"] = null
+   att318b["camp_scan_out"] = null
+   att318b["camp_err_out"] = null
+   att318b["camp_out"] = null
+   att318b["camp_gate_out"] = null
+   if not cfgready318:
+    var cpres318: bool = rd318.has("cfg_in")
+    pres318["cfg_present"] = cpres318
+    if not cpres318:
+     return _wild_fail_v318(failed318, pres318)
+    var craw318 = rd318["cfg_in"]
+    if typeof(craw318) != TYPE_DICTIONARY:
+     return _wild_fail_v318(failed318, pres318)
+    var cfgdict318: Dictionary = (craw318 as Dictionary).duplicate(true)
+    cfgready318 = true
+    out318["cfg_present"] = true
+    acts318.append("cfg_present")
+    out318["cfg_in"] = cfgdict318.duplicate(true)
+    acts318.append("cfg_in")
+    var hwpres318: bool = cfgdict318.has("HW")
+    pres318["hw_present"] = hwpres318
+    if not hwpres318:
+     return _wild_fail_v318(failed318, pres318)
+    var hwraw318 = _wild_copy_v318(cfgdict318["HW"])
+    if not _wild_is_num_v318(hwraw318):
+     return _wild_fail_v318(failed318, pres318)
+    var hwf318: float = float(hwraw318)
+    if not is_finite(hwf318):
+     return _wild_fail_v318(failed318, pres318)
+    out318["hw_present"] = true
+    acts318.append("hw_present")
+    out318["hw_in"] = hwraw318
+    acts318.append("hw_in")
+    var hwminusloc318: float = hwf318 - 150.0
+    if not is_finite(hwminusloc318):
+     return _wild_fail_v318(failed318, pres318)
+    hwminus318 = hwminusloc318
+    out318["hw_minus_out"] = hwminus318
+    acts318.append("hw_minus_out")
+    var hhpres318: bool = cfgdict318.has("HH")
+    pres318["hh_present"] = hhpres318
+    if not hhpres318:
+     return _wild_fail_v318(failed318, pres318)
+    var hhraw318 = _wild_copy_v318(cfgdict318["HH"])
+    if not _wild_is_num_v318(hhraw318):
+     return _wild_fail_v318(failed318, pres318)
+    var hhf318: float = float(hhraw318)
+    if not is_finite(hhf318):
+     return _wild_fail_v318(failed318, pres318)
+    out318["hh_present"] = true
+    acts318.append("hh_present")
+    out318["hh_in"] = hhraw318
+    acts318.append("hh_in")
+    var hhminusloc318: float = hhf318 - 150.0
+    if not is_finite(hhminusloc318):
+     return _wild_fail_v318(failed318, pres318)
+    hhminus318 = hhminusloc318
+    out318["hh_minus_out"] = hhminus318
+    acts318.append("hh_minus_out")
+   var xabs318b: float = absf(px318b)
+   if not is_finite(xabs318b):
+    return _wild_fail_v318(failed318, pres318)
+   var xbound318b: bool = xabs318b > hwminus318
+   att318b["x_bound_out"] = xbound318b
+   var skip318b: bool = xbound318b
+   if not skip318b:
+    var zabs318b: float = absf(pz318b)
+    if not is_finite(zabs318b):
+     return _wild_fail_v318(failed318, pres318)
+    var zbound318b: bool = zabs318b > hhminus318
+    att318b["z_bound_out"] = zbound318b
+    skip318b = zbound318b
+   if not skip318b:
+    var good318b: bool = true
+    if good318b:
+     var drdry318: Array = _wild_anydraw_v318(dryst318, rd318, "dry_in")
+     pres318["dry_present"] = bool(drdry318[2])
+     if not bool(drdry318[0]):
+      return _wild_fail_v318(failed318, pres318)
+     var dtruth318: bool = _hp_paint_truthy_v279(drdry318[1])
+     att318b["dry_out"] = dtruth318
+     good318b = dtruth318
+    if good318b:
+     var drcoastb318: Array = _wild_numdraw_v318(coastst318, rd318, "coast_in")
+     pres318["coast_present"] = bool(drcoastb318[3])
+     if not bool(drcoastb318[0]):
+      return _wild_fail_v318(failed318, pres318)
+     att318b["coast_in"] = _wild_copy_v318(drcoastb318[2])
+     var vcoastb318: float = float(drcoastb318[1])
+     var gcoastb318: bool = vcoastb318 > 60.0
+     att318b["coast_gate_out"] = gcoastb318
+     good318b = gcoastb318
+    if good318b:
+     var drroadb318: Array = _wild_numdraw_v318(roadst318, rd318, "road_in")
+     pres318["road_present"] = bool(drroadb318[3])
+     if not bool(drroadb318[0]):
+      return _wild_fail_v318(failed318, pres318)
+     att318b["road_in"] = _wild_copy_v318(drroadb318[2])
+     var vroadb318: float = float(drroadb318[1])
+     var groadb318: bool = vroadb318 > 12.0
+     att318b["road_gate_out"] = groadb318
+     good318b = groadb318
+    if good318b:
+     var drvilb318: Array = _wild_numdraw_v318(vilst318, rd318, "vil_in")
+     pres318["vil_present"] = bool(drvilb318[3])
+     if not bool(drvilb318[0]):
+      return _wild_fail_v318(failed318, pres318)
+     att318b["vil_in"] = _wild_copy_v318(drvilb318[2])
+     var vvilb318: float = float(drvilb318[1])
+     var gvilb318: bool = vvilb318 > 120.0
+     att318b["vil_gate_out"] = gvilb318
+     good318b = gvilb318
+    if good318b:
+     if not citywrready318:
+      var cwpres318: bool = rd318.has("citywr_in")
+      pres318["citywr_present"] = cwpres318
+      if not cwpres318:
+       return _wild_fail_v318(failed318, pres318)
+      var cwraw318 = _wild_copy_v318(rd318["citywr_in"])
+      if not _wild_is_num_v318(cwraw318):
+       return _wild_fail_v318(failed318, pres318)
+      citywrf318 = float(cwraw318)
+      if not is_finite(citywrf318):
+       return _wild_fail_v318(failed318, pres318)
+      citywrready318 = true
+      out318["citywr_present"] = true
+      acts318.append("citywr_present")
+      out318["citywr_in"] = cwraw318
+      acts318.append("citywr_in")
+     var cthr318b: float = citywrf318 + 60.0
+     if not is_finite(cthr318b):
+      return _wild_fail_v318(failed318, pres318)
+     att318b["city_threshold_out"] = cthr318b
+     var drcity318: Array = _wild_numdraw_v318(citydst318, rd318, "cityd_in")
+     pres318["cityd_present"] = bool(drcity318[3])
+     if not bool(drcity318[0]):
+      return _wild_fail_v318(failed318, pres318)
+     att318b["cityd_in"] = _wild_copy_v318(drcity318[2])
+     var cityv318b: float = float(drcity318[1])
+     var citygate318b: bool = cityv318b > cthr318b
+     att318b["city_gate_out"] = citygate318b
+     good318b = citygate318b
+    att318b["test_out"] = good318b
+    atts318b.append(att318b)
+    if good318b:
+     found318b = true
+     point318b = [px318b, pz318b]
+     break
+   else:
+    atts318b.append(att318b)
+  var fr318b: Dictionary = {}
+  fr318b["salt_in"] = 300
+  fr318b["attempts_out"] = atts318b
+  fr318b["found_out"] = found318b
+  fr318b["point_out"] = point318b
+  birdfind318 = fr318b.duplicate(true)
+  if found318b:
+   var drbt318: Array = _wild_numdraw_v318(hst318, rd318, "hash_in")
+   pres318["hash_present"] = bool(drbt318[3])
+   if not bool(drbt318[0]):
+    return _wild_fail_v318(failed318, pres318)
+   var bt318: float = float(drbt318[1])
+   draws318.append({"idx": int(drbt318[4]), "salt": 29, "value": bt318})
+   var btype318: String = "eagle" if not (bt318 >= 0.5) else "raven"
+   var drbn318: Array = _wild_numdraw_v318(hst318, rd318, "hash_in")
+   pres318["hash_present"] = bool(drbn318[3])
+   if not bool(drbn318[0]):
+    return _wild_fail_v318(failed318, pres318)
+   var bn318: float = float(drbn318[1])
+   draws318.append({"idx": int(drbn318[4]), "salt": 31, "value": bn318})
+   var bngate318: bool = not (bn318 >= 0.4)
+   var n318b: int = 1 + (1 if bngate318 else 0)
+   outputs318.append({"type": btype318, "x": float(point318b[0]), "z": float(point318b[1]), "n": n318b})
+ out318["draws_out"] = draws318
+ acts318.append("draws_out")
+ out318["deer_find_out"] = deerfind318
+ acts318.append("deer_find_out")
+ out318["wolf_find_out"] = wolffind318
+ acts318.append("wolf_find_out")
+ out318["bird_find_out"] = birdfind318
+ acts318.append("bird_find_out")
+ out318["outputs_out"] = outputs318
+ acts318.append("outputs_out")
+ out318["map_store_wording"] = "WILD map store wording only; the recorded outputs are stored in words only and no production map write occurs"
+ acts318.append("map_store_wording")
+ out318["return_wording"] = "return wording only; the recorded outputs are returned as data in outputs_out and no production output list is returned"
+ acts318.append("return_wording")
+ out318["actions"] = acts318
+ return out318
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
