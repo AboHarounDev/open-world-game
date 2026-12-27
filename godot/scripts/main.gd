@@ -40018,6 +40018,185 @@ func _spawnwild_plan_v319(rec319) -> Dictionary:
  acts319.append("return_wording")
  out319["actions"] = acts319
  return out319
+func _reskin_copy_v320(v320):
+ if typeof(v320) == TYPE_DICTIONARY:
+  return (v320 as Dictionary).duplicate(true)
+ if typeof(v320) == TYPE_ARRAY:
+  return (v320 as Array).duplicate(true)
+ return v320
+func _reskin_fail_v320(failed320: Dictionary, pres320: Dictionary) -> Dictionary:
+ var out320: Dictionary = failed320.duplicate(true)
+ if pres320.has("t_present"):
+  out320["t_present"] = pres320["t_present"]
+ if pres320.has("wolfok_present"):
+  out320["wolfok_present"] = pres320["wolfok_present"]
+ if pres320.has("wolves_present"):
+  out320["wolves_present"] = pres320["wolves_present"]
+ return out320
+func _reskinwolves_plan_v320(rec320) -> Dictionary:
+ # ReskinWolves function part-002:1418-1421 as caller-record data plan, batch 320: reskinWolves alone as one caller plan on the modern single-function pattern.
+ # Preceding bounds: spawnWild :1410-1416 (batch 319) as the preceding executed bound, the existing-wolves section comment :1417 as a bound note, wildPlan with the CELL and WILD declarations :1397-1409 (batch 318), the wilderness section comment :1396 as a bound note, peacocks :1391-1395 (batch 317), the peacocks section comment :1390 as a bound note, cityFarm :1377-1389 (batch 316), the city-outskirts section comment :1376 as a bound note, farmFor :1362-1375 (batch 315), the village-livestock section comment :1361 as a bound note, POP :1360 (batch 314), killGroup :1357-1359 (batch 313), fill :1354-1356 (batch 312), group :1353 (batch 311), the groups section comment :1352 as a bound note, solidHit :1349-1351 (batch 310), dry :1348 (batch 309), cityD :1347 (batch 308), vilD :1346 (batch 307), roadD :1344-1345 (batch 306) and every earlier bound. Following bound: wolfTick from :1422 onward, never executed here.
+ # Executor decision: reskinWolves alone as one plan, because the early-return gate, the flag and model swap steps, and the wolves loop with its skip test, per-wolf instance build, copy steps, scene steps, field assignment and counter step form one literal function statement with no seam; no grouping with wolfTick from :1422 onward is taken. No binding substitute is taken for reskinWolves, skinnedInstance, F, MODELS, WOLVES or scene, and every such step stays wording only in declaration_wording, flag_wording and the per-wolf wording fields; any such name in the caller record is therefore unconsulted garbage, and the function body is never executed against production values. The only caller substitutes taken are t_in for the template argument, wolfok_in for the fauna wolfOk flag, and wolves_in for the wolves list.
+ # Early-return steps: the literal single gate tests the template argument first and the wolfOk flag second in short-circuit order, and a taken gate is a defined literal return, so it is modelled as a recorded early-exit path on the batch 303 precedent with branch reskin_early, result false and the return in words only in return_wording, with every later field never consulted. The template argument is modelled only through the t_in substitute consulted first at that gate with presence flag t_present and no shape or finiteness rule at that consultation, because only its JS truthiness is examined; an absent template records false presence, a null value and false truthiness and takes the early return without consulting the wolfOk flag. The wolfOk flag is modelled only through the flat wolfok_in substitute consulted next only when the template truthiness holds, with presence flag wolfok_present, a deep-copied value and JS truthiness through the proven twin, because only that one flag field is consulted; an absent flag records false presence, a null value and false truthiness and follows the literal falsy path with no failing path. On the recorded path the flag assignment and the model swap stay wording only in flag_wording at their literal position before the loop.
+ # Loop steps: the wolves list is modelled only through the wolves_in substitute consulted at the loop entry with presence flag wolves_present; an absent list records an empty loop exactly as the absent-list patterns record no iterations, while a present non-array fails closed at that consultation only as a documented deviation because the loop is modelled only on an array receiver, and a present array is modelled on a deep copy so the caller record is never modified. Each wolf element is modelled only on a dictionary receiver, so a present non-dictionary element fails closed at its skip consultation only as a documented deviation. The v14 field is consulted once per element in order with presence flag, a deep-copied value and JS truthiness through the proven twin, an absent field recording false presence, a null value and false truthiness following the literal processing path; a truthy v14 records a skipped wolf with every later per-wolf field null exactly as the literal continue skips it. Only on a non-skipped wolf is the old group field consulted with presence flag and a deep-copied value and no shape or finiteness rule, because it serves only as the receiver and argument of wording-only steps; the literal wolf kind word, the instance build, the position, rotation and visibility copy steps, the scene remove and add steps, the assignment with its literal null current clip and true v14 flag, and the counter increment all stay wording only per wolf in literal order, with the kind word, the assignment field names, the null-clip marker and the true-flag marker recorded as data. The closing implicit return stays wording only in return_wording with result true on the recorded path following the recent recorded-path patterns.
+ # No reskinWolves, skinnedInstance or scene operation against production values occurs, and no production read or write on F, MODELS, WOLVES, scene or any exported name beyond recorded caller data occurs. The failed template retains only the presence scalars recorded up to the consultation point, with actions empty and every value, list and wording field null, as a documented decision following the recent fail-closed patterns; the function has no try block of its own, so no err substitute is taken.
+ var failed320: Dictionary = {}
+ failed320["branch"] = "reskin_failed"
+ failed320["ok"] = true
+ failed320["result"] = false
+ failed320["declaration_wording"] = null
+ failed320["t_present"] = null
+ failed320["t_in"] = null
+ failed320["t_truthy_out"] = null
+ failed320["wolfok_present"] = null
+ failed320["wolfok_in"] = null
+ failed320["wolfok_truthy_out"] = null
+ failed320["flag_wording"] = null
+ failed320["wolves_present"] = null
+ failed320["wolves_in"] = null
+ failed320["wolf_records_out"] = null
+ failed320["wolves_count_out"] = null
+ failed320["reskinned_count_out"] = null
+ failed320["return_wording"] = null
+ failed320["actions"] = []
+ if typeof(rec320) != TYPE_DICTIONARY:
+  var nr320: Dictionary = failed320.duplicate(true)
+  nr320["ok"] = false
+  nr320["branch"] = "no_record"
+  return nr320
+ var rd320: Dictionary = rec320 as Dictionary
+ var out320: Dictionary = failed320.duplicate(true)
+ out320["branch"] = "reskin_recorded"
+ out320["result"] = true
+ var acts320: Array = []
+ var pres320: Dictionary = {}
+ out320["declaration_wording"] = "reskinWolves declaration wording only; no binding substitute taken for reskinWolves, skinnedInstance, F, MODELS, WOLVES or scene and never executed against production values"
+ acts320.append("declaration_wording")
+ var tpres320: bool = rd320.has("t_in")
+ pres320["t_present"] = tpres320
+ var tval320 = null
+ var ttruth320: bool = false
+ if tpres320:
+  tval320 = _reskin_copy_v320(rd320["t_in"])
+  ttruth320 = _hp_paint_truthy_v279(tval320)
+ out320["t_present"] = tpres320
+ acts320.append("t_present")
+ out320["t_in"] = _reskin_copy_v320(tval320)
+ acts320.append("t_in")
+ out320["t_truthy_out"] = ttruth320
+ acts320.append("t_truthy_out")
+ if not ttruth320:
+  out320["branch"] = "reskin_early"
+  out320["result"] = false
+  out320["return_wording"] = "early return wording only; a falsy template argument returns in words in literal short-circuit order and the wolfOk flag is never consulted"
+  acts320.append("return_wording")
+  out320["actions"] = acts320
+  return out320
+ var wkpres320: bool = rd320.has("wolfok_in")
+ pres320["wolfok_present"] = wkpres320
+ var wkval320 = null
+ var wktruth320: bool = false
+ if wkpres320:
+  wkval320 = _reskin_copy_v320(rd320["wolfok_in"])
+  wktruth320 = _hp_paint_truthy_v279(wkval320)
+ out320["wolfok_present"] = wkpres320
+ acts320.append("wolfok_present")
+ out320["wolfok_in"] = _reskin_copy_v320(wkval320)
+ acts320.append("wolfok_in")
+ out320["wolfok_truthy_out"] = wktruth320
+ acts320.append("wolfok_truthy_out")
+ if wktruth320:
+  out320["branch"] = "reskin_early"
+  out320["result"] = false
+  out320["return_wording"] = "early return wording only; a truthy wolfOk flag returns in words after the template gate and every later field is never consulted"
+  acts320.append("return_wording")
+  out320["actions"] = acts320
+  return out320
+ out320["flag_wording"] = "wolfOk flag and wolf model swap wording only; the literal true flag assignment and the template model assignment stay in words at their literal position before the loop and no production record or model table is written"
+ acts320.append("flag_wording")
+ var wolpres320: bool = rd320.has("wolves_in")
+ pres320["wolves_present"] = wolpres320
+ out320["wolves_present"] = wolpres320
+ acts320.append("wolves_present")
+ if not wolpres320:
+  out320["wolves_in"] = []
+  acts320.append("wolves_in")
+  out320["wolf_records_out"] = []
+  acts320.append("wolf_records_out")
+  out320["wolves_count_out"] = 0
+  acts320.append("wolves_count_out")
+  out320["reskinned_count_out"] = 0
+  acts320.append("reskinned_count_out")
+  out320["return_wording"] = "return wording only; the reskin function has no literal return value, an absent wolves list records an empty loop and no production result is returned"
+  acts320.append("return_wording")
+  out320["actions"] = acts320
+  return out320
+ var wolraw320 = rd320["wolves_in"]
+ if typeof(wolraw320) != TYPE_ARRAY:
+  return _reskin_fail_v320(failed320, pres320)
+ var wolsnap320: Array = _reskin_copy_v320(wolraw320)
+ out320["wolves_in"] = _reskin_copy_v320(wolsnap320)
+ acts320.append("wolves_in")
+ var wrecs320: Array = []
+ var resk320: int = 0
+ for idx320 in range(wolsnap320.size()):
+  var elraw320 = wolsnap320[idx320]
+  if typeof(elraw320) != TYPE_DICTIONARY:
+   return _reskin_fail_v320(failed320, pres320)
+  var eldict320: Dictionary = (elraw320 as Dictionary).duplicate(true)
+  var wrec320: Dictionary = {}
+  wrec320["index_out"] = idx320
+  var vpres320: bool = eldict320.has("v14")
+  var vval320 = null
+  var vtruth320: bool = false
+  if vpres320:
+   vval320 = _reskin_copy_v320(eldict320["v14"])
+   vtruth320 = _hp_paint_truthy_v279(vval320)
+  wrec320["v14_present"] = vpres320
+  wrec320["v14_in"] = _reskin_copy_v320(vval320)
+  wrec320["v14_truthy_out"] = vtruth320
+  wrec320["skipped_out"] = vtruth320
+  if vtruth320:
+   wrec320["g_present"] = null
+   wrec320["g_in"] = null
+   wrec320["kind_out"] = null
+   wrec320["instance_wording"] = null
+   wrec320["copy_wording"] = null
+   wrec320["scene_wording"] = null
+   wrec320["assign_fields_out"] = null
+   wrec320["assign_cur_null_out"] = null
+   wrec320["assign_v14_out"] = null
+   wrec320["assign_wording"] = null
+   wrec320["counter_wording"] = null
+  else:
+   var gpres320: bool = eldict320.has("g")
+   var gval320 = null
+   if gpres320:
+    gval320 = _reskin_copy_v320(eldict320["g"])
+   wrec320["g_present"] = gpres320
+   wrec320["g_in"] = _reskin_copy_v320(gval320)
+   wrec320["kind_out"] = "wolf"
+   wrec320["instance_wording"] = "skinned instance wording only at the literal wolf kind; the instance, mixer, acts and mats products are never created on production values"
+   wrec320["copy_wording"] = "position, rotation and visibility copy wording only from the old group; no production group is read or written"
+   wrec320["scene_wording"] = "scene remove and add wording only in literal order; no production scene is modified"
+   wrec320["assign_fields_out"] = ["g", "mixer", "acts", "mats", "cur", "v14"]
+   wrec320["assign_cur_null_out"] = true
+   wrec320["assign_v14_out"] = true
+   wrec320["assign_wording"] = "Object.assign wording only with the literal null current clip and the literal true v14 flag recorded as data; no production wolf record is modified"
+   wrec320["counter_wording"] = "wolvesV14 counter increment wording only; no production counter is increased"
+   resk320 += 1
+  wrecs320.append(wrec320)
+ out320["wolf_records_out"] = wrecs320
+ acts320.append("wolf_records_out")
+ out320["wolves_count_out"] = wolsnap320.size()
+ acts320.append("wolves_count_out")
+ out320["reskinned_count_out"] = resk320
+ acts320.append("reskinned_count_out")
+ out320["return_wording"] = "return wording only; the reskin function has no literal return value and no production result is returned"
+ acts320.append("return_wording")
+ out320["actions"] = acts320
+ return out320
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
