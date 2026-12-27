@@ -57849,6 +57849,122 @@ func _terrrun_plan_v354(rec354) -> Dictionary:
  out354["actions"] = acts354
  return out354
 
+func _tocanvas_copy_v355(v355):
+ if typeof(v355) == TYPE_DICTIONARY:
+  return (v355 as Dictionary).duplicate(true)
+ if typeof(v355) == TYPE_ARRAY:
+  return (v355 as Array).duplicate(true)
+ return v355
+func _tocanvas_fail_v355(failed355: Dictionary, pres355: Dictionary) -> Dictionary:
+ var out355f: Dictionary = failed355.duplicate(true)
+ var keys355: Array = ["job_present", "nx_present", "nz_present", "img_present"]
+ for k355 in keys355:
+  if pres355.has(k355):
+   out355f[k355] = pres355[k355]
+ out355f["actions"] = []
+ return out355f
+func _tocanvas_plan_v355(rec355) -> Dictionary:
+ # toCanvas alone at part-002:1812 as one caller-record connected plan, batch 355, slice 247.
+ # Prior bounds: terrRun alone at :1779-1811 (batch 354, slice 246), the light constants line at :1776 grouped with terrNew at :1777 and hRow at :1778 (batch 353, slice 245), mapRelief at :1754 grouped with the MAP20 IIFE opening at :1755-1773 (batch 352, slice 244), GOLD20 at :1744 grouped with goldSave20 at :1745-1747 (batch 351, slice 243), the window export, return and IIFE closing alone at :1742 (batch 350, slice 242), tick alone at :1741 (batch 349, slice 241), crowdUpdate alone at :1739-1740 (batch 348, slice 240), and every earlier bound preserved. The blank line at :1774 and the terrain section comment at :1775 are boundary notes only. Following bound if this alone scope is adopted: the blank line at :1813, the L0 layer comment at :1814 and landBox from :1815 onward, never executed here.
+ # Executor decision on grouping, settled before writing: toCanvas alone at :1812 is adopted as proposed, because it is one complete one-line function declaration with no declaration line bound immediately before it and its canvas creation, width and height assignments, context acquisition, image put and return form one literal function statement with no separator, on the function-alone precedents of batches 333, 337, 346, 347, 348, 349 and 354; grouping toCanvas with landBox from :1815 onward is declined with this reason recorded before writing as the documented alternative, because toCanvas never reads landBox and landBox belongs to the separate L0 layer section, with the following bound remaining the blank :1813, the L0 layer comment :1814 and landBox from :1815 on the adopted alone scope.
+ # Executor decision on binding substitutes, settled before writing: no substitute is taken for toCanvas, document, the canvas element, its 2d context, putImageData, landBox, CFG, LIB, Math, M, window, terrNew or any exported name, and every production step stays wording only in literal order except the recorded caller substitute job_in consulted only at the literal points below; any such production name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349 and batch 331 precedents. Every modelling step is on recorded copies only and never modifies the caller record. No document createElement call, canvas width or height assignment, context acquisition or image put runs against production values.
+ # Job decision: the job record is consulted from the job_in dictionary substitute at the literal width assignment point, the first literal reading of the job argument, on a dictionary receiver only, that receiver closure being the sole documented deviation in this slice; inside it the nx field is consulted at the width assignment point, the nz field at the height assignment point and the img field at the image put point, each with presence and deep copy only and no shape or finiteness rule at storage, because every computational use of them stays wording only in this plan and no canvas dimension or image is ever assigned or put here.
+ # Canvas decision: canvas creation, the width and height assignments, context acquisition and the image put at zero, zero stay wording only in literal order, with the literal canvas tag, the literal 2d context kind and the two literal zero offsets recorded as data only at their literal points and no canvas, context or image write executed against production values and no put result invented.
+ # Return decision: the return stays wording only on the recorded path with no returned production canvas recorded and no data-shape record for it invented on caller substitutes.
+ # Failed-template decision: the failed template keeps only the presence scalars registered to the consultation point with empty actions, reachable solely on the documented job receiver closure above (an absent or non-dictionary job_in at the width assignment point), with bad_field_out recorded as job_in; the sole other failure-shaped return is the no_record branch for a non-dictionary caller record. No production read or write on toCanvas, landBox, LIB, MAP20, M, the light constants or any exported name beyond recorded caller data occurs, and nothing from the blank line at :1813 onward is included.
+ var failed355: Dictionary = {}
+ failed355["branch"] = "tocanvas_failed"
+ failed355["ok"] = true
+ failed355["result"] = false
+ failed355["decl_wording"] = null
+ failed355["create_wording"] = null
+ failed355["canvas_tag_out"] = null
+ failed355["job_present"] = null
+ failed355["job_in"] = null
+ failed355["width_wording"] = null
+ failed355["nx_present"] = null
+ failed355["nx_in"] = null
+ failed355["height_wording"] = null
+ failed355["nz_present"] = null
+ failed355["nz_in"] = null
+ failed355["ctx_wording"] = null
+ failed355["ctx_kind_out"] = null
+ failed355["put_wording"] = null
+ failed355["img_present"] = null
+ failed355["img_in"] = null
+ failed355["put_x_out"] = null
+ failed355["put_y_out"] = null
+ failed355["return_wording"] = null
+ failed355["bad_field_out"] = null
+ failed355["actions"] = []
+ if typeof(rec355) != TYPE_DICTIONARY:
+  var nr355: Dictionary = failed355.duplicate(true)
+  nr355["ok"] = false
+  nr355["branch"] = "no_record"
+  nr355["actions"] = []
+  return nr355
+ var rd355: Dictionary = rec355 as Dictionary
+ var pres355: Dictionary = {}
+ var out355: Dictionary = failed355.duplicate(true)
+ out355["branch"] = "tocanvas_recorded"
+ out355["ok"] = true
+ out355["result"] = true
+ out355["decl_wording"] = "toCanvas declaration wording only; the declaration binds the canvas conversion function in words and its body never runs against production values"
+ var acts355: Array = ["decl_wording"]
+ out355["create_wording"] = "canvas creation wording only at the literal document createElement step; no canvas element is created against production values and the canvas tag is recorded as data only"
+ acts355.append("create_wording")
+ out355["canvas_tag_out"] = "canvas"
+ var jobpres355: bool = rd355.has("job_in")
+ pres355["job_present"] = jobpres355
+ out355["job_present"] = jobpres355
+ if not jobpres355:
+  var fjob355: Dictionary = _tocanvas_fail_v355(failed355, pres355)
+  fjob355["bad_field_out"] = "job_in"
+  return fjob355
+ if typeof(rd355["job_in"]) != TYPE_DICTIONARY:
+  var fjob355b: Dictionary = _tocanvas_fail_v355(failed355, pres355)
+  fjob355b["bad_field_out"] = "job_in"
+  return fjob355b
+ var job355: Dictionary = rd355["job_in"] as Dictionary
+ out355["job_in"] = _tocanvas_copy_v355(job355)
+ out355["width_wording"] = "canvas width assignment wording only at the literal width step from the job nx field; no canvas width is assigned against production values and the nx datum is re-recorded as caller data only there"
+ acts355.append("width_wording")
+ var nxpres355: bool = job355.has("nx")
+ var nxrec355 = null
+ if nxpres355:
+  nxrec355 = _tocanvas_copy_v355(job355["nx"])
+ pres355["nx_present"] = nxpres355
+ out355["nx_present"] = nxpres355
+ out355["nx_in"] = nxrec355
+ out355["height_wording"] = "canvas height assignment wording only at the literal height step from the job nz field; no canvas height is assigned against production values and the nz datum is re-recorded as caller data only there"
+ acts355.append("height_wording")
+ var nzpres355: bool = job355.has("nz")
+ var nzrec355 = null
+ if nzpres355:
+  nzrec355 = _tocanvas_copy_v355(job355["nz"])
+ pres355["nz_present"] = nzpres355
+ out355["nz_present"] = nzpres355
+ out355["nz_in"] = nzrec355
+ out355["ctx_wording"] = "canvas context acquisition wording only at the literal context step; no context is acquired against production values and the context kind is recorded as data only"
+ acts355.append("ctx_wording")
+ out355["ctx_kind_out"] = "2d"
+ out355["put_wording"] = "image put wording only at the literal put step with the job img datum at zero, zero; no image is put against production values and the zero offsets are recorded as data only"
+ acts355.append("put_wording")
+ var imgpres355: bool = job355.has("img")
+ var imgrec355 = null
+ if imgpres355:
+  imgrec355 = _tocanvas_copy_v355(job355["img"])
+ pres355["img_present"] = imgpres355
+ out355["img_present"] = imgpres355
+ out355["img_in"] = imgrec355
+ out355["put_x_out"] = 0
+ out355["put_y_out"] = 0
+ out355["return_wording"] = "return wording only; the canvas return stays in words and no production canvas is returned or recorded"
+ acts355.append("return_wording")
+ out355["bad_field_out"] = null
+ out355["actions"] = acts355
+ return out355
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
