@@ -43582,6 +43582,168 @@ func _hunt_plan_v325(rec325) -> Dictionary:
  out325["actions"] = acts325
  return out325
 
+func _spawn_copy_v326(v326):
+ if typeof(v326) == TYPE_DICTIONARY:
+  return (v326 as Dictionary).duplicate(true)
+ if typeof(v326) == TYPE_ARRAY:
+  return (v326 as Array).duplicate(true)
+ return v326
+func _spawn_fail_v326(failed326: Dictionary, pres326: Dictionary) -> Dictionary:
+ var out326: Dictionary = failed326.duplicate(true)
+ var keys326: Array = ["p_present", "x_present", "z_present", "key_present", "hreq_present"]
+ for k326 in keys326:
+  if pres326.has(k326):
+   out326[k326] = pres326[k326]
+ return out326
+func _spawn_plan_v326(rec326) -> Dictionary:
+ # spawnHunt part-002:1469-1475 as caller-record data plan, batch 326: spawnHunt alone as one caller plan on the modern single-function pattern, preferred over any grouping with huntTick that follows, because spawnHunt is one complete function with no declaration line bound to it and no separator problem.
+ # Preceding bounds: huntSite :1464-1468 (batch 325) as the preceding executed bound, perchThink :1456-1463 (batch 324), the HROOT, HUNTS, HMOD and hReq declarations :1444 with the RC36 and V36 declarations :1445 and crows :1446-1455 (batch 323), the blank line :1442 as a bound note, the v36 crows and hunt section comment :1443 as a bound note, manage :1429-1441 with the spT, visT and live declarations :1428 (batch 322), wolfTick :1422-1426 (batch 321), and every earlier bound. Following bound: huntTick :1476-1485, then the behaviour section comment :1486, the TAU and angD declarations :1487, and think from :1488 onward, never executed here.
+ # Executor decision: no binding substitute is taken for spawnHunt, group, HUNTS, hReq, HMOD, the dynamic import, need, inst, skClone, HROOT, H, THREE, Math or any exported name, and every such production step stays wording only in declaration_wording, group_wording, okfn_wording, hunts_push_wording, the hReq set, import, module assignment and catch wordings, need_wording, the per-callback wordings and return_wording; any such name in the caller record is therefore unconsulted garbage, and the literal body and every group, import, need, inst, clone, height and mixer call are never executed against production values. The only caller substitutes taken are p_in for the point record, key_in for the group key and hreq_in for the hunt-request flag, each consulted in literal order. The caller record is never mutated; the point record is modelled on a deep copy and every result is fresh.
+ # Point and group steps: p_in is consulted first at the group-call arguments on a dictionary receiver only, with an absent or present non-dictionary p_in failing closed at that consultation only as a documented deviation because the literal first reads are the point x and z fields inside the group call. Inside a present dictionary, x then z are consulted in literal argument order with presence flags and deep-copied values and no shape or finiteness rule at that consultation, because the literal group call only passes both values through and examines neither; key_in is consulted next at the same call with a presence flag and no shape rule, and the stored always-true validity value is wording only and never stored as a substitute. The modelled group record stores the literal kind word hunt, the consulted x and z values or null when absent, the literal radius 30, the consulted key or null, and the literal hunt true flag set on the group, all recorded as data in literal field order, while the validity function storage and the hunts-list push stay wording only with no production list read or written.
+ # Import steps: hreq_in is consulted once at the literal negated hunt-request gate with presence flag, deep copy and JS truthiness through the proven twin; an absent flag records false presence with a null value and a false test following the literal falsy path, and a present value is recorded as caller data with no shape rule. Only on the falsy path are the flag set, the dynamic import start with its literal module path recorded as data, the module assignment inside the promise handler and the catch warning with its guarded message shape recorded as wording only, with no error substitute taken because the promise handlers are never executed in this plan and the function has no try block of its own; on the truthy path every one of those fields stays null exactly as the literal short-circuit leaves them unconsulted.
+ # Callback steps: the two need registrations are recorded as unexecuted callback data on the batch 319 and batch 323 precedents in literal order, deer first then wolf, with no template, dead, instance, clone or height substitute taken at all because neither stored callback is ever called in this plan. Each callback record stores its literal template word, the literal template-or-dead early-return gate as wording only, and its remaining steps as wording only: for deer the inst call arguments recorded as data from the consulted point fields, the falsy-instance return, the hunt flag set, the hunt-root add, the position set through the point height, the literal face value 1.2 recorded as data, the rotation copy and the prey store; for wolf the clone call, the mesh traverse flags, the literal offset values minus 26 on x and plus 8 on z recorded as data without computing any offset point because the callback never runs and the point fields carry no finite rule, the position set through the offset height, the atan2 rotation in wording only, the hunt-root add, the clone and template stores, the mixer build, and the Idle-only play gate with its play step. No height result is invented and no finite intermediate is published, so no finite-rule closure arises inside the callbacks.
+ # Return and failure steps: the literal return of the group stays wording only with the modelled group record recorded as data both in group_out and in result_out. The failed template retains only the presence scalars recorded up to the consultation point, with actions empty and every value, list, record and wording field null, as a documented decision following the recent fail-closed patterns; it is reachable only on the absent or non-dictionary point-record paths. The sole documented deviations are those two receiver closures at the point consultation point; no other semantic deviation from the literal source is recorded.
+ var failed326: Dictionary = {}
+ failed326["branch"] = "spawn_failed"
+ failed326["ok"] = true
+ failed326["result"] = false
+ failed326["declaration_wording"] = null
+ failed326["p_present"] = null
+ failed326["p_in"] = null
+ failed326["x_present"] = null
+ failed326["x_in"] = null
+ failed326["z_present"] = null
+ failed326["z_in"] = null
+ failed326["key_present"] = null
+ failed326["key_in"] = null
+ failed326["group_wording"] = null
+ failed326["group_out"] = null
+ failed326["kind_out"] = null
+ failed326["radius_out"] = null
+ failed326["huntflag_out"] = null
+ failed326["okfn_wording"] = null
+ failed326["hunts_push_wording"] = null
+ failed326["hreq_present"] = null
+ failed326["hreq_in"] = null
+ failed326["hreq_truthy_out"] = null
+ failed326["import_taken_out"] = null
+ failed326["hreq_set_wording"] = null
+ failed326["import_wording"] = null
+ failed326["import_path_out"] = null
+ failed326["hmod_assign_wording"] = null
+ failed326["catch_wording"] = null
+ failed326["need_wording"] = null
+ failed326["callbacks_out"] = null
+ failed326["return_wording"] = null
+ failed326["result_out"] = null
+ failed326["actions"] = []
+ if typeof(rec326) != TYPE_DICTIONARY:
+  var nr326: Dictionary = failed326.duplicate(true)
+  nr326["ok"] = false
+  nr326["branch"] = "no_record"
+  return nr326
+ var rd326: Dictionary = rec326 as Dictionary
+ var out326: Dictionary = failed326.duplicate(true)
+ out326["branch"] = "spawn_recorded"
+ out326["result"] = true
+ var acts326: Array = []
+ var pres326: Dictionary = {}
+ out326["declaration_wording"] = "spawnHunt declaration wording only; the literal body, the group call, the dynamic import, both need registrations, the inst, clone, height and mixer steps inside the stored callbacks and every other production step are never executed against production values and no binding substitute is taken for spawnHunt, group, HUNTS, hReq, HMOD, need, inst, skClone, HROOT, H, THREE or Math"
+ acts326.append("declaration_wording")
+ var ppres326: bool = rd326.has("p_in")
+ pres326["p_present"] = ppres326
+ out326["p_present"] = ppres326
+ acts326.append("p_present")
+ if not ppres326:
+  out326["p_present"] = false
+  return _spawn_fail_v326(failed326, pres326)
+ if typeof(rd326["p_in"]) != TYPE_DICTIONARY:
+  return _spawn_fail_v326(failed326, pres326)
+ var praw326: Dictionary = _spawn_copy_v326(rd326["p_in"])
+ out326["p_in"] = _spawn_copy_v326(praw326)
+ acts326.append("p_in")
+ var xpres326: bool = praw326.has("x")
+ pres326["x_present"] = xpres326
+ out326["x_present"] = xpres326
+ acts326.append("x_present")
+ var xraw326 = null
+ if xpres326:
+  xraw326 = _spawn_copy_v326(praw326["x"])
+  out326["x_in"] = _spawn_copy_v326(xraw326)
+  acts326.append("x_in")
+ var zpres326: bool = praw326.has("z")
+ pres326["z_present"] = zpres326
+ out326["z_present"] = zpres326
+ acts326.append("z_present")
+ var zraw326 = null
+ if zpres326:
+  zraw326 = _spawn_copy_v326(praw326["z"])
+  out326["z_in"] = _spawn_copy_v326(zraw326)
+  acts326.append("z_in")
+ var kpres326: bool = rd326.has("key_in")
+ pres326["key_present"] = kpres326
+ out326["key_present"] = kpres326
+ acts326.append("key_present")
+ var kraw326 = null
+ if kpres326:
+  kraw326 = _spawn_copy_v326(rd326["key_in"])
+  out326["key_in"] = _spawn_copy_v326(kraw326)
+  acts326.append("key_in")
+ out326["group_wording"] = "group call wording only; the literal hunt group build with the consulted point fields, the literal radius and the consulted key is never executed against production values"
+ acts326.append("group_wording")
+ out326["kind_out"] = "hunt"
+ acts326.append("kind_out")
+ out326["radius_out"] = 30
+ acts326.append("radius_out")
+ out326["huntflag_out"] = true
+ acts326.append("huntflag_out")
+ var grp326: Dictionary = {"kind": "hunt", "x": _spawn_copy_v326(xraw326), "z": _spawn_copy_v326(zraw326), "rad": 30, "key": _spawn_copy_v326(kraw326), "hunt": true}
+ out326["group_out"] = _spawn_copy_v326(grp326)
+ acts326.append("group_out")
+ out326["okfn_wording"] = "stored always-true validity function wording only; no validity substitute is stored and it is never called in this plan"
+ acts326.append("okfn_wording")
+ out326["hunts_push_wording"] = "hunts list push wording only; no production hunts list is read or written in this plan"
+ acts326.append("hunts_push_wording")
+ var hpres326: bool = rd326.has("hreq_in")
+ pres326["hreq_present"] = hpres326
+ out326["hreq_present"] = hpres326
+ acts326.append("hreq_present")
+ var htruth326: bool = false
+ var hraw326 = null
+ if hpres326:
+  hraw326 = _spawn_copy_v326(rd326["hreq_in"])
+  out326["hreq_in"] = _spawn_copy_v326(hraw326)
+  acts326.append("hreq_in")
+  htruth326 = _hp_paint_truthy_v279(hraw326)
+ out326["hreq_truthy_out"] = htruth326
+ acts326.append("hreq_truthy_out")
+ var itaken326: bool = not htruth326
+ out326["import_taken_out"] = itaken326
+ acts326.append("import_taken_out")
+ if itaken326:
+  out326["hreq_set_wording"] = "hunt-request flag set wording only; no production flag is written in this plan"
+  acts326.append("hreq_set_wording")
+  out326["import_wording"] = "dynamic import start wording only; no module is loaded and no production binding is read or written in this plan"
+  acts326.append("import_wording")
+  out326["import_path_out"] = "./animals36/hunt.js?v=36"
+  acts326.append("import_path_out")
+  out326["hmod_assign_wording"] = "module assignment wording only inside the import promise handler, which is never executed in this plan"
+  acts326.append("hmod_assign_wording")
+  out326["catch_wording"] = "catch warning wording only with the guarded message shape (e and-and e.message or e); no error substitute is taken because the promise handlers are never executed"
+  acts326.append("catch_wording")
+ out326["need_wording"] = "two need registrations wording only; both stored callbacks are recorded as unexecuted data in callbacks_out and neither callback body is ever executed in this plan"
+ acts326.append("need_wording")
+ var deercb326: Dictionary = {"template_out": "hdeer", "gate_wording": "template-or-dead early return gate wording only; no template or dead substitute is consulted because the callback never runs", "inst_wording": "inst call wording only; the deer instance build is never executed against production values", "inst_kind_out": "hdeer", "inst_x_out": _spawn_copy_v326(xraw326), "inst_z_out": _spawn_copy_v326(zraw326), "inst_return_wording": "falsy-instance early return wording only", "huntflag_wording": "instance hunt flag set wording only", "add_wording": "hunt-root add of the instance node wording only; no production root is read or written", "position_wording": "node position set wording only through the point height; no height substitute is consulted and no height result is invented", "face_out": 1.2, "rotation_wording": "node rotation copy of the literal face wording only", "prey_store_wording": "group prey store wording only; no production group is written"}
+ var wolfcb326: Dictionary = {"template_out": "hwolf", "gate_wording": "template-or-dead early return gate wording only; no template or dead substitute is consulted because the callback never runs", "clone_wording": "template-root clone call wording only; no clone is built against production values", "traverse_wording": "clone traverse wording only setting frustumCulled false and castShadow true on mesh nodes only", "wx_offset_out": -26, "wz_offset_out": 8, "position_wording": "clone position set wording only through the offset-point height; no offset point is computed and no height result is invented because the callback never runs", "rotation_wording": "clone rotation through the literal atan2 of point-minus-offset differences wording only", "add_wording": "hunt-root add of the clone wording only; no production root is read or written", "hw_store_wording": "clone and template stores on the group wording only; no production group is written", "mixer_wording": "animation mixer build wording only; no mixer is created against production values", "idle_gate_wording": "template Idle clip truthiness gate wording only; no clip field is consulted because the callback never runs", "play_wording": "Idle clip play wording only"}
+ out326["callbacks_out"] = [deercb326, wolfcb326]
+ acts326.append("callbacks_out")
+ out326["result_out"] = _spawn_copy_v326(grp326)
+ acts326.append("result_out")
+ out326["return_wording"] = "recorded return wording only; the literal group return is recorded as data in result_out and no production value is returned"
+ acts326.append("return_wording")
+ out326["actions"] = acts326
+ return out326
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
