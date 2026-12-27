@@ -37038,6 +37038,75 @@ func _killgroup_plan_v313(rec313) -> Dictionary:
  acts313.append("return_wording")
  out313["actions"] = acts313
  return out313
+func _pop_copy_v314(v314):
+ if typeof(v314) == TYPE_DICTIONARY:
+  return (v314 as Dictionary).duplicate(true)
+ if typeof(v314) == TYPE_ARRAY:
+  return (v314 as Array).duplicate(true)
+ return v314
+func _pop_is_num_v314(v314) -> bool:
+ if typeof(v314) == TYPE_INT:
+  return true
+ if typeof(v314) == TYPE_FLOAT:
+  return is_finite(v314)
+ return false
+func _pop_plan_v314(rec314) -> Dictionary:
+ # Population-factor arrow part-002:1360 as caller-record data plan, batch 314.
+ # Preceding bounds: killGroup :1357-1359 (batch 313) as the preceding executed bound, fill :1354-1356 (batch 312), group :1353 (batch 311), the groups section comment :1352 as a bound note, solidHit :1349-1351 (batch 310), dry :1348 (batch 309), cityD :1347 (batch 308), vilD :1346 (batch 307), roadD :1344-1345 (batch 306), rgBuild :1341-1343 (batch 305), play :1336-1338 (batch 304), inst :1329-1335 (batch 303), mkTpl :1318-1328 (batch 302), fixMats36 :1314-1317 (batch 301), fixMats :1308-1313 (batch 300), need :1307 (batch 299), fire :1306 (batch 298), pump2 :1300-1305 (batch 297), the lazy-loading section comment :1299 as a bound note, rngF :1298 (batch 296), hash :1297 (batch 295), H :1296 (batch 294), the fauna F initial record :1295 (batch 293), the crow table additions :1294 (batch 292), KB :1293 (batch 291), the F36 model-name table :1290-1292 (batch 290), the v36 section comment :1289 as a bound note, the FAUNA IIFE opening block :1282-1288 (batch 289) and every earlier bound. The helper-maps section comment at :1339 and the road grid declaration line at :1340 are bound notes only in this batch. Following bound: the village-livestock section comment at :1361 as a bound note, farmFor at :1362-1375, the city-outskirts section comment at :1376 as a bound note, and cityFarm from :1377 onward including peacocks after it, never executed here.
+ # Executor decision: POP alone as one caller-record plan on the single-statement pattern, because the declaration, the single comparison consultation and the two literal return values form one literal statement with no seam; no grouping with the village-livestock comment at :1361 (a bound note), farmFor at :1362-1375 or cityFarm from :1377 onward is taken. No POP binding substitute is taken and no substitute under the S name is taken either, and the declaration step is recorded in words only in declaration_wording, following the wording-only declaration precedents; any POP, S, farmFor, cityFarm, peacocks, CITY, CITY_DR, SPAWN, FLDR or MILL name in the caller record is therefore unconsulted garbage, and the arrow body is never executed against production values. The caller pop value is modelled only through the caller substitute pop_in below, on the flat-field pattern of the recent single-field substitutes, because only the pop field is consulted and no other field of the settings record is read.
+ # Argument and gate steps: the pop value is the caller substitute pop_in consulted only at the single comparison, the sole consultation point of this statement, with presence flag pop_present and modelled only on a present finite numeric receiver, so an absent or present non-numeric or non-finite pop value fails closed at that consultation only as a documented deviation instead of publishing a factor from a non-numeric comparison; a present finite numeric value is recorded as data in pop_in. Whether that value is below the literal 0.5 is recorded as data in below_out in literal order, written through the negated at-least form used by the recent below-threshold precedents. The literal 0.6 is recorded as data in factor_out on the below path and the literal 1 is recorded as data in factor_out on the otherwise path, each at its literal position after the gate.
+ # Return and failure steps: the final return stays wording only in return_wording, with the recorded factor returned as data in factor_out and the recorded path marked true in the result field following the recent recorded-path patterns. No POP, farmFor, cityFarm or peacocks execution against production values occurs, and no production read or write on S, pop, CITY, CITY_DR, SPAWN, FLDR, MILL or any exported name beyond recorded caller data occurs. The failed template retains only the pop_present scalar recorded up to the consultation point, with actions empty and every value and wording field null, as a documented decision following the recent fail-closed patterns; the failed template is reachable only on the documented absent, non-numeric or non-finite consultation paths above.
+ var failed314: Dictionary = {}
+ failed314["branch"] = "pop_failed"
+ failed314["ok"] = true
+ failed314["result"] = false
+ failed314["declaration_wording"] = null
+ failed314["pop_present"] = null
+ failed314["pop_in"] = null
+ failed314["below_out"] = null
+ failed314["factor_out"] = null
+ failed314["return_wording"] = null
+ failed314["actions"] = []
+ if typeof(rec314) != TYPE_DICTIONARY:
+  var nr314: Dictionary = failed314.duplicate(true)
+  nr314["ok"] = false
+  nr314["branch"] = "no_record"
+  return nr314
+ var rd314: Dictionary = rec314 as Dictionary
+ var out314: Dictionary = failed314.duplicate(true)
+ out314["branch"] = "pop_recorded"
+ out314["result"] = true
+ var acts314: Array = []
+ var poppres314 = null
+ out314["declaration_wording"] = "POP declaration wording only; binding recorded in words only, never executed against production values and no binding substitute taken"
+ acts314.append("declaration_wording")
+ poppres314 = rd314.has("pop_in")
+ if not poppres314:
+  var fail314a: Dictionary = failed314.duplicate(true)
+  fail314a["pop_present"] = poppres314
+  return fail314a
+ var popraw314 = _pop_copy_v314(rd314["pop_in"])
+ if not _pop_is_num_v314(popraw314):
+  var fail314b: Dictionary = failed314.duplicate(true)
+  fail314b["pop_present"] = true
+  return fail314b
+ out314["pop_present"] = true
+ acts314.append("pop_present")
+ out314["pop_in"] = popraw314
+ acts314.append("pop_in")
+ var popf314: float = float(popraw314)
+ var below314: bool = not (popf314 >= 0.5)
+ out314["below_out"] = below314
+ acts314.append("below_out")
+ if below314:
+  out314["factor_out"] = 0.6
+ else:
+  out314["factor_out"] = 1
+ acts314.append("factor_out")
+ out314["return_wording"] = "return wording only; the recorded factor is returned as data and no production POP result is returned"
+ acts314.append("return_wording")
+ out314["actions"] = acts314
+ return out314
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and

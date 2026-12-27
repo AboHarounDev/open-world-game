@@ -20054,3 +20054,42 @@ func _run() -> void:
 	expect(res313p2["branch"] == "no_record" and res313p2["ok"] == false, "313p2 array record")
 	var res313p3: Dictionary = game._killgroup_plan_v313("bad313")
 	expect(res313p3["branch"] == "no_record" and res313p3["ok"] == false, "313p3 string record")
+	var rec314a: Dictionary = {"pop_in": 0.4, "POP": "bad314pop", "S": "bad314S", "farmFor": "bad314farm", "cityFarm": "bad314city", "peacocks": "bad314pea", "CITY": "bad314CITY", "CITY_DR": "bad314DR", "SPAWN": "bad314spawn", "FLDR": "bad314fld", "MILL": "bad314mill", "err": "bad314err"}
+	var res314a: Dictionary = game._pop_plan_v314(rec314a)
+	expect(res314a["branch"] == "pop_recorded" and res314a["ok"] == true and res314a["result"] == true and res314a.size() == 10, "314a1 recorded full path")
+	expect(res314a["actions"].size() == 6 and res314a["actions"][0] == "declaration_wording" and res314a["actions"][5] == "return_wording", "314a2 actions order")
+	expect(res314a["pop_present"] == true and res314a["pop_in"] == 0.4 and res314a["below_out"] == true and res314a["factor_out"] == 0.6, "314a3 below path")
+	expect(rec314a["POP"] == "bad314pop" and rec314a["S"] == "bad314S" and rec314a["farmFor"] == "bad314farm" and rec314a["cityFarm"] == "bad314city" and rec314a["pop_in"] == 0.4, "314a4 garbage untouched")
+	var rec314b: Dictionary = {"pop_in": 0.9}
+	var res314b: Dictionary = game._pop_plan_v314(rec314b)
+	expect(res314b["branch"] == "pop_recorded" and res314b["below_out"] == false and res314b["factor_out"] == 1 and res314b["pop_in"] == 0.9 and res314b["actions"].size() == 6, "314b1 above path")
+	var rec314c: Dictionary = {"pop_in": 0.5}
+	var res314c: Dictionary = game._pop_plan_v314(rec314c)
+	expect(res314c["below_out"] == false and res314c["factor_out"] == 1, "314c1 threshold path")
+	var rec314d: Dictionary = {"pop_in": 0}
+	var res314d: Dictionary = game._pop_plan_v314(rec314d)
+	expect(res314d["below_out"] == true and res314d["factor_out"] == 0.6 and res314d["pop_in"] == 0, "314d1 int zero below")
+	var rec314e: Dictionary = {"pop_in": 1}
+	var res314e: Dictionary = game._pop_plan_v314(rec314e)
+	expect(res314e["below_out"] == false and res314e["factor_out"] == 1, "314e1 int one above")
+	var rec314f: Dictionary = {}
+	var res314f: Dictionary = game._pop_plan_v314(rec314f)
+	expect(res314f["branch"] == "pop_failed" and res314f["ok"] == true and res314f["result"] == false and res314f.size() == 10 and res314f["pop_present"] == false and res314f["pop_in"] == null and res314f["below_out"] == null and res314f["factor_out"] == null and res314f["actions"].size() == 0, "314f1 absent fails")
+	var rec314g: Dictionary = {"pop_in": "bad314"}
+	var res314g: Dictionary = game._pop_plan_v314(rec314g)
+	expect(res314g["branch"] == "pop_failed" and res314g["pop_present"] == true and res314g["pop_in"] == null and res314g["below_out"] == null and res314g["factor_out"] == null, "314g1 non-numeric fails")
+	var rec314h: Dictionary = {"pop_in": INF}
+	var res314h: Dictionary = game._pop_plan_v314(rec314h)
+	expect(res314h["branch"] == "pop_failed" and res314h["pop_present"] == true and res314h["below_out"] == null and res314h["factor_out"] == null, "314h1 non-finite fails")
+	var rec314i: Dictionary = {"pop_in": {"x314": 1}}
+	var res314i: Dictionary = game._pop_plan_v314(rec314i)
+	expect(res314i["branch"] == "pop_failed" and res314i["pop_present"] == true and res314i["actions"].size() == 0, "314i1 dictionary fails")
+	res314a["actions"].append("x314")
+	var res314a2: Dictionary = game._pop_plan_v314(rec314a)
+	expect(res314a2["actions"].size() == 6 and res314a2["factor_out"] == 0.6 and rec314a["pop_in"] == 0.4, "314j1 fresh second call")
+	var res314k1: Dictionary = game._pop_plan_v314(null)
+	expect(res314k1["branch"] == "no_record" and res314k1["ok"] == false and res314k1["result"] == false and res314k1.size() == 10, "314k1 null record")
+	var res314k2: Dictionary = game._pop_plan_v314([1, 2])
+	expect(res314k2["branch"] == "no_record" and res314k2["ok"] == false, "314k2 array record")
+	var res314k3: Dictionary = game._pop_plan_v314("bad314")
+	expect(res314k3["branch"] == "no_record" and res314k3["ok"] == false, "314k3 string record")
