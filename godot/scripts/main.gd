@@ -57551,6 +57551,304 @@ func _terr_opening_plan_v353(rec353) -> Dictionary:
  out353["actions"] = acts353
  return out353
 
+func _terrrun_copy_v354(v354):
+ if typeof(v354) == TYPE_DICTIONARY:
+  return (v354 as Dictionary).duplicate(true)
+ if typeof(v354) == TYPE_ARRAY:
+  return (v354 as Array).duplicate(true)
+ return v354
+func _terrrun_is_num_v354(v354) -> bool:
+ if typeof(v354) == TYPE_INT:
+  return true
+ if typeof(v354) == TYPE_FLOAT:
+  return is_finite(v354)
+ return false
+func _terrrun_fail_v354(failed354: Dictionary, pres354: Dictionary) -> Dictionary:
+ var out354f: Dictionary = failed354.duplicate(true)
+ var keys354: Array = ["job_present", "rows_present", "b_nx_present", "b_step_present", "b_ex_present", "b_ci_present", "b_img_present", "b_imgdata_present", "b_dom_present", "j_present", "nz_present", "z0_present", "tend_present"]
+ for k354 in keys354:
+  if pres354.has(k354):
+   out354f[k354] = pres354[k354]
+ out354f["actions"] = []
+ return out354f
+func _terrrun_plan_v354(rec354) -> Dictionary:
+ # terrRun alone at part-002:1779-1811 as one caller-record connected plan, batch 354, slice 246.
+ # Prior bounds: the light constants line at :1776 grouped with terrNew at :1777 and hRow at :1778 (batch 353, slice 245), mapRelief at :1754 grouped with the MAP20 IIFE opening at :1755-1773 (batch 352, slice 244), GOLD20 at :1744 grouped with goldSave20 at :1745-1747 (batch 351, slice 243), the window export, return and IIFE closing alone at :1742 (batch 350, slice 242), tick alone at :1741 (batch 349, slice 241), crowdUpdate alone at :1739-1740 (batch 348, slice 240), and every earlier bound preserved. The blank line at :1774 and the terrain section comment at :1775 are boundary notes only. Following bound: toCanvas at :1812, never executed here.
+ # Executor decision on grouping, settled before writing: terrRun alone at :1779-1811 is adopted as proposed, because it is one complete function declaration with no declaration line bound immediately before it and its rows initialization, local bindings, while loop over job rows, per-pixel loop, row rotation, time break, done flag and return form one literal function statement with no separator, on the function-alone precedents of batches 333, 337, 346, 347, 348 and 349; grouping terrRun with toCanvas at :1812 is declined with this reason recorded before writing as the documented alternative, because toCanvas is a separate one-line helper that terrRun never reads, with the following bound remaining toCanvas at :1812 on the adopted alone scope.
+ # Executor decision on binding substitutes, settled before writing: no substitute is taken for terrRun, hRow, LIB, RCOL, PAPER, LX, LY, LZ, vn, cl, lerp, sst, SAND, SEA_S, SEA_D, COAST, now, MAP20, toCanvas or any exported name, and every production step stays wording only in literal order except the recorded caller substitutes job_in and the flat tend_in consulted only at the literal points below; any such production name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349 and batch 331 precedents. Every modelling step is on recorded copies only and never modifies the caller record. No LIB coastDist or regionW call, no region colour mix, paper blend, gradient, light, noise, contour, border, sand, sea, ripple or coast computation and no pixel or domain write runs against production values, and no hRow or terrNew execution runs against production values either.
+ # Job and rows decision: the job record is consulted from the job_in dictionary substitute at the literal rows test, and the rows field is consulted there with presence and deep copy only plus JS truthiness through the proven twin _hp_paint_truthy_v279 on batch 274 and batch 279 precedents; the initialization branch is recorded as data only on caller substitutes, with its three row indices recorded as data, the hRow calls kept wording only and no height row built or invented, and the recorded rows value remains the caller copy only.
+ # Bind decision: the nx, step, ex, ci, img and dom fields are consulted at the local bindings point in literal order with presence and deep copy only and no shape or finiteness rule at storage, because every computational use of them stays wording only in this plan; the nested img data access is the documented dictionary-receiver closure below, and the dom value is never indexed here because every pixel and domain access stays wording only.
+ # While and row-z decision: the j and nz fields are consulted at the while guard as present finite numeric receivers in literal order, those guard receivers being documented closures below, and the guard outcome is recorded as data computed on caller substitutes only in negated at-or-above form; only on the entered path is z0 consulted, required as a present finite numeric receiver at its first computational use, with the already-bound step field required present finite numeric at the row-z computation point and finiteness checked at the half-sum, product and row-z steps, and the column loop bounds are recorded as data only on that path because the column iterations themselves stay wording only.
+ # Per-pixel decision: the entire per-pixel body is kept wording only in literal order with no coast distance, region weight, colour, light, noise, contour, border, sand, sea, ripple, coast line or pixel result computed or invented and no pixel or domain write executed with any substitute, and only the literal paper factor and the two literal contour factors are recorded as data on the entered path; the x expression, offset expression, height reads, both LIB calls, the weight accumulation, paper blend, gradients, light term, noise variation, contour gate, border gate, sand blend, sea branch and coast blend all stay in words.
+ # Rotate, time and done decision: the increment, rotation and time break stay wording only in literal order, with the next row triple names recorded as data only on the entered path and the alternative further hRow call kept in words; tend_in is consulted only on the entered path at the time wording point with presence and deep copy only and no shape or finiteness rule, the now call stays wording only and is never executed, so no time value is invented and the break gate stays null as data; the done gate is recorded as data only on the skipped path, where the finite guard negation makes it true, while on the entered path the done value stays null as data because the loop exit reason is not modelled in this wording-only body plan; the return stays wording only on both paths.
+ # Failed-template decision: the failed template keeps only the presence scalars registered to the consultation point with empty actions, reachable solely on the documented closures above (an absent or non-dictionary job_in receiver, an absent or non-dictionary img receiver at the nested data access, an absent, non-numeric or non-finite j or nz receiver at the guard, an absent, non-numeric or non-finite z0 or step receiver at the row-z computation on the entered path, or a non-finite half-sum, product or row-z intermediate), each with its bad_field_out recorded; the sole other failure-shaped return is the no_record branch for a non-dictionary caller record. No production read or write on terrRun, toCanvas, LIB, MAP20, the light constants or any exported name beyond recorded caller data occurs, and nothing from toCanvas at :1812 onward is included.
+ var failed354: Dictionary = {}
+ failed354["branch"] = "terrrun_failed"
+ failed354["ok"] = true
+ failed354["result"] = false
+ failed354["decl_wording"] = null
+ failed354["job_present"] = null
+ failed354["job_in"] = null
+ failed354["rows_present"] = null
+ failed354["rows_in"] = null
+ failed354["rows_truthy_out"] = null
+ failed354["rows_init_out"] = null
+ failed354["rows_init_wording"] = null
+ failed354["rows_init_indices_out"] = null
+ failed354["rows_hrow_wording"] = null
+ failed354["bind_wording"] = null
+ failed354["b_nx_present"] = null
+ failed354["b_nx_in"] = null
+ failed354["b_step_present"] = null
+ failed354["b_step_in"] = null
+ failed354["b_ex_present"] = null
+ failed354["b_ex_in"] = null
+ failed354["b_ci_present"] = null
+ failed354["b_ci_in"] = null
+ failed354["b_img_present"] = null
+ failed354["b_img_in"] = null
+ failed354["b_imgdata_present"] = null
+ failed354["b_imgdata_in"] = null
+ failed354["b_dom_present"] = null
+ failed354["b_dom_in"] = null
+ failed354["while_wording"] = null
+ failed354["j_present"] = null
+ failed354["j_in"] = null
+ failed354["nz_present"] = null
+ failed354["nz_in"] = null
+ failed354["while_guard_out"] = null
+ failed354["loop_entered_out"] = null
+ failed354["loopbind_wording"] = null
+ failed354["z0_present"] = null
+ failed354["z0_in"] = null
+ failed354["loop_row_z_out"] = null
+ failed354["colloop_wording"] = null
+ failed354["col_start_out"] = null
+ failed354["col_end_out"] = null
+ failed354["col_step_out"] = null
+ failed354["pixel_wording"] = null
+ failed354["pixel_paper_factor_out"] = null
+ failed354["pixel_contour_factors_out"] = null
+ failed354["rotate_wording"] = null
+ failed354["rows_after_keys_out"] = null
+ failed354["time_wording"] = null
+ failed354["tend_present"] = null
+ failed354["tend_in"] = null
+ failed354["time_break_out"] = null
+ failed354["done_wording"] = null
+ failed354["done_gate_out"] = null
+ failed354["done_out"] = null
+ failed354["return_wording"] = null
+ failed354["bad_field_out"] = null
+ failed354["actions"] = []
+ if typeof(rec354) != TYPE_DICTIONARY:
+  var nr354: Dictionary = failed354.duplicate(true)
+  nr354["ok"] = false
+  nr354["branch"] = "no_record"
+  nr354["actions"] = []
+  return nr354
+ var rd354: Dictionary = rec354 as Dictionary
+ var pres354: Dictionary = {}
+ var out354: Dictionary = failed354.duplicate(true)
+ out354["branch"] = "terrrun_recorded"
+ out354["ok"] = true
+ out354["result"] = true
+ out354["decl_wording"] = "terrRun declaration wording only; the declaration binds the terrain run function in words and its body never runs against production values"
+ var acts354: Array = ["decl_wording"]
+ var jobpres354: bool = rd354.has("job_in")
+ pres354["job_present"] = jobpres354
+ out354["job_present"] = jobpres354
+ if not jobpres354:
+  var fjob354: Dictionary = _terrrun_fail_v354(failed354, pres354)
+  fjob354["bad_field_out"] = "job_in"
+  return fjob354
+ if typeof(rd354["job_in"]) != TYPE_DICTIONARY:
+  var fjob354b: Dictionary = _terrrun_fail_v354(failed354, pres354)
+  fjob354b["bad_field_out"] = "job_in"
+  return fjob354b
+ var job354: Dictionary = rd354["job_in"] as Dictionary
+ out354["job_in"] = _terrrun_copy_v354(job354)
+ var rowspres354: bool = job354.has("rows")
+ var rowsrec354 = null
+ if rowspres354:
+  rowsrec354 = _terrrun_copy_v354(job354["rows"])
+ pres354["rows_present"] = rowspres354
+ out354["rows_present"] = rowspres354
+ out354["rows_in"] = rowsrec354
+ var rowstruthy354: bool = false
+ if rowspres354:
+  rowstruthy354 = _hp_paint_truthy_v279(rowsrec354)
+ out354["rows_truthy_out"] = rowstruthy354
+ var rowsinit354: bool = not rowstruthy354
+ out354["rows_init_out"] = rowsinit354
+ if rowsinit354:
+  out354["rows_init_wording"] = "rows initialization wording only at the literal falsy rows test in literal order; the three hRow calls stay in words and no height row is built"
+  acts354.append("rows_init_wording")
+  out354["rows_init_indices_out"] = [-1, 0, 1]
+  out354["rows_hrow_wording"] = "hRow calls wording only for row indices minus one, zero and one; no hRow execution runs against production values and no height row value is invented"
+  acts354.append("rows_hrow_wording")
+ out354["bind_wording"] = "local bindings wording only in literal order from the job record for nx, step, ex, ci, image data and domain; the bound values are re-recorded as caller data only and no production job field is read"
+ acts354.append("bind_wording")
+ var bnxpres354: bool = job354.has("nx")
+ var bnxrec354 = null
+ if bnxpres354:
+  bnxrec354 = _terrrun_copy_v354(job354["nx"])
+ pres354["b_nx_present"] = bnxpres354
+ out354["b_nx_present"] = bnxpres354
+ out354["b_nx_in"] = bnxrec354
+ var bsteppres354: bool = job354.has("step")
+ var bsteprec354 = null
+ if bsteppres354:
+  bsteprec354 = _terrrun_copy_v354(job354["step"])
+ pres354["b_step_present"] = bsteppres354
+ out354["b_step_present"] = bsteppres354
+ out354["b_step_in"] = bsteprec354
+ var bexpres354: bool = job354.has("ex")
+ var bexrec354 = null
+ if bexpres354:
+  bexrec354 = _terrrun_copy_v354(job354["ex"])
+ pres354["b_ex_present"] = bexpres354
+ out354["b_ex_present"] = bexpres354
+ out354["b_ex_in"] = bexrec354
+ var bcipres354: bool = job354.has("ci")
+ var bcirec354 = null
+ if bcipres354:
+  bcirec354 = _terrrun_copy_v354(job354["ci"])
+ pres354["b_ci_present"] = bcipres354
+ out354["b_ci_present"] = bcipres354
+ out354["b_ci_in"] = bcirec354
+ var bimgpres354: bool = job354.has("img")
+ var bimgrec354 = null
+ if bimgpres354:
+  bimgrec354 = _terrrun_copy_v354(job354["img"])
+ pres354["b_img_present"] = bimgpres354
+ out354["b_img_present"] = bimgpres354
+ out354["b_img_in"] = bimgrec354
+ if not bimgpres354:
+  var fimg354: Dictionary = _terrrun_fail_v354(failed354, pres354)
+  fimg354["bad_field_out"] = "b_img_in"
+  return fimg354
+ if typeof(bimgrec354) != TYPE_DICTIONARY:
+  var fimg354b: Dictionary = _terrrun_fail_v354(failed354, pres354)
+  fimg354b["bad_field_out"] = "b_img_in"
+  return fimg354b
+ var bimgdict354: Dictionary = bimgrec354 as Dictionary
+ var bimgdpres354: bool = bimgdict354.has("data")
+ var bimgdrec354 = null
+ if bimgdpres354:
+  bimgdrec354 = _terrrun_copy_v354(bimgdict354["data"])
+ pres354["b_imgdata_present"] = bimgdpres354
+ out354["b_imgdata_present"] = bimgdpres354
+ out354["b_imgdata_in"] = bimgdrec354
+ var bdompres354: bool = job354.has("dom")
+ var bdomrec354 = null
+ if bdompres354:
+  bdomrec354 = _terrrun_copy_v354(job354["dom"])
+ pres354["b_dom_present"] = bdompres354
+ out354["b_dom_present"] = bdompres354
+ out354["b_dom_in"] = bdomrec354
+ out354["while_wording"] = "while loop wording only guarded by the job row index against nz; the guard outcome is recorded as data on caller substitutes only and the loop body follows only in words"
+ acts354.append("while_wording")
+ var jpres354: bool = job354.has("j")
+ var jrec354 = null
+ if jpres354:
+  jrec354 = _terrrun_copy_v354(job354["j"])
+ pres354["j_present"] = jpres354
+ out354["j_present"] = jpres354
+ out354["j_in"] = jrec354
+ if not jpres354 or not _terrrun_is_num_v354(jrec354):
+  var fj354: Dictionary = _terrrun_fail_v354(failed354, pres354)
+  fj354["bad_field_out"] = "j_in"
+  return fj354
+ var nzpres354: bool = job354.has("nz")
+ var nzrec354 = null
+ if nzpres354:
+  nzrec354 = _terrrun_copy_v354(job354["nz"])
+ pres354["nz_present"] = nzpres354
+ out354["nz_present"] = nzpres354
+ out354["nz_in"] = nzrec354
+ if not nzpres354 or not _terrrun_is_num_v354(nzrec354):
+  var fnz354: Dictionary = _terrrun_fail_v354(failed354, pres354)
+  fnz354["bad_field_out"] = "nz_in"
+  return fnz354
+ var guard354: bool = not (float(jrec354) >= float(nzrec354))
+ out354["while_guard_out"] = guard354
+ out354["loop_entered_out"] = guard354
+ if not guard354:
+  out354["done_wording"] = "done flag wording only at the literal row index against nz test; on this skipped path the gate outcome is recorded as data on caller substitutes only"
+  acts354.append("done_wording")
+  out354["done_gate_out"] = true
+  out354["done_out"] = true
+  out354["return_wording"] = "return wording only; the done flag return stays in words and no production flag is returned"
+  acts354.append("return_wording")
+  out354["bad_field_out"] = null
+  out354["actions"] = acts354
+  return out354
+ out354["loopbind_wording"] = "current row bindings wording only for the row index and the three height rows and their rotation names; no production row is read and no row value is invented"
+ acts354.append("loopbind_wording")
+ var z0pres354: bool = job354.has("z0")
+ var z0rec354 = null
+ if z0pres354:
+  z0rec354 = _terrrun_copy_v354(job354["z0"])
+ pres354["z0_present"] = z0pres354
+ out354["z0_present"] = z0pres354
+ out354["z0_in"] = z0rec354
+ if not z0pres354 or not _terrrun_is_num_v354(z0rec354):
+  var fz0354: Dictionary = _terrrun_fail_v354(failed354, pres354)
+  fz0354["bad_field_out"] = "z0_in"
+  return fz0354
+ if not bsteppres354 or not _terrrun_is_num_v354(bsteprec354):
+  var fstep354: Dictionary = _terrrun_fail_v354(failed354, pres354)
+  fstep354["bad_field_out"] = "b_step_in"
+  return fstep354
+ var jhalf354: float = float(jrec354) + 0.5
+ if not is_finite(jhalf354):
+  var fjhalf354: Dictionary = _terrrun_fail_v354(failed354, pres354)
+  fjhalf354["bad_field_out"] = "j_in"
+  return fjhalf354
+ var prod354: float = jhalf354 * float(bsteprec354)
+ if not is_finite(prod354):
+  var fprod354: Dictionary = _terrrun_fail_v354(failed354, pres354)
+  fprod354["bad_field_out"] = "b_step_in"
+  return fprod354
+ var rowz354: float = float(z0rec354) + prod354
+ if not is_finite(rowz354):
+  var frowz354: Dictionary = _terrrun_fail_v354(failed354, pres354)
+  frowz354["bad_field_out"] = "z0_in"
+  return frowz354
+ out354["loop_row_z_out"] = rowz354
+ out354["colloop_wording"] = "column loop wording only from zero in unit steps while the column index stays at or below the recorded bound in negated form; no column iteration runs here and no pixel position is computed"
+ acts354.append("colloop_wording")
+ out354["col_start_out"] = 0
+ out354["col_end_out"] = _terrrun_copy_v354(bnxrec354)
+ out354["col_step_out"] = 1
+ out354["pixel_wording"] = "per-pixel body wording only in literal order; the position and offset expressions, height reads, LIB coastDist and regionW calls, region weight accumulation over the region colour table, paper blend at the recorded factor, gradient and light terms, value-noise variation, contour and region border factors, sand band blend, sea weight and sea branch with depth, smoothstep, ripple and highlight steps, coast line blend and the pixel and domain writes all stay in words with their literal factors recorded as data only where noted; no LIB, noise, colour, light, contour, border, sand, sea or coast result is computed or invented and no pixel or domain write runs against production values"
+ acts354.append("pixel_wording")
+ out354["pixel_paper_factor_out"] = 0.72
+ out354["pixel_contour_factors_out"] = [0.76, 0.87]
+ out354["rotate_wording"] = "row increment and rotation wording only; the row index increment and the next row triple of current middle row, last row and either a further hRow call or the last row stay in words in literal order and no production row is rotated"
+ acts354.append("rotate_wording")
+ out354["rows_after_keys_out"] = ["B", "Cr", "next"]
+ out354["time_wording"] = "time break wording only at the literal end-time test after rotation; the now call stays in words and is never executed, the end-time datum is re-recorded as data only there, no current time value is invented and the break gate stays null as data"
+ acts354.append("time_wording")
+ var tendpres354: bool = rd354.has("tend_in")
+ var tendrec354 = null
+ if tendpres354:
+  tendrec354 = _terrrun_copy_v354(rd354["tend_in"])
+ pres354["tend_present"] = tendpres354
+ out354["tend_present"] = tendpres354
+ out354["tend_in"] = tendrec354
+ out354["time_break_out"] = null
+ out354["done_wording"] = "done flag wording only at the literal row index against nz test; on this entered path the loop exit reason is not modelled here so the done value stays null as data"
+ acts354.append("done_wording")
+ out354["done_gate_out"] = null
+ out354["done_out"] = null
+ out354["return_wording"] = "return wording only; the done flag return stays in words and no production flag is returned"
+ acts354.append("return_wording")
+ out354["bad_field_out"] = null
+ out354["actions"] = acts354
+ return out354
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
