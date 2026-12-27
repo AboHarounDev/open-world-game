@@ -21963,3 +21963,52 @@ func _run() -> void:
 	expect(res343y3["branch"] == "no_record" and res343y3["ok"] == false, "343y3 string record")
 	var res343y4: Dictionary = game._dyn20_plan_v343(343)
 	expect(res343y4["branch"] == "no_record" and res343y4["ok"] == false and res343y4["result"] == false, "343y4 int record")
+	var rec344a: Dictionary = {"R2D": "bad344r2d", "crowdSetup": "bad344cs", "rs20": "bad344rs", "LIB": "bad344lib", "V18": "bad344v18", "HQ": "bad344hq", "CW": "bad344cw", "DYN": "bad344dyn", "THREE": "bad344three", "Float32Array": "bad344f32", "Math": "bad344math", "stallGeo": "bad344sg", "dyn20": "bad344dyn20", "benchGeo": "bad344bg", "vatMat": "bad344vm", "basketGeo": "bad344bk", "performance": "bad344perf", "console": "bad344cons", "l_in": {"v18": {"cx": 10.0, "cz": 20.0}, "name": "L344"}, "hq_in": true}
+	var res344a: Dictionary = game._crowdsetup_plan_v344(rec344a)
+	expect(res344a["branch"] == "crowd_recorded" and res344a["ok"] == true and res344a["result"] == true and res344a.size() == 45 and res344a["actions"].size() == 14 and res344a["bad_field_out"] == null, "344a1 full recorded size actions")
+	expect(res344a["r2d_out"] == PI / 180 and res344a["seed_out"] == 4242 and res344a["hq_present"] == true and res344a["hq_in"] == true and res344a["hq_truthy_out"] == true, "344a2 r2d seed hq")
+	expect(res344a["max_stalls_out"] == 30 and res344a["max_benches_out"] == 26 and res344a["groups_cap_out"] == 14 and res344a["walkers_cap_out"] == 96 and res344a["wanderers_cap_out"] == 30, "344a3 high caps")
+	expect(res344a["cx_present"] == true and res344a["cx_in"] == 10.0 and res344a["cz_present"] == true and res344a["cz_in"] == 20.0 and res344a["l_in"]["name"] == "L344", "344a4 centre and l copies")
+	var rows344a: Array = res344a["stall_rows_out"]
+	expect(rows344a.size() == 3 and rows344a[0][0] == [-54, 8, 0] and rows344a[0][5] == [54, 8, 0] and rows344a[1][0] == [-47, 28, PI] and rows344a[2][2] == [16, 18, PI] and rows344a[2][0] == [-30, 18, 0], "344a5 stall rows literal")
+	expect(res344a["ring_params_out"]["count"] == 30 and res344a["ring_params_out"]["radius_base"] == 49 and res344a["ring_params_out"]["step"] == 12 and res344a["stall_gates_out"]["max_radius"] == 62 and res344a["stall_gates_out"]["far_d"] == 5.4, "344a6 ring and stall gates")
+	expect(res344a["bench_gates_out"]["lane_min"] == 4.4 and res344a["bench_gates_out"]["top_add"] == 0.48 and res344a["bench_gates_out"]["sit_offsets"] == [-0.36, 0.36] and res344a["group_gates_out"]["tries_max"] == 300 and res344a["lane_gates_out"]["cell"] == 4 and res344a["lane_gates_out"]["conn_min"] == 3.6, "344a7 bench group lane gates")
+	expect(res344a["vat_flags_out"]["receive_shadow"] == true and res344a["vat_flags_out"]["v20crowd"] == 1 and res344a["vat_flags_out"]["anim_item_size"] == 4 and res344a["basket_flags_out"]["cast_shadow"] == false and res344a["basket_flags_out"]["count_start"] == 0, "344a8 vat and basket flags")
+	var lin344a: Dictionary = rec344a["l_in"]
+	expect(lin344a["v18"]["cx"] == 10.0 and res344a["v18_in"]["cz"] == 20.0 and res344a["stat_wording"] != null and res344a["console_wording"] != null, "344a9 caller record unmodified")
+	var base344: Dictionary = {"l_in": {"v18": {"cx": 1.0, "cz": 2.0}}, "hq_in": false}
+	var rec344b: Dictionary = base344.duplicate(true)
+	rec344b.erase("hq_in")
+	var res344b: Dictionary = game._crowdsetup_plan_v344(rec344b)
+	expect(res344b["branch"] == "crowd_recorded" and res344b["hq_present"] == false and res344b["hq_in"] == null and res344b["hq_truthy_out"] == false and res344b["max_stalls_out"] == 22 and res344b["walkers_cap_out"] == 66, "344b1 absent hq low caps")
+	var rec344c: Dictionary = base344.duplicate(true)
+	rec344c["hq_in"] = ""
+	var res344c: Dictionary = game._crowdsetup_plan_v344(rec344c)
+	expect(res344c["hq_present"] == true and res344c["hq_truthy_out"] == false and res344c["max_benches_out"] == 18 and res344c["wanderers_cap_out"] == 22, "344c1 empty string hq falsy")
+	var rec344d1: Dictionary = base344.duplicate(true)
+	rec344d1.erase("l_in")
+	var res344d1: Dictionary = game._crowdsetup_plan_v344(rec344d1)
+	expect(res344d1["branch"] == "crowd_failed" and res344d1["bad_field_out"] == "l" and res344d1["l_present"] == false and res344d1["actions"].size() == 0, "344d1 absent l fails")
+	var rec344d2: Dictionary = base344.duplicate(true)
+	rec344d2["l_in"] = "bad344l"
+	var res344d2: Dictionary = game._crowdsetup_plan_v344(rec344d2)
+	expect(res344d2["branch"] == "crowd_failed" and res344d2["bad_field_out"] == "l" and res344d2["l_present"] == true, "344d2 non dict l fails")
+	var rec344d3: Dictionary = base344.duplicate(true)
+	rec344d3["l_in"] = {"name": "L344d3"}
+	var res344d3: Dictionary = game._crowdsetup_plan_v344(rec344d3)
+	expect(res344d3["branch"] == "crowd_failed" and res344d3["bad_field_out"] == "v18" and res344d3["v18_present"] == false and res344d3["l_present"] == true, "344d3 absent v18 fails")
+	var rec344d4: Dictionary = base344.duplicate(true)
+	rec344d4["l_in"] = {"v18": "bad344v18"}
+	var res344d4: Dictionary = game._crowdsetup_plan_v344(rec344d4)
+	expect(res344d4["branch"] == "crowd_failed" and res344d4["bad_field_out"] == "v18" and res344d4["v18_present"] == true and res344d4["cx_present"] == null, "344d4 non dict v18 fails")
+	var rec344e: Dictionary = {"l_in": {"v18": {"name": "V344e"}}, "hq_in": 1}
+	var res344e: Dictionary = game._crowdsetup_plan_v344(rec344e)
+	expect(res344e["branch"] == "crowd_recorded" and res344e["cx_present"] == false and res344e["cx_in"] == null and res344e["cz_present"] == false and res344e["hq_truthy_out"] == true and res344e["groups_cap_out"] == 14, "344e1 absent centre fields recorded")
+	var res344y1: Dictionary = game._crowdsetup_plan_v344(null)
+	expect(res344y1["branch"] == "no_record" and res344y1["ok"] == false and res344y1["result"] == false and res344y1.size() == 45, "344y1 null record")
+	var res344y2: Dictionary = game._crowdsetup_plan_v344([1, 2])
+	expect(res344y2["branch"] == "no_record" and res344y2["ok"] == false, "344y2 array record")
+	var res344y3: Dictionary = game._crowdsetup_plan_v344("bad344")
+	expect(res344y3["branch"] == "no_record" and res344y3["ok"] == false, "344y3 string record")
+	var res344y4: Dictionary = game._crowdsetup_plan_v344(344)
+	expect(res344y4["branch"] == "no_record" and res344y4["ok"] == false and res344y4["result"] == false, "344y4 int record")

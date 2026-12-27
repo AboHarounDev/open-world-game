@@ -51594,6 +51594,171 @@ func _dyn20_plan_v343(rec343) -> Dictionary:
  out343["actions"] = ["declaration_wording", "build_wording", "compose_wording", "det_wording", "push_wording", "tick_wording", "return_wording"]
  return out343
 
+func _crowdsetup_copy_v344(v344):
+ if typeof(v344) == TYPE_DICTIONARY:
+  return (v344 as Dictionary).duplicate(true)
+ if typeof(v344) == TYPE_ARRAY:
+  return (v344 as Array).duplicate(true)
+ return v344
+func _crowdsetup_plan_v344(rec344) -> Dictionary:
+ # R2D at part-002:1651 grouped with crowdSetup at :1652-1698 as one caller-record data plan, batch 344, slice 236.
+ # Prior bounds: the blank line at :1650 as a bound note, DYN at :1642 grouped with dyn20 at :1643-1646 and dynTick20 at :1647-1649 (batch 343, slice 235), the near-static copies section comment at :1641 as a bound note, benchGeo at :1639 grouped with basketGeo at :1640 (batch 342, slice 234), the WD, WD2, CAN, CAN2 and CAN3 tables at :1619 grouped with stallGeo at :1620-1638 (batch 341, slice 233), the BX, SPH, CYL and JAR declarations at :1615-1618 (batch 340, slice 232), mergeC alone at :1611-1614 (batch 339, slice 231), and every earlier bound preserved. Following bound: the shared scratch declaration line at :1699 and everything from stepW at :1700 onward, never executed here.
+ # Executor decision on grouping, settled before writing: R2D at :1651 stays grouped with crowdSetup at :1652-1698 as proposed, because R2D is the degree-to-radian declaration bound immediately before crowdSetup with no separator and crowdSetup reads R2D literally in its ring-candidate angles at :1661, on the batch 343 declaration-with-functions and batch 334 declaration-with-function precedents. Taking crowdSetup alone is declined with this reason recorded before writing: it is the disfavoured alternative in the specification, R2D immediately precedes it with no intervening reader, and splitting would record the function without the declaration it reads literally, so the following bound remains the shared scratch declaration line at :1699.
+ # Executor decision on binding substitutes, settled before writing: no substitute is taken for R2D, crowdSetup, rs20, LIB, V18, HQ, CW, DYN, THREE, Float32Array, Math, stallGeo, dyn20, benchGeo, vatMat, basketGeo, performance or console, and every production step stays wording only in literal order; any such name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests. The only caller substitutes consulted are l_in and hq_in, each only at its literal consultation point below, and every modelling step is on recorded copies only and never modifies the caller record. No crowd placement, generator draw, navigation call, dyn20 call, mesh building, registry splice or console output runs against production values, and no placement, draw value, mesh record or stat field is invented outside the recorded data below.
+ # Opening modelling decision: l_in is consulted first at the literal v18 read on a dictionary receiver only, with absence or a non-dictionary value failing closed at that point as the sole documented deviation for this consultation because the v18 read is modelled on a dictionary receiver only; its v18 field is then consulted on a dictionary receiver only with absence or a non-dictionary value failing closed at that point as a second documented deviation, because the following centre reads are modelled on a dictionary receiver only. The centre fields cx and cz inside the v18 copy are recorded by presence and copy only with no shape or finiteness rule, because every later arithmetic use of the centre stays wording only in this plan and no placement is computed. The seeded generator binding with its literal seed value 4242 and the height and blockage helper bindings stay wording only, with no draw taken and no height or blockage value consulted. hq_in is consulted once at the literal HQ read with presence flag, recorded copy and JS truthiness through the proven twin _hp_paint_truthy_v279, absence following the literal falsy path with the low caps as a documented modelling choice on the batch 343 precedent; the HQ call itself stays wording only.
+ # Literal data decision: the R2D value, the stall candidate rows, the ring parameters, the stall gates, the bench gates, the talking-group gates, the lane gates and the vat and basket flag values are recorded as data only at their literal points below, all as fresh copies on the recorded path, while every placement loop, shuffle, filter result, strip build, connection build, walker selection, navigation call, material build, dyn20 call, stat record build and mesh build stays wording only in literal order. The caps recorded from the HQ truthiness are the stall cap, bench cap, talking-group cap, lane-walker cap and wanderer cap at their literal values on each branch, and no count of placed stalls, benches, groups, walkers or wanderers is recorded, because those counts are outcomes of the wording-only loops.
+ # Failed-template decision: the failed template keeps only the presence scalars recorded to the consultation point, with empty actions and all value, record and wording fields null, and no err substitute is taken because crowdSetup has no try. No production read or write on R2D, crowdSetup, rs20, LIB, V18, HQ, CW, DYN, THREE, Float32Array, Math, stallGeo, dyn20, benchGeo, vatMat, basketGeo, performance, console or any exported name beyond recorded caller data occurs. The sole documented deviations are the dictionary-receiver closures for l_in and its v18 field at their consultation points and the absence modelling choice for hq_in.
+ var failed344: Dictionary = {}
+ failed344["branch"] = "crowd_failed"
+ failed344["ok"] = true
+ failed344["result"] = false
+ failed344["declaration_wording"] = null
+ failed344["r2d_out"] = null
+ failed344["setup_wording"] = null
+ failed344["l_present"] = null
+ failed344["l_in"] = null
+ failed344["v18_present"] = null
+ failed344["v18_in"] = null
+ failed344["cx_present"] = null
+ failed344["cx_in"] = null
+ failed344["cz_present"] = null
+ failed344["cz_in"] = null
+ failed344["seed_out"] = null
+ failed344["hq_present"] = null
+ failed344["hq_in"] = null
+ failed344["hq_truthy_out"] = null
+ failed344["max_stalls_out"] = null
+ failed344["stall_rows_out"] = null
+ failed344["ring_params_out"] = null
+ failed344["stall_gates_out"] = null
+ failed344["helpers_wording"] = null
+ failed344["stalls_wording"] = null
+ failed344["max_benches_out"] = null
+ failed344["bench_gates_out"] = null
+ failed344["benches_wording"] = null
+ failed344["groups_cap_out"] = null
+ failed344["group_gates_out"] = null
+ failed344["groups_wording"] = null
+ failed344["strips_wording"] = null
+ failed344["walkers_cap_out"] = null
+ failed344["wanderers_cap_out"] = null
+ failed344["lane_gates_out"] = null
+ failed344["nav_wording"] = null
+ failed344["materials_wording"] = null
+ failed344["stat_wording"] = null
+ failed344["vat_wording"] = null
+ failed344["vat_flags_out"] = null
+ failed344["basket_flags_out"] = null
+ failed344["ok_wording"] = null
+ failed344["console_wording"] = null
+ failed344["return_wording"] = null
+ failed344["bad_field_out"] = null
+ failed344["actions"] = null
+ if typeof(rec344) != TYPE_DICTIONARY:
+  var nr344: Dictionary = failed344.duplicate(true)
+  nr344["ok"] = false
+  nr344["branch"] = "no_record"
+  return nr344
+ var out344: Dictionary = failed344.duplicate(true)
+ out344["branch"] = "crowd_recorded"
+ out344["result"] = true
+ out344["declaration_wording"] = "R2D and crowdSetup declarations wording only; the R2D declaration and the crowdSetup function declaration are never bound or called against production values"
+ if not rec344.has("l_in"):
+  var f344a: Dictionary = failed344.duplicate(true)
+  f344a["l_present"] = false
+  f344a["bad_field_out"] = "l"
+  f344a["actions"] = []
+  return f344a
+ out344["l_present"] = true
+ var l344v = rec344["l_in"]
+ if typeof(l344v) != TYPE_DICTIONARY:
+  var f344b: Dictionary = failed344.duplicate(true)
+  f344b["l_present"] = true
+  f344b["bad_field_out"] = "l"
+  f344b["actions"] = []
+  return f344b
+ var l344: Dictionary = _crowdsetup_copy_v344(l344v)
+ out344["l_in"] = _crowdsetup_copy_v344(l344v)
+ if not l344.has("v18"):
+  var f344c: Dictionary = failed344.duplicate(true)
+  f344c["l_present"] = true
+  f344c["l_in"] = _crowdsetup_copy_v344(l344v)
+  f344c["v18_present"] = false
+  f344c["bad_field_out"] = "v18"
+  f344c["actions"] = []
+  return f344c
+ var v344v = l344["v18"]
+ if typeof(v344v) != TYPE_DICTIONARY:
+  var f344d: Dictionary = failed344.duplicate(true)
+  f344d["l_present"] = true
+  f344d["l_in"] = _crowdsetup_copy_v344(l344v)
+  f344d["v18_present"] = true
+  f344d["bad_field_out"] = "v18"
+  f344d["actions"] = []
+  return f344d
+ out344["v18_present"] = true
+ var v344: Dictionary = _crowdsetup_copy_v344(v344v)
+ out344["v18_in"] = _crowdsetup_copy_v344(v344v)
+ if v344.has("cx"):
+  out344["cx_present"] = true
+  out344["cx_in"] = _crowdsetup_copy_v344(v344["cx"])
+ else:
+  out344["cx_present"] = false
+  out344["cx_in"] = null
+ if v344.has("cz"):
+  out344["cz_present"] = true
+  out344["cz_in"] = _crowdsetup_copy_v344(v344["cz"])
+ else:
+  out344["cz_present"] = false
+  out344["cz_in"] = null
+ out344["r2d_out"] = PI / 180
+ out344["seed_out"] = 4242
+ out344["setup_wording"] = "opening wording only; the timed start, seeded generator binding, height and blockage helper bindings, shared holder rewrite and registry splice stay in words and no placement, draw or splice runs against production values"
+ if rec344.has("hq_in"):
+  out344["hq_present"] = true
+  out344["hq_in"] = _crowdsetup_copy_v344(rec344["hq_in"])
+  out344["hq_truthy_out"] = _hp_paint_truthy_v279(rec344["hq_in"])
+ else:
+  out344["hq_present"] = false
+  out344["hq_in"] = null
+  out344["hq_truthy_out"] = false
+ var hq344: bool = out344["hq_truthy_out"]
+ if hq344:
+  out344["max_stalls_out"] = 30
+  out344["max_benches_out"] = 26
+  out344["groups_cap_out"] = 14
+  out344["walkers_cap_out"] = 96
+  out344["wanderers_cap_out"] = 30
+ else:
+  out344["max_stalls_out"] = 22
+  out344["max_benches_out"] = 18
+  out344["groups_cap_out"] = 10
+  out344["walkers_cap_out"] = 66
+  out344["wanderers_cap_out"] = 22
+ out344["stall_rows_out"] = _crowdsetup_copy_v344([[[-54, 8, 0], [-47, 8, 0], [-40, 8, 0], [40, 8, 0], [47, 8, 0], [54, 8, 0]], [[-47, 28, PI], [-40, 28, PI], [-33, 28, PI], [33, 28, PI], [40, 28, PI], [47, 28, PI]], [[-30, 18, 0], [-16, 18, 0], [16, 18, PI], [30, 18, PI]]])
+ out344["ring_params_out"] = _crowdsetup_copy_v344({"start": 0, "step": 12, "count": 30, "radius_base": 49, "radius_bonus": 4, "skip_z_above": 0, "skip_z_below": 36})
+ out344["stall_gates_out"] = _crowdsetup_copy_v344({"max_radius": 62, "free_rr": 1.9, "far_d": 5.4, "vendor_back": 0.95, "customer_front": 1.45, "customer_lateral_scale": 1.4, "customer_gate": 0.75, "child_front": 1.9, "child_lateral_scale": 1.6, "child_gate": 0.3})
+ out344["bench_gates_out"] = _crowdsetup_copy_v344({"lane_min": 4.4, "len_min": 2.2, "offset": 0.3, "bp_min": 11, "arch_min": 5, "blk_factor": 1.15, "solid_margin": 2, "sdist_back_step": 0.25, "sdist_min": 1.0, "top_add": 0.48, "two_prob": 0.6, "sit_offsets": [-0.36, 0.36]})
+ out344["group_gates_out"] = _crowdsetup_copy_v344({"tries_max": 300, "radius_base": 16, "radius_range": 44, "free_rr": 1.4, "far_d": 3.2, "member_radius": 0.68, "m_extra_prob": 0.45, "talk_prob": 0.7, "child_prob": 0.12})
+ out344["lane_gates_out"] = _crowdsetup_copy_v344({"filter_min": 0.05, "cell": 4, "conn_min": 3.6, "om_floor": 0.25, "om_half_sub": 0.85, "wander_radius_base": 14, "wander_radius_range": 46, "wander_free_rr": 0.8, "wander_tries_max": 400, "wait_max": 4})
+ out344["helpers_wording"] = "helpers wording only; the free check, used list, far check, put and put0 steps, pick step and person builder stay in words and no check, placement or draw runs against production values"
+ out344["stalls_wording"] = "stalls wording only; the candidate rows, ring candidates, stall placement loop, vendor step and customer steps stay in words and no stall or person is placed against production values"
+ out344["benches_wording"] = "benches wording only; the bay filter, shuffle, bench placement loop, solid registration and seated steps stay in words and no bench or person is placed against production values"
+ out344["groups_wording"] = "talking groups wording only; the group placement loop and member placement steps stay in words and no group or person is placed against production values"
+ out344["strips_wording"] = "strips and lane wording only; the strip build, cell grid, connection build, lane walker selection and wanderer placement stay in words and no strip, connection or walker is built against production values"
+ out344["nav_wording"] = "navigation wording only; the navigation call after the new stalls and benches stays in words and no navigation structure is built against production values"
+ out344["materials_wording"] = "materials wording only; the shared material build or reuse, the four stall geometries and the five dyn20 calls stay in words and no material, geometry or near copy is built against production values"
+ out344["stat_wording"] = "stat wording only; the stat record build with its counts and elapsed milliseconds stays in words and no stat field or count is recorded against production values"
+ out344["vat_wording"] = "vat and basket wording only; the capacity read, the four vat mesh builds with their attribute builds and det attaches, and the basket mesh build and attach stay in words and no mesh or attribute is built against production values"
+ out344["vat_flags_out"] = _crowdsetup_copy_v344({"count_start": 0, "frustum_culled": false, "cast_shadow": false, "receive_shadow": true, "v20crowd": 1, "anim_item_size": 4, "tint_item_size": 4})
+ out344["basket_flags_out"] = _crowdsetup_copy_v344({"count_start": 0, "frustum_culled": false, "cast_shadow": false})
+ out344["ok_wording"] = "ok flag wording only; the crowd ready flag assignment stays in words and no production holder is touched"
+ out344["console_wording"] = "console wording only; the info log call and its stat text stay in words and no console output is produced and no stat text is copied as output"
+ out344["return_wording"] = "implicit return wording only; the crowdSetup return stays in words and no production crowd state is touched"
+ out344["bad_field_out"] = null
+ out344["actions"] = ["declaration_wording", "setup_wording", "helpers_wording", "stalls_wording", "benches_wording", "groups_wording", "strips_wording", "nav_wording", "materials_wording", "stat_wording", "vat_wording", "ok_wording", "console_wording", "return_wording"]
+ return out344
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
