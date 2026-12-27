@@ -59231,6 +59231,186 @@ func _tilerun_plan_v363(rec363) -> Dictionary:
  out363["actions"] = acts363
  return out363
 
+func _blitworld_copy_v364(v364):
+ if typeof(v364) == TYPE_DICTIONARY:
+  return (v364 as Dictionary).duplicate(true)
+ if typeof(v364) == TYPE_ARRAY:
+  return (v364 as Array).duplicate(true)
+ return v364
+func _blitworld_plan_v364(rec364) -> Dictionary:
+ # World blit helper alone at part-002:1871-1876 as one caller-record connected plan, batch 364, slice 256.
+ # Prior bounds: tileRun alone at :1866-1869 (batch 363, slice 255), tilesTrim alone at :1861-1865 (batch 362, slice 254), tileReq alone at :1856-1860 (batch 361, slice 253), the tile size declarations alone at :1855 (batch 360, slice 252), regionLabels alone at :1831-1853 (batch 359, slice 251), L0Finish alone at :1826-1829 (batch 358, slice 250), L0Start alone at :1822-1825 (batch 357, slice 249), landBox alone at :1815-1821 (batch 356, slice 248), toCanvas alone at :1812 (batch 355, slice 247), terrRun alone at :1779-1811 (batch 354, slice 246), the light constants line at :1776 grouped with terrNew at :1777 and hRow at :1778 (batch 353, slice 245), mapRelief at :1754 grouped with the MAP20 IIFE opening at :1755-1773 (batch 352, slice 244), and every earlier bound preserved. The world canvas section comment at :1870 and the detailed tiles comment at :1854 remain boundary notes only. Following bound: the terrain drawing helper from :1877 onward, never executed here.
+ # Executor decision on grouping, settled before writing: the world blit helper at :1871-1876 stays alone as proposed, because it is one complete function declaration with no declaration line bound immediately before it apart from the world canvas comment at :1870 as a boundary note and the already recorded tile run helper, on the function-alone precedents of batches 358, 359, 361, 362 and 363; grouping with the terrain drawing helper at :1877-1889 is declined with this reason recorded before writing as the documented alternative, because the world blit helper never reads the terrain drawing helper and that drawing helper belongs to the separate terrain drawing step that fills the sea colour, enables smoothed drawing, blits the coarse or quick layer and detailed tiles at closer zoom plus the forest layer, with the following bound remaining the terrain drawing helper from :1877 on the adopted alone scope (the trees section comment at :1891 on the grouped scope).
+ # Executor decision on binding substitutes, settled before writing: no substitute is taken for the view record as a production name, the graphics context as a production name, Math, drawImage as a production binding, TS, TN, tileReq, tilesTrim, tileRun, blitWorld as a production binding, drawTerrain, M, MAP20, CFG, window, now, terrNew, terrRun, toCanvas, bump, landBox, P as a production name, the light constants or any exported name, and every production step stays wording only in literal order; any such name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349 and batch 331 precedents. The only recorded caller substitutes are view_in at the literal visible interval step, x0_in, z0_in, step_in, nx_in and nz_in at the same literal interval step, and ctx_in and canvas_in at the literal drawImage step, each consulted only at its literal point on recorded copies only and never modifying the caller record.
+ # View and argument modelling, settled before writing: view_in is consulted once at the literal visible interval step by presence and deep copy only, present non-dictionary closing fail-closed at that consultation only as a documented deviation, with no production view record read and no view field taken out of the recorded copy for computation. x0_in, z0_in, step_in, nx_in and nz_in are each consulted once at that same literal interval step by presence and deep copy only with no shape or finiteness rule. ctx_in is consulted once at the literal drawImage step on a dictionary receiver only, present non-dictionary closing fail-closed at that consultation only as a documented deviation, and canvas_in is consulted once at that same literal drawImage step by presence and deep copy only with no shape rule.
+ # Computation modelling, settled before writing: the visible interval derivation through the max and min clamps, the empty interval test and early return, the source clipping derivation through floor and ceiling with the literal margin, the destination projection and the single drawImage step stay wording only in literal order with the literal 0 start datum and the literal 1 margin datum recorded as data only at the literal clipping point; no visible interval is derived, no empty test is evaluated, no clipped rectangle is derived, no destination origin or scaled size is projected and no drawing is executed against production values, and on this single wording path the empty test wording and the draw wording are both recorded in literal order without either path being taken. No production read or write on Math, drawImage as a production binding, TS, TN, tileReq, tilesTrim, tileRun, blitWorld as a production binding, drawTerrain, M, MAP20, CFG, window, now, terrNew, terrRun, toCanvas, bump, landBox, P as a production name, the light constants or any exported name beyond recorded caller data occurs, apart from the single drawImage wording inside the world blit helper itself. The terrain drawing helper from :1877 onward stays unexecuted in this slice.
+ # Failed-template decision: the failed template preserves only the presence and value scalars recorded up to the consultation point with empty actions, reachable solely on the documented receiver closures above (present non-dictionary view_in at the interval step, present non-dictionary ctx_in at the drawImage step), each with its recorded bad_field_out, plus the no_record branch for a non-dictionary caller record, following the batch 348 and batch 349 patterns.
+ var failed364: Dictionary = {}
+ failed364["branch"] = "blitworld_failed"
+ failed364["ok"] = true
+ failed364["result"] = false
+ failed364["declaration_wording"] = null
+ failed364["view_present"] = null
+ failed364["view_in"] = null
+ failed364["x0_present"] = null
+ failed364["x0_in"] = null
+ failed364["z0_present"] = null
+ failed364["z0_in"] = null
+ failed364["step_present"] = null
+ failed364["step_in"] = null
+ failed364["nx_present"] = null
+ failed364["nx_in"] = null
+ failed364["nz_present"] = null
+ failed364["nz_in"] = null
+ failed364["interval_wording"] = null
+ failed364["empty_wording"] = null
+ failed364["clip_wording"] = null
+ failed364["datum0_out"] = null
+ failed364["datum1_out"] = null
+ failed364["ctx_present"] = null
+ failed364["ctx_in"] = null
+ failed364["canvas_present"] = null
+ failed364["canvas_in"] = null
+ failed364["draw_wording"] = null
+ failed364["dest_wording"] = null
+ failed364["path_out"] = null
+ failed364["return_wording"] = null
+ failed364["next_wording"] = null
+ failed364["bad_field_out"] = null
+ failed364["actions"] = []
+ if typeof(rec364) != TYPE_DICTIONARY:
+  var nr364: Dictionary = failed364.duplicate(true)
+  nr364["ok"] = false
+  nr364["branch"] = "no_record"
+  return nr364
+ var rd364: Dictionary = rec364 as Dictionary
+ var out364: Dictionary = failed364.duplicate(true)
+ out364["branch"] = "blitworld_recorded"
+ out364["result"] = true
+ out364["ok"] = true
+ var acts364: Array = []
+ out364["declaration_wording"] = "world blit helper declaration wording only at part-002:1871-1876; blitWorld binding is never executed against production values and no binding substitute taken"
+ acts364.append("declaration_wording")
+ var viewpres364: bool = false
+ var viewval364 = null
+ if rd364.has("view_in"):
+  if typeof(rd364["view_in"]) != TYPE_DICTIONARY:
+   var fail364v: Dictionary = failed364.duplicate(true)
+   fail364v["view_present"] = true
+   fail364v["bad_field_out"] = "view_in"
+   return fail364v
+  viewpres364 = true
+  viewval364 = _blitworld_copy_v364(rd364["view_in"])
+ out364["view_present"] = viewpres364
+ acts364.append("view_present")
+ out364["view_in"] = viewval364
+ acts364.append("view_in")
+ var x0pres364: bool = false
+ var x0val364 = null
+ if rd364.has("x0_in"):
+  x0pres364 = true
+  x0val364 = _blitworld_copy_v364(rd364["x0_in"])
+ out364["x0_present"] = x0pres364
+ acts364.append("x0_present")
+ out364["x0_in"] = x0val364
+ acts364.append("x0_in")
+ var z0pres364: bool = false
+ var z0val364 = null
+ if rd364.has("z0_in"):
+  z0pres364 = true
+  z0val364 = _blitworld_copy_v364(rd364["z0_in"])
+ out364["z0_present"] = z0pres364
+ acts364.append("z0_present")
+ out364["z0_in"] = z0val364
+ acts364.append("z0_in")
+ var steppres364: bool = false
+ var stepval364 = null
+ if rd364.has("step_in"):
+  steppres364 = true
+  stepval364 = _blitworld_copy_v364(rd364["step_in"])
+ out364["step_present"] = steppres364
+ acts364.append("step_present")
+ out364["step_in"] = stepval364
+ acts364.append("step_in")
+ var nxpres364: bool = false
+ var nxval364 = null
+ if rd364.has("nx_in"):
+  nxpres364 = true
+  nxval364 = _blitworld_copy_v364(rd364["nx_in"])
+ out364["nx_present"] = nxpres364
+ acts364.append("nx_present")
+ out364["nx_in"] = nxval364
+ acts364.append("nx_in")
+ var nzpres364: bool = false
+ var nzval364 = null
+ if rd364.has("nz_in"):
+  nzpres364 = true
+  nzval364 = _blitworld_copy_v364(rd364["nz_in"])
+ out364["nz_present"] = nzpres364
+ acts364.append("nz_present")
+ out364["nz_in"] = nzval364
+ acts364.append("nz_in")
+ out364["interval_wording"] = "visible interval derivation wording only at the literal clamp step; no visible interval is derived and no clamp is computed against production values"
+ acts364.append("interval_wording")
+ out364["empty_wording"] = "empty interval test wording only at the literal early return step; no interval emptiness is tested and no early return is executed against production values"
+ acts364.append("empty_wording")
+ out364["clip_wording"] = "source clipping derivation wording only at the literal floor and ceiling step; no clipped source rectangle is derived against production values"
+ acts364.append("clip_wording")
+ out364["datum0_out"] = 0
+ acts364.append("datum0_out")
+ out364["datum1_out"] = 1
+ acts364.append("datum1_out")
+ var ctxpres364: bool = false
+ var ctxval364 = null
+ if rd364.has("ctx_in"):
+  if typeof(rd364["ctx_in"]) != TYPE_DICTIONARY:
+   var fail364c: Dictionary = failed364.duplicate(true)
+   fail364c["view_present"] = viewpres364
+   fail364c["view_in"] = _blitworld_copy_v364(viewval364)
+   fail364c["x0_present"] = x0pres364
+   fail364c["x0_in"] = _blitworld_copy_v364(x0val364)
+   fail364c["z0_present"] = z0pres364
+   fail364c["z0_in"] = _blitworld_copy_v364(z0val364)
+   fail364c["step_present"] = steppres364
+   fail364c["step_in"] = _blitworld_copy_v364(stepval364)
+   fail364c["nx_present"] = nxpres364
+   fail364c["nx_in"] = _blitworld_copy_v364(nxval364)
+   fail364c["nz_present"] = nzpres364
+   fail364c["nz_in"] = _blitworld_copy_v364(nzval364)
+   fail364c["datum0_out"] = 0
+   fail364c["datum1_out"] = 1
+   fail364c["ctx_present"] = true
+   fail364c["bad_field_out"] = "ctx_in"
+   return fail364c
+  ctxpres364 = true
+  ctxval364 = _blitworld_copy_v364(rd364["ctx_in"])
+ out364["ctx_present"] = ctxpres364
+ acts364.append("ctx_present")
+ out364["ctx_in"] = ctxval364
+ acts364.append("ctx_in")
+ var canvaspres364: bool = false
+ var canvasval364 = null
+ if rd364.has("canvas_in"):
+  canvaspres364 = true
+  canvasval364 = _blitworld_copy_v364(rd364["canvas_in"])
+ out364["canvas_present"] = canvaspres364
+ acts364.append("canvas_present")
+ out364["canvas_in"] = canvasval364
+ acts364.append("canvas_in")
+ out364["draw_wording"] = "drawImage wording only at the literal single drawImage step inside the blit helper; no drawing is executed against production values and no drawing result is recorded"
+ acts364.append("draw_wording")
+ out364["dest_wording"] = "destination projection wording only at the literal projected origin and scaled size step; no destination origin or scaled size is computed against production values"
+ acts364.append("dest_wording")
+ out364["path_out"] = "blit_wording_path"
+ acts364.append("path_out")
+ out364["return_wording"] = "world blit implicit return wording only at the literal function end step; no production world blit is executed"
+ acts364.append("return_wording")
+ out364["next_wording"] = "following bound wording only; the terrain drawing helper from part-002:1877 onward stays unexecuted in this slice and no sea fill, smoothing, coarse layer, detailed tile or forest drawing is built or recorded"
+ acts364.append("next_wording")
+ out364["bad_field_out"] = null
+ out364["actions"] = acts364
+ return out364
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
