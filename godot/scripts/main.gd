@@ -50783,6 +50783,162 @@ func _smallgeo_plan_v340(rec340) -> Dictionary:
  out340["actions"] = ["declaration_wording", "bx_wording", "sph_wording", "cyl_wording", "jar_wording"]
  return out340
 
+func _stallgeo_copy_v341(v341):
+ if typeof(v341) == TYPE_DICTIONARY:
+  return (v341 as Dictionary).duplicate(true)
+ if typeof(v341) == TYPE_ARRAY:
+  return (v341 as Array).duplicate(true)
+ return v341
+func _stallgeo_is_num_v341(v341) -> bool:
+ if typeof(v341) == TYPE_INT:
+  return true
+ if typeof(v341) == TYPE_FLOAT:
+  return is_finite(v341)
+ return false
+func _stallgeo_fail_v341(failed341: Dictionary, pres341: Dictionary) -> Dictionary:
+ var out341: Dictionary = failed341.duplicate(true)
+ var keys341: Array = ["kind_present", "canopy_index_out", "bad_field_out"]
+ for k341 in keys341:
+  if pres341.has(k341):
+   out341[k341] = pres341[k341]
+ out341["actions"] = []
+ return out341
+func _stallgeo_plan_v341(rec341) -> Dictionary:
+ # The WD, WD2, CAN, CAN2 and CAN3 tables at part-002:1619 grouped with stallGeo at :1620-1638 as one caller-record data plan, batch 341, slice 233.
+ # Prior bounds: the BX, SPH, CYL and JAR declarations grouped at :1615-1618 (batch 340, slice 232), mergeC alone at :1611-1614 (batch 339, slice 231), the small geometry tools section comment at :1610 as a bound note, the CROWD_FILL declaration at :1602 grouped with vatMat at :1603-1609 (batch 338, slice 230), vatPaint alone at :1596-1601 (batch 337, slice 229), the blank line at :1595 as a bound note, vatLoad alone at :1585-1594 (batch 336, slice 228), the CW declaration at :1581 grouped with rs20 at :1582 and lin at :1583 and the CLO table at :1584 (batch 335, slice 227), the blank line at :1579 as a bound note, the crowd section comment at :1580 as a bound note, the NB declaration at :1565 grouped with nearBuild at :1566-1578 (batch 334, slice 226), the blank line at :1563 as a bound note, the near-plane section comment at :1564 as a bound note, golden alone at :1554-1562 (batch 333, slice 225), the V20 opener at :1546 grouped with the initial assignments and tables at :1548-1550 and timeFlow at :1551-1553 (batch 332), and every earlier bound preserved. Following bound: benchGeo at :1639 onward including basketGeo at :1640 and DYN from :1642, never executed here.
+ # Executor decision on grouping, settled before writing: the five tables at :1619 stay grouped with stallGeo at :1620-1638 as proposed, because the tables are one contiguous data-table declaration line with no separator before stallGeo, stallGeo reads the tables at its literal points from its first line onward (the canopy row from CAN, CAN2, CAN3 and CAN at :1620, WD2 in the posts at :1621 and WD with WD2 in the counter at :1622), and the following function is the only reader in this block, on the batch 334 declaration-with-function and batch 318 declarations-with-function precedents. Taking the tables alone is declined with this reason recorded before writing: the single physical line binds five colour tables that exist only to be read by the immediately following stallGeo, and recording the tables without their only reader, or the reader without the data it reads at its literal points, would split one contiguous block.
+ # Executor decision on binding substitutes, settled before writing: no substitute is taken for WD, WD2, CAN, CAN2, CAN3, stallGeo, rs20, BX, SPH, CYL, JAR, THREE, Math, mergeC or any exported name, and every production step stays wording only in literal order; any such name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests. The only caller substitute is kind_in modelling the stallGeo kind argument, consulted only at the literal points below and never modified, with all modelling on recorded copies only.
+ # kind decision: kind_in is consulted at the function head with presence and deep copy. The seed step rs20 with 77 plus kind times 13 stays wording only, the generator it creates is never called anywhere in the body, so no numeric rule is taken on kind at the seed point, no seed arithmetic is modelled and no rs20 substitute is taken. The canopy selection index rule is settled as follows: the literal four-entry row list CAN, CAN2, CAN3, CAN indexed by kind resolves only when kind is a present finite numeric with an integer value 0, 1, 2 or 3, or the canonical string "0", "1", "2" or "3" exactly as JS array property access resolves those keys; every other present kind (a non-integer or out-of-range number, a non-canonical string, a bool, null, a list or a dictionary) yields an undefined canopy row in the literal and would throw at the first canopy row access in the slats loop, so it fails closed at the selection point as a documented deviation with bad_field canopy_kind instead of publishing that throw. An absent kind likewise fails closed at the selection point as a documented deviation with bad_field kind, because the literal index on an absent argument yields the same undefined row and the same throw. The strict branch flags are recorded only for a present finite numeric kind strictly equal to 0, 1 or 2 exactly as the literal strict equality branches do, so a string kind never records a strict branch even when its canopy index resolves.
+ # Tables decision: the five tables are recorded as raw data copies in literal order with no caller substitute and no consultation of any same-named caller field, following the batch 335 CLO raw-table precedent; WD is consulted at the counter point, WD2 at the posts point and again at the counter point, and the selected canopy row at the slats point, all as recorded data only, with the selected row recorded as a fresh copy on the recorded path and no colour value computed or recorded beyond the literal tables.
+ # Body decision: the posts, counter, canopy slats and kind branch bodies stay wording only in literal order, including every BX, SPH, CYL, JAR and ConeGeometry push, every BoxGeometry and CylinderGeometry construction, rotation and translation, the merge return and any random step, with no geometry built and no canopy row chosen and no merge run against production values. The literal slat count NS six and the literal top 0.86 are recorded as data only, the slat width 2.5 over NS is computed on literal data only with its finiteness checked at the division, and the four branch tables FR, SP, CL and CLY are recorded raw as data in literal order on their strict branches with the else branch recording CLY, on the batch 332 raw-table precedent. The failed template keeps only the recorded presence scalars kind_present and canopy_index_out and the bad_field_out scalar to the consultation point with empty actions, and the sole documented deviations are the absent-kind and undefined-canopy fail-closed closures at the selection point and the finiteness check at the slat width division; no err substitute is taken because the body has no try.
+ var failed341: Dictionary = {}
+ failed341["branch"] = "stallgeo_failed"
+ failed341["ok"] = true
+ failed341["result"] = false
+ failed341["declaration_wording"] = null
+ failed341["kind_present"] = null
+ failed341["kind_in"] = null
+ failed341["kind_zero_out"] = null
+ failed341["kind_one_out"] = null
+ failed341["kind_two_out"] = null
+ failed341["kind_branch_out"] = null
+ failed341["canopy_index_out"] = null
+ failed341["canopy_row_out"] = null
+ failed341["wd_out"] = null
+ failed341["wd2_out"] = null
+ failed341["can_out"] = null
+ failed341["can2_out"] = null
+ failed341["can3_out"] = null
+ failed341["posts_wording"] = null
+ failed341["counter_wording"] = null
+ failed341["slats_wording"] = null
+ failed341["ns_out"] = null
+ failed341["ws_out"] = null
+ failed341["top_out"] = null
+ failed341["branch_table_out"] = null
+ failed341["branch_wording"] = null
+ failed341["return_wording"] = null
+ failed341["bad_field_out"] = null
+ failed341["actions"] = null
+ if typeof(rec341) != TYPE_DICTIONARY:
+  var nr341: Dictionary = failed341.duplicate(true)
+  nr341["ok"] = false
+  nr341["branch"] = "no_record"
+  return nr341
+ var rd341: Dictionary = rec341 as Dictionary
+ var pres341: Dictionary = {}
+ var kindpres341: bool = rd341.has("kind_in")
+ pres341["kind_present"] = kindpres341
+ if not kindpres341:
+  pres341["bad_field_out"] = "kind"
+  return _stallgeo_fail_v341(failed341, pres341)
+ var kindraw341 = _stallgeo_copy_v341(rd341["kind_in"])
+ var canidx341: int = -1
+ if _stallgeo_is_num_v341(kindraw341):
+  var kfloat341: float = float(kindraw341)
+  var kint341: int = int(kfloat341)
+  if float(kint341) == kfloat341:
+   if kint341 == 0 or kint341 == 1 or kint341 == 2 or kint341 == 3:
+    canidx341 = kint341
+ elif typeof(kindraw341) == TYPE_STRING:
+  var kstr341: String = String(kindraw341)
+  if kstr341 == "0":
+   canidx341 = 0
+  elif kstr341 == "1":
+   canidx341 = 1
+  elif kstr341 == "2":
+   canidx341 = 2
+  elif kstr341 == "3":
+   canidx341 = 3
+ if canidx341 == -1:
+  pres341["bad_field_out"] = "canopy_kind"
+  return _stallgeo_fail_v341(failed341, pres341)
+ pres341["canopy_index_out"] = canidx341
+ var kindzero341: bool = false
+ var kindone341: bool = false
+ var kindtwo341: bool = false
+ if _stallgeo_is_num_v341(kindraw341):
+  var kvalue341: float = float(kindraw341)
+  kindzero341 = kvalue341 == 0.0
+  kindone341 = kvalue341 == 1.0
+  kindtwo341 = kvalue341 == 2.0
+ var wd341: Array = [0.45, 0.3, 0.18]
+ var wd2341: Array = [0.36, 0.24, 0.14]
+ var can341: Array = [[0.86, 0.32, 0.22], [0.94, 0.88, 0.74]]
+ var can2341: Array = [[0.2, 0.42, 0.44], [0.92, 0.86, 0.7]]
+ var can3341: Array = [[0.82, 0.58, 0.18], [0.5, 0.22, 0.16]]
+ var canrows341: Array = [can341, can2341, can3341, can341]
+ var canrow341 = _stallgeo_copy_v341(canrows341[canidx341])
+ var fr341: Array = [[0.95, 0.5, 0.1], [0.7, 0.1, 0.12], [0.48, 0.66, 0.18], [0.9, 0.72, 0.2], [0.55, 0.12, 0.3]]
+ var sp341: Array = [[0.86, 0.6, 0.12], [0.72, 0.18, 0.1], [0.42, 0.14, 0.24], [0.5, 0.32, 0.16], [0.36, 0.5, 0.2], [0.8, 0.42, 0.14]]
+ var cl341: Array = [[0.6, 0.12, 0.12], [0.16, 0.26, 0.5], [0.8, 0.62, 0.22], [0.2, 0.42, 0.3], [0.5, 0.2, 0.42], [0.88, 0.84, 0.74]]
+ var cly341: Array = [[0.66, 0.36, 0.22], [0.58, 0.3, 0.2], [0.74, 0.5, 0.32], [0.3, 0.42, 0.52]]
+ var branchtab341: Array = cly341
+ var kindbranch341: String = "else"
+ if kindzero341:
+  branchtab341 = fr341
+  kindbranch341 = "kind0"
+ elif kindone341:
+  branchtab341 = sp341
+  kindbranch341 = "kind1"
+ elif kindtwo341:
+  branchtab341 = cl341
+  kindbranch341 = "kind2"
+ var ns341: float = 6.0
+ var ws341: float = 2.5 / ns341
+ if not is_finite(ws341):
+  pres341["bad_field_out"] = "ws_out"
+  return _stallgeo_fail_v341(failed341, pres341)
+ var out341: Dictionary = failed341.duplicate(true)
+ out341["branch"] = "stallgeo_recorded"
+ out341["result"] = true
+ out341["declaration_wording"] = "stall tables wording only; the WD, WD2, CAN, CAN2 and CAN3 declarations are never bound or read against production values"
+ out341["kind_present"] = true
+ out341["kind_in"] = _stallgeo_copy_v341(kindraw341)
+ out341["kind_zero_out"] = kindzero341
+ out341["kind_one_out"] = kindone341
+ out341["kind_two_out"] = kindtwo341
+ out341["kind_branch_out"] = kindbranch341
+ out341["canopy_index_out"] = canidx341
+ out341["canopy_row_out"] = _stallgeo_copy_v341(canrow341)
+ out341["wd_out"] = _stallgeo_copy_v341(wd341)
+ out341["wd2_out"] = _stallgeo_copy_v341(wd2341)
+ out341["can_out"] = _stallgeo_copy_v341(can341)
+ out341["can2_out"] = _stallgeo_copy_v341(can2341)
+ out341["can3_out"] = _stallgeo_copy_v341(can3341)
+ out341["posts_wording"] = "posts wording only; the four BX posts with the WD2 colour stay in words and no geometry is built against production values"
+ out341["counter_wording"] = "counter wording only; the counter boxes with the WD and WD2 colours stay in words and no geometry is built against production values"
+ out341["slats_wording"] = "slats wording only; the canopy slat boxes with the selected canopy row stay in words and no geometry is built against production values"
+ out341["ns_out"] = ns341
+ out341["ws_out"] = ws341
+ out341["top_out"] = 0.86
+ out341["branch_table_out"] = _stallgeo_copy_v341(branchtab341)
+ out341["branch_wording"] = "branch wording only; the kind branch factory pushes and geometry constructions stay in words and no geometry is built against production values"
+ out341["return_wording"] = "merge return wording only; the merge step return stays in words and no geometry is merged against production values"
+ out341["bad_field_out"] = null
+ out341["actions"] = ["declaration_wording", "posts_wording", "counter_wording", "slats_wording", "branch_wording", "return_wording"]
+ return out341
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
