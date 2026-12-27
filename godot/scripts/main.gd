@@ -58713,6 +58713,232 @@ func _tilesize_plan_v360(rec360) -> Dictionary:
  out360["actions"] = ["comment_wording", "decl_wording", "next_wording"]
  return out360
 
+func _tilereq_copy_v361(v361):
+ if typeof(v361) == TYPE_DICTIONARY:
+  return (v361 as Dictionary).duplicate(true)
+ if typeof(v361) == TYPE_ARRAY:
+  return (v361 as Array).duplicate(true)
+ return v361
+func _tilereq_plan_v361(rec361) -> Dictionary:
+ # Tile request helper alone at part-002:1856-1860 as one caller-record connected plan, batch 361, slice 253.
+ # Prior bounds: tile size declarations alone at :1855 (batch 360, slice 252), regionLabels alone at :1831-1853 (batch 359, slice 251), L0Finish alone at :1826-1829 (batch 358, slice 250), L0Start alone at :1822-1825 (batch 357, slice 249), landBox alone at :1815-1821 (batch 356, slice 248), toCanvas alone at :1812 (batch 355, slice 247), terrRun alone at :1779-1811 (batch 354, slice 246), the light constants line at :1776 grouped with terrNew at :1777 and hRow at :1778 (batch 353, slice 245), mapRelief at :1754 grouped with the MAP20 IIFE opening at :1755-1773 (batch 352, slice 244), and every earlier bound preserved. The region labels comment at :1830 and the detailed tiles comment at :1854 are boundary notes only. Following bound: the tile trim helper at :1861 onward, never executed here.
+ # Executor decision on grouping, settled before writing: the tile request helper at :1856-1860 stays alone as proposed, because it is one complete function declaration with no declaration line bound immediately before it apart from the already recorded tile size declarations, on the function-alone precedents of batches 358 and 359; grouping with the tile trim helper from :1861 onward is declined with this reason recorded before writing as the documented alternative, because the tile request helper never reads the tile trim helper and that trim helper belongs to the separate tile eviction step that reads the tile store size, sorts tile values and deletes oldest entries, with the following bound remaining the tile trim helper from :1861 on the adopted alone scope (the tile run helper from :1866 on the grouped scope).
+ # Executor decision on binding substitutes, settled before writing: no substitute is taken for TS, TN, tileReq, tilesTrim, tileRun, M, MAP20, CFG, window, now, terrNew, terrRun, toCanvas, bump, landBox, the light constants or any exported name, and every production step stays wording only in literal order; any such name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349 and batch 331 precedents. The only recorded caller substitutes are tx_in and tz_in at the key build point, tiles_in and tile_in at the store lookup point, want_in and wantidx_in at the want test point, each consulted only at its literal point on recorded copies only and never modifying the caller record.
+ # Argument and store modelling, settled before writing: tx_in then tz_in are consulted in literal order at the key build step by presence and deep copy only with no shape or finiteness rule, because the literal body only concatenates them into the key wording and stores them into a fresh record wording, here modelled as recorded copies with no key string built. The tiles_in store substitute is consulted once at the literal get step on a dictionary receiver only, present non-dictionary closing fail-closed at that consultation only as a documented deviation, and the tile_in lookup-result substitute is consulted once at the same get step by presence and deep copy only with no shape rule; JS truthiness of the lookup result is recorded through the proven twin _hp_paint_truthy_v279, and absence follows the literal falsy path exactly. The want_in list substitute is consulted once at the literal indexOf step only when the ready test stays falsy, on an array receiver only, present non-array closing fail-closed at that consultation only as a documented deviation, and the wantidx_in index substitute is consulted once at that same step only when the want list is present, present integer only, absent or non-integer closing fail-closed at that consultation only as documented deviations; an absent want list follows the recorded empty-list path with index minus one recorded as data.
+ # Computation modelling, settled before writing: the key build with its literal comma separator, the absent-record creation with its literal null job and canvas datums, false ready datum and zero used datum in literal key order, the store write, the used clock stamp through the now call, the ready and want tests, the want append and the return stay wording only in literal order with every literal datum recorded as data only at its literal point; no tile key string is built, no store is read or written, no clock is stamped, no want entry is appended and no tile record, key or terrain result is computed or invented against production values. On the existing-tile path the ready field is consulted once inside the tile dictionary on a dictionary receiver only, absent following the literal falsy path, a truthy non-dictionary tile closing fail-closed at that read as a documented deviation; on the created path the literal false ready datum is recorded and no ready field is consulted. The returned tile datum is the recorded existing tile copy on the existing path and the fresh record built from the recorded argument copies and literal datums on the created path, with the clock stamp remaining wording only so no used value is invented outside the recorded data.
+ # Failed-template decision: the failed template preserves only the presence scalars recorded up to the consultation point with empty actions, reachable solely on the documented receiver closures above (present non-dictionary tiles_in at the get step, truthy non-dictionary tile at the ready read, present non-array want_in at the indexOf step, absent or non-integer wantidx_in at the indexOf step), each with its recorded bad_field_out, plus the no_record branch for a non-dictionary caller record, following the batch 348 and batch 349 patterns. No tile key build, store read or write, fresh record creation, clock stamp, want test or append, trim sort or deletion, terrain job creation or canvas conversion occurs against production values, and no production read or write on TS, TN, tileReq, tilesTrim, tileRun, M, MAP20, CFG, window, now, terrNew, terrRun, toCanvas, bump, landBox, the light constants or any exported name beyond recorded caller data occurs. The tile trim helper from :1861 onward stays unexecuted in this slice.
+ var failed361: Dictionary = {}
+ failed361["branch"] = "tilereq_failed"
+ failed361["ok"] = true
+ failed361["result"] = false
+ failed361["declaration_wording"] = null
+ failed361["tx_present"] = null
+ failed361["tx_in"] = null
+ failed361["tz_present"] = null
+ failed361["tz_in"] = null
+ failed361["key_wording"] = null
+ failed361["key_sep_out"] = null
+ failed361["get_wording"] = null
+ failed361["tiles_present"] = null
+ failed361["tiles_in"] = null
+ failed361["tile_present"] = null
+ failed361["tile_in"] = null
+ failed361["tile_truthy_out"] = null
+ failed361["create_wording"] = null
+ failed361["fresh_keys_out"] = null
+ failed361["fresh_j_out"] = null
+ failed361["fresh_cv_out"] = null
+ failed361["fresh_ready_out"] = null
+ failed361["fresh_used_out"] = null
+ failed361["store_set_wording"] = null
+ failed361["stamp_wording"] = null
+ failed361["ready_present"] = null
+ failed361["ready_in"] = null
+ failed361["ready_truthy_out"] = null
+ failed361["want_present"] = null
+ failed361["want_in"] = null
+ failed361["wantidx_present"] = null
+ failed361["wantidx_in"] = null
+ failed361["wantidx_below_zero_out"] = null
+ failed361["append_wording"] = null
+ failed361["tile_out"] = null
+ failed361["path_out"] = null
+ failed361["return_wording"] = null
+ failed361["next_wording"] = null
+ failed361["bad_field_out"] = null
+ failed361["actions"] = []
+ if typeof(rec361) != TYPE_DICTIONARY:
+  var nr361: Dictionary = failed361.duplicate(true)
+  nr361["ok"] = false
+  nr361["branch"] = "no_record"
+  return nr361
+ var rd361: Dictionary = rec361 as Dictionary
+ var out361: Dictionary = failed361.duplicate(true)
+ out361["branch"] = "tilereq_recorded"
+ out361["result"] = true
+ out361["ok"] = true
+ var acts361: Array = []
+ out361["declaration_wording"] = "tile request helper declaration wording only at part-002:1856-1860; tileReq binding is never executed against production values and no binding substitute taken"
+ acts361.append("declaration_wording")
+ var txpres361: bool = rd361.has("tx_in")
+ out361["tx_present"] = txpres361
+ acts361.append("tx_present")
+ var txval361 = null
+ if txpres361:
+  txval361 = _tilereq_copy_v361(rd361["tx_in"])
+ out361["tx_in"] = txval361
+ acts361.append("tx_in")
+ var tzpres361: bool = rd361.has("tz_in")
+ out361["tz_present"] = tzpres361
+ acts361.append("tz_present")
+ var tzval361 = null
+ if tzpres361:
+  tzval361 = _tilereq_copy_v361(rd361["tz_in"])
+ out361["tz_in"] = tzval361
+ acts361.append("tz_in")
+ out361["key_wording"] = "tile key build wording only at the literal concatenation step; no key string is built and the comma separator is recorded as data only"
+ acts361.append("key_wording")
+ out361["key_sep_out"] = ","
+ acts361.append("key_sep_out")
+ out361["get_wording"] = "tile store get wording only at the literal lookup step; no production tile store is read and no lookup is executed"
+ acts361.append("get_wording")
+ var tilespres361: bool = false
+ var tilesval361 = null
+ if rd361.has("tiles_in"):
+  if typeof(rd361["tiles_in"]) != TYPE_DICTIONARY:
+   var fail361s: Dictionary = failed361.duplicate(true)
+   fail361s["tiles_present"] = true
+   fail361s["bad_field_out"] = "tiles_in"
+   return fail361s
+  tilespres361 = true
+  tilesval361 = _tilereq_copy_v361(rd361["tiles_in"])
+ out361["tiles_present"] = tilespres361
+ acts361.append("tiles_present")
+ out361["tiles_in"] = tilesval361
+ acts361.append("tiles_in")
+ var tilepres361: bool = rd361.has("tile_in")
+ out361["tile_present"] = tilepres361
+ acts361.append("tile_present")
+ var tileval361 = null
+ if tilepres361:
+  tileval361 = _tilereq_copy_v361(rd361["tile_in"])
+ out361["tile_in"] = tileval361
+ acts361.append("tile_in")
+ var tiletruthy361: bool = _hp_paint_truthy_v279(tileval361)
+ out361["tile_truthy_out"] = tiletruthy361
+ acts361.append("tile_truthy_out")
+ var created361: bool = not tiletruthy361
+ var fresh361 = null
+ if created361:
+  out361["create_wording"] = "fresh tile record creation wording only at the literal absent branch; no production tile record is created"
+  acts361.append("create_wording")
+  out361["fresh_keys_out"] = _tilereq_copy_v361(["tx", "tz", "J", "cv", "ready", "used"])
+  acts361.append("fresh_keys_out")
+  out361["fresh_j_out"] = null
+  acts361.append("fresh_j_out")
+  out361["fresh_cv_out"] = null
+  acts361.append("fresh_cv_out")
+  out361["fresh_ready_out"] = false
+  acts361.append("fresh_ready_out")
+  out361["fresh_used_out"] = 0
+  acts361.append("fresh_used_out")
+  fresh361 = {"tx": txval361, "tz": tzval361, "J": null, "cv": null, "ready": false, "used": 0}
+  out361["store_set_wording"] = "tile store set wording only at the literal storage step; no production tile store is written"
+  acts361.append("store_set_wording")
+ out361["stamp_wording"] = "used clock stamp wording only at the literal now call step; no clock is read and no used value is recorded here"
+ acts361.append("stamp_wording")
+ var readytruthy361: bool = false
+ if created361:
+  out361["ready_present"] = false
+  acts361.append("ready_present")
+  out361["ready_in"] = null
+  acts361.append("ready_in")
+  out361["ready_truthy_out"] = false
+  acts361.append("ready_truthy_out")
+ else:
+  if typeof(tileval361) != TYPE_DICTIONARY:
+   var fail361r: Dictionary = failed361.duplicate(true)
+   fail361r["tile_present"] = true
+   fail361r["bad_field_out"] = "ready_in"
+   return fail361r
+  var tiledict361: Dictionary = tileval361 as Dictionary
+  var readypres361: bool = tiledict361.has("ready")
+  out361["ready_present"] = readypres361
+  acts361.append("ready_present")
+  var readyval361 = null
+  if readypres361:
+   readyval361 = _tilereq_copy_v361(tiledict361["ready"])
+  out361["ready_in"] = readyval361
+  acts361.append("ready_in")
+  readytruthy361 = _hp_paint_truthy_v279(readyval361)
+  out361["ready_truthy_out"] = readytruthy361
+  acts361.append("ready_truthy_out")
+ var append361: bool = false
+ if not readytruthy361:
+  var wantpres361: bool = false
+  var wantval361 = null
+  if rd361.has("want_in"):
+   if typeof(rd361["want_in"]) != TYPE_ARRAY:
+    var fail361w: Dictionary = failed361.duplicate(true)
+    fail361w["ready_present"] = out361["ready_present"]
+    fail361w["ready_in"] = _tilereq_copy_v361(out361["ready_in"])
+    fail361w["ready_truthy_out"] = readytruthy361
+    fail361w["want_present"] = true
+    fail361w["bad_field_out"] = "want_in"
+    return fail361w
+   wantpres361 = true
+   wantval361 = _tilereq_copy_v361(rd361["want_in"])
+  out361["want_present"] = wantpres361
+  acts361.append("want_present")
+  out361["want_in"] = wantval361
+  acts361.append("want_in")
+  var below361: bool = false
+  if not wantpres361:
+   out361["wantidx_present"] = false
+   acts361.append("wantidx_present")
+   out361["wantidx_in"] = null
+   acts361.append("wantidx_in")
+   below361 = true
+  else:
+   if not rd361.has("wantidx_in"):
+    var fail361i: Dictionary = failed361.duplicate(true)
+    fail361i["want_present"] = true
+    fail361i["wantidx_present"] = false
+    fail361i["bad_field_out"] = "wantidx_in"
+    return fail361i
+   if typeof(rd361["wantidx_in"]) != TYPE_INT:
+    var fail361i2: Dictionary = failed361.duplicate(true)
+    fail361i2["want_present"] = true
+    fail361i2["wantidx_present"] = true
+    fail361i2["bad_field_out"] = "wantidx_in"
+    return fail361i2
+   var idx361: int = int(rd361["wantidx_in"])
+   out361["wantidx_present"] = true
+   acts361.append("wantidx_present")
+   out361["wantidx_in"] = idx361
+   acts361.append("wantidx_in")
+   below361 = not (idx361 >= 0)
+  out361["wantidx_below_zero_out"] = below361
+  acts361.append("wantidx_below_zero_out")
+  if below361:
+   append361 = true
+   out361["append_wording"] = "want append wording only at the literal push step; no production want list is touched and no tile is appended"
+   acts361.append("append_wording")
+ out361["tile_out"] = fresh361 if created361 else _tilereq_copy_v361(tileval361)
+ acts361.append("tile_out")
+ if created361:
+  out361["path_out"] = "created_append" if append361 else "created_no_append"
+ else:
+  out361["path_out"] = "existing_append" if append361 else "existing_no_append"
+ acts361.append("path_out")
+ out361["return_wording"] = "tile return wording only at the literal return step; no production tile is returned"
+ acts361.append("return_wording")
+ out361["next_wording"] = "following bound wording only; the tile trim helper from part-002:1861 onward stays unexecuted in this slice and no trim, sort, deletion, terrain job or canvas conversion is built or recorded"
+ acts361.append("next_wording")
+ out361["bad_field_out"] = null
+ out361["actions"] = acts361
+ return out361
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
