@@ -48464,6 +48464,726 @@ func _golden_plan_v333(rec333) -> Dictionary:
  out333["actions"] = ["declaration_wording", "store_wording", "ground_wording", "sun_set_wording", "sun_pos_wording", "sun_color_wording", "sun_intensity_wording", "hemi_wording", "uniforms_wording", "fog_wording", "stars_wording", "exposure_wording", "return_wording"]
  return out333
 
+func _near_build_copy_v334(v334):
+ if typeof(v334) == TYPE_DICTIONARY:
+  return (v334 as Dictionary).duplicate(true)
+ if typeof(v334) == TYPE_ARRAY:
+  return (v334 as Array).duplicate(true)
+ return v334
+func _near_build_is_num_v334(v334) -> bool:
+ if typeof(v334) == TYPE_INT:
+  return true
+ if typeof(v334) == TYPE_FLOAT:
+  return is_finite(v334)
+ return false
+func _near_build_fail_v334(failed334: Dictionary, pres334: Dictionary) -> Dictionary:
+ var out334: Dictionary = failed334.duplicate(true)
+ var keys334: Array = ["v20_present", "v20u_present", "l_present", "det_present", "det_visible_present", "lg_present", "lg_parent_present", "mesh_present", "hq_present", "force_present", "pl_present", "pl_x_present", "pl_z_present", "nb_px_present", "nb_pz_present", "now_present", "nb_cap_present", "geo_present", "bays_present", "cache_len_present"]
+ for k334 in keys334:
+  if pres334.has(k334):
+   out334[k334] = pres334[k334]
+ out334["actions"] = []
+ return out334
+func _near_build_plan_v334(rec334) -> Dictionary:
+ # NB declaration grouped with nearBuild part-002:1565-1578 as caller-record data plan, batch 334, slice 226.
+ # Preceding bounds: the blank line at :1563 as a bound note, the near-plane section comment at :1564 as a bound note, golden alone at :1554-1562 (batch 333, slice 225) with its literal extent through the renderer closing line at :1562, the V20 IIFE opener at :1546 grouped with the initial assignments and tables at :1548-1550 and timeFlow at :1551-1553 (batch 332), the blank line at :1544 and the next section header at :1545 and the time comment at :1547 as bound notes, the F.tick wrapper at :1541 grouped with the window export and return at :1542 and the IIFE closing at :1543 (batch 331), the FR, M4 and SPH declarations at :1518 grouped with F.preload and F.pending at :1519 and tick alone at :1520-1540 (batch 330), the frame section comment at :1517 as a bound note, step at :1511-1516 (batch 329), the TAU and angD declarations at :1487 grouped with think at :1488-1510 (batch 328), and every earlier bound preserved. Following bound: the blank line at :1579 as a bound note, the crowd section comment at :1580 as a bound note, and the CW declaration from :1581 onward, never executed here.
+ # Executor decision on grouping, settled before writing: the NB declaration at :1565 is grouped with nearBuild at :1566-1578 as one caller-record plan, preferred over an NB-only data slice, because the declaration binds the NB record with its cap, mesh, geometry, cache, last player position, counts and timing fields and nearBuild then reads and writes that record throughout its body from the first mesh check to the final draw-range and count assignments, so the declaration and the function form one contiguous block with no separator on the batch 318 declarations-with-function and batch 332 V20 opener precedents.
+ # Executor decision on binding substitutes, settled before writing: no substitute is taken for NB itself, nearBuild, window, V18, HQ, PL, the level record, bay geometry, the carved arrays, the mesh, the geometry, the attribute arrays, the cache entries, carve, atlas, THREE, performance, Math, Set or scene, and every production step stays wording only in literal order; any such name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests. The declaration record itself is recorded as data in nb_out with its literal keys in nb_keys and is never consulted as live state. The only caller substitutes are v20_in modelling the window V18 chain ST v20 record, v20u_in modelling the V18 ST v20U record, hq_in, force_in, pl_in, nb_px_in, nb_pz_in, now_in as the running timing list, mesh_in, nb_cap_in, geo_in and cache_len_in, each consulted only at its literal point below and never modified, with all modelling on recorded copies only; the per-bay x, z, g, carve_n and n values are caller data carried inside the bays list of the v20 substitute.
+ # Chain and det decisions: v20_in then v20u_in are both consulted first with presence flags and JS truthiness through the proven batch 279 twin, because both const bindings are evaluated before the literal test, and an absent or falsy value on either side records the recorded early path near_early_chain with ok true and result false on the batch 303 precedent and no later consultation. Only past both truthy values is the L field read on the v20 dictionary receiver, with a truthy non-dictionary v20 or an absent L failing closed at that read as a documented deviation because the level record is modelled only on a present dictionary receiver. The det field is then read on the L dictionary receiver on the same rule, and its visible field is recorded with presence, deep copy and JS truthiness, an absent visible value recording a falsy test following the literal path. Only when visible is truthy is the L g field read, on a present dictionary receiver or failing closed there, and its parent field recorded with presence, deep copy and JS truthiness, an absent parent recording a falsy test. When the det gate opens on either literal component the mesh field is consulted inside the gate block at its literal point with presence, deep copy and JS truthiness, the mesh hide and the radius uniform zeroing stay wording only, and the recorded early path near_early_det returns with no later consultation, exactly as the literal short-circuit leaves the second gate component unevaluated when visible is falsy.
+ # Force, timing and position decisions: hq_in is consulted next at the literal quality test with presence, deep copy and JS truthiness and no numeric rule, an absent value recording a falsy test, and radius_out records only the literal 62 or 40 choice as data. force_in is consulted next with presence, deep copy and JS truthiness only and no numeric rule. Only on a falsy force value is the hypot gate evaluated, in literal order with pl_in consulted on a dictionary receiver at the PL x read, the PL x field and then nb_px_in each present finite numeric at their first computational use or failing closed there as documented deviations, the first difference computed and checked before the PL z field is consulted, then PL z and nb_pz_in on the same rule, and the hypot computed through the two squares and their sum with finiteness checked at the differences, the squares, the sum and the root; the below-4.5 test is written in not-at-or-above form and a true test records the recorded early path near_early_force with no timing, mesh or later consultation. On a truthy force value the hypot components stay unconsulted at the gate exactly as the literal short-circuit leaves them, and the player record is instead consulted at the later assignment reads. The first timing value is then consulted from now_in at the literal start-time point, present finite numeric or failing closed as a documented deviation, the player x and z assignment reads follow on the truthy path, and the last-position assignments themselves stay wording only with the PL values carried as recorded data.
+ # Mesh, scan and bay-loop decisions: mesh_in is consulted at the literal mesh gate with presence, deep copy and JS truthiness. On a falsy mesh value the creation block stays wording only with the literal cap choice from the already recorded hq value recorded as data in cap_out, the four attribute names position, normal, uv and color with their literal item sizes 3, 3, 2 and 3 and the dynamic usage step in words, and the mesh flags, the negated centre position, the literal userData marker 1 and the level addition in words, and no geometry, attribute or mesh substitute is consulted on that path. On a truthy mesh value nb_cap_in is consulted lazily at the first bay-loop break test, present finite numeric or failing closed there, because the literal cap read happens only inside the loop. The mesh parent check stays wording only with no parent outcome recorded. The squared radius is computed on the recorded radius with a finiteness check, and the bays field is then consulted on the v20 dictionary receiver as a list or failing closed as a documented deviation, because the scan loop is modelled only on a list receiver. Each bay entry is modelled only on a dictionary receiver or failing closed at its iteration point, with its x field consulted, then its z field, in literal order relative to the player differences, each present finite numeric at its first computational use, and the axis differences, the squares and their sum computed on caller substitutes only with finiteness checked at every step; kept_bays_out records only the scan index and the caller x and z copies with the computed differences and squared distance for kept bays, and no bay beyond the squared-radius bound is carried into the loop list. The geometry attributes read stays wording only, with geo_in consulted only on the present-mesh path at that literal point on a dictionary receiver or failing closed there and its contents never consulted, and on the creation path the newly created geometry wording stands with geo_in unconsulted.
+ # Bay loop, trim and closing decisions: per kept bay in scan order the g field is recorded with presence, deep copy and JS truthiness. On a truthy cached value the geometry is modelled only on a dictionary receiver or failing closed at its count read, and its n field is consulted present finite numeric at its first computational use in the break test. On a falsy cached value the carve step, the typed array construction and the cache push stay wording only, and carve_n on the bay record models only the resulting vertex count from the carved position length divided by literal 3, consulted present finite numeric at the break test, with no carved array, cache outcome or geometry invented; the cache push happens before the break test in literal order and is recorded as data. The running offset plus the bay count is computed on substitutes only with finiteness checked, the cap break is recorded per bay with the offset before any copy, the four array copies at the running offsets stay wording only with their offset products finiteness-checked as data steps, and the offset advances only on a copied bay. The cache trim gate then consults cache_len_in present finite numeric at its literal point and records only the above-700 test as data, with the keep-set filter and the evicted geometry clearing in words and no resulting cache length or kept outcome recorded, because cache entries are not modelled. The attribute update loop, the draw range, the mesh visibility assignment, the player position and radius uniform assignments all stay wording only in literal order, with draw_count_out carrying only the running offset value and visible_out only its above-zero component as data, and no draw range, visibility or uniform outcome invented. The final counts record the kept list length and the offset over literal 3 as data with finiteness checked, the second timing value is consulted last from now_in with the rounded elapsed difference computed on substitutes only, and the implicit fall-through closing stays wording only with result true on the recorded path.
+ # No nearBuild execution, carve call, geometry or mesh construction, attribute read or write, cache mutation, trim filtering, draw range, visibility or uniform assignment against production values occurs; no production read or write on NB, window, V18, PL, the level record, the bays, the mesh, the geometry, the cache, scene, THREE or any exported name beyond recorded caller data occurs. The failed template keeps only the recorded presence scalars to the consultation point with empty actions, and the sole documented deviations are the receiver, list and finite closures at the consultation and calculation points listed above; no err substitute is taken because nearBuild has no try block.
+ var failed334: Dictionary = {}
+ failed334["branch"] = "near_failed"
+ failed334["ok"] = true
+ failed334["result"] = false
+ failed334["declaration_wording"] = null
+ failed334["nb_out"] = null
+ failed334["nb_keys"] = null
+ failed334["chain_wording"] = null
+ failed334["v20_present"] = null
+ failed334["v20_in"] = null
+ failed334["v20_truthy_out"] = null
+ failed334["v20u_present"] = null
+ failed334["v20u_in"] = null
+ failed334["v20u_truthy_out"] = null
+ failed334["chain_early_out"] = null
+ failed334["l_present"] = null
+ failed334["l_in"] = null
+ failed334["det_present"] = null
+ failed334["det_in"] = null
+ failed334["det_visible_present"] = null
+ failed334["det_visible_in"] = null
+ failed334["det_visible_truthy_out"] = null
+ failed334["lg_present"] = null
+ failed334["lg_in"] = null
+ failed334["lg_parent_present"] = null
+ failed334["lg_parent_in"] = null
+ failed334["lg_parent_truthy_out"] = null
+ failed334["det_gate_out"] = null
+ failed334["det_hide_wording"] = null
+ failed334["early_wording"] = null
+ failed334["hq_present"] = null
+ failed334["hq_in"] = null
+ failed334["hq_truthy_out"] = null
+ failed334["radius_out"] = null
+ failed334["force_present"] = null
+ failed334["force_in"] = null
+ failed334["force_truthy_out"] = null
+ failed334["force_gate_out"] = null
+ failed334["pl_present"] = null
+ failed334["pl_in"] = null
+ failed334["pl_x_present"] = null
+ failed334["pl_x_in"] = null
+ failed334["pl_z_present"] = null
+ failed334["pl_z_in"] = null
+ failed334["nb_px_present"] = null
+ failed334["nb_px_in"] = null
+ failed334["nb_pz_present"] = null
+ failed334["nb_pz_in"] = null
+ failed334["dist_out"] = null
+ failed334["dist_lt_out"] = null
+ failed334["now_present"] = null
+ failed334["t0_in"] = null
+ failed334["timing_wording"] = null
+ failed334["mesh_present"] = null
+ failed334["mesh_in"] = null
+ failed334["mesh_truthy_out"] = null
+ failed334["mesh_create_out"] = null
+ failed334["cap_out"] = null
+ failed334["nb_cap_present"] = null
+ failed334["nb_cap_in"] = null
+ failed334["mesh_create_wording"] = null
+ failed334["attr_create_wording"] = null
+ failed334["mesh_build_wording"] = null
+ failed334["mesh_parent_wording"] = null
+ failed334["geo_present"] = null
+ failed334["geo_in"] = null
+ failed334["geo_wording"] = null
+ failed334["r2_out"] = null
+ failed334["bays_present"] = null
+ failed334["bays_in"] = null
+ failed334["scanned_count_out"] = null
+ failed334["kept_count_out"] = null
+ failed334["kept_bays_out"] = null
+ failed334["k_out"] = null
+ failed334["break_out"] = null
+ failed334["break_index_out"] = null
+ failed334["cache_push_count_out"] = null
+ failed334["bay_loop_wording"] = null
+ failed334["cache_len_present"] = null
+ failed334["cache_len_in"] = null
+ failed334["cache_trim_out"] = null
+ failed334["cache_trim_wording"] = null
+ failed334["attrs_wording"] = null
+ failed334["draw_count_out"] = null
+ failed334["visible_out"] = null
+ failed334["closing_wording"] = null
+ failed334["tris_out"] = null
+ failed334["now2_in"] = null
+ failed334["elapsed_out"] = null
+ failed334["return_wording"] = null
+ failed334["actions"] = []
+ if typeof(rec334) != TYPE_DICTIONARY:
+  var nr334: Dictionary = failed334.duplicate(true)
+  nr334["ok"] = false
+  nr334["branch"] = "no_record"
+  return nr334
+ var rd334: Dictionary = rec334 as Dictionary
+ var pres334: Dictionary = {}
+ var nbout334: Dictionary = {"cap": 0, "mesh": null, "g": null, "cache": [], "px": 1000000000.0, "pz": 1000000000.0, "n": 0, "tris": 0, "ms": 0}
+ var nbkeys334: Array = ["cap", "mesh", "g", "cache", "px", "pz", "n", "tris", "ms"]
+ var decl334: String = "NB declaration and nearBuild declaration wording only; the NB initial record is recorded as data and the function body is modelled on caller substitutes only and never executed against production values"
+ var chainword334: String = "window V18 chain reads for the v20 and v20U records and the level bind wording only in literal order; no window, V18 or ST value is read against production values"
+ var v20pres334: bool = rd334.has("v20_in")
+ pres334["v20_present"] = v20pres334
+ var v20raw334 = null
+ var v20truth334: bool = false
+ if v20pres334:
+  v20raw334 = _near_build_copy_v334(rd334["v20_in"])
+  v20truth334 = _hp_paint_truthy_v279(v20raw334)
+ var v20upres334: bool = rd334.has("v20u_in")
+ pres334["v20u_present"] = v20upres334
+ var v20uraw334 = null
+ var v20utruth334: bool = false
+ if v20upres334:
+  v20uraw334 = _near_build_copy_v334(rd334["v20u_in"])
+  v20utruth334 = _hp_paint_truthy_v279(v20uraw334)
+ var chainearly334: bool = (not v20truth334) or (not v20utruth334)
+ if chainearly334:
+  var cout334: Dictionary = failed334.duplicate(true)
+  cout334["branch"] = "near_early_chain"
+  cout334["declaration_wording"] = decl334
+  cout334["nb_out"] = nbout334
+  cout334["nb_keys"] = nbkeys334
+  cout334["chain_wording"] = chainword334
+  cout334["v20_present"] = v20pres334
+  cout334["v20_in"] = v20raw334
+  cout334["v20_truthy_out"] = v20truth334
+  cout334["v20u_present"] = v20upres334
+  cout334["v20u_in"] = v20uraw334
+  cout334["v20u_truthy_out"] = v20utruth334
+  cout334["chain_early_out"] = true
+  cout334["early_wording"] = "chain gate early return wording only; the level record and every later field stay unconsulted exactly as the literal return skips them"
+  cout334["actions"] = ["declaration_wording", "chain_wording", "early_wording"]
+  return cout334
+ if typeof(v20raw334) != TYPE_DICTIONARY:
+  pres334["l_present"] = false
+  return _near_build_fail_v334(failed334, pres334)
+ var v20dict334: Dictionary = v20raw334 as Dictionary
+ var lpres334: bool = v20dict334.has("L")
+ pres334["l_present"] = lpres334
+ if not lpres334:
+  return _near_build_fail_v334(failed334, pres334)
+ var lraw334 = _near_build_copy_v334(v20dict334["L"])
+ if typeof(lraw334) != TYPE_DICTIONARY:
+  return _near_build_fail_v334(failed334, pres334)
+ var ldict334: Dictionary = lraw334 as Dictionary
+ var detpres334: bool = ldict334.has("det")
+ pres334["det_present"] = detpres334
+ if not detpres334:
+  return _near_build_fail_v334(failed334, pres334)
+ var detraw334 = _near_build_copy_v334(ldict334["det"])
+ if typeof(detraw334) != TYPE_DICTIONARY:
+  return _near_build_fail_v334(failed334, pres334)
+ var detdict334: Dictionary = detraw334 as Dictionary
+ var vispres334: bool = detdict334.has("visible")
+ pres334["det_visible_present"] = vispres334
+ var visraw334 = null
+ var vistruth334: bool = false
+ if vispres334:
+  visraw334 = _near_build_copy_v334(detdict334["visible"])
+  vistruth334 = _hp_paint_truthy_v279(visraw334)
+ var lgpres334: bool = false
+ var lgraw334 = null
+ var parpres334: bool = false
+ var parraw334 = null
+ var partruth334: bool = false
+ var detgate334: bool = false
+ if not vistruth334:
+  detgate334 = true
+ else:
+  lgpres334 = ldict334.has("g")
+  pres334["lg_present"] = lgpres334
+  if not lgpres334:
+   return _near_build_fail_v334(failed334, pres334)
+  lgraw334 = _near_build_copy_v334(ldict334["g"])
+  if typeof(lgraw334) != TYPE_DICTIONARY:
+   return _near_build_fail_v334(failed334, pres334)
+  var lgdict334: Dictionary = lgraw334 as Dictionary
+  parpres334 = lgdict334.has("parent")
+  pres334["lg_parent_present"] = parpres334
+  if parpres334:
+   parraw334 = _near_build_copy_v334(lgdict334["parent"])
+   partruth334 = _hp_paint_truthy_v279(parraw334)
+  if not partruth334:
+   detgate334 = true
+ if detgate334:
+  var meshpres334: bool = rd334.has("mesh_in")
+  pres334["mesh_present"] = meshpres334
+  var meshraw334 = null
+  var meshtruth334: bool = false
+  if meshpres334:
+   meshraw334 = _near_build_copy_v334(rd334["mesh_in"])
+   meshtruth334 = _hp_paint_truthy_v279(meshraw334)
+  var dout334: Dictionary = failed334.duplicate(true)
+  dout334["branch"] = "near_early_det"
+  dout334["declaration_wording"] = decl334
+  dout334["nb_out"] = nbout334
+  dout334["nb_keys"] = nbkeys334
+  dout334["chain_wording"] = chainword334
+  dout334["v20_present"] = v20pres334
+  dout334["v20_in"] = v20raw334
+  dout334["v20_truthy_out"] = v20truth334
+  dout334["v20u_present"] = v20upres334
+  dout334["v20u_in"] = v20uraw334
+  dout334["v20u_truthy_out"] = v20utruth334
+  dout334["chain_early_out"] = false
+  dout334["l_present"] = lpres334
+  dout334["l_in"] = lraw334
+  dout334["det_present"] = detpres334
+  dout334["det_in"] = detraw334
+  dout334["det_visible_present"] = vispres334
+  dout334["det_visible_in"] = visraw334
+  dout334["det_visible_truthy_out"] = vistruth334
+  dout334["lg_present"] = lgpres334 if vistruth334 else null
+  dout334["lg_in"] = lgraw334
+  dout334["lg_parent_present"] = parpres334 if vistruth334 else null
+  dout334["lg_parent_in"] = parraw334
+  dout334["lg_parent_truthy_out"] = partruth334 if vistruth334 else null
+  dout334["det_gate_out"] = true
+  dout334["det_hide_wording"] = "mesh hide inside the det gate and the radius uniform zeroing wording only; production NB and U are never read or written"
+  dout334["early_wording"] = "det gate early return wording only; the radius, force, timing, mesh creation and later steps stay unconsulted exactly as the literal return skips them"
+  dout334["mesh_present"] = meshpres334
+  dout334["mesh_in"] = meshraw334
+  dout334["mesh_truthy_out"] = meshtruth334
+  dout334["actions"] = ["declaration_wording", "chain_wording", "det_wording", "det_hide_wording", "early_wording"]
+  return dout334
+ var plpres334: bool = false
+ var plraw334 = null
+ var plxpres334: bool = false
+ var plxraw334 = null
+ var plzpres334: bool = false
+ var plzraw334 = null
+ var plx334: float = 0.0
+ var plz334: float = 0.0
+ var nbpxraw334 = null
+ var nbpzraw334 = null
+ var dist334: float = 0.0
+ var hqpres334: bool = rd334.has("hq_in")
+ pres334["hq_present"] = hqpres334
+ var hqraw334 = null
+ var hqtruth334: bool = false
+ if hqpres334:
+  hqraw334 = _near_build_copy_v334(rd334["hq_in"])
+  hqtruth334 = _hp_paint_truthy_v279(hqraw334)
+ var radius334: int = 62 if hqtruth334 else 40
+ var forcepres334: bool = rd334.has("force_in")
+ pres334["force_present"] = forcepres334
+ var forceraw334 = null
+ var forcetruth334: bool = false
+ if forcepres334:
+  forceraw334 = _near_build_copy_v334(rd334["force_in"])
+  forcetruth334 = _hp_paint_truthy_v279(forceraw334)
+ var forcegate334: bool = false
+ var distlt334: bool = false
+ if not forcetruth334:
+  plpres334 = rd334.has("pl_in")
+  pres334["pl_present"] = plpres334
+  if not plpres334:
+   return _near_build_fail_v334(failed334, pres334)
+  plraw334 = _near_build_copy_v334(rd334["pl_in"])
+  if typeof(plraw334) != TYPE_DICTIONARY:
+   return _near_build_fail_v334(failed334, pres334)
+  var pldict334: Dictionary = plraw334 as Dictionary
+  plxpres334 = pldict334.has("x")
+  pres334["pl_x_present"] = plxpres334
+  if not plxpres334:
+   return _near_build_fail_v334(failed334, pres334)
+  plxraw334 = _near_build_copy_v334(pldict334["x"])
+  if not _near_build_is_num_v334(plxraw334):
+   return _near_build_fail_v334(failed334, pres334)
+  plx334 = float(plxraw334)
+  var nbpxpres334: bool = rd334.has("nb_px_in")
+  pres334["nb_px_present"] = nbpxpres334
+  if not nbpxpres334:
+   return _near_build_fail_v334(failed334, pres334)
+  nbpxraw334 = _near_build_copy_v334(rd334["nb_px_in"])
+  if not _near_build_is_num_v334(nbpxraw334):
+   return _near_build_fail_v334(failed334, pres334)
+  var nbpxf334: float = float(nbpxraw334)
+  var dxforce334: float = plx334 - nbpxf334
+  if not is_finite(dxforce334):
+   return _near_build_fail_v334(failed334, pres334)
+  plzpres334 = pldict334.has("z")
+  pres334["pl_z_present"] = plzpres334
+  if not plzpres334:
+   return _near_build_fail_v334(failed334, pres334)
+  plzraw334 = _near_build_copy_v334(pldict334["z"])
+  if not _near_build_is_num_v334(plzraw334):
+   return _near_build_fail_v334(failed334, pres334)
+  plz334 = float(plzraw334)
+  var nbpzpres334: bool = rd334.has("nb_pz_in")
+  pres334["nb_pz_present"] = nbpzpres334
+  if not nbpzpres334:
+   return _near_build_fail_v334(failed334, pres334)
+  nbpzraw334 = _near_build_copy_v334(rd334["nb_pz_in"])
+  if not _near_build_is_num_v334(nbpzraw334):
+   return _near_build_fail_v334(failed334, pres334)
+  var nbpzf334: float = float(nbpzraw334)
+  var dzforce334: float = plz334 - nbpzf334
+  if not is_finite(dzforce334):
+   return _near_build_fail_v334(failed334, pres334)
+  var dxforcesq334: float = dxforce334 * dxforce334
+  if not is_finite(dxforcesq334):
+   return _near_build_fail_v334(failed334, pres334)
+  var dzforcesq334: float = dzforce334 * dzforce334
+  if not is_finite(dzforcesq334):
+   return _near_build_fail_v334(failed334, pres334)
+  var distsum334: float = dxforcesq334 + dzforcesq334
+  if not is_finite(distsum334):
+   return _near_build_fail_v334(failed334, pres334)
+  dist334 = sqrt(distsum334)
+  if not is_finite(dist334):
+   return _near_build_fail_v334(failed334, pres334)
+  distlt334 = not (dist334 >= 4.5)
+  forcegate334 = distlt334
+  if distlt334:
+   var fout334: Dictionary = failed334.duplicate(true)
+   fout334["branch"] = "near_early_force"
+   fout334["declaration_wording"] = decl334
+   fout334["nb_out"] = nbout334
+   fout334["nb_keys"] = nbkeys334
+   fout334["chain_wording"] = chainword334
+   fout334["v20_present"] = v20pres334
+   fout334["v20_in"] = v20raw334
+   fout334["v20_truthy_out"] = v20truth334
+   fout334["v20u_present"] = v20upres334
+   fout334["v20u_in"] = v20uraw334
+   fout334["v20u_truthy_out"] = v20utruth334
+   fout334["chain_early_out"] = false
+   fout334["l_present"] = lpres334
+   fout334["l_in"] = lraw334
+   fout334["det_present"] = detpres334
+   fout334["det_in"] = detraw334
+   fout334["det_visible_present"] = vispres334
+   fout334["det_visible_in"] = visraw334
+   fout334["det_visible_truthy_out"] = vistruth334
+   fout334["lg_present"] = lgpres334
+   fout334["lg_in"] = lgraw334
+   fout334["lg_parent_present"] = parpres334
+   fout334["lg_parent_in"] = parraw334
+   fout334["lg_parent_truthy_out"] = partruth334
+   fout334["det_gate_out"] = false
+   fout334["hq_present"] = hqpres334
+   fout334["hq_in"] = hqraw334
+   fout334["hq_truthy_out"] = hqtruth334
+   fout334["radius_out"] = radius334
+   fout334["force_present"] = forcepres334
+   fout334["force_in"] = forceraw334
+   fout334["force_truthy_out"] = forcetruth334
+   fout334["force_gate_out"] = true
+   fout334["pl_present"] = plpres334
+   fout334["pl_in"] = plraw334
+   fout334["pl_x_present"] = plxpres334
+   fout334["pl_x_in"] = plxraw334
+   fout334["pl_z_present"] = plzpres334
+   fout334["pl_z_in"] = plzraw334
+   fout334["nb_px_present"] = nbpxpres334
+   fout334["nb_px_in"] = nbpxraw334
+   fout334["nb_pz_present"] = nbpzpres334
+   fout334["nb_pz_in"] = nbpzraw334
+   fout334["dist_out"] = dist334
+   fout334["dist_lt_out"] = true
+   fout334["early_wording"] = "force gate early return wording only; the timing, mesh and later steps stay unconsulted exactly as the literal return skips them"
+   fout334["actions"] = ["declaration_wording", "chain_wording", "det_wording", "hq_wording", "force_wording", "early_wording"]
+   return fout334
+ var nowpres334: bool = rd334.has("now_in")
+ pres334["now_present"] = nowpres334
+ if not nowpres334:
+  return _near_build_fail_v334(failed334, pres334)
+ var nowraw334 = _near_build_copy_v334(rd334["now_in"])
+ if typeof(nowraw334) != TYPE_ARRAY:
+  return _near_build_fail_v334(failed334, pres334)
+ var nowarr334: Array = nowraw334 as Array
+ var nowidx334: int = 0
+ if nowarr334.size() == nowidx334:
+  return _near_build_fail_v334(failed334, pres334)
+ var t0raw334 = _near_build_copy_v334(nowarr334[nowidx334])
+ nowidx334 += 1
+ if not _near_build_is_num_v334(t0raw334):
+  return _near_build_fail_v334(failed334, pres334)
+ var t0f334: float = float(t0raw334)
+ if forcetruth334:
+  plpres334 = rd334.has("pl_in")
+  pres334["pl_present"] = plpres334
+  if not plpres334:
+   return _near_build_fail_v334(failed334, pres334)
+  plraw334 = _near_build_copy_v334(rd334["pl_in"])
+  if typeof(plraw334) != TYPE_DICTIONARY:
+   return _near_build_fail_v334(failed334, pres334)
+  var pldictb334: Dictionary = plraw334 as Dictionary
+  plxpres334 = pldictb334.has("x")
+  pres334["pl_x_present"] = plxpres334
+  if not plxpres334:
+   return _near_build_fail_v334(failed334, pres334)
+  plxraw334 = _near_build_copy_v334(pldictb334["x"])
+  if not _near_build_is_num_v334(plxraw334):
+   return _near_build_fail_v334(failed334, pres334)
+  plx334 = float(plxraw334)
+  plzpres334 = pldictb334.has("z")
+  pres334["pl_z_present"] = plzpres334
+  if not plzpres334:
+   return _near_build_fail_v334(failed334, pres334)
+  plzraw334 = _near_build_copy_v334(pldictb334["z"])
+  if not _near_build_is_num_v334(plzraw334):
+   return _near_build_fail_v334(failed334, pres334)
+  plz334 = float(plzraw334)
+ var meshpresb334: bool = rd334.has("mesh_in")
+ pres334["mesh_present"] = meshpresb334
+ var meshrawb334 = null
+ var meshtruthb334: bool = false
+ if meshpresb334:
+  meshrawb334 = _near_build_copy_v334(rd334["mesh_in"])
+  meshtruthb334 = _hp_paint_truthy_v279(meshrawb334)
+ var meshcreate334: bool = not meshtruthb334
+ var capout334 = null
+ var capf334: float = 0.0
+ var caploaded334: bool = false
+ if meshcreate334:
+  capout334 = 240000 if hqtruth334 else 120000
+  capf334 = float(capout334)
+  caploaded334 = true
+ var capraw334 = null
+ var r2f334: float = float(radius334 * radius334)
+ if not is_finite(r2f334):
+  return _near_build_fail_v334(failed334, pres334)
+ var bayspres334: bool = v20dict334.has("bays")
+ pres334["bays_present"] = bayspres334
+ if not bayspres334:
+  return _near_build_fail_v334(failed334, pres334)
+ var baysraw334 = _near_build_copy_v334(v20dict334["bays"])
+ if typeof(baysraw334) != TYPE_ARRAY:
+  return _near_build_fail_v334(failed334, pres334)
+ var baysarr334: Array = baysraw334 as Array
+ var kept334: Array = []
+ for bayidx334 in range(baysarr334.size()):
+  var bayraw334 = _near_build_copy_v334(baysarr334[bayidx334])
+  if typeof(bayraw334) != TYPE_DICTIONARY:
+   return _near_build_fail_v334(failed334, pres334)
+  var baydict334: Dictionary = bayraw334 as Dictionary
+  if not baydict334.has("x"):
+   return _near_build_fail_v334(failed334, pres334)
+  var bxraw334 = _near_build_copy_v334(baydict334["x"])
+  if not _near_build_is_num_v334(bxraw334):
+   return _near_build_fail_v334(failed334, pres334)
+  var bxf334: float = float(bxraw334)
+  var dxbay334: float = bxf334 - plx334
+  if not is_finite(dxbay334):
+   return _near_build_fail_v334(failed334, pres334)
+  if not baydict334.has("z"):
+   return _near_build_fail_v334(failed334, pres334)
+  var bzraw334 = _near_build_copy_v334(baydict334["z"])
+  if not _near_build_is_num_v334(bzraw334):
+   return _near_build_fail_v334(failed334, pres334)
+  var bzf334: float = float(bzraw334)
+  var dzbay334: float = bzf334 - plz334
+  if not is_finite(dzbay334):
+   return _near_build_fail_v334(failed334, pres334)
+  var dxbaysq334: float = dxbay334 * dxbay334
+  if not is_finite(dxbaysq334):
+   return _near_build_fail_v334(failed334, pres334)
+  var dzbaysq334: float = dzbay334 * dzbay334
+  if not is_finite(dzbaysq334):
+   return _near_build_fail_v334(failed334, pres334)
+  var dbay334: float = dxbaysq334 + dzbaysq334
+  if not is_finite(dbay334):
+   return _near_build_fail_v334(failed334, pres334)
+  if not (dbay334 >= r2f334):
+   var entry0_334: Dictionary = {}
+   entry0_334["index"] = bayidx334
+   entry0_334["x_in"] = bxraw334
+   entry0_334["z_in"] = bzraw334
+   entry0_334["dx_out"] = dxbay334
+   entry0_334["dz_out"] = dzbay334
+   entry0_334["d2_out"] = dbay334
+   entry0_334["g_present"] = null
+   entry0_334["g_in"] = null
+   entry0_334["g_truthy_out"] = null
+   entry0_334["cached_out"] = null
+   entry0_334["carve_n_in"] = null
+   entry0_334["cache_push_out"] = null
+   entry0_334["n_in"] = null
+   entry0_334["n_out"] = null
+   entry0_334["offset_out"] = null
+   entry0_334["break_out"] = null
+   entry0_334["copied_out"] = null
+   kept334.append(entry0_334)
+ var geopres334: bool = false
+ var georaw334 = null
+ if not meshcreate334:
+  geopres334 = rd334.has("geo_in")
+  pres334["geo_present"] = geopres334
+  if not geopres334:
+   return _near_build_fail_v334(failed334, pres334)
+  georaw334 = _near_build_copy_v334(rd334["geo_in"])
+  if typeof(georaw334) != TYPE_DICTIONARY:
+   return _near_build_fail_v334(failed334, pres334)
+ var k334: float = 0.0
+ var breaktaken334: bool = false
+ var breakindex334 = null
+ var pushcount334: int = 0
+ for keptidx334 in range(kept334.size()):
+  var entry334: Dictionary = kept334[keptidx334]
+  var bayrawb334 = _near_build_copy_v334(baysarr334[int(entry334["index"])])
+  var baydictb334: Dictionary = bayrawb334 as Dictionary
+  var gpres334: bool = baydictb334.has("g")
+  var graw334 = null
+  if gpres334:
+   graw334 = _near_build_copy_v334(baydictb334["g"])
+  var gtruth334: bool = gpres334 and _hp_paint_truthy_v279(graw334)
+  entry334["g_present"] = gpres334
+  entry334["g_in"] = graw334
+  entry334["g_truthy_out"] = gtruth334
+  entry334["cached_out"] = gtruth334
+  var nraw334 = null
+  if gtruth334:
+   if typeof(graw334) != TYPE_DICTIONARY:
+    return _near_build_fail_v334(failed334, pres334)
+   var gdict334: Dictionary = graw334 as Dictionary
+   if not gdict334.has("n"):
+    return _near_build_fail_v334(failed334, pres334)
+   nraw334 = _near_build_copy_v334(gdict334["n"])
+   if not _near_build_is_num_v334(nraw334):
+    return _near_build_fail_v334(failed334, pres334)
+   entry334["cache_push_out"] = false
+  else:
+   entry334["cached_out"] = false
+   if not baydictb334.has("carve_n"):
+    return _near_build_fail_v334(failed334, pres334)
+   nraw334 = _near_build_copy_v334(baydictb334["carve_n"])
+   if not _near_build_is_num_v334(nraw334):
+    return _near_build_fail_v334(failed334, pres334)
+   entry334["carve_n_in"] = nraw334
+   entry334["cache_push_out"] = true
+   pushcount334 += 1
+  var nf334: float = float(nraw334)
+  entry334["n_in"] = nraw334
+  entry334["n_out"] = nf334
+  var kplus334: float = k334 + nf334
+  if not is_finite(kplus334):
+   return _near_build_fail_v334(failed334, pres334)
+  if not caploaded334:
+   var cappres334: bool = rd334.has("nb_cap_in")
+   pres334["nb_cap_present"] = cappres334
+   if not cappres334:
+    return _near_build_fail_v334(failed334, pres334)
+   capraw334 = _near_build_copy_v334(rd334["nb_cap_in"])
+   if not _near_build_is_num_v334(capraw334):
+    return _near_build_fail_v334(failed334, pres334)
+   capf334 = float(capraw334)
+   capout334 = capf334
+   caploaded334 = true
+  entry334["offset_out"] = k334
+  entry334["n_in"] = nraw334
+  if kplus334 > capf334:
+   entry334["break_out"] = true
+   entry334["copied_out"] = false
+   kept334[keptidx334] = entry334
+   breaktaken334 = true
+   breakindex334 = keptidx334
+   break
+  entry334["break_out"] = false
+  entry334["copied_out"] = true
+  var off3_334: float = k334 * 3.0
+  if not is_finite(off3_334):
+   return _near_build_fail_v334(failed334, pres334)
+  var off2_334: float = k334 * 2.0
+  if not is_finite(off2_334):
+   return _near_build_fail_v334(failed334, pres334)
+  k334 = kplus334
+  kept334[keptidx334] = entry334
+ var cachelenpres334: bool = rd334.has("cache_len_in")
+ pres334["cache_len_present"] = cachelenpres334
+ if not cachelenpres334:
+  return _near_build_fail_v334(failed334, pres334)
+ var cachelenraw334 = _near_build_copy_v334(rd334["cache_len_in"])
+ if not _near_build_is_num_v334(cachelenraw334):
+  return _near_build_fail_v334(failed334, pres334)
+ var cachetrim334: bool = float(cachelenraw334) > 700.0
+ var tris334: float = k334 / 3.0
+ if not is_finite(tris334):
+  return _near_build_fail_v334(failed334, pres334)
+ if nowarr334.size() == nowidx334:
+  return _near_build_fail_v334(failed334, pres334)
+ var now2raw334 = _near_build_copy_v334(nowarr334[nowidx334])
+ nowidx334 += 1
+ if not _near_build_is_num_v334(now2raw334):
+  return _near_build_fail_v334(failed334, pres334)
+ var nowdiff334: float = float(now2raw334) - t0f334
+ if not is_finite(nowdiff334):
+  return _near_build_fail_v334(failed334, pres334)
+ var elapsed334: int = roundi(nowdiff334)
+ var out334r: Dictionary = failed334.duplicate(true)
+ out334r["branch"] = "near_recorded"
+ out334r["result"] = true
+ out334r["declaration_wording"] = decl334
+ out334r["chain_wording"] = chainword334
+ out334r["timing_wording"] = "start time read and last player position assignments wording only in literal order; production performance is never read, no timing source is modelled beyond the recorded now values and the assignments carry the recorded player values as data"
+ out334r["mesh_create_wording"] = "mesh creation gate wording only; the geometry construction, the four attribute constructions and the mesh construction steps stay in words with no geometry, attribute or mesh invented"
+ out334r["attr_create_wording"] = "attribute creation wording only for position 3, normal 3, uv 2 and color 3 with the dynamic usage step in words; no typed array is allocated"
+ out334r["mesh_build_wording"] = "mesh flags, negated centre position, literal userData marker 1 and level addition wording only; production V18 atlas, scene and level values are never read or written"
+ out334r["mesh_parent_wording"] = "mesh parent check and conditional level addition wording only; no parent identity outcome is recorded and no production level is modified"
+ out334r["geo_wording"] = "geometry attributes read wording only for the position, normal, uv and color arrays; no attribute array is read against production values and the geo substitute content stays unconsulted"
+ out334r["bay_loop_wording"] = "bay loop wording only; the cached geometry reuse, the carve call, the typed array construction, the cache push and the four array copies at the running offsets stay in words with no carved array or cache outcome invented beyond the recorded counts"
+ out334r["cache_trim_wording"] = "cache trim wording only; the keep set from the scanned list and the evicted geometry clearing stay in words with no resulting cache length recorded because cache entries are not modelled"
+ out334r["attrs_wording"] = "attribute update loop wording only; the needs-update marks, the guarded clear calls and the update ranges at the running offset times each item size stay in words with no production attribute touched"
+ out334r["closing_wording"] = "draw range, mesh visibility, player position uniform, radius uniform and final count assignments wording only in literal order; production geometry, mesh and uniforms are never read or written and no draw, visibility or uniform outcome is invented"
+ out334r["return_wording"] = "nearBuild implicit fall-through closing wording only on the recorded path; no return value substitute is taken"
+ out334r["nb_out"] = nbout334
+ out334r["nb_keys"] = nbkeys334
+ out334r["v20_present"] = v20pres334
+ out334r["v20_in"] = v20raw334
+ out334r["v20_truthy_out"] = v20truth334
+ out334r["v20u_present"] = v20upres334
+ out334r["v20u_in"] = v20uraw334
+ out334r["v20u_truthy_out"] = v20utruth334
+ out334r["chain_early_out"] = false
+ out334r["l_present"] = lpres334
+ out334r["l_in"] = lraw334
+ out334r["det_present"] = detpres334
+ out334r["det_in"] = detraw334
+ out334r["det_visible_present"] = vispres334
+ out334r["det_visible_in"] = visraw334
+ out334r["det_visible_truthy_out"] = vistruth334
+ out334r["lg_present"] = lgpres334
+ out334r["lg_in"] = lgraw334
+ out334r["lg_parent_present"] = parpres334
+ out334r["lg_parent_in"] = parraw334
+ out334r["lg_parent_truthy_out"] = partruth334
+ out334r["det_gate_out"] = false
+ out334r["det_hide_wording"] = null
+ out334r["early_wording"] = null
+ out334r["hq_present"] = hqpres334
+ out334r["hq_in"] = hqraw334
+ out334r["hq_truthy_out"] = hqtruth334
+ out334r["radius_out"] = radius334
+ out334r["force_present"] = forcepres334
+ out334r["force_in"] = forceraw334
+ out334r["force_truthy_out"] = forcetruth334
+ out334r["force_gate_out"] = forcegate334
+ out334r["pl_present"] = plpres334
+ out334r["pl_in"] = plraw334
+ out334r["pl_x_present"] = plxpres334
+ out334r["pl_x_in"] = plxraw334
+ out334r["pl_z_present"] = plzpres334
+ out334r["pl_z_in"] = plzraw334
+ out334r["nb_px_present"] = pres334.get("nb_px_present")
+ out334r["nb_px_in"] = nbpxraw334
+ out334r["nb_pz_present"] = pres334.get("nb_pz_present")
+ out334r["nb_pz_in"] = nbpzraw334
+ out334r["dist_out"] = dist334 if not forcetruth334 else null
+ out334r["dist_lt_out"] = distlt334 if not forcetruth334 else null
+ out334r["now_present"] = nowpres334
+ out334r["t0_in"] = t0raw334
+ out334r["mesh_present"] = meshpresb334
+ out334r["mesh_in"] = meshrawb334
+ out334r["mesh_truthy_out"] = meshtruthb334
+ out334r["mesh_create_out"] = meshcreate334
+ out334r["cap_out"] = capout334
+ out334r["nb_cap_present"] = pres334.get("nb_cap_present")
+ out334r["nb_cap_in"] = capraw334
+ out334r["geo_present"] = geopres334 if not meshcreate334 else null
+ out334r["geo_in"] = georaw334
+ out334r["r2_out"] = r2f334
+ out334r["bays_present"] = bayspres334
+ out334r["bays_in"] = baysraw334
+ out334r["scanned_count_out"] = baysarr334.size()
+ out334r["kept_count_out"] = kept334.size()
+ out334r["kept_bays_out"] = kept334
+ out334r["k_out"] = k334
+ out334r["break_out"] = breaktaken334
+ out334r["break_index_out"] = breakindex334
+ out334r["cache_push_count_out"] = pushcount334
+ out334r["cache_len_present"] = cachelenpres334
+ out334r["cache_len_in"] = cachelenraw334
+ out334r["cache_trim_out"] = cachetrim334
+ out334r["draw_count_out"] = k334
+ out334r["visible_out"] = k334 > 0.0
+ out334r["tris_out"] = tris334
+ out334r["now2_in"] = now2raw334
+ out334r["elapsed_out"] = elapsed334
+ if not meshcreate334:
+  out334r["mesh_create_wording"] = null
+  out334r["attr_create_wording"] = null
+  out334r["mesh_build_wording"] = null
+ if meshcreate334:
+  out334r["actions"] = ["declaration_wording", "chain_wording", "det_wording", "hq_wording", "force_wording", "timing_wording", "mesh_create_wording", "attr_create_wording", "mesh_build_wording", "mesh_parent_wording", "scan_wording", "geo_wording", "bay_loop_wording", "cache_trim_wording", "attrs_wording", "closing_wording", "return_wording"]
+ else:
+  out334r["actions"] = ["declaration_wording", "chain_wording", "det_wording", "hq_wording", "force_wording", "timing_wording", "mesh_parent_wording", "scan_wording", "geo_wording", "bay_loop_wording", "cache_trim_wording", "attrs_wording", "closing_wording", "return_wording"]
+ return out334r
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
