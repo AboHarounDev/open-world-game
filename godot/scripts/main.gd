@@ -59086,6 +59086,151 @@ func _tilestrim_plan_v362(rec362) -> Dictionary:
  out362["actions"] = acts362
  return out362
 
+func _tilerun_copy_v363(v363):
+ if typeof(v363) == TYPE_DICTIONARY:
+  return (v363 as Dictionary).duplicate(true)
+ if typeof(v363) == TYPE_ARRAY:
+  return (v363 as Array).duplicate(true)
+ return v363
+func _tilerun_plan_v363(rec363) -> Dictionary:
+ # Tile run helper alone at part-002:1866-1869 as one caller-record connected plan, batch 363, slice 255.
+ # Prior bounds: tilesTrim alone at :1861-1865 (batch 362, slice 254), tileReq alone at :1856-1860 (batch 361, slice 253), the tile size declarations alone at :1855 (batch 360, slice 252), regionLabels alone at :1831-1853 (batch 359, slice 251), L0Finish alone at :1826-1829 (batch 358, slice 250), L0Start alone at :1822-1825 (batch 357, slice 249), landBox alone at :1815-1821 (batch 356, slice 248), toCanvas alone at :1812 (batch 355, slice 247), terrRun alone at :1779-1811 (batch 354, slice 246), the light constants line at :1776 grouped with terrNew at :1777 and hRow at :1778 (batch 353, slice 245), mapRelief at :1754 grouped with the MAP20 IIFE opening at :1755-1773 (batch 352, slice 244), and every earlier bound preserved. The detailed tiles comment at :1854 remains a boundary note only. Following bound: the world canvas section comment at :1870 and the world blit helper from :1871 onward, never executed here.
+ # Executor decision on grouping, settled before writing: the tile run helper at :1866-1869 stays alone as proposed, because it is one complete function declaration with no declaration line bound immediately before it apart from the already recorded tile trim helper, on the function-alone precedents of batches 358, 359, 361 and 362; grouping with the world blit helper from :1871 onward is declined with this reason recorded before writing as the documented alternative, because the tile run helper never reads the world blit helper and that blit helper belongs to the separate world canvas drawing step that clips the visible source part inside the view, with the following bound remaining the world canvas comment at :1870 and the world blit helper from :1871 on the adopted alone scope (the terrain drawing helper from :1877 on the grouped scope).
+ # Executor decision on binding substitutes, settled before writing: no substitute is taken for TS, TN, tileReq, tilesTrim, tileRun, blitWorld, drawTerrain, M, MAP20, CFG, window, now, terrNew, terrRun, toCanvas, bump, landBox, P, the light constants or any exported name, and every production step stays wording only in literal order; any such name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349 and batch 331 precedents. The only recorded caller substitutes are tile_in at the literal absent job test point, job_in at the same literal point, tend_in at the literal run call point, and want_in at the literal want test point, each consulted only at its literal point on recorded copies only and never modifying the caller record.
+ # Tile and job modelling, settled before writing: tile_in is consulted once at the literal absent job test step by presence and deep copy only, present non-dictionary closing fail-closed at that consultation only as a documented deviation, with no production tile record read. job_in is consulted once at the same literal point by presence and deep copy only with no shape rule, and the absent job test itself stays wording only. tend_in is consulted once at the literal run call point by presence and deep copy only with no shape rule.
+ # Computation modelling, settled before writing: the job creation through the terrain constructor, the scaled tile coordinates, the step quotient, the terrain run call, the canvas conversion, the null job clearing, the true ready marking, the want index test, the splice step and the bump step stay wording only in literal order with the literal 2.4 and 20 datums recorded as data only at the literal constructor point; no terrain job is created, no run is executed, no canvas is converted, no want list is searched, no entry is spliced, no bump is executed, and no run result, canvas, want index or splice result is computed or invented against production values. want_in is consulted once at the literal want test wording point on an array receiver only, present non-array closing fail-closed at that consultation only as a documented deviation.
+ # Failed-template decision: the failed template preserves only the presence and value scalars recorded up to the consultation point with empty actions, reachable solely on the documented receiver closures above (present non-dictionary tile_in at the job test step, present non-array want_in at the want step), each with its recorded bad_field_out, plus the no_record branch for a non-dictionary caller record, following the batch 348 and batch 349 patterns. No terrain job creation, terrain run execution, canvas conversion, ready assignment, want search, splice or bump occurs against production values, and no production read or write on TS, TN, tileReq, tilesTrim, tileRun, blitWorld, drawTerrain, M, MAP20, CFG, window, now, terrNew, terrRun, toCanvas, bump, landBox, P, the light constants or any exported name beyond recorded caller data occurs. The world canvas comment at :1870 and the world blit helper from :1871 onward stay unexecuted in this slice.
+ var failed363: Dictionary = {}
+ failed363["branch"] = "tilerun_failed"
+ failed363["ok"] = true
+ failed363["result"] = false
+ failed363["declaration_wording"] = null
+ failed363["tile_present"] = null
+ failed363["tile_in"] = null
+ failed363["job_present"] = null
+ failed363["job_in"] = null
+ failed363["create_wording"] = null
+ failed363["scale_wording"] = null
+ failed363["stepq_wording"] = null
+ failed363["datum24_out"] = null
+ failed363["datum20_out"] = null
+ failed363["run_wording"] = null
+ failed363["tend_present"] = null
+ failed363["tend_in"] = null
+ failed363["convert_wording"] = null
+ failed363["clear_wording"] = null
+ failed363["ready_wording"] = null
+ failed363["want_present"] = null
+ failed363["want_in"] = null
+ failed363["want_wording"] = null
+ failed363["splice_wording"] = null
+ failed363["bump_wording"] = null
+ failed363["path_out"] = null
+ failed363["return_wording"] = null
+ failed363["next_wording"] = null
+ failed363["bad_field_out"] = null
+ failed363["actions"] = []
+ if typeof(rec363) != TYPE_DICTIONARY:
+  var nr363: Dictionary = failed363.duplicate(true)
+  nr363["ok"] = false
+  nr363["branch"] = "no_record"
+  return nr363
+ var rd363: Dictionary = rec363 as Dictionary
+ var out363: Dictionary = failed363.duplicate(true)
+ out363["branch"] = "tilerun_recorded"
+ out363["result"] = true
+ out363["ok"] = true
+ var acts363: Array = []
+ out363["declaration_wording"] = "tile run helper declaration wording only at part-002:1866-1869; tileRun binding is never executed against production values and no binding substitute taken"
+ acts363.append("declaration_wording")
+ var tilepres363: bool = false
+ var tileval363 = null
+ if rd363.has("tile_in"):
+  if typeof(rd363["tile_in"]) != TYPE_DICTIONARY:
+   var fail363t: Dictionary = failed363.duplicate(true)
+   fail363t["tile_present"] = true
+   fail363t["bad_field_out"] = "tile_in"
+   return fail363t
+  tilepres363 = true
+  tileval363 = _tilerun_copy_v363(rd363["tile_in"])
+ out363["tile_present"] = tilepres363
+ acts363.append("tile_present")
+ out363["tile_in"] = tileval363
+ acts363.append("tile_in")
+ var jobpres363: bool = false
+ var jobval363 = null
+ if rd363.has("job_in"):
+  jobpres363 = true
+  jobval363 = _tilerun_copy_v363(rd363["job_in"])
+ out363["job_present"] = jobpres363
+ acts363.append("job_present")
+ out363["job_in"] = jobval363
+ acts363.append("job_in")
+ out363["create_wording"] = "tile job creation wording only at the literal absent job test step; no terrain job is created through the terrain constructor against production values"
+ acts363.append("create_wording")
+ out363["scale_wording"] = "tile coordinate scaling wording only at the literal constructor argument step; no scaled coordinate is computed against production values"
+ acts363.append("scale_wording")
+ out363["stepq_wording"] = "tile step quotient wording only at the literal constructor argument step; no step quotient is computed against production values"
+ acts363.append("stepq_wording")
+ out363["datum24_out"] = 2.4
+ acts363.append("datum24_out")
+ out363["datum20_out"] = 20
+ acts363.append("datum20_out")
+ out363["run_wording"] = "terrain run wording only at the literal run call step; no terrain run is executed against production values and no run result is recorded"
+ acts363.append("run_wording")
+ var tendpres363: bool = false
+ var tendval363 = null
+ if rd363.has("tend_in"):
+  tendpres363 = true
+  tendval363 = _tilerun_copy_v363(rd363["tend_in"])
+ out363["tend_present"] = tendpres363
+ acts363.append("tend_present")
+ out363["tend_in"] = tendval363
+ acts363.append("tend_in")
+ out363["convert_wording"] = "canvas conversion wording only at the literal conversion step inside the true run gate; no job is converted to canvas against production values"
+ acts363.append("convert_wording")
+ out363["clear_wording"] = "job clearing wording only at the literal null assignment step; no production job field is cleared"
+ acts363.append("clear_wording")
+ out363["ready_wording"] = "ready marking wording only at the literal true ready assignment step; no production ready flag is set"
+ acts363.append("ready_wording")
+ var wantpres363: bool = false
+ var wantval363 = null
+ if rd363.has("want_in"):
+  if typeof(rd363["want_in"]) != TYPE_ARRAY:
+   var fail363w: Dictionary = failed363.duplicate(true)
+   fail363w["tile_present"] = tilepres363
+   fail363w["tile_in"] = _tilerun_copy_v363(tileval363)
+   fail363w["job_present"] = jobpres363
+   fail363w["job_in"] = _tilerun_copy_v363(jobval363)
+   fail363w["datum24_out"] = 2.4
+   fail363w["datum20_out"] = 20
+   fail363w["tend_present"] = tendpres363
+   fail363w["tend_in"] = _tilerun_copy_v363(tendval363)
+   fail363w["want_present"] = true
+   fail363w["bad_field_out"] = "want_in"
+   return fail363w
+  wantpres363 = true
+  wantval363 = _tilerun_copy_v363(rd363["want_in"])
+ out363["want_present"] = wantpres363
+ acts363.append("want_present")
+ out363["want_in"] = wantval363
+ acts363.append("want_in")
+ out363["want_wording"] = "want index test wording only at the literal lookup step; no production want list is searched and no index result is recorded"
+ acts363.append("want_wording")
+ out363["splice_wording"] = "want splice wording only at the literal removal step; no production want entry is spliced or removed"
+ acts363.append("splice_wording")
+ out363["bump_wording"] = "bump wording only at the literal bump step; no production bump call is executed"
+ acts363.append("bump_wording")
+ out363["path_out"] = "convert_path"
+ acts363.append("path_out")
+ out363["return_wording"] = "tile run implicit return wording only at the literal function end step; no production tile run is executed"
+ acts363.append("return_wording")
+ out363["next_wording"] = "following bound wording only; the world canvas comment at part-002:1870 and the world blit helper from part-002:1871 onward stay unexecuted in this slice and no world drawing or terrain drawing is built or recorded"
+ acts363.append("next_wording")
+ out363["bad_field_out"] = null
+ out363["actions"] = acts363
+ return out363
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
