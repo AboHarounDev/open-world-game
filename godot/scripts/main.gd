@@ -58403,6 +58403,273 @@ func _l0finish_plan_v358(rec358) -> Dictionary:
  out358["actions"] = acts358
  return out358
 
+func _regionlabels_copy_v359(v359):
+ if typeof(v359) == TYPE_DICTIONARY:
+  return (v359 as Dictionary).duplicate(true)
+ if typeof(v359) == TYPE_ARRAY:
+  return (v359 as Array).duplicate(true)
+ return v359
+func _regionlabels_fail_v359(failed359: Dictionary, pres359: Dictionary) -> Dictionary:
+ var out359f: Dictionary = failed359.duplicate(true)
+ var keys359: Array = ["l0_present", "b_present", "tight_present"]
+ for k359 in keys359:
+  if pres359.has(k359):
+   out359f[k359] = pres359[k359]
+ out359f["actions"] = []
+ return out359f
+func _regionlabels_plan_v359(rec359) -> Dictionary:
+ # regionLabels alone at part-002:1831-1853 as one caller-record connected plan, batch 359, slice 251.
+ # Prior bounds: L0Finish alone at :1826-1829 (batch 358, slice 250), L0Start alone at :1822-1825 (batch 357, slice 249), landBox alone at :1815-1821 (batch 356, slice 248), toCanvas alone at :1812 (batch 355, slice 247), terrRun alone at :1779-1811 (batch 354, slice 246), the light constants line at :1776 grouped with terrNew at :1777 and hRow at :1778 (batch 353, slice 245), mapRelief at :1754 grouped with the MAP20 IIFE opening at :1755-1773 (batch 352, slice 244), GOLD20 at :1744 grouped with goldSave20 at :1745-1747 (batch 351, slice 243), the window export, return and IIFE closing alone at :1742 (batch 350, slice 242), tick alone at :1741 (batch 349, slice 241), crowdUpdate alone at :1739-1740 (batch 348, slice 240), and every earlier bound preserved. The region labels comment at :1830 is a boundary note only. Following bound if this alone scope is adopted: the detailed tiles comment at :1854 and the tile size declarations at :1855 onward, never executed here.
+ # Executor decision on grouping, settled before writing: regionLabels alone at :1831-1853 is adopted as proposed, because it is one complete function declaration with no declaration line bound immediately before it and its stored record read, coarse label grid build, per region area and deepest point derivation with city and village distance scoring, region store write and sea label derivation form one literal function statement with no separator, on the function-alone precedents of batches 333, 337, 346, 347, 348, 349, 354, 355, 356, 357 and 358; grouping regionLabels with the tile size declarations at :1855 onward is declined with this reason recorded before writing as the documented alternative, because regionLabels never reads the tile sizes and those declarations belong to the separate detailed tiles step that follows the tiles comment, with the following bound remaining the detailed tiles comment at :1854 and the tile size declarations at :1855 on the adopted alone scope.
+ # Executor decision on binding substitutes, settled before writing: no substitute is taken for regionLabels, M, LIB, Math, CITY, VILLAGES, RNAME, L0Start, L0Finish, MAP20, CFG, window, terrNew, toCanvas, landBox, the light constants or any exported name, and every production step stays wording only in literal order except the recorded caller substitute l0_in consulted only at the literal points below; any such production name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349 and batch 331 precedents. Every modelling step is on recorded copies only and never modifies the caller record. No grid fill, majority vote, area count, distance field, relaxation sweep, city or village scoring, region store write, sea probe or sea store runs against production values, and no label grid, region label, sea label, area, score or terrain result is invented outside the recorded data.
+ # Stored record decision: the stored L0 record is consulted from the l0_in dictionary substitute at the literal record read point on a dictionary receiver only, that receiver closure being the first documented deviation in this slice. Inside the record the nx field is consulted first at the literal coarse extent point, then nz at its literal extent point, each with presence and deep copy only and no shape or finiteness rule, because every computational use of them stays wording only in this plan (the floor division extents, the label grid allocation, the domain indexing and the later region scans) and no extent, grid size or label is ever derived from them here; the literal coarse factor datum is recorded as data only in k_out at that point. The dom field is consulted next with presence and deep copy only at the literal domain read point inside the coarse fill loops, and the dom value is never indexed here because every fill step stays wording only.
+ # Computation decision: the label grid allocation with its six literal zero area counters, the coarse fill loops, the majority vote scan with its literal share datum recorded as data only, the region loop from the literal first index while below the literal bound with the literal area threshold recorded as data only, the distance seeding with its literal sentinel datum recorded as data only, the two literal relaxation sweeps with their literal orthogonal step, diagonal step and border clamp datums recorded as data only, the best score and best cell initials recorded as data only, the scoring step, the region record push and the region store write all stay wording only in literal order, with every literal constant recorded as data only at its literal point and no grid, area, distance, score, region record or sea point computed or invented against production values.
+ # Box and sea decision: the box field is consulted at the literal scoring point on a dictionary receiver only, that receiver closure being the second documented deviation in this slice, because the box corner reads in the scoring and push steps and the tight box read are all on that box receiver; inside the box, x0 is consulted first at the literal x expression point, then the record step field at the same x expression point, then z0 at the literal z expression point, each with presence and deep copy only and no shape or finiteness rule, because every computational use stays wording only and no world coordinate, city distance or score is derived from them here, while the literal city threshold, city penalty, village radius and village penalty datums are recorded as data only at the scoring point. The tight field is consulted at the literal tight read point on a dictionary receiver only, that receiver closure being the third documented deviation, with its x0, x1, z0 and z1 fields consulted in literal order with presence and deep copy only and the literal centre divisor recorded as data only; the sea probe loop with its four literal direction pairs, radii bounds and step and its literal coast threshold datum recorded as data only, and the sea store write, stay wording only in literal order.
+ # Failed-template decision: the failed template keeps only the presence scalars registered to the consultation point with empty actions, reachable solely on the three documented receiver closures above (an absent or non-dictionary l0_in at the record read point with bad_field_out recorded as l0_in, an absent or non-dictionary box datum at the scoring point with bad_field_out recorded as b_in, or an absent or non-dictionary tight datum inside the box at the tight read point with bad_field_out recorded as tight_in); the sole other failure-shaped return is the no_record branch for a non-dictionary caller record. No production read or write on L0Start, L0Finish, regionLabels, LIB, MAP20, M, CFG, window, terrNew, toCanvas, landBox, the light constants or any exported name beyond recorded caller data occurs, and nothing from the detailed tiles comment at :1854 onward is included.
+ var failed359: Dictionary = {}
+ failed359["branch"] = "regionlabels_failed"
+ failed359["ok"] = true
+ failed359["result"] = false
+ failed359["decl_wording"] = null
+ failed359["read_wording"] = null
+ failed359["l0_present"] = null
+ failed359["l0_in"] = null
+ failed359["extents_wording"] = null
+ failed359["k_out"] = null
+ failed359["nx_present"] = null
+ failed359["nx_in"] = null
+ failed359["nz_present"] = null
+ failed359["nz_in"] = null
+ failed359["grid_wording"] = null
+ failed359["area_zeros_out"] = null
+ failed359["fill_wording"] = null
+ failed359["dom_present"] = null
+ failed359["dom_in"] = null
+ failed359["vote_wording"] = null
+ failed359["vote_share_out"] = null
+ failed359["outlist_wording"] = null
+ failed359["regionloop_wording"] = null
+ failed359["area_min_out"] = null
+ failed359["distseed_wording"] = null
+ failed359["dist_seed_out"] = null
+ failed359["relaxfwd_wording"] = null
+ failed359["orth_step_out"] = null
+ failed359["diag_step_out"] = null
+ failed359["border_out"] = null
+ failed359["bestinit_wording"] = null
+ failed359["best_init_out"] = null
+ failed359["bq_init_out"] = null
+ failed359["relaxrev_wording"] = null
+ failed359["score_wording"] = null
+ failed359["b_present"] = null
+ failed359["b_in"] = null
+ failed359["bx0_present"] = null
+ failed359["bx0_in"] = null
+ failed359["step_present"] = null
+ failed359["step_in"] = null
+ failed359["bz0_present"] = null
+ failed359["bz0_in"] = null
+ failed359["city_dist_threshold_out"] = null
+ failed359["city_penalty_out"] = null
+ failed359["village_radius_out"] = null
+ failed359["village_penalty_out"] = null
+ failed359["push_wording"] = null
+ failed359["regstore_wording"] = null
+ failed359["tight_wording"] = null
+ failed359["tight_present"] = null
+ failed359["tight_in"] = null
+ failed359["tx0_present"] = null
+ failed359["tx0_in"] = null
+ failed359["tx1_present"] = null
+ failed359["tx1_in"] = null
+ failed359["tz0_present"] = null
+ failed359["tz0_in"] = null
+ failed359["tz1_present"] = null
+ failed359["tz1_in"] = null
+ failed359["centre_div_out"] = null
+ failed359["sealoop_wording"] = null
+ failed359["sea_dirs_out"] = null
+ failed359["sea_r_from_out"] = null
+ failed359["sea_r_to_out"] = null
+ failed359["sea_r_step_out"] = null
+ failed359["coast_threshold_out"] = null
+ failed359["seastore_wording"] = null
+ failed359["close_wording"] = null
+ failed359["bad_field_out"] = null
+ failed359["actions"] = []
+ if typeof(rec359) != TYPE_DICTIONARY:
+  var nr359: Dictionary = failed359.duplicate(true)
+  nr359["ok"] = false
+  nr359["branch"] = "no_record"
+  nr359["actions"] = []
+  return nr359
+ var rd359: Dictionary = rec359 as Dictionary
+ var pres359: Dictionary = {}
+ var out359: Dictionary = failed359.duplicate(true)
+ out359["branch"] = "regionlabels_recorded"
+ out359["ok"] = true
+ out359["result"] = true
+ out359["decl_wording"] = "regionLabels declaration wording only; the declaration binds the region labels function in words and its body never runs against production values"
+ var acts359: Array = ["decl_wording"]
+ out359["read_wording"] = "stored L0 record read wording only at the literal record read step; no production record is read against production values and the record datum is re-recorded as caller data only there"
+ acts359.append("read_wording")
+ var l0pres359: bool = rd359.has("l0_in")
+ pres359["l0_present"] = l0pres359
+ out359["l0_present"] = l0pres359
+ if not l0pres359:
+  var fl0359: Dictionary = _regionlabels_fail_v359(failed359, pres359)
+  fl0359["bad_field_out"] = "l0_in"
+  return fl0359
+ if typeof(rd359["l0_in"]) != TYPE_DICTIONARY:
+  var fl0359b: Dictionary = _regionlabels_fail_v359(failed359, pres359)
+  fl0359b["bad_field_out"] = "l0_in"
+  return fl0359b
+ var l0359: Dictionary = rd359["l0_in"] as Dictionary
+ out359["l0_in"] = _regionlabels_copy_v359(l0359)
+ out359["extents_wording"] = "coarse extents wording only at the literal extent step with the literal coarse factor recorded as data only; no floor division runs against production values, no coarse extent is derived and the nx and nz datums are recorded as caller data only in literal order"
+ acts359.append("extents_wording")
+ out359["k_out"] = 6
+ var nxpres359: bool = l0359.has("nx")
+ var nxrec359 = null
+ if nxpres359:
+  nxrec359 = _regionlabels_copy_v359(l0359["nx"])
+ out359["nx_present"] = nxpres359
+ out359["nx_in"] = nxrec359
+ var nzpres359: bool = l0359.has("nz")
+ var nzrec359 = null
+ if nzpres359:
+  nzrec359 = _regionlabels_copy_v359(l0359["nz"])
+ out359["nz_present"] = nzpres359
+ out359["nz_in"] = nzrec359
+ out359["grid_wording"] = "label grid allocation wording only at the literal grid step with the six literal zero area counters recorded as data only; no label grid is allocated against production values and no label or area counter is created"
+ acts359.append("grid_wording")
+ out359["area_zeros_out"] = [0, 0, 0, 0, 0, 0]
+ out359["fill_wording"] = "coarse fill loops wording only at the literal fill steps; no majority block is scanned against production values, no domain value is indexed for computation and the dom datum is recorded as caller data only there"
+ acts359.append("fill_wording")
+ var dompres359: bool = l0359.has("dom")
+ var domrec359 = null
+ if dompres359:
+  domrec359 = _regionlabels_copy_v359(l0359["dom"])
+ out359["dom_present"] = dompres359
+ out359["dom_in"] = domrec359
+ out359["vote_wording"] = "majority vote wording only at the literal vote step with the literal share datum recorded as data only; no winning label is chosen against production values and no label or area count is written"
+ acts359.append("vote_wording")
+ out359["vote_share_out"] = 0.7
+ out359["outlist_wording"] = "region out list wording only at the literal out list step; no production region list is created and no region record is held here"
+ acts359.append("outlist_wording")
+ out359["regionloop_wording"] = "region loop wording only at the literal loop step from the literal first index while below the literal bound with the literal area threshold recorded as data only; no region is scanned against production values and no region is skipped or kept for computation"
+ acts359.append("regionloop_wording")
+ out359["area_min_out"] = 12
+ out359["distseed_wording"] = "distance seeding wording only at the literal seed steps with the literal sentinel datum recorded as data only; no distance field is allocated or seeded against production values and no distance value is written"
+ acts359.append("distseed_wording")
+ out359["dist_seed_out"] = 1000000000
+ out359["relaxfwd_wording"] = "forward relaxation wording only at the literal sweep steps with the literal orthogonal step, diagonal step and border clamp datums recorded as data only; no distance field is relaxed against production values and no distance value is computed"
+ acts359.append("relaxfwd_wording")
+ out359["orth_step_out"] = 1
+ out359["diag_step_out"] = 1.414
+ out359["border_out"] = 1
+ out359["bestinit_wording"] = "best score and best cell initials wording only at the literal initial step with the two literal initial datums recorded as data only; no best score or best cell is established against production values"
+ acts359.append("bestinit_wording")
+ out359["best_init_out"] = -1
+ out359["bq_init_out"] = 0
+ out359["relaxrev_wording"] = "reverse relaxation wording only at the literal sweep steps; no distance field is relaxed against production values and no distance value is computed"
+ acts359.append("relaxrev_wording")
+ out359["score_wording"] = "scoring wording only at the literal scoring steps with the box corner and step datums recorded as caller data only in literal order and the literal city and village threshold and penalty datums recorded as data only; no world coordinate, city distance, village closeness or score is computed against production values"
+ acts359.append("score_wording")
+ var bpres359: bool = l0359.has("b")
+ pres359["b_present"] = bpres359
+ out359["b_present"] = bpres359
+ if not bpres359:
+  var fb359: Dictionary = _regionlabels_fail_v359(failed359, pres359)
+  fb359["bad_field_out"] = "b_in"
+  return fb359
+ if typeof(l0359["b"]) != TYPE_DICTIONARY:
+  var fb359b: Dictionary = _regionlabels_fail_v359(failed359, pres359)
+  fb359b["bad_field_out"] = "b_in"
+  return fb359b
+ var b359: Dictionary = l0359["b"] as Dictionary
+ out359["b_in"] = _regionlabels_copy_v359(b359)
+ var bx0pres359: bool = b359.has("x0")
+ var bx0rec359 = null
+ if bx0pres359:
+  bx0rec359 = _regionlabels_copy_v359(b359["x0"])
+ out359["bx0_present"] = bx0pres359
+ out359["bx0_in"] = bx0rec359
+ var steppres359: bool = l0359.has("step")
+ var steprec359 = null
+ if steppres359:
+  steprec359 = _regionlabels_copy_v359(l0359["step"])
+ out359["step_present"] = steppres359
+ out359["step_in"] = steprec359
+ var bz0pres359: bool = b359.has("z0")
+ var bz0rec359 = null
+ if bz0pres359:
+  bz0rec359 = _regionlabels_copy_v359(b359["z0"])
+ out359["bz0_present"] = bz0pres359
+ out359["bz0_in"] = bz0rec359
+ out359["city_dist_threshold_out"] = 700
+ out359["city_penalty_out"] = 6
+ out359["village_radius_out"] = 260
+ out359["village_penalty_out"] = 3
+ out359["push_wording"] = "region record push wording only at the literal push step; no region record is built against production values, no region name is looked up and no world coordinate or area is derived"
+ acts359.append("push_wording")
+ out359["regstore_wording"] = "region store wording only at the literal store step; no production region store is written and no region list is stored"
+ acts359.append("regstore_wording")
+ out359["tight_wording"] = "tight box and centre wording only at the literal tight steps with the tight datums recorded as caller data only in literal order and the literal centre divisor recorded as data only; no production tight box is read and no centre coordinate is computed"
+ acts359.append("tight_wording")
+ var tpres359: bool = b359.has("tight")
+ pres359["tight_present"] = tpres359
+ out359["tight_present"] = tpres359
+ if not tpres359:
+  var ft359: Dictionary = _regionlabels_fail_v359(failed359, pres359)
+  ft359["bad_field_out"] = "tight_in"
+  return ft359
+ if typeof(b359["tight"]) != TYPE_DICTIONARY:
+  var ft359b: Dictionary = _regionlabels_fail_v359(failed359, pres359)
+  ft359b["bad_field_out"] = "tight_in"
+  return ft359b
+ var t359: Dictionary = b359["tight"] as Dictionary
+ out359["tight_in"] = _regionlabels_copy_v359(t359)
+ var tx0pres359: bool = t359.has("x0")
+ var tx0rec359 = null
+ if tx0pres359:
+  tx0rec359 = _regionlabels_copy_v359(t359["x0"])
+ out359["tx0_present"] = tx0pres359
+ out359["tx0_in"] = tx0rec359
+ var tx1pres359: bool = t359.has("x1")
+ var tx1rec359 = null
+ if tx1pres359:
+  tx1rec359 = _regionlabels_copy_v359(t359["x1"])
+ out359["tx1_present"] = tx1pres359
+ out359["tx1_in"] = tx1rec359
+ var tz0pres359: bool = t359.has("z0")
+ var tz0rec359 = null
+ if tz0pres359:
+  tz0rec359 = _regionlabels_copy_v359(t359["z0"])
+ out359["tz0_present"] = tz0pres359
+ out359["tz0_in"] = tz0rec359
+ var tz1pres359: bool = t359.has("z1")
+ var tz1rec359 = null
+ if tz1pres359:
+  tz1rec359 = _regionlabels_copy_v359(t359["z1"])
+ out359["tz1_present"] = tz1pres359
+ out359["tz1_in"] = tz1rec359
+ out359["centre_div_out"] = 2
+ out359["sealoop_wording"] = "sea probe loop wording only at the literal probe steps with the four literal direction pairs, the literal radii bounds and step and the literal coast threshold recorded as data only; no coast distance is probed against production values and no sea point is derived"
+ acts359.append("sealoop_wording")
+ out359["sea_dirs_out"] = [[0.25, -1], [-0.3, 1], [-1, 0.2], [1, -0.2]]
+ out359["sea_r_from_out"] = 200
+ out359["sea_r_to_out"] = 6000
+ out359["sea_r_step_out"] = 40
+ out359["coast_threshold_out"] = -240
+ out359["seastore_wording"] = "sea store wording only at the literal store step; no production sea store is written and no sea label list is stored"
+ acts359.append("seastore_wording")
+ out359["close_wording"] = "closing wording only; the implicit return stays in words and no production record is returned or recorded"
+ acts359.append("close_wording")
+ out359["bad_field_out"] = null
+ out359["actions"] = acts359
+ return out359
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
