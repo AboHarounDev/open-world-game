@@ -44253,6 +44253,1936 @@ func _hunttick_plan_v327(rec327) -> Dictionary:
  out327["actions"] = acts327
  return out327
 
+func _think_copy_v328(v328):
+ if typeof(v328) == TYPE_DICTIONARY:
+  return (v328 as Dictionary).duplicate(true)
+ if typeof(v328) == TYPE_ARRAY:
+  return (v328 as Array).duplicate(true)
+ return v328
+func _think_is_num_v328(v328) -> bool:
+ if typeof(v328) == TYPE_INT or typeof(v328) == TYPE_FLOAT:
+  return is_finite(float(v328))
+ return false
+func _think_fail_v328(failed328: Dictionary, pres328: Dictionary) -> Dictionary:
+ var out328: Dictionary = failed328.duplicate(true)
+ var keys328: Array = ["a_present", "grp_present", "grp_flee_present", "ax_present", "pl_present", "px_present", "az_present", "pz_present", "plspeed_present", "wolves_present", "members_present", "sz_present", "shy_state_present", "fleet_present", "dt_present", "fleet_expire_t_draw_present", "fleet_grp_x_present", "fleet_grp_z_present", "thx_present", "thz_present", "flee_hx_present", "kb_present", "run_tab_present", "t_present", "walk_state_present", "walk_tx_present", "walk_tz_present", "walk_expire_t_draw_present", "ref_present", "spd_present", "cref_present", "dec_q_draw_present", "dec_t_draw_present", "wander_rad_present", "wander_gx_present", "wander_gz_present", "ok_present", "ok_results_present", "wander_spd_draw_present", "wander_state_notwalk_present", "final_state_present", "graze_tab_present", "extra_present", "extrat_present", "disc_draw_present", "disc_acts_present", "disc_ex_present", "draws_present"]
+ for k328 in keys328:
+  if pres328.has(k328):
+   out328[k328] = pres328[k328]
+ return out328
+func _think_draw_v328(st328: Dictionary, rd328: Dictionary, key328: String) -> Array:
+ if not st328["ready"]:
+  if not rd328.has(key328):
+   return [false, 0.0, null, false, -1]
+  var praw328 = rd328[key328]
+  if typeof(praw328) != TYPE_ARRAY:
+   return [false, 0.0, null, true, -1]
+  st328["list"] = (praw328 as Array).duplicate(true)
+  st328["ready"] = true
+ if st328["idx"] >= st328["list"].size():
+  return [false, 0.0, null, true, -1]
+ var i328: int = st328["idx"]
+ st328["idx"] = i328 + 1
+ var vraw328 = st328["list"][i328]
+ if not _think_is_num_v328(vraw328):
+  return [false, 0.0, vraw328, true, i328]
+ var vf328: float = float(vraw328)
+ if not is_finite(vf328):
+  return [false, 0.0, vraw328, true, i328]
+ return [true, vf328, vraw328, true, i328]
+func _think_any_v328(st328: Dictionary, rd328: Dictionary, key328: String) -> Array:
+ if not st328["ready"]:
+  if not rd328.has(key328):
+   return [false, null, false, -1]
+  var praw328 = rd328[key328]
+  if typeof(praw328) != TYPE_ARRAY:
+   return [false, null, true, -1]
+  st328["list"] = (praw328 as Array).duplicate(true)
+  st328["ready"] = true
+ if st328["idx"] >= st328["list"].size():
+  return [false, null, true, -1]
+ var i328: int = st328["idx"]
+ st328["idx"] = i328 + 1
+ return [true, st328["list"][i328], true, i328]
+func _think_plan_v328(rec328) -> Dictionary:
+ # Think declarations-plus-function part-002:1487-1510 as caller-record data plan, batch 328: the TAU and angD declarations at :1487 grouped with think at :1488-1510 alone as one caller plan on the modern single-function pattern, preferred over think alone or any grouping with step that follows, because the single declaration line :1487 binds TAU and angD with no separator and think reads TAU at :1503, so the declaration line and think form one contiguous block on the batch 318 and batch 322 declarations precedents; the behaviour section comment at :1486 is a bound note only.
+ # Preceding bounds: huntTick :1476-1485 (batch 327) as the preceding executed bound, spawnHunt :1469-1475 (batch 326), huntSite :1464-1468 (batch 325), perchThink :1456-1463 (batch 324), the HROOT, HUNTS, HMOD and hReq declarations :1444 with the RC36 and V36 declarations :1445 and crows :1446-1455 (batch 323), the blank line :1442 as a bound note, the v36 crows and hunt section comment :1443 as a bound note, manage :1429-1441 with the spT, visT and live declarations :1428 (batch 322), wolfTick :1422-1426 (batch 321), and every earlier bound preserved. Following bound: step :1511-1516, then the frame section comment :1517 onward, never executed here, including no execution of the angD body declared at :1487 whose only call is inside step.
+ # Executor decision: no binding substitute is taken for think, TAU, angD, PL, WOLVES, RUN, GRAZE, step, play, Math or any exported name, and every such production step stays wording only in declaration_wording, angd_wording, threat_assign_wording, fleet_centre_wording, flee_step_wording, walk_step_wording, graze_play_wording, extra_play_wording, extrat_set_wording, idle_play_wording and return_wording; any such name in the caller record is therefore unconsulted garbage, and the literal think body, every flee-timer and centre assignment, every step return, every play call and the angD body are never executed against production values. The TAU value from the literal Math.PI times 2 declaration computation is recorded as data in tau_out while the angD body is never executed. The only caller substitutes taken are a_in for the animal record, pl_in for the player record, dt_in for the dt argument, draws_in as the single running random list consulted only at its literal points in order, wolves_in for the wolves list, run_in for the RUN table, graze_in for the GRAZE table and ok_results_in as the single running validity-results list consulted only on surviving wander points. The caller record is never mutated; the modelled animal and group copies start as deep copies and every modelled assignment below lands on those copies only, with a_in recorded as the original snapshot.
+ # Entry and distance steps: a_in is consulted first at entry on a dictionary receiver only, an absent or present non-dictionary value failing closed at that consultation only as a documented deviation. The grp field is then consulted once with presence flag, deep copy and JS truthiness through the proven twin: a present dictionary group is modelled on a deep copy and its flee field is consulted with presence, deep copy and JS truthiness, a present truthy non-dictionary group fails closed at that flee read only as a documented deviation because the flee test is modelled only on a dictionary receiver, and an absent or falsy group records a false flee branch following the literal falsy flee path where the literal reads no group field. The animal x and z fields and the player x and z fields are then consulted in literal hypot argument order, a.x then PL.x with the first difference computed and checked before a.z is consulted, then a.z then PL.z, each present finite numeric or failing closed at its first computational use only as a documented deviation, with the differences, the sum of squares and the root computed on caller substitutes only and any non-finite intermediate failing closed. The player record is consulted once at its first PL field read on a dictionary receiver only and reused as a snapshot thereafter, with its speed field consulted only when the literal 22-distance gate component opens.
+ # Flee and shy steps: on a truthy flee branch the player-threat gate records the below-12 test first and, only when it fails, the below-22 test and, only when that holds, the player speed above-6 test in literal short-circuit order, leaving unconsulted gate fields null. A player threat records the player position pair as data; otherwise the wolves list is consulted once with presence flag and array-receiver rule, an absent list recording an empty scan as a documented deviation and a present non-array failing closed, in snapshot order with a dictionary rule per element at its dead read, the dead field consulted with presence, deep copy and JS truthiness, and the literal 22 x gate, 22 z gate and 20 distance gate consulted in short-circuit order per surviving wolf with every later field null on an earlier failure, stopping at the first accepted wolf. On a recorded threat the group member list is consulted once with the same array rules and per-member flee-timer draws are consulted in order with the threat copies recorded as data and the assignments in words. On a falsy flee branch the shy gate records the size-dependent bound first, consulting sz only there with an absent sz recording the literal 2.4 bound path and a present value put on the finite rule at that comparison, then the state field with strict text equality only when the distance gate holds; a taken shy branch records the shy state and the literal 1.6 timer as data and computes the target fields from the differences over the distance-or-1 denominator times the literal 5 factor on substitutes only.
+ # Flee-timer and step-return steps: the fleeT field is consulted with presence, deep copy and the above-zero test, an absent field recording a false gate and a present value put on the finite rule at that comparison. Only on a truthy gate is dt_in consulted at its first literal point in this plan, on a present finite numeric receiver or failing closed there only as a documented deviation, and reused as a snapshot at every later dt point; the fleeT decrement, its at-or-below-zero expiry test, the expiry idle state, the 2 plus draw times 2 timer draw and the halfway group-centre moves run in literal order on substitutes only, with the centre fields failing closed at their consultation points on a missing or non-dictionary group receiver only as documented deviations and every non-finite intermediate failing closed. The threat-relative differences, their hypot-or-1 length, the atan2 heading offset by the literal 0.25 sign chosen by the hx field sign and the RUN-table-or-3.6 reference are computed and recorded as data in literal order, the kb field consulted once at the RUN lookup with the RUN table taken as an optional dictionary substitute consulted once there, an absent table or a miss or a falsy value recording the literal 3.6 fallback as data, and the flee step return is recorded as data with its literal arguments on the recorded-return precedent without inventing any step result, ending the plan as an early recorded path.
+ # Walk, decision and wander steps: on the non-return path dt is consulted at the unconditional timer decrement only when not already consulted, then the timer field is consulted on the finite rule at that decrement with any non-finite intermediate failing closed. The state field is consulted at the walk-or-shy gate with strict text equality, the target fields and their hypot length computed on substitutes only, and the below-0.5-or-below-minus-14 expiry gate records its literal short-circuit with the timer test consulted only when the length test fails; a taken expiry records the idle state and the 1 plus draw times 3 timer draw as data and falls through, while the step return records the atan2 heading, the shy-scaled reference or the speed field, the cref-or-reference value and the false run flag as data on the same recorded-return precedent, ending the plan as the second early recorded path. The decision block records the at-or-below-zero timer test on the modelled timer, the q draw, the literal 0.5 and 0.72 bounds in short-circuit order, the graze 5 plus draw times 7 timer and the idle 3 plus draw times 4 timer as data, and otherwise runs up to five wander attempts in order with an angle draw times the recorded TAU, a square-root radius draw times the group radius, cosine and sine offsets in words, the literal 1.5 distance gate and the stored group validity consulted only on a surviving point on a truthy receiver through the running ok_results_in list and never executed, accepting the first valid point beyond the gate with the walk state, target fields, literal 0 timer and reference times 1.05 plus draw times 0.3 speed recorded as data, and recording the idle state with the literal 2 timer as data when no point is accepted and the modelled state is not walk. The group radius and centre fields are consulted once at their first literal points inside the first attempt and reused as snapshots thereafter, and any non-finite intermediate in distance, heading, target, wander-point or step-argument arithmetic fails closed at its consultation point as a documented deviation.
+ # Final branch steps: the state field of the modelled copy is consulted once at the graze test with strict text equality and reused for the idle tests, since no modelled assignment intervenes between those reads. A graze state consults the GRAZE table as an optional dictionary substitute once at its literal lookup with the kb field consulted once there and the literal 0.7 fade recorded as data with the play step in words. An idle state with a truthy extra consults extraT at its above-zero gate with an absent field recording a false gate, decrements it by the dt snapshot, records the extra clip and the at-or-below-zero clearing test as data with the play step in words at the literal 0.3 fade. The final else branch records the idle-extra discovery gate with its draw consulted only when the idle and not-extra components hold against the dt times 0.04 threshold, the kind-key clip-name chain recorded component by component in literal order with presence flags and no regex execution, and the acts clip-duration step in words only on the batch 324 precedent with no duration value invented, with the Idle play step in words at the literal 0.45 fade. The closing implicit return stays wording only with result true on the recorded path.
+ # No think, step or play execution and no angD body execution against production values occurs, and no production read or write on the original animal record, its group record, member records, the player record, the wolves list, the RUN or GRAZE tables, the acts record or any exported name beyond recorded caller data occurs. The failed template retains only the presence scalars recorded up to the consultation point, with actions empty and every value, list, record and wording field null, as a documented decision following the recent fail-closed patterns; no err substitute is taken because the literal body has no try block. The documented deviations are exactly the fail-closed receiver and finite-rule closures named above, the absent-list empty scans, the absent-or-falsy group falsy-flee modelling, and the snapshot reuses named above; no other semantic deviation from the literal source is recorded.
+ var failed328: Dictionary = {}
+ failed328["branch"] = "think_failed"
+ failed328["ok"] = true
+ failed328["result"] = false
+ failed328["declaration_wording"] = null
+ failed328["tau_out"] = null
+ failed328["angd_wording"] = null
+ failed328["a_present"] = null
+ failed328["a_in"] = null
+ failed328["grp_present"] = null
+ failed328["grp_in"] = null
+ failed328["grp_truthy_out"] = null
+ failed328["grp_dict_out"] = null
+ failed328["grp_flee_present"] = null
+ failed328["grp_flee_in"] = null
+ failed328["grp_flee_truthy_out"] = null
+ failed328["flee_branch_out"] = null
+ failed328["ax_present"] = null
+ failed328["ax_in"] = null
+ failed328["pl_present"] = null
+ failed328["pl_in"] = null
+ failed328["px_present"] = null
+ failed328["px_in"] = null
+ failed328["dxp_out"] = null
+ failed328["az_present"] = null
+ failed328["az_in"] = null
+ failed328["pz_present"] = null
+ failed328["pz_in"] = null
+ failed328["dzp_out"] = null
+ failed328["dp_sumsq_out"] = null
+ failed328["dp_out"] = null
+ failed328["dp_below12_out"] = null
+ failed328["dp_below22_out"] = null
+ failed328["plspeed_present"] = null
+ failed328["plspeed_in"] = null
+ failed328["plspeed_above6_out"] = null
+ failed328["threat_player_out"] = null
+ failed328["wolves_present"] = null
+ failed328["wolves_out"] = null
+ failed328["wolves_accept_idx_out"] = null
+ failed328["th_source_out"] = null
+ failed328["th_x_out"] = null
+ failed328["th_z_out"] = null
+ failed328["th_truthy_out"] = null
+ failed328["threat_assign_wording"] = null
+ failed328["members_present"] = null
+ failed328["members_out"] = null
+ failed328["sz_present"] = null
+ failed328["sz_in"] = null
+ failed328["sz_below0p6_out"] = null
+ failed328["sz_bound_out"] = null
+ failed328["dp_below_bound_out"] = null
+ failed328["shy_state_present"] = null
+ failed328["shy_state_in"] = null
+ failed328["shy_state_is_shy_out"] = null
+ failed328["shy_state_not_shy_out"] = null
+ failed328["shy_branch_out"] = null
+ failed328["shy_state_set_out"] = null
+ failed328["shy_t_set_out"] = null
+ failed328["shy_l_zero_out"] = null
+ failed328["shy_l_used_out"] = null
+ failed328["shy_dx_div_out"] = null
+ failed328["shy_tx_out"] = null
+ failed328["shy_dz_div_out"] = null
+ failed328["shy_tz_out"] = null
+ failed328["fleet_present"] = null
+ failed328["fleet_in"] = null
+ failed328["fleet_above_zero_out"] = null
+ failed328["dt_present"] = null
+ failed328["dt_in"] = null
+ failed328["fleet_after_out"] = null
+ failed328["fleet_expiry_out"] = null
+ failed328["fleet_expire_state_set_out"] = null
+ failed328["fleet_expire_t_draw_present"] = null
+ failed328["fleet_expire_t_draw_in"] = null
+ failed328["fleet_expire_t_draw_out"] = null
+ failed328["fleet_expire_t_draw_idx_out"] = null
+ failed328["fleet_expire_t_after_out"] = null
+ failed328["fleet_grp_x_present"] = null
+ failed328["fleet_grp_x_in"] = null
+ failed328["fleet_grp_x_after_out"] = null
+ failed328["fleet_grp_z_present"] = null
+ failed328["fleet_grp_z_in"] = null
+ failed328["fleet_grp_z_after_out"] = null
+ failed328["fleet_centre_wording"] = null
+ failed328["thx_present"] = null
+ failed328["thx_in"] = null
+ failed328["fx_out"] = null
+ failed328["thz_present"] = null
+ failed328["thz_in"] = null
+ failed328["fz_out"] = null
+ failed328["flee_l_sumsq_out"] = null
+ failed328["flee_l_raw_out"] = null
+ failed328["flee_l_zero_out"] = null
+ failed328["flee_l_used_out"] = null
+ failed328["flee_hx_present"] = null
+ failed328["flee_hx_in"] = null
+ failed328["flee_hx_above_zero_out"] = null
+ failed328["flee_want_divx_out"] = null
+ failed328["flee_want_divz_out"] = null
+ failed328["flee_want_atan_out"] = null
+ failed328["flee_want_sign_out"] = null
+ failed328["flee_want_out"] = null
+ failed328["kb_present"] = null
+ failed328["kb_in"] = null
+ failed328["kb_is_string_out"] = null
+ failed328["run_tab_present"] = null
+ failed328["run_tab_in"] = null
+ failed328["run_tab_hit_out"] = null
+ failed328["run_tab_value_in"] = null
+ failed328["run_tab_truthy_out"] = null
+ failed328["run_ref_out"] = null
+ failed328["run_ref_fallback_out"] = null
+ failed328["flee_step_wording"] = null
+ failed328["t_present"] = null
+ failed328["t_before_in"] = null
+ failed328["t_after_out"] = null
+ failed328["walk_state_present"] = null
+ failed328["walk_state_in"] = null
+ failed328["walk_is_walk_out"] = null
+ failed328["walk_is_shy_out"] = null
+ failed328["walk_gate_out"] = null
+ failed328["walk_tx_present"] = null
+ failed328["walk_tx_in"] = null
+ failed328["walk_dx_out"] = null
+ failed328["walk_tz_present"] = null
+ failed328["walk_tz_in"] = null
+ failed328["walk_dz_out"] = null
+ failed328["walk_l_sumsq_out"] = null
+ failed328["walk_l_out"] = null
+ failed328["walk_l_below0p5_out"] = null
+ failed328["walk_t_below_minus14_out"] = null
+ failed328["walk_expiry_out"] = null
+ failed328["walk_expire_state_set_out"] = null
+ failed328["walk_expire_t_draw_present"] = null
+ failed328["walk_expire_t_draw_in"] = null
+ failed328["walk_expire_t_draw_out"] = null
+ failed328["walk_expire_t_draw_idx_out"] = null
+ failed328["walk_expire_t_after_out"] = null
+ failed328["walk_want_out"] = null
+ failed328["walk_speed_is_shy_out"] = null
+ failed328["ref_present"] = null
+ failed328["ref_in"] = null
+ failed328["shy_speed_out"] = null
+ failed328["spd_present"] = null
+ failed328["spd_in"] = null
+ failed328["walk_speed_out"] = null
+ failed328["cref_present"] = null
+ failed328["cref_in"] = null
+ failed328["cref_truthy_out"] = null
+ failed328["walk_step_ref_out"] = null
+ failed328["walk_step_wording"] = null
+ failed328["dec_t_at_or_below_out"] = null
+ failed328["dec_q_draw_present"] = null
+ failed328["dec_q_draw_in"] = null
+ failed328["dec_q_draw_out"] = null
+ failed328["dec_q_draw_idx_out"] = null
+ failed328["dec_q_below0p5_out"] = null
+ failed328["dec_q_below0p72_out"] = null
+ failed328["dec_branch_out"] = null
+ failed328["dec_state_set_out"] = null
+ failed328["dec_t_draw_present"] = null
+ failed328["dec_t_draw_in"] = null
+ failed328["dec_t_draw_out"] = null
+ failed328["dec_t_draw_idx_out"] = null
+ failed328["dec_t_after_out"] = null
+ failed328["wander_rad_present"] = null
+ failed328["wander_rad_in"] = null
+ failed328["wander_gx_present"] = null
+ failed328["wander_gx_in"] = null
+ failed328["wander_gz_present"] = null
+ failed328["wander_gz_in"] = null
+ failed328["ok_present"] = null
+ failed328["ok_in"] = null
+ failed328["ok_truthy_out"] = null
+ failed328["ok_results_present"] = null
+ failed328["attempts_out"] = null
+ failed328["wander_accepted_out"] = null
+ failed328["wander_accept_idx_out"] = null
+ failed328["wander_spd_draw_present"] = null
+ failed328["wander_spd_draw_in"] = null
+ failed328["wander_spd_draw_out"] = null
+ failed328["wander_spd_draw_idx_out"] = null
+ failed328["wander_speed_factor_out"] = null
+ failed328["wander_spd_after_out"] = null
+ failed328["wander_tx_out"] = null
+ failed328["wander_tz_out"] = null
+ failed328["wander_state_notwalk_present"] = null
+ failed328["wander_state_notwalk_in"] = null
+ failed328["wander_state_is_walk_out"] = null
+ failed328["wander_idle_state_set_out"] = null
+ failed328["wander_idle_t_set_out"] = null
+ failed328["final_state_present"] = null
+ failed328["final_state_in"] = null
+ failed328["final_is_graze_out"] = null
+ failed328["final_is_idle_out"] = null
+ failed328["final_branch_out"] = null
+ failed328["graze_tab_present"] = null
+ failed328["graze_tab_in"] = null
+ failed328["graze_tab_hit_out"] = null
+ failed328["graze_tab_value_in"] = null
+ failed328["graze_tab_truthy_out"] = null
+ failed328["graze_clip_out"] = null
+ failed328["graze_fade_out"] = null
+ failed328["graze_play_wording"] = null
+ failed328["extra_present"] = null
+ failed328["extra_in"] = null
+ failed328["extra_truthy_out"] = null
+ failed328["extrat_present"] = null
+ failed328["extrat_in"] = null
+ failed328["extrat_above_zero_out"] = null
+ failed328["extrat_after_out"] = null
+ failed328["extra_clip_out"] = null
+ failed328["extrat_at_or_below_zero_out"] = null
+ failed328["extra_after_out"] = null
+ failed328["extra_clear_out"] = null
+ failed328["extra_play_wording"] = null
+ failed328["disc_extra_gate_out"] = null
+ failed328["disc_threshold_out"] = null
+ failed328["disc_draw_present"] = null
+ failed328["disc_draw_in"] = null
+ failed328["disc_draw_out"] = null
+ failed328["disc_draw_idx_out"] = null
+ failed328["disc_draw_below_out"] = null
+ failed328["kb_eq_peacock_out"] = null
+ failed328["kb_in_flap4_out"] = null
+ failed328["kb_in_bleat3_out"] = null
+ failed328["ex_out"] = null
+ failed328["disc_acts_present"] = null
+ failed328["disc_acts_in"] = null
+ failed328["disc_ex_present"] = null
+ failed328["disc_ex_in"] = null
+ failed328["disc_ex_truthy_out"] = null
+ failed328["extra_set_out"] = null
+ failed328["extrat_set_wording"] = null
+ failed328["idle_play_wording"] = null
+ failed328["return_wording"] = null
+ failed328["draws_present"] = null
+ failed328["actions"] = []
+ if typeof(rec328) != TYPE_DICTIONARY:
+  var nr328: Dictionary = failed328.duplicate(true)
+  nr328["ok"] = false
+  nr328["branch"] = "no_record"
+  return nr328
+ var rd328: Dictionary = rec328 as Dictionary
+ var out328: Dictionary = failed328.duplicate(true)
+ out328["branch"] = "think_recorded"
+ out328["result"] = true
+ var acts328: Array = []
+ var pres328: Dictionary = {}
+ var drawst328: Dictionary = {"ready": false, "idx": 0, "list": []}
+ var okst328: Dictionary = {"ready": false, "idx": 0, "list": []}
+ var acopy328: Dictionary = {}
+ var grpcopy328: Dictionary = {}
+ var plcopy328: Dictionary = {}
+ var dtready328: bool = false
+ var dtf328: float = 0.0
+ var dtraw328 = null
+ var kbready328: bool = false
+ var kbraw328 = null
+ var kbisstr328: bool = false
+ var refready328: bool = false
+ var reff328: float = 0.0
+ var refraw328 = null
+ var tcur328: float = 0.0
+ out328["declaration_wording"] = "TAU and angD declarations plus think declaration wording only; the literal declarations, the literal think body, every step return, every play call and the angD body are never executed against production values and no binding substitute is taken for think, TAU, angD, PL, WOLVES, RUN, GRAZE, step, play or Math"
+ acts328.append("declaration_wording")
+ var tau328: float = PI * 2.0
+ if not is_finite(tau328):
+  return _think_fail_v328(failed328, pres328)
+ out328["tau_out"] = tau328
+ acts328.append("tau_out")
+ out328["angd_wording"] = "angD declaration wording only; the literal Math.abs Math.atan2 Math.sin Math.cos body declared beside TAU is never executed and its only literal call inside step is excluded"
+ acts328.append("angd_wording")
+ var apres328: bool = rd328.has("a_in")
+ pres328["a_present"] = apres328
+ if not apres328:
+  return _think_fail_v328(failed328, pres328)
+ var araw328 = rd328["a_in"]
+ if typeof(araw328) != TYPE_DICTIONARY:
+  return _think_fail_v328(failed328, pres328)
+ acopy328 = (araw328 as Dictionary).duplicate(true)
+ out328["a_present"] = true
+ acts328.append("a_present")
+ out328["a_in"] = acopy328.duplicate(true)
+ acts328.append("a_in")
+ var grppres328: bool = acopy328.has("grp")
+ pres328["grp_present"] = grppres328
+ out328["grp_present"] = grppres328
+ acts328.append("grp_present")
+ var grpval328 = null
+ var grptruth328: bool = false
+ var grpdict328: bool = false
+ if grppres328:
+  grpval328 = _think_copy_v328(acopy328["grp"])
+  out328["grp_in"] = _think_copy_v328(grpval328)
+  acts328.append("grp_in")
+  grptruth328 = _hp_paint_truthy_v279(grpval328)
+  out328["grp_truthy_out"] = grptruth328
+  acts328.append("grp_truthy_out")
+  grpdict328 = typeof(grpval328) == TYPE_DICTIONARY
+  out328["grp_dict_out"] = grpdict328
+  acts328.append("grp_dict_out")
+  if grpdict328:
+   grpcopy328 = (grpval328 as Dictionary).duplicate(true)
+ else:
+  out328["grp_in"] = null
+  acts328.append("grp_in")
+  out328["grp_truthy_out"] = false
+  acts328.append("grp_truthy_out")
+  out328["grp_dict_out"] = false
+  acts328.append("grp_dict_out")
+ var fleebranch328: bool = false
+ if grpdict328:
+  var gfpres328: bool = grpcopy328.has("flee")
+  pres328["grp_flee_present"] = gfpres328
+  out328["grp_flee_present"] = gfpres328
+  acts328.append("grp_flee_present")
+  var gfval328 = null
+  var gftruth328: bool = false
+  if gfpres328:
+   gfval328 = _think_copy_v328(grpcopy328["flee"])
+   gftruth328 = _hp_paint_truthy_v279(gfval328)
+  out328["grp_flee_in"] = _think_copy_v328(gfval328)
+  acts328.append("grp_flee_in")
+  out328["grp_flee_truthy_out"] = gftruth328
+  acts328.append("grp_flee_truthy_out")
+  fleebranch328 = gftruth328
+ elif grppres328 and grptruth328:
+  return _think_fail_v328(failed328, pres328)
+ out328["flee_branch_out"] = fleebranch328
+ acts328.append("flee_branch_out")
+ var axpres328: bool = acopy328.has("x")
+ pres328["ax_present"] = axpres328
+ out328["ax_present"] = axpres328
+ acts328.append("ax_present")
+ if not axpres328:
+  return _think_fail_v328(failed328, pres328)
+ var axraw328 = _think_copy_v328(acopy328["x"])
+ out328["ax_in"] = _think_copy_v328(axraw328)
+ acts328.append("ax_in")
+ if not _think_is_num_v328(axraw328):
+  return _think_fail_v328(failed328, pres328)
+ var axf328: float = float(axraw328)
+ var plpres328: bool = rd328.has("pl_in")
+ pres328["pl_present"] = plpres328
+ if not plpres328:
+  return _think_fail_v328(failed328, pres328)
+ var plraw328 = rd328["pl_in"]
+ if typeof(plraw328) != TYPE_DICTIONARY:
+  return _think_fail_v328(failed328, pres328)
+ plcopy328 = (plraw328 as Dictionary).duplicate(true)
+ out328["pl_present"] = true
+ acts328.append("pl_present")
+ out328["pl_in"] = plcopy328.duplicate(true)
+ acts328.append("pl_in")
+ var pxpres328: bool = plcopy328.has("x")
+ pres328["px_present"] = pxpres328
+ out328["px_present"] = pxpres328
+ acts328.append("px_present")
+ if not pxpres328:
+  return _think_fail_v328(failed328, pres328)
+ var pxraw328 = _think_copy_v328(plcopy328["x"])
+ out328["px_in"] = _think_copy_v328(pxraw328)
+ acts328.append("px_in")
+ if not _think_is_num_v328(pxraw328):
+  return _think_fail_v328(failed328, pres328)
+ var pxf328: float = float(pxraw328)
+ var dxp328: float = axf328 - pxf328
+ if not is_finite(dxp328):
+  return _think_fail_v328(failed328, pres328)
+ out328["dxp_out"] = dxp328
+ acts328.append("dxp_out")
+ var azpres328: bool = acopy328.has("z")
+ pres328["az_present"] = azpres328
+ out328["az_present"] = azpres328
+ acts328.append("az_present")
+ if not azpres328:
+  return _think_fail_v328(failed328, pres328)
+ var azraw328 = _think_copy_v328(acopy328["z"])
+ out328["az_in"] = _think_copy_v328(azraw328)
+ acts328.append("az_in")
+ if not _think_is_num_v328(azraw328):
+  return _think_fail_v328(failed328, pres328)
+ var azf328: float = float(azraw328)
+ var pzpres328: bool = plcopy328.has("z")
+ pres328["pz_present"] = pzpres328
+ out328["pz_present"] = pzpres328
+ acts328.append("pz_present")
+ if not pzpres328:
+  return _think_fail_v328(failed328, pres328)
+ var pzraw328 = _think_copy_v328(plcopy328["z"])
+ out328["pz_in"] = _think_copy_v328(pzraw328)
+ acts328.append("pz_in")
+ if not _think_is_num_v328(pzraw328):
+  return _think_fail_v328(failed328, pres328)
+ var pzf328: float = float(pzraw328)
+ var dzp328: float = azf328 - pzf328
+ if not is_finite(dzp328):
+  return _think_fail_v328(failed328, pres328)
+ out328["dzp_out"] = dzp328
+ acts328.append("dzp_out")
+ var dxpsq328: float = dxp328 * dxp328
+ if not is_finite(dxpsq328):
+  return _think_fail_v328(failed328, pres328)
+ var dzpsq328: float = dzp328 * dzp328
+ if not is_finite(dzpsq328):
+  return _think_fail_v328(failed328, pres328)
+ var dpsumsq328: float = dxpsq328 + dzpsq328
+ if not is_finite(dpsumsq328):
+  return _think_fail_v328(failed328, pres328)
+ out328["dp_sumsq_out"] = dpsumsq328
+ acts328.append("dp_sumsq_out")
+ var dp328: float = sqrt(dpsumsq328)
+ if not is_finite(dp328):
+  return _think_fail_v328(failed328, pres328)
+ out328["dp_out"] = dp328
+ acts328.append("dp_out")
+ var thsource328 = null
+ var thxraw328 = null
+ var thzraw328 = null
+ var thtruth328: bool = false
+ if fleebranch328:
+  var below12328: bool = not (dp328 >= 12.0)
+  out328["dp_below12_out"] = below12328
+  acts328.append("dp_below12_out")
+  var threatplayer328: bool = false
+  if below12328:
+   threatplayer328 = true
+  else:
+   var below22328: bool = not (dp328 >= 22.0)
+   out328["dp_below22_out"] = below22328
+   acts328.append("dp_below22_out")
+   if below22328:
+    var plspres328: bool = plcopy328.has("speed")
+    pres328["plspeed_present"] = plspres328
+    out328["plspeed_present"] = plspres328
+    acts328.append("plspeed_present")
+    var plsabove328: bool = false
+    if plspres328:
+     var plsraw328 = _think_copy_v328(plcopy328["speed"])
+     out328["plspeed_in"] = _think_copy_v328(plsraw328)
+     acts328.append("plspeed_in")
+     if not _think_is_num_v328(plsraw328):
+      return _think_fail_v328(failed328, pres328)
+     plsabove328 = float(plsraw328) > 6.0
+    else:
+     out328["plspeed_in"] = null
+     acts328.append("plspeed_in")
+    out328["plspeed_above6_out"] = plsabove328
+    acts328.append("plspeed_above6_out")
+    threatplayer328 = plsabove328
+  out328["threat_player_out"] = threatplayer328
+  acts328.append("threat_player_out")
+  if threatplayer328:
+   thsource328 = "player"
+   thxraw328 = _think_copy_v328(pxraw328)
+   thzraw328 = _think_copy_v328(pzraw328)
+  else:
+   var wpres328: bool = rd328.has("wolves_in")
+   pres328["wolves_present"] = wpres328
+   out328["wolves_present"] = wpres328
+   acts328.append("wolves_present")
+   var wolvesout328: Array = []
+   var acceptidx328 = null
+   if wpres328:
+    var wraw328 = rd328["wolves_in"]
+    if typeof(wraw328) != TYPE_ARRAY:
+     return _think_fail_v328(failed328, pres328)
+    var wlist328: Array = (wraw328 as Array).duplicate(true)
+    for wi328 in range(wlist328.size()):
+     var wrec328: Dictionary = {}
+     wrec328["idx_out"] = wi328
+     wrec328["dead_present"] = null
+     wrec328["dead_in"] = null
+     wrec328["dead_truthy_out"] = null
+     wrec328["outcome_out"] = null
+     wrec328["wx_present"] = null
+     wrec328["wx_in"] = null
+     wrec328["wx_diff_out"] = null
+     wrec328["wx_absdiff_out"] = null
+     wrec328["x_gate_out"] = null
+     wrec328["wz_present"] = null
+     wrec328["wz_in"] = null
+     wrec328["wz_diff_out"] = null
+     wrec328["wz_absdiff_out"] = null
+     wrec328["z_gate_out"] = null
+     wrec328["wdist_sumsq_out"] = null
+     wrec328["wdist_out"] = null
+     wrec328["dist_gate_out"] = null
+     wrec328["th_x_out"] = null
+     wrec328["th_z_out"] = null
+     var wel328 = wlist328[wi328]
+     if typeof(wel328) != TYPE_DICTIONARY:
+      return _think_fail_v328(failed328, pres328)
+     var wcopy328: Dictionary = (wel328 as Dictionary).duplicate(true)
+     var wdeadpres328: bool = wcopy328.has("dead")
+     wrec328["dead_present"] = wdeadpres328
+     var wdeadtruth328: bool = false
+     if wdeadpres328:
+      var wdeadval328 = _think_copy_v328(wcopy328["dead"])
+      wrec328["dead_in"] = _think_copy_v328(wdeadval328)
+      wdeadtruth328 = _hp_paint_truthy_v279(wdeadval328)
+     wrec328["dead_truthy_out"] = wdeadtruth328
+     if wdeadtruth328:
+      wrec328["outcome_out"] = "skip_dead"
+      wolvesout328.append(wrec328)
+      continue
+     var wxpres328: bool = wcopy328.has("x")
+     wrec328["wx_present"] = wxpres328
+     if not wxpres328:
+      return _think_fail_v328(failed328, pres328)
+     var wxraw328 = _think_copy_v328(wcopy328["x"])
+     wrec328["wx_in"] = _think_copy_v328(wxraw328)
+     if not _think_is_num_v328(wxraw328):
+      return _think_fail_v328(failed328, pres328)
+     var wxf328: float = float(wxraw328)
+     var wxdiff328: float = wxf328 - axf328
+     if not is_finite(wxdiff328):
+      return _think_fail_v328(failed328, pres328)
+     wrec328["wx_diff_out"] = wxdiff328
+     var wxabs328: float = wxdiff328 if wxdiff328 >= 0.0 else -wxdiff328
+     wrec328["wx_absdiff_out"] = wxabs328
+     var wxgate328: bool = not (wxabs328 >= 22.0)
+     wrec328["x_gate_out"] = wxgate328
+     if not wxgate328:
+      wrec328["outcome_out"] = "skip_xgate"
+      wolvesout328.append(wrec328)
+      continue
+     var wzpres328: bool = wcopy328.has("z")
+     wrec328["wz_present"] = wzpres328
+     if not wzpres328:
+      return _think_fail_v328(failed328, pres328)
+     var wzraw328 = _think_copy_v328(wcopy328["z"])
+     wrec328["wz_in"] = _think_copy_v328(wzraw328)
+     if not _think_is_num_v328(wzraw328):
+      return _think_fail_v328(failed328, pres328)
+     var grill328: float = float(wzraw328)
+     var wzdiff328: float = grill328 - azf328
+     if not is_finite(wzdiff328):
+      return _think_fail_v328(failed328, pres328)
+     wrec328["wz_diff_out"] = wzdiff328
+     var wzabs328: float = wzdiff328 if wzdiff328 >= 0.0 else -wzdiff328
+     wrec328["wz_absdiff_out"] = wzabs328
+     var wzgate328: bool = not (wzabs328 >= 22.0)
+     wrec328["z_gate_out"] = wzgate328
+     if not wzgate328:
+      wrec328["outcome_out"] = "skip_zgate"
+      wolvesout328.append(wrec328)
+      continue
+     var wxsq328: float = wxdiff328 * wxdiff328
+     if not is_finite(wxsq328):
+      return _think_fail_v328(failed328, pres328)
+     var wzsq328: float = wzdiff328 * wzdiff328
+     if not is_finite(wzsq328):
+      return _think_fail_v328(failed328, pres328)
+     var wsumsq328: float = wxsq328 + wzsq328
+     if not is_finite(wsumsq328):
+      return _think_fail_v328(failed328, pres328)
+     wrec328["wdist_sumsq_out"] = wsumsq328
+     var wdist328: float = sqrt(wsumsq328)
+     if not is_finite(wdist328):
+      return _think_fail_v328(failed328, pres328)
+     wrec328["wdist_out"] = wdist328
+     var wdistgate328: bool = not (wdist328 >= 20.0)
+     wrec328["dist_gate_out"] = wdistgate328
+     if not wdistgate328:
+      wrec328["outcome_out"] = "skip_distgate"
+      wolvesout328.append(wrec328)
+      continue
+     thsource328 = "wolf"
+     acceptidx328 = wi328
+     thxraw328 = _think_copy_v328(wxraw328)
+     thzraw328 = _think_copy_v328(wzraw328)
+     wrec328["th_x_out"] = _think_copy_v328(wxraw328)
+     wrec328["th_z_out"] = _think_copy_v328(wzraw328)
+     wrec328["outcome_out"] = "accepted"
+     wolvesout328.append(wrec328)
+     break
+   out328["wolves_out"] = wolvesout328
+   acts328.append("wolves_out")
+   out328["wolves_accept_idx_out"] = acceptidx328
+   acts328.append("wolves_accept_idx_out")
+  if thsource328 != null:
+   thtruth328 = true
+   out328["th_source_out"] = thsource328
+   acts328.append("th_source_out")
+   out328["th_x_out"] = _think_copy_v328(thxraw328)
+   acts328.append("th_x_out")
+   out328["th_z_out"] = _think_copy_v328(thzraw328)
+   acts328.append("th_z_out")
+  out328["th_truthy_out"] = thtruth328
+  acts328.append("th_truthy_out")
+  if thtruth328:
+   out328["threat_assign_wording"] = "threat assignment wording only; the member flee timer set to literal 4 plus the next draw and the threat x and z copies to each member are never executed against production member records"
+   acts328.append("threat_assign_wording")
+   var mempres328: bool = grpcopy328.has("mem")
+   pres328["members_present"] = mempres328
+   out328["members_present"] = mempres328
+   acts328.append("members_present")
+   var membersout328: Array = []
+   if mempres328:
+    var memraw328 = grpcopy328["mem"]
+    if typeof(memraw328) != TYPE_ARRAY:
+     return _think_fail_v328(failed328, pres328)
+    var memlist328: Array = (memraw328 as Array).duplicate(true)
+    for mi328 in range(memlist328.size()):
+     var mrec328: Dictionary = {}
+     mrec328["idx_out"] = mi328
+     mrec328["fleet_draw_present"] = null
+     mrec328["fleet_draw_in"] = null
+     mrec328["fleet_draw_out"] = null
+     mrec328["fleet_draw_idx_out"] = null
+     mrec328["fleet_after_out"] = null
+     mrec328["thx_copy_out"] = null
+     mrec328["thz_copy_out"] = null
+     mrec328["assign_wording"] = null
+     var mel328 = memlist328[mi328]
+     if typeof(mel328) != TYPE_DICTIONARY:
+      return _think_fail_v328(failed328, pres328)
+     var mdr328: Array = _think_draw_v328(drawst328, rd328, "draws_in")
+     pres328["draws_present"] = bool(mdr328[3])
+     if not bool(mdr328[0]):
+      return _think_fail_v328(failed328, pres328)
+     if out328["draws_present"] == null:
+      out328["draws_present"] = true
+      acts328.append("draws_present")
+     var mdval328: float = float(mdr328[1])
+     mrec328["fleet_draw_present"] = true
+     mrec328["fleet_draw_in"] = _think_copy_v328(mdr328[2])
+     mrec328["fleet_draw_out"] = mdval328
+     mrec328["fleet_draw_idx_out"] = int(mdr328[4])
+     var mafter328: float = 4.0 + mdval328
+     if not is_finite(mafter328):
+      return _think_fail_v328(failed328, pres328)
+     mrec328["fleet_after_out"] = mafter328
+     mrec328["thx_copy_out"] = _think_copy_v328(thxraw328)
+     mrec328["thz_copy_out"] = _think_copy_v328(thzraw328)
+     mrec328["assign_wording"] = "member flee timer and threat copy assignments wording only; no production member record is written"
+     membersout328.append(mrec328)
+   out328["members_out"] = membersout328
+   acts328.append("members_out")
+ else:
+  var szpres328: bool = acopy328.has("sz")
+  pres328["sz_present"] = szpres328
+  out328["sz_present"] = szpres328
+  acts328.append("sz_present")
+  var szbelow328: bool = false
+  if szpres328:
+   var szraw328 = _think_copy_v328(acopy328["sz"])
+   out328["sz_in"] = _think_copy_v328(szraw328)
+   acts328.append("sz_in")
+   if not _think_is_num_v328(szraw328):
+    return _think_fail_v328(failed328, pres328)
+   szbelow328 = not (float(szraw328) >= 0.6)
+  else:
+   out328["sz_in"] = null
+   acts328.append("sz_in")
+  out328["sz_below0p6_out"] = szbelow328
+  acts328.append("sz_below0p6_out")
+  var szbound328: float = 3.2 if szbelow328 else 2.4
+  out328["sz_bound_out"] = szbound328
+  acts328.append("sz_bound_out")
+  var dpbelowbound328: bool = not (dp328 >= szbound328)
+  out328["dp_below_bound_out"] = dpbelowbound328
+  acts328.append("dp_below_bound_out")
+  var shybranch328: bool = false
+  if dpbelowbound328:
+   var stpres328: bool = acopy328.has("state")
+   pres328["shy_state_present"] = stpres328
+   out328["shy_state_present"] = stpres328
+   acts328.append("shy_state_present")
+   var stval328 = null
+   if stpres328:
+    stval328 = _think_copy_v328(acopy328["state"])
+   out328["shy_state_in"] = _think_copy_v328(stval328)
+   acts328.append("shy_state_in")
+   var stisshy328: bool = typeof(stval328) == TYPE_STRING and String(stval328) == "shy"
+   out328["shy_state_is_shy_out"] = stisshy328
+   acts328.append("shy_state_is_shy_out")
+   out328["shy_state_not_shy_out"] = not stisshy328
+   acts328.append("shy_state_not_shy_out")
+   shybranch328 = not stisshy328
+  out328["shy_branch_out"] = shybranch328
+  acts328.append("shy_branch_out")
+  if shybranch328:
+   out328["shy_state_set_out"] = "shy"
+   acts328.append("shy_state_set_out")
+   out328["shy_t_set_out"] = 1.6
+   acts328.append("shy_t_set_out")
+   acopy328["state"] = "shy"
+   acopy328["t"] = 1.6
+   var shyzzero328: bool = dp328 == 0.0
+   out328["shy_l_zero_out"] = shyzzero328
+   acts328.append("shy_l_zero_out")
+   var shyl328: float = 1.0 if shyzzero328 else dp328
+   out328["shy_l_used_out"] = shyl328
+   acts328.append("shy_l_used_out")
+   var shydivx328: float = dxp328 / shyl328
+   if not is_finite(shydivx328):
+    return _think_fail_v328(failed328, pres328)
+   out328["shy_dx_div_out"] = shydivx328
+   acts328.append("shy_dx_div_out")
+   var shytermx328: float = shydivx328 * 5.0
+   if not is_finite(shytermx328):
+    return _think_fail_v328(failed328, pres328)
+   var shy580328: float = axf328 + shytermx328
+   if not is_finite(shy580328):
+    return _think_fail_v328(failed328, pres328)
+   out328["shy_tx_out"] = shy580328
+   acts328.append("shy_tx_out")
+   acopy328["tx"] = shy580328
+   var shydivz328: float = dzp328 / shyl328
+   if not is_finite(shydivz328):
+    return _think_fail_v328(failed328, pres328)
+   out328["shy_dz_div_out"] = shydivz328
+   acts328.append("shy_dz_div_out")
+   var shytermz328: float = shydivz328 * 5.0
+   if not is_finite(shytermz328):
+    return _think_fail_v328(failed328, pres328)
+   var shy590328: float = azf328 + shytermz328
+   if not is_finite(shy590328):
+    return _think_fail_v328(failed328, pres328)
+   out328["shy_tz_out"] = shy590328
+   acts328.append("shy_tz_out")
+   acopy328["tz"] = shy590328
+ var fleetpres328: bool = acopy328.has("fleeT")
+ pres328["fleet_present"] = fleetpres328
+ out328["fleet_present"] = fleetpres328
+ acts328.append("fleet_present")
+ var fleetabove328: bool = false
+ var fleetf328: float = 0.0
+ if fleetpres328:
+  var fleetraw328 = _think_copy_v328(acopy328["fleeT"])
+  out328["fleet_in"] = _think_copy_v328(fleetraw328)
+  acts328.append("fleet_in")
+  if not _think_is_num_v328(fleetraw328):
+   return _think_fail_v328(failed328, pres328)
+  fleetf328 = float(fleetraw328)
+  fleetabove328 = fleetf328 > 0.0
+ else:
+  out328["fleet_in"] = null
+  acts328.append("fleet_in")
+ out328["fleet_above_zero_out"] = fleetabove328
+ acts328.append("fleet_above_zero_out")
+ if fleetabove328:
+  if not dtready328:
+   var fdtpres328: bool = rd328.has("dt_in")
+   pres328["dt_present"] = fdtpres328
+   if not fdtpres328:
+    return _think_fail_v328(failed328, pres328)
+   dtraw328 = _think_copy_v328(rd328["dt_in"])
+   out328["dt_present"] = true
+   acts328.append("dt_present")
+   out328["dt_in"] = _think_copy_v328(dtraw328)
+   acts328.append("dt_in")
+   if not _think_is_num_v328(dtraw328):
+    return _think_fail_v328(failed328, pres328)
+   dtf328 = float(dtraw328)
+   dtready328 = true
+  var fleetafter328: float = fleetf328 - dtf328
+  if not is_finite(fleetafter328):
+   return _think_fail_v328(failed328, pres328)
+  out328["fleet_after_out"] = fleetafter328
+  acts328.append("fleet_after_out")
+  acopy328["fleeT"] = fleetafter328
+  var fleetexpiry328: bool = not (fleetafter328 > 0.0)
+  out328["fleet_expiry_out"] = fleetexpiry328
+  acts328.append("fleet_expiry_out")
+  if fleetexpiry328:
+   out328["fleet_expire_state_set_out"] = "idle"
+   acts328.append("fleet_expire_state_set_out")
+   acopy328["state"] = "idle"
+   var fedr328: Array = _think_draw_v328(drawst328, rd328, "draws_in")
+   pres328["draws_present"] = bool(fedr328[3])
+   if not bool(fedr328[0]):
+    return _think_fail_v328(failed328, pres328)
+   if out328["draws_present"] == null:
+    out328["draws_present"] = true
+    acts328.append("draws_present")
+   var fedval328: float = float(fedr328[1])
+   out328["fleet_expire_t_draw_present"] = true
+   acts328.append("fleet_expire_t_draw_present")
+   pres328["fleet_expire_t_draw_present"] = true
+   out328["fleet_expire_t_draw_in"] = _think_copy_v328(fedr328[2])
+   acts328.append("fleet_expire_t_draw_in")
+   out328["fleet_expire_t_draw_out"] = fedval328
+   acts328.append("fleet_expire_t_draw_out")
+   out328["fleet_expire_t_draw_idx_out"] = int(fedr328[4])
+   acts328.append("fleet_expire_t_draw_idx_out")
+   var feterm328: float = fedval328 * 2.0
+   if not is_finite(feterm328):
+    return _think_fail_v328(failed328, pres328)
+   var feafter328: float = 2.0 + feterm328
+   if not is_finite(feafter328):
+    return _think_fail_v328(failed328, pres328)
+   out328["fleet_expire_t_after_out"] = feafter328
+   acts328.append("fleet_expire_t_after_out")
+   acopy328["t"] = feafter328
+   if not grpdict328:
+    pres328["fleet_grp_x_present"] = false
+    return _think_fail_v328(failed328, pres328)
+   var fgxpres328: bool = grpcopy328.has("x")
+   pres328["fleet_grp_x_present"] = fgxpres328
+   out328["fleet_grp_x_present"] = fgxpres328
+   acts328.append("fleet_grp_x_present")
+   if not fgxpres328:
+    return _think_fail_v328(failed328, pres328)
+   var fgxraw328 = _think_copy_v328(grpcopy328["x"])
+   out328["fleet_grp_x_in"] = _think_copy_v328(fgxraw328)
+   acts328.append("fleet_grp_x_in")
+   if not _think_is_num_v328(fgxraw328):
+    return _think_fail_v328(failed328, pres328)
+   var fgxf328: float = float(fgxraw328)
+   var fgxdiff328: float = axf328 - fgxf328
+   if not is_finite(fgxdiff328):
+    return _think_fail_v328(failed328, pres328)
+   var fgxterm328: float = fgxdiff328 * 0.5
+   if not is_finite(fgxterm328):
+    return _think_fail_v328(failed328, pres328)
+   var fgxafter328: float = fgxf328 + fgxterm328
+   if not is_finite(fgxafter328):
+    return _think_fail_v328(failed328, pres328)
+   out328["fleet_grp_x_after_out"] = fgxafter328
+   acts328.append("fleet_grp_x_after_out")
+   grpcopy328["x"] = fgxafter328
+   var fgzpres328: bool = grpcopy328.has("z")
+   pres328["fleet_grp_z_present"] = fgzpres328
+   out328["fleet_grp_z_present"] = fgzpres328
+   acts328.append("fleet_grp_z_present")
+   if not fgzpres328:
+    return _think_fail_v328(failed328, pres328)
+   var fgzraw328 = _think_copy_v328(grpcopy328["z"])
+   out328["fleet_grp_z_in"] = _think_copy_v328(fgzraw328)
+   acts328.append("fleet_grp_z_in")
+   if not _think_is_num_v328(fgzraw328):
+    return _think_fail_v328(failed328, pres328)
+   var fgzf328: float = float(fgzraw328)
+   var fgzdiff328: float = azf328 - fgzf328
+   if not is_finite(fgzdiff328):
+    return _think_fail_v328(failed328, pres328)
+   var fgzterm328: float = fgzdiff328 * 0.5
+   if not is_finite(fgzterm328):
+    return _think_fail_v328(failed328, pres328)
+   var fgzafter328: float = fgzf328 + fgzterm328
+   if not is_finite(fgzafter328):
+    return _think_fail_v328(failed328, pres328)
+   out328["fleet_grp_z_after_out"] = fgzafter328
+   acts328.append("fleet_grp_z_after_out")
+   grpcopy328["z"] = fgzafter328
+   out328["fleet_centre_wording"] = "flee expiry group centre halfway move wording only; the literal assignments to the group x and z fields are never executed against production group records"
+   acts328.append("fleet_centre_wording")
+  var thxpres328: bool = acopy328.has("thx")
+  pres328["thx_present"] = thxpres328
+  out328["thx_present"] = thxpres328
+  acts328.append("thx_present")
+  if not thxpres328:
+   return _think_fail_v328(failed328, pres328)
+  var thxraw328b = _think_copy_v328(acopy328["thx"])
+  out328["thx_in"] = _think_copy_v328(thxraw328b)
+  acts328.append("thx_in")
+  if not _think_is_num_v328(thxraw328b):
+   return _think_fail_v328(failed328, pres328)
+  var thxf328: float = float(thxraw328b)
+  var fx328: float = axf328 - thxf328
+  if not is_finite(fx328):
+   return _think_fail_v328(failed328, pres328)
+  out328["fx_out"] = fx328
+  acts328.append("fx_out")
+  var thzpres328: bool = acopy328.has("thz")
+  pres328["thz_present"] = thzpres328
+  out328["thz_present"] = thzpres328
+  acts328.append("thz_present")
+  if not thzpres328:
+   return _think_fail_v328(failed328, pres328)
+  var thzraw328b = _think_copy_v328(acopy328["thz"])
+  out328["thz_in"] = _think_copy_v328(thzraw328b)
+  acts328.append("thz_in")
+  if not _think_is_num_v328(thzraw328b):
+   return _think_fail_v328(failed328, pres328)
+  var thzf328: float = float(thzraw328b)
+  var fz328: float = azf328 - thzf328
+  if not is_finite(fz328):
+   return _think_fail_v328(failed328, pres328)
+  out328["fz_out"] = fz328
+  acts328.append("fz_out")
+  var fxsq328: float = fx328 * fx328
+  if not is_finite(fxsq328):
+   return _think_fail_v328(failed328, pres328)
+  var fzsq328: float = fz328 * fz328
+  if not is_finite(fzsq328):
+   return _think_fail_v328(failed328, pres328)
+  var flsumsq328: float = fxsq328 + fzsq328
+  if not is_finite(flsumsq328):
+   return _think_fail_v328(failed328, pres328)
+  out328["flee_l_sumsq_out"] = flsumsq328
+  acts328.append("flee_l_sumsq_out")
+  var flraw328: float = sqrt(flsumsq328)
+  if not is_finite(flraw328):
+   return _think_fail_v328(failed328, pres328)
+  out328["flee_l_raw_out"] = flraw328
+  acts328.append("flee_l_raw_out")
+  var flzero328: bool = flraw328 == 0.0
+  out328["flee_l_zero_out"] = flzero328
+  acts328.append("flee_l_zero_out")
+  var flused328: float = 1.0 if flzero328 else flraw328
+  out328["flee_l_used_out"] = flused328
+  acts328.append("flee_l_used_out")
+  var hxpres328: bool = acopy328.has("hx")
+  pres328["flee_hx_present"] = hxpres328
+  out328["flee_hx_present"] = hxpres328
+  acts328.append("flee_hx_present")
+  var hxabove328: bool = false
+  if hxpres328:
+   var hxraw328 = _think_copy_v328(acopy328["hx"])
+   out328["flee_hx_in"] = _think_copy_v328(hxraw328)
+   acts328.append("flee_hx_in")
+   if not _think_is_num_v328(hxraw328):
+    return _think_fail_v328(failed328, pres328)
+   hxabove328 = float(hxraw328) > 0.0
+  else:
+   out328["flee_hx_in"] = null
+   acts328.append("flee_hx_in")
+  out328["flee_hx_above_zero_out"] = hxabove328
+  acts328.append("flee_hx_above_zero_out")
+  var fdivx328: float = fx328 / flused328
+  if not is_finite(fdivx328):
+   return _think_fail_v328(failed328, pres328)
+  out328["flee_want_divx_out"] = fdivx328
+  acts328.append("flee_want_divx_out")
+  var fdivz328: float = fz328 / flused328
+  if not is_finite(fdivz328):
+   return _think_fail_v328(failed328, pres328)
+  out328["flee_want_divz_out"] = fdivz328
+  acts328.append("flee_want_divz_out")
+  var fatan328: float = atan2(fdivx328, fdivz328)
+  if not is_finite(fatan328):
+   return _think_fail_v328(failed328, pres328)
+  out328["flee_want_atan_out"] = fatan328
+  acts328.append("flee_want_atan_out")
+  var fsign328: float = 0.25 if hxabove328 else -0.25
+  out328["flee_want_sign_out"] = fsign328
+  acts328.append("flee_want_sign_out")
+  var fwant328: float = fatan328 + fsign328
+  if not is_finite(fwant328):
+   return _think_fail_v328(failed328, pres328)
+  out328["flee_want_out"] = fwant328
+  acts328.append("flee_want_out")
+  var kbpres328: bool = acopy328.has("kb")
+  pres328["kb_present"] = kbpres328
+  out328["kb_present"] = kbpres328
+  acts328.append("kb_present")
+  kbready328 = true
+  if kbpres328:
+   kbraw328 = _think_copy_v328(acopy328["kb"])
+  out328["kb_in"] = _think_copy_v328(kbraw328)
+  acts328.append("kb_in")
+  kbisstr328 = typeof(kbraw328) == TYPE_STRING
+  out328["kb_is_string_out"] = kbisstr328
+  acts328.append("kb_is_string_out")
+  var runpres328: bool = rd328.has("run_in")
+  pres328["run_tab_present"] = runpres328
+  out328["run_tab_present"] = runpres328
+  acts328.append("run_tab_present")
+  var runhit328: bool = false
+  var runval328 = null
+  var runtruth328: bool = false
+  var runref328 = 3.6
+  var runfallback328: bool = true
+  if runpres328:
+   var runrawtab328 = rd328["run_in"]
+   if typeof(runrawtab328) != TYPE_DICTIONARY:
+    return _think_fail_v328(failed328, pres328)
+   var runtab328: Dictionary = (runrawtab328 as Dictionary).duplicate(true)
+   out328["run_tab_in"] = runtab328.duplicate(true)
+   acts328.append("run_tab_in")
+   if kbisstr328 and runtab328.has(String(kbraw328)):
+    runhit328 = true
+    runval328 = _think_copy_v328(runtab328[String(kbraw328)])
+    runtruth328 = _hp_paint_truthy_v279(runval328)
+  else:
+   out328["run_tab_in"] = null
+   acts328.append("run_tab_in")
+  out328["run_tab_hit_out"] = runhit328
+  acts328.append("run_tab_hit_out")
+  out328["run_tab_value_in"] = _think_copy_v328(runval328)
+  acts328.append("run_tab_value_in")
+  out328["run_tab_truthy_out"] = runtruth328
+  acts328.append("run_tab_truthy_out")
+  if runtruth328:
+   runref328 = _think_copy_v328(runval328)
+   runfallback328 = false
+  out328["run_ref_out"] = _think_copy_v328(runref328)
+  acts328.append("run_ref_out")
+  out328["run_ref_fallback_out"] = runfallback328
+  acts328.append("run_ref_fallback_out")
+  out328["flee_step_wording"] = "flee step return wording only; the literal step call with the recorded dt, heading, literal 4.6 speed, literal Run clip, run-table-or-3.6 reference and true run flag is never executed and no step result is returned or invented"
+  acts328.append("flee_step_wording")
+  out328["branch"] = "think_flee_return"
+  out328["result"] = false
+  out328["actions"] = acts328
+  return out328
+ if not dtready328:
+  var dtpres328: bool = rd328.has("dt_in")
+  pres328["dt_present"] = dtpres328
+  if not dtpres328:
+   return _think_fail_v328(failed328, pres328)
+  dtraw328 = _think_copy_v328(rd328["dt_in"])
+  out328["dt_present"] = true
+  acts328.append("dt_present")
+  out328["dt_in"] = _think_copy_v328(dtraw328)
+  acts328.append("dt_in")
+  if not _think_is_num_v328(dtraw328):
+   return _think_fail_v328(failed328, pres328)
+  dtf328 = float(dtraw328)
+  dtready328 = true
+ var tpres328: bool = acopy328.has("t")
+ pres328["t_present"] = tpres328
+ out328["t_present"] = tpres328
+ acts328.append("t_present")
+ if not tpres328:
+  return _think_fail_v328(failed328, pres328)
+ var traw328 = _think_copy_v328(acopy328["t"])
+ out328["t_before_in"] = _think_copy_v328(traw328)
+ acts328.append("t_before_in")
+ if not _think_is_num_v328(traw328):
+  return _think_fail_v328(failed328, pres328)
+ var tf328: float = float(traw328)
+ var tafter328: float = tf328 - dtf328
+ if not is_finite(tafter328):
+  return _think_fail_v328(failed328, pres328)
+ out328["t_after_out"] = tafter328
+ acts328.append("t_after_out")
+ acopy328["t"] = tafter328
+ tcur328 = tafter328
+ var wstatepres328: bool = acopy328.has("state")
+ pres328["walk_state_present"] = wstatepres328
+ out328["walk_state_present"] = wstatepres328
+ acts328.append("walk_state_present")
+ var wstateval328 = null
+ if wstatepres328:
+  wstateval328 = _think_copy_v328(acopy328["state"])
+ out328["walk_state_in"] = _think_copy_v328(wstateval328)
+ acts328.append("walk_state_in")
+ var wiswalk328: bool = typeof(wstateval328) == TYPE_STRING and String(wstateval328) == "walk"
+ var wisshy328: bool = typeof(wstateval328) == TYPE_STRING and String(wstateval328) == "shy"
+ out328["walk_is_walk_out"] = wiswalk328
+ acts328.append("walk_is_walk_out")
+ out328["walk_is_shy_out"] = wisshy328
+ acts328.append("walk_is_shy_out")
+ var walkgate328: bool = wiswalk328 or wisshy328
+ out328["walk_gate_out"] = walkgate328
+ acts328.append("walk_gate_out")
+ if walkgate328:
+  var wtxpres328: bool = acopy328.has("tx")
+  pres328["walk_tx_present"] = wtxpres328
+  out328["walk_tx_present"] = wtxpres328
+  acts328.append("walk_tx_present")
+  if not wtxpres328:
+   return _think_fail_v328(failed328, pres328)
+  var wtxraw328 = _think_copy_v328(acopy328["tx"])
+  out328["walk_tx_in"] = _think_copy_v328(wtxraw328)
+  acts328.append("walk_tx_in")
+  if not _think_is_num_v328(wtxraw328):
+   return _think_fail_v328(failed328, pres328)
+  var wtxf328: float = float(wtxraw328)
+  var wdx328: float = wtxf328 - axf328
+  if not is_finite(wdx328):
+   return _think_fail_v328(failed328, pres328)
+  out328["walk_dx_out"] = wdx328
+  acts328.append("walk_dx_out")
+  var wtzpres328: bool = acopy328.has("tz")
+  pres328["walk_tz_present"] = wtzpres328
+  out328["walk_tz_present"] = wtzpres328
+  acts328.append("walk_tz_present")
+  if not wtzpres328:
+   return _think_fail_v328(failed328, pres328)
+  var wtzraw328 = _think_copy_v328(acopy328["tz"])
+  out328["walk_tz_in"] = _think_copy_v328(wtzraw328)
+  acts328.append("walk_tz_in")
+  if not _think_is_num_v328(wtzraw328):
+   return _think_fail_v328(failed328, pres328)
+  var wtzf328: float = float(wtzraw328)
+  var wdz328: float = wtzf328 - azf328
+  if not is_finite(wdz328):
+   return _think_fail_v328(failed328, pres328)
+  out328["walk_dz_out"] = wdz328
+  acts328.append("walk_dz_out")
+  var wdxsq328: float = wdx328 * wdx328
+  if not is_finite(wdxsq328):
+   return _think_fail_v328(failed328, pres328)
+  var wdzsq328: float = wdz328 * wdz328
+  if not is_finite(wdzsq328):
+   return _think_fail_v328(failed328, pres328)
+  var wsumsq328b: float = wdxsq328 + wdzsq328
+  if not is_finite(wsumsq328b):
+   return _think_fail_v328(failed328, pres328)
+  out328["walk_l_sumsq_out"] = wsumsq328b
+  acts328.append("walk_l_sumsq_out")
+  var wl328: float = sqrt(wsumsq328b)
+  if not is_finite(wl328):
+   return _think_fail_v328(failed328, pres328)
+  out328["walk_l_out"] = wl328
+  acts328.append("walk_l_out")
+  var wlbelow328: bool = not (wl328 >= 0.5)
+  out328["walk_l_below0p5_out"] = wlbelow328
+  acts328.append("walk_l_below0p5_out")
+  var wexpiry328: bool = false
+  if wlbelow328:
+   wexpiry328 = true
+  else:
+   var wtbelow328: bool = not (tafter328 >= -14.0)
+   out328["walk_t_below_minus14_out"] = wtbelow328
+   acts328.append("walk_t_below_minus14_out")
+   wexpiry328 = wtbelow328
+  out328["walk_expiry_out"] = wexpiry328
+  acts328.append("walk_expiry_out")
+  if wexpiry328:
+   out328["walk_expire_state_set_out"] = "idle"
+   acts328.append("walk_expire_state_set_out")
+   acopy328["state"] = "idle"
+   var wedr328: Array = _think_draw_v328(drawst328, rd328, "draws_in")
+   pres328["draws_present"] = bool(wedr328[3])
+   if not bool(wedr328[0]):
+    return _think_fail_v328(failed328, pres328)
+   if out328["draws_present"] == null:
+    out328["draws_present"] = true
+    acts328.append("draws_present")
+   var wedval328: float = float(wedr328[1])
+   out328["walk_expire_t_draw_present"] = true
+   acts328.append("walk_expire_t_draw_present")
+   pres328["walk_expire_t_draw_present"] = true
+   out328["walk_expire_t_draw_in"] = _think_copy_v328(wedr328[2])
+   acts328.append("walk_expire_t_draw_in")
+   out328["walk_expire_t_draw_out"] = wedval328
+   acts328.append("walk_expire_t_draw_out")
+   out328["walk_expire_t_draw_idx_out"] = int(wedr328[4])
+   acts328.append("walk_expire_t_draw_idx_out")
+   var weterm328: float = wedval328 * 3.0
+   if not is_finite(weterm328):
+    return _think_fail_v328(failed328, pres328)
+   var weafter328: float = 1.0 + weterm328
+   if not is_finite(weafter328):
+    return _think_fail_v328(failed328, pres328)
+   out328["walk_expire_t_after_out"] = weafter328
+   acts328.append("walk_expire_t_after_out")
+   acopy328["t"] = weafter328
+   tcur328 = weafter328
+  else:
+   var wwant328: float = atan2(wdx328, wdz328)
+   if not is_finite(wwant328):
+    return _think_fail_v328(failed328, pres328)
+   out328["walk_want_out"] = wwant328
+   acts328.append("walk_want_out")
+   out328["walk_speed_is_shy_out"] = wisshy328
+   acts328.append("walk_speed_is_shy_out")
+   var walkspeed328 = null
+   if wisshy328:
+    if not refready328:
+     var wrefpres328: bool = acopy328.has("ref")
+     pres328["ref_present"] = wrefpres328
+     out328["ref_present"] = wrefpres328
+     acts328.append("ref_present")
+     if not wrefpres328:
+      return _think_fail_v328(failed328, pres328)
+     refraw328 = _think_copy_v328(acopy328["ref"])
+     out328["ref_in"] = _think_copy_v328(refraw328)
+     acts328.append("ref_in")
+     if not _think_is_num_v328(refraw328):
+      return _think_fail_v328(failed328, pres328)
+     reff328 = float(refraw328)
+     refready328 = true
+    var wshyspeed328: float = reff328 * 2.4
+    if not is_finite(wshyspeed328):
+     return _think_fail_v328(failed328, pres328)
+    out328["shy_speed_out"] = wshyspeed328
+    acts328.append("shy_speed_out")
+    walkspeed328 = wshyspeed328
+   else:
+    var wspdpres328: bool = acopy328.has("spd")
+    pres328["spd_present"] = wspdpres328
+    out328["spd_present"] = wspdpres328
+    acts328.append("spd_present")
+    var wspdraw328 = null
+    if wspdpres328:
+     wspdraw328 = _think_copy_v328(acopy328["spd"])
+    out328["spd_in"] = _think_copy_v328(wspdraw328)
+    acts328.append("spd_in")
+    walkspeed328 = _think_copy_v328(wspdraw328)
+   out328["walk_speed_out"] = _think_copy_v328(walkspeed328)
+   acts328.append("walk_speed_out")
+   var wcrefpres328: bool = acopy328.has("cref")
+   pres328["cref_present"] = wcrefpres328
+   out328["cref_present"] = wcrefpres328
+   acts328.append("cref_present")
+   var wcrefraw328 = null
+   var wcreftruth328: bool = false
+   if wcrefpres328:
+    wcrefraw328 = _think_copy_v328(acopy328["cref"])
+    wcreftruth328 = _hp_paint_truthy_v279(wcrefraw328)
+   out328["cref_in"] = _think_copy_v328(wcrefraw328)
+   acts328.append("cref_in")
+   out328["cref_truthy_out"] = wcreftruth328
+   acts328.append("cref_truthy_out")
+   var wstepref328 = null
+   if wcreftruth328:
+    wstepref328 = _think_copy_v328(wcrefraw328)
+   else:
+    if not refready328:
+     var wref2pres328: bool = acopy328.has("ref")
+     pres328["ref_present"] = wref2pres328
+     out328["ref_present"] = wref2pres328
+     acts328.append("ref_present")
+     if not wref2pres328:
+      return _think_fail_v328(failed328, pres328)
+     refraw328 = _think_copy_v328(acopy328["ref"])
+     out328["ref_in"] = _think_copy_v328(refraw328)
+     acts328.append("ref_in")
+     if not _think_is_num_v328(refraw328):
+      return _think_fail_v328(failed328, pres328)
+     reff328 = float(refraw328)
+     refready328 = true
+    else:
+     if out328["ref_present"] == null:
+      out328["ref_present"] = true
+      acts328.append("ref_present")
+     if out328["ref_in"] == null:
+      out328["ref_in"] = _think_copy_v328(refraw328)
+      acts328.append("ref_in")
+    wstepref328 = _think_copy_v328(refraw328)
+   out328["walk_step_ref_out"] = _think_copy_v328(wstepref328)
+   acts328.append("walk_step_ref_out")
+   out328["walk_step_wording"] = "walk step return wording only; the literal step call with the recorded dt, atan2 heading, shy-scaled reference or speed field, literal Walk clip, cref-or-reference value and false run flag is never executed and no step result is returned or invented"
+   acts328.append("walk_step_wording")
+   out328["branch"] = "think_walk_return"
+   out328["result"] = false
+   out328["actions"] = acts328
+   return out328
+ var dectbelow328: bool = not (tcur328 > 0.0)
+ out328["dec_t_at_or_below_out"] = dectbelow328
+ acts328.append("dec_t_at_or_below_out")
+ if dectbelow328:
+  var qdr328: Array = _think_draw_v328(drawst328, rd328, "draws_in")
+  pres328["draws_present"] = bool(qdr328[3])
+  if not bool(qdr328[0]):
+   return _think_fail_v328(failed328, pres328)
+  if out328["draws_present"] == null:
+   out328["draws_present"] = true
+   acts328.append("draws_present")
+  var qval328: float = float(qdr328[1])
+  out328["dec_q_draw_present"] = true
+  acts328.append("dec_q_draw_present")
+  pres328["dec_q_draw_present"] = true
+  out328["dec_q_draw_in"] = _think_copy_v328(qdr328[2])
+  acts328.append("dec_q_draw_in")
+  out328["dec_q_draw_out"] = qval328
+  acts328.append("dec_q_draw_out")
+  out328["dec_q_draw_idx_out"] = int(qdr328[4])
+  acts328.append("dec_q_draw_idx_out")
+  var qbelow05328: bool = not (qval328 >= 0.5)
+  out328["dec_q_below0p5_out"] = qbelow05328
+  acts328.append("dec_q_below0p5_out")
+  if qbelow05328:
+   out328["dec_branch_out"] = "graze"
+   acts328.append("dec_branch_out")
+   out328["dec_state_set_out"] = "graze"
+   acts328.append("dec_state_set_out")
+   acopy328["state"] = "graze"
+   var gtdr328: Array = _think_draw_v328(drawst328, rd328, "draws_in")
+   pres328["draws_present"] = bool(gtdr328[3])
+   if not bool(gtdr328[0]):
+    return _think_fail_v328(failed328, pres328)
+   var gtval328: float = float(gtdr328[1])
+   out328["dec_t_draw_present"] = true
+   acts328.append("dec_t_draw_present")
+   pres328["dec_t_draw_present"] = true
+   out328["dec_t_draw_in"] = _think_copy_v328(gtdr328[2])
+   acts328.append("dec_t_draw_in")
+   out328["dec_t_draw_out"] = gtval328
+   acts328.append("dec_t_draw_out")
+   out328["dec_t_draw_idx_out"] = int(gtdr328[4])
+   acts328.append("dec_t_draw_idx_out")
+   var gtterm328: float = gtval328 * 7.0
+   if not is_finite(gtterm328):
+    return _think_fail_v328(failed328, pres328)
+   var gtafter328: float = 5.0 + gtterm328
+   if not is_finite(gtafter328):
+    return _think_fail_v328(failed328, pres328)
+   out328["dec_t_after_out"] = gtafter328
+   acts328.append("dec_t_after_out")
+   acopy328["t"] = gtafter328
+   tcur328 = gtafter328
+  else:
+   var qbelow72328: bool = not (qval328 >= 0.72)
+   out328["dec_q_below0p72_out"] = qbelow72328
+   acts328.append("dec_q_below0p72_out")
+   if qbelow72328:
+    out328["dec_branch_out"] = "idle"
+    acts328.append("dec_branch_out")
+    out328["dec_state_set_out"] = "idle"
+    acts328.append("dec_state_set_out")
+    acopy328["state"] = "idle"
+    var itd328: Array = _think_draw_v328(drawst328, rd328, "draws_in")
+    pres328["draws_present"] = bool(itd328[3])
+    if not bool(itd328[0]):
+     return _think_fail_v328(failed328, pres328)
+    var itval328: float = float(itd328[1])
+    out328["dec_t_draw_present"] = true
+    acts328.append("dec_t_draw_present")
+    pres328["dec_t_draw_present"] = true
+    out328["dec_t_draw_in"] = _think_copy_v328(itd328[2])
+    acts328.append("dec_t_draw_in")
+    out328["dec_t_draw_out"] = itval328
+    acts328.append("dec_t_draw_out")
+    out328["dec_t_draw_idx_out"] = int(itd328[4])
+    acts328.append("dec_t_draw_idx_out")
+    var itterm328: float = itval328 * 4.0
+    if not is_finite(itterm328):
+     return _think_fail_v328(failed328, pres328)
+    var itafter328: float = 3.0 + itterm328
+    if not is_finite(itafter328):
+     return _think_fail_v328(failed328, pres328)
+    out328["dec_t_after_out"] = itafter328
+    acts328.append("dec_t_after_out")
+    acopy328["t"] = itafter328
+    tcur328 = itafter328
+   else:
+    out328["dec_branch_out"] = "wander"
+    acts328.append("dec_branch_out")
+    var attempts328: Array = []
+    var waccepted328: bool = false
+    var wacceptidx328 = null
+    var radready328: bool = false
+    var radf328: float = 0.0
+    var gxready328: bool = false
+    var gxf328b: float = 0.0
+    var gzready328: bool = false
+    var gzf328b: float = 0.0
+    var okready328: bool = false
+    var oktruth328: bool = false
+    for k328 in range(5):
+     var arec328: Dictionary = {}
+     arec328["k_out"] = k328
+     arec328["ang_draw_present"] = null
+     arec328["ang_draw_in"] = null
+     arec328["ang_draw_out"] = null
+     arec328["ang_draw_idx_out"] = null
+     arec328["ang_out"] = null
+     arec328["rr_draw_present"] = null
+     arec328["rr_draw_in"] = null
+     arec328["rr_draw_out"] = null
+     arec328["rr_draw_idx_out"] = null
+     arec328["rr_sqrt_out"] = null
+     arec328["rr_out"] = null
+     arec328["cos_ang_out"] = null
+     arec328["x_cos_term_out"] = null
+     arec328["x_out"] = null
+     arec328["sin_ang_out"] = null
+     arec328["z_sin_term_out"] = null
+     arec328["z_out"] = null
+     arec328["wdx_out"] = null
+     arec328["wdz_out"] = null
+     arec328["wdist_sumsq_out"] = null
+     arec328["wdist_out"] = null
+     arec328["dist_above1p5_out"] = null
+     arec328["ok_result_present"] = null
+     arec328["ok_result_in"] = null
+     arec328["ok_result_truthy_out"] = null
+     arec328["validity_out"] = null
+     arec328["accepted_out"] = null
+     var adr328: Array = _think_draw_v328(drawst328, rd328, "draws_in")
+     pres328["draws_present"] = bool(adr328[3])
+     if not bool(adr328[0]):
+      return _think_fail_v328(failed328, pres328)
+     if out328["draws_present"] == null:
+      out328["draws_present"] = true
+      acts328.append("draws_present")
+     var adval328: float = float(adr328[1])
+     arec328["ang_draw_present"] = true
+     arec328["ang_draw_in"] = _think_copy_v328(adr328[2])
+     arec328["ang_draw_out"] = adval328
+     arec328["ang_draw_idx_out"] = int(adr328[4])
+     var angterm328: float = adval328 * tau328
+     if not is_finite(angterm328):
+      return _think_fail_v328(failed328, pres328)
+     arec328["ang_out"] = angterm328
+     var rdr328: Array = _think_draw_v328(drawst328, rd328, "draws_in")
+     pres328["draws_present"] = bool(rdr328[3])
+     if not bool(rdr328[0]):
+      return _think_fail_v328(failed328, pres328)
+     var rdval328: float = float(rdr328[1])
+     arec328["rr_draw_present"] = true
+     arec328["rr_draw_in"] = _think_copy_v328(rdr328[2])
+     arec328["rr_draw_out"] = rdval328
+     arec328["rr_draw_idx_out"] = int(rdr328[4])
+     if not radready328:
+      if not grpdict328:
+       pres328["wander_rad_present"] = false
+       return _think_fail_v328(failed328, pres328)
+      var radpres328: bool = grpcopy328.has("rad")
+      pres328["wander_rad_present"] = radpres328
+      out328["wander_rad_present"] = radpres328
+      acts328.append("wander_rad_present")
+      if not radpres328:
+       return _think_fail_v328(failed328, pres328)
+      var radraw328 = _think_copy_v328(grpcopy328["rad"])
+      out328["wander_rad_in"] = _think_copy_v328(radraw328)
+      acts328.append("wander_rad_in")
+      if not _think_is_num_v328(radraw328):
+       return _think_fail_v328(failed328, pres328)
+      radf328 = float(radraw328)
+      radready328 = true
+     var rrsqrt328: float = sqrt(rdval328)
+     if not is_finite(rrsqrt328):
+      return _think_fail_v328(failed328, pres328)
+     arec328["rr_sqrt_out"] = rrsqrt328
+     var rrterm328: float = rrsqrt328 * radf328
+     if not is_finite(rrterm328):
+      return _think_fail_v328(failed328, pres328)
+     arec328["rr_out"] = rrterm328
+     if not gxready328:
+      var gxpres328b: bool = grpcopy328.has("x")
+      pres328["wander_gx_present"] = gxpres328b
+      out328["wander_gx_present"] = gxpres328b
+      acts328.append("wander_gx_present")
+      if not gxpres328b:
+       return _think_fail_v328(failed328, pres328)
+      var gxraw328b = _think_copy_v328(grpcopy328["x"])
+      out328["wander_gx_in"] = _think_copy_v328(gxraw328b)
+      acts328.append("wander_gx_in")
+      if not _think_is_num_v328(gxraw328b):
+       return _think_fail_v328(failed328, pres328)
+      gxf328b = float(gxraw328b)
+      gxready328 = true
+     var cosang328: float = cos(angterm328)
+     if not is_finite(cosang328):
+      return _think_fail_v328(failed328, pres328)
+     arec328["cos_ang_out"] = cosang328
+     var xcosterm328: float = cosang328 * rrterm328
+     if not is_finite(xcosterm328):
+      return _think_fail_v328(failed328, pres328)
+     arec328["x_cos_term_out"] = xcosterm328
+     var wx328c: float = gxf328b + xcosterm328
+     if not is_finite(wx328c):
+      return _think_fail_v328(failed328, pres328)
+     arec328["x_out"] = wx328c
+     if not gzready328:
+      var gzpres328b: bool = grpcopy328.has("z")
+      pres328["wander_gz_present"] = gzpres328b
+      out328["wander_gz_present"] = gzpres328b
+      acts328.append("wander_gz_present")
+      if not gzpres328b:
+       return _think_fail_v328(failed328, pres328)
+      var gzraw328b = _think_copy_v328(grpcopy328["z"])
+      out328["wander_gz_in"] = _think_copy_v328(gzraw328b)
+      acts328.append("wander_gz_in")
+      if not _think_is_num_v328(gzraw328b):
+       return _think_fail_v328(failed328, pres328)
+      gzf328b = float(gzraw328b)
+      gzready328 = true
+     var sinang328: float = sin(angterm328)
+     if not is_finite(sinang328):
+      return _think_fail_v328(failed328, pres328)
+     arec328["sin_ang_out"] = sinang328
+     var zsinterm328: float = sinang328 * rrterm328
+     if not is_finite(zsinterm328):
+      return _think_fail_v328(failed328, pres328)
+     arec328["z_sin_term_out"] = zsinterm328
+     var wz328c: float = gzf328b + zsinterm328
+     if not is_finite(wz328c):
+      return _think_fail_v328(failed328, pres328)
+     arec328["z_out"] = wz328c
+     var wdx328c: float = wx328c - axf328
+     if not is_finite(wdx328c):
+      return _think_fail_v328(failed328, pres328)
+     arec328["wdx_out"] = wdx328c
+     var wdz328c: float = wz328c - azf328
+     if not is_finite(wdz328c):
+      return _think_fail_v328(failed328, pres328)
+     arec328["wdz_out"] = wdz328c
+     var wdxsq328c: float = wdx328c * wdx328c
+     if not is_finite(wdxsq328c):
+      return _think_fail_v328(failed328, pres328)
+     var wdzsq328c: float = wdz328c * wdz328c
+     if not is_finite(wdzsq328c):
+      return _think_fail_v328(failed328, pres328)
+     var wsumsq328c: float = wdxsq328c + wdzsq328c
+     if not is_finite(wsumsq328c):
+      return _think_fail_v328(failed328, pres328)
+     arec328["wdist_sumsq_out"] = wsumsq328c
+     var wdist328c: float = sqrt(wsumsq328c)
+     if not is_finite(wdist328c):
+      return _think_fail_v328(failed328, pres328)
+     arec328["wdist_out"] = wdist328c
+     var distabove328: bool = wdist328c > 1.5
+     arec328["dist_above1p5_out"] = distabove328
+     var validity328: bool = false
+     if distabove328:
+      if not okready328:
+       var okpres328: bool = grpcopy328.has("ok")
+       pres328["ok_present"] = okpres328
+       out328["ok_present"] = okpres328
+       acts328.append("ok_present")
+       var okval328 = null
+       if okpres328:
+        okval328 = _think_copy_v328(grpcopy328["ok"])
+        oktruth328 = _hp_paint_truthy_v279(okval328)
+       out328["ok_in"] = _think_copy_v328(okval328)
+       acts328.append("ok_in")
+       out328["ok_truthy_out"] = oktruth328
+       acts328.append("ok_truthy_out")
+       okready328 = true
+      if oktruth328:
+       var okr328: Array = _think_any_v328(okst328, rd328, "ok_results_in")
+       pres328["ok_results_present"] = bool(okr328[2])
+       if not bool(okr328[0]):
+        return _think_fail_v328(failed328, pres328)
+       if out328["ok_results_present"] == null:
+        out328["ok_results_present"] = true
+        acts328.append("ok_results_present")
+       var okres328 = _think_copy_v328(okr328[1])
+       var okreset328: bool = _hp_paint_truthy_v279(okres328)
+       arec328["ok_result_present"] = true
+       arec328["ok_result_in"] = _think_copy_v328(okres328)
+       arec328["ok_result_truthy_out"] = okreset328
+       validity328 = okreset328
+      arec328["validity_out"] = validity328
+     var acc328: bool = distabove328 and validity328
+     arec328["accepted_out"] = acc328
+     attempts328.append(arec328)
+     if acc328:
+      waccepted328 = true
+      wacceptidx328 = k328
+      break
+    out328["attempts_out"] = attempts328
+    acts328.append("attempts_out")
+    out328["wander_accepted_out"] = waccepted328
+    acts328.append("wander_accepted_out")
+    out328["wander_accept_idx_out"] = wacceptidx328
+    acts328.append("wander_accept_idx_out")
+    if waccepted328:
+     var accrec328: Dictionary = attempts328[int(wacceptidx328)]
+     out328["wander_tx_out"] = _think_copy_v328(accrec328["x_out"])
+     acts328.append("wander_tx_out")
+     out328["wander_tz_out"] = _think_copy_v328(accrec328["z_out"])
+     acts328.append("wander_tz_out")
+     out328["dec_state_set_out"] = "walk"
+     acts328.append("dec_state_set_out")
+     acopy328["state"] = "walk"
+     acopy328["tx"] = _think_copy_v328(accrec328["x_out"])
+     acopy328["tz"] = _think_copy_v328(accrec328["z_out"])
+     acopy328["t"] = 0.0
+     if not refready328:
+      var wrefpres328b: bool = acopy328.has("ref")
+      pres328["ref_present"] = wrefpres328b
+      out328["ref_present"] = wrefpres328b
+      acts328.append("ref_present")
+      if not wrefpres328b:
+       return _think_fail_v328(failed328, pres328)
+      refraw328 = _think_copy_v328(acopy328["ref"])
+      out328["ref_in"] = _think_copy_v328(refraw328)
+      acts328.append("ref_in")
+      if not _think_is_num_v328(refraw328):
+       return _think_fail_v328(failed328, pres328)
+      reff328 = float(refraw328)
+      refready328 = true
+     var sdr328: Array = _think_draw_v328(drawst328, rd328, "draws_in")
+     pres328["draws_present"] = bool(sdr328[3])
+     if not bool(sdr328[0]):
+      return _think_fail_v328(failed328, pres328)
+     if out328["draws_present"] == null:
+      out328["draws_present"] = true
+      acts328.append("draws_present")
+     var sdval328: float = float(sdr328[1])
+     out328["wander_spd_draw_present"] = true
+     acts328.append("wander_spd_draw_present")
+     pres328["wander_spd_draw_present"] = true
+     out328["wander_spd_draw_in"] = _think_copy_v328(sdr328[2])
+     acts328.append("wander_spd_draw_in")
+     out328["wander_spd_draw_out"] = sdval328
+     acts328.append("wander_spd_draw_out")
+     out328["wander_spd_draw_idx_out"] = int(sdr328[4])
+     acts328.append("wander_spd_draw_idx_out")
+     var sdfterm328: float = sdval328 * 0.3
+     if not is_finite(sdfterm328):
+      return _think_fail_v328(failed328, pres328)
+     var sdfactor328: float = 1.05 + sdfterm328
+     if not is_finite(sdfactor328):
+      return _think_fail_v328(failed328, pres328)
+     out328["wander_speed_factor_out"] = sdfactor328
+     acts328.append("wander_speed_factor_out")
+     var wspdafter328: float = reff328 * sdfactor328
+     if not is_finite(wspdafter328):
+      return _think_fail_v328(failed328, pres328)
+     out328["wander_spd_after_out"] = wspdafter328
+     acts328.append("wander_spd_after_out")
+     acopy328["spd"] = wspdafter328
+    else:
+     var nwpres328: bool = acopy328.has("state")
+     pres328["wander_state_notwalk_present"] = nwpres328
+     out328["wander_state_notwalk_present"] = nwpres328
+     acts328.append("wander_state_notwalk_present")
+     var nwval328 = null
+     if nwpres328:
+      nwval328 = _think_copy_v328(acopy328["state"])
+     out328["wander_state_notwalk_in"] = _think_copy_v328(nwval328)
+     acts328.append("wander_state_notwalk_in")
+     var nwiswalk328: bool = typeof(nwval328) == TYPE_STRING and String(nwval328) == "walk"
+     out328["wander_state_is_walk_out"] = nwiswalk328
+     acts328.append("wander_state_is_walk_out")
+     if not nwiswalk328:
+      out328["wander_idle_state_set_out"] = "idle"
+      acts328.append("wander_idle_state_set_out")
+      out328["wander_idle_t_set_out"] = 2
+      acts328.append("wander_idle_t_set_out")
+      out328["dec_state_set_out"] = "idle"
+      acts328.append("dec_state_set_out")
+      acopy328["state"] = "idle"
+      acopy328["t"] = 2.0
+ var fstatepres328: bool = acopy328.has("state")
+ pres328["final_state_present"] = fstatepres328
+ out328["final_state_present"] = fstatepres328
+ acts328.append("final_state_present")
+ var fstateval328 = null
+ if fstatepres328:
+  fstateval328 = _think_copy_v328(acopy328["state"])
+ out328["final_state_in"] = _think_copy_v328(fstateval328)
+ acts328.append("final_state_in")
+ var fisgraze328: bool = typeof(fstateval328) == TYPE_STRING and String(fstateval328) == "graze"
+ var fisidle328: bool = typeof(fstateval328) == TYPE_STRING and String(fstateval328) == "idle"
+ out328["final_is_graze_out"] = fisgraze328
+ acts328.append("final_is_graze_out")
+ out328["final_is_idle_out"] = fisidle328
+ acts328.append("final_is_idle_out")
+ if fisgraze328:
+  out328["final_branch_out"] = "graze"
+  acts328.append("final_branch_out")
+  if not kbready328:
+   var gkbpres328: bool = acopy328.has("kb")
+   pres328["kb_present"] = gkbpres328
+   out328["kb_present"] = gkbpres328
+   acts328.append("kb_present")
+   kbready328 = true
+   if gkbpres328:
+    kbraw328 = _think_copy_v328(acopy328["kb"])
+   out328["kb_in"] = _think_copy_v328(kbraw328)
+   acts328.append("kb_in")
+   kbisstr328 = typeof(kbraw328) == TYPE_STRING
+   out328["kb_is_string_out"] = kbisstr328
+   acts328.append("kb_is_string_out")
+  var grazpres328: bool = rd328.has("graze_in")
+  pres328["graze_tab_present"] = grazpres328
+  out328["graze_tab_present"] = grazpres328
+  acts328.append("graze_tab_present")
+  var grazhit328: bool = false
+  var grazval328 = null
+  var graztruth328: bool = false
+  if grazpres328:
+   var grazrawtab328 = rd328["graze_in"]
+   if typeof(grazrawtab328) != TYPE_DICTIONARY:
+    return _think_fail_v328(failed328, pres328)
+   var graz_tab328: Dictionary = (grazrawtab328 as Dictionary).duplicate(true)
+   out328["graze_tab_in"] = graz_tab328.duplicate(true)
+   acts328.append("graze_tab_in")
+   if kbisstr328 and graz_tab328.has(String(kbraw328)):
+    grazhit328 = true
+    grazval328 = _think_copy_v328(graz_tab328[String(kbraw328)])
+    graztruth328 = _hp_paint_truthy_v279(grazval328)
+  else:
+   out328["graze_tab_in"] = null
+   acts328.append("graze_tab_in")
+  out328["graze_tab_hit_out"] = grazhit328
+  acts328.append("graze_tab_hit_out")
+  out328["graze_tab_value_in"] = _think_copy_v328(grazval328)
+  acts328.append("graze_tab_value_in")
+  out328["graze_tab_truthy_out"] = graztruth328
+  acts328.append("graze_tab_truthy_out")
+  out328["graze_clip_out"] = _think_copy_v328(grazval328)
+  acts328.append("graze_clip_out")
+  out328["graze_fade_out"] = 0.7
+  acts328.append("graze_fade_out")
+  out328["graze_play_wording"] = "graze play wording only; the literal play step with the graze-table-or-miss clip value at the literal 0.7 fade is never executed against production values"
+  acts328.append("graze_play_wording")
+ else:
+  var extraval328 = null
+  var extratruth328: bool = false
+  var extratabove328: bool = false
+  var extratf328: float = 0.0
+  if fisidle328:
+   var extrapres328: bool = acopy328.has("extra")
+   pres328["extra_present"] = extrapres328
+   out328["extra_present"] = extrapres328
+   acts328.append("extra_present")
+   if extrapres328:
+    extraval328 = _think_copy_v328(acopy328["extra"])
+    extratruth328 = _hp_paint_truthy_v279(extraval328)
+   out328["extra_in"] = _think_copy_v328(extraval328)
+   acts328.append("extra_in")
+   out328["extra_truthy_out"] = extratruth328
+   acts328.append("extra_truthy_out")
+   if extratruth328:
+    var extratpres328: bool = acopy328.has("extraT")
+    pres328["extrat_present"] = extratpres328
+    out328["extrat_present"] = extratpres328
+    acts328.append("extrat_present")
+    if extratpres328:
+     var extratraw328 = _think_copy_v328(acopy328["extraT"])
+     out328["extrat_in"] = _think_copy_v328(extratraw328)
+     acts328.append("extrat_in")
+     if not _think_is_num_v328(extratraw328):
+      return _think_fail_v328(failed328, pres328)
+     extratf328 = float(extratraw328)
+     extratabove328 = extratf328 > 0.0
+    else:
+     out328["extrat_in"] = null
+     acts328.append("extrat_in")
+    out328["extrat_above_zero_out"] = extratabove328
+    acts328.append("extrat_above_zero_out")
+  if fisidle328 and extratruth328 and extratabove328:
+   out328["final_branch_out"] = "idle_extra"
+   acts328.append("final_branch_out")
+   var exafter328: float = extratf328 - dtf328
+   if not is_finite(exafter328):
+    return _think_fail_v328(failed328, pres328)
+   out328["extrat_after_out"] = exafter328
+   acts328.append("extrat_after_out")
+   out328["extra_clip_out"] = _think_copy_v328(extraval328)
+   acts328.append("extra_clip_out")
+   var exatbelow328: bool = not (exafter328 > 0.0)
+   out328["extrat_at_or_below_zero_out"] = exatbelow328
+   acts328.append("extrat_at_or_below_zero_out")
+   if exatbelow328:
+    out328["extra_after_out"] = null
+    acts328.append("extra_after_out")
+    out328["extra_clear_out"] = true
+    acts328.append("extra_clear_out")
+    acopy328["extra"] = null
+    acopy328["extraT"] = exafter328
+   else:
+    out328["extra_after_out"] = _think_copy_v328(extraval328)
+    acts328.append("extra_after_out")
+    out328["extra_clear_out"] = false
+    acts328.append("extra_clear_out")
+    acopy328["extraT"] = exafter328
+   out328["extra_play_wording"] = "idle extra play wording only; the literal play step with the extra clip value at the literal 0.3 fade and the extraT decrement and clearing test are never executed against production values"
+   acts328.append("extra_play_wording")
+  else:
+   out328["final_branch_out"] = "idle_else"
+   acts328.append("final_branch_out")
+   var discgate328: bool = false
+   if fisidle328:
+    discgate328 = not extratruth328
+    out328["disc_extra_gate_out"] = discgate328
+    acts328.append("disc_extra_gate_out")
+   var discbelow328: bool = false
+   if discgate328:
+    var ddr328: Array = _think_draw_v328(drawst328, rd328, "draws_in")
+    pres328["draws_present"] = bool(ddr328[3])
+    if not bool(ddr328[0]):
+     return _think_fail_v328(failed328, pres328)
+    if out328["draws_present"] == null:
+     out328["draws_present"] = true
+     acts328.append("draws_present")
+    var ddval328: float = float(ddr328[1])
+    out328["disc_draw_present"] = true
+    acts328.append("disc_draw_present")
+    pres328["disc_draw_present"] = true
+    out328["disc_draw_in"] = _think_copy_v328(ddr328[2])
+    acts328.append("disc_draw_in")
+    out328["disc_draw_out"] = ddval328
+    acts328.append("disc_draw_out")
+    out328["disc_draw_idx_out"] = int(ddr328[4])
+    acts328.append("disc_draw_idx_out")
+    var dthr328: float = dtf328 * 0.04
+    if not is_finite(dthr328):
+     return _think_fail_v328(failed328, pres328)
+    out328["disc_threshold_out"] = dthr328
+    acts328.append("disc_threshold_out")
+    discbelow328 = not (ddval328 >= dthr328)
+    out328["disc_draw_below_out"] = discbelow328
+    acts328.append("disc_draw_below_out")
+   if discbelow328:
+    if not kbready328:
+     var dkbpres328: bool = acopy328.has("kb")
+     pres328["kb_present"] = dkbpres328
+     out328["kb_present"] = dkbpres328
+     acts328.append("kb_present")
+     kbready328 = true
+     if dkbpres328:
+      kbraw328 = _think_copy_v328(acopy328["kb"])
+     out328["kb_in"] = _think_copy_v328(kbraw328)
+     acts328.append("kb_in")
+     kbisstr328 = typeof(kbraw328) == TYPE_STRING
+     out328["kb_is_string_out"] = kbisstr328
+     acts328.append("kb_is_string_out")
+    var kbeqpeac328: bool = kbisstr328 and String(kbraw328) == "peacock"
+    out328["kb_eq_peacock_out"] = kbeqpeac328
+    acts328.append("kb_eq_peacock_out")
+    var ex328 = null
+    if kbeqpeac328:
+     ex328 = "Display"
+    else:
+     var kbinflap328: bool = false
+     if kbisstr328:
+      var kbstr328: String = String(kbraw328)
+      kbinflap328 = kbstr328 == "goose" or kbstr328 == "chicken" or kbstr328 == "raven" or kbstr328 == "crow"
+     out328["kb_in_flap4_out"] = kbinflap328
+     acts328.append("kb_in_flap4_out")
+     if kbinflap328:
+      ex328 = "Flap"
+     else:
+      var kbinbleat328: bool = false
+      if kbisstr328:
+       var kbstr328b: String = String(kbraw328)
+       kbinbleat328 = kbstr328b == "sheep" or kbstr328b == "ram" or kbstr328b == "woolsheep"
+      out328["kb_in_bleat3_out"] = kbinbleat328
+      acts328.append("kb_in_bleat3_out")
+      if kbinbleat328:
+       ex328 = "Bleat"
+    out328["ex_out"] = ex328
+    acts328.append("ex_out")
+    if ex328 != null:
+     var actpres328: bool = acopy328.has("acts")
+     pres328["disc_acts_present"] = actpres328
+     out328["disc_acts_present"] = actpres328
+     acts328.append("disc_acts_present")
+     if not actpres328:
+      out328["disc_acts_in"] = null
+      acts328.append("disc_acts_in")
+      pres328["disc_ex_present"] = false
+      out328["disc_ex_present"] = false
+      acts328.append("disc_ex_present")
+      out328["disc_ex_in"] = null
+      acts328.append("disc_ex_in")
+      out328["disc_ex_truthy_out"] = false
+      acts328.append("disc_ex_truthy_out")
+     else:
+      var actraw328 = acopy328["acts"]
+      if typeof(actraw328) != TYPE_DICTIONARY:
+       return _think_fail_v328(failed328, pres328)
+      var actcopy328: Dictionary = (actraw328 as Dictionary).duplicate(true)
+      out328["disc_acts_in"] = actcopy328.duplicate(true)
+      acts328.append("disc_acts_in")
+      var exper328: bool = actcopy328.has(String(ex328))
+      pres328["disc_ex_present"] = exper328
+      out328["disc_ex_present"] = exper328
+      acts328.append("disc_ex_present")
+      var exfield328 = null
+      var exftruth328: bool = false
+      if exper328:
+       exfield328 = _think_copy_v328(actcopy328[String(ex328)])
+       exftruth328 = _hp_paint_truthy_v279(exfield328)
+      out328["disc_ex_in"] = _think_copy_v328(exfield328)
+      acts328.append("disc_ex_in")
+      out328["disc_ex_truthy_out"] = exftruth328
+      acts328.append("disc_ex_truthy_out")
+      if exftruth328:
+       out328["extra_set_out"] = ex328
+       acts328.append("extra_set_out")
+       out328["extrat_set_wording"] = "extra clip-duration wording only; the literal getClip duration read times the literal Display factor or 1 is never executed and no duration value is recorded or invented"
+       acts328.append("extrat_set_wording")
+       acopy328["extra"] = ex328
+   out328["idle_play_wording"] = "idle play wording only; the literal play step with the literal Idle clip at the literal 0.45 fade is never executed against production values"
+   acts328.append("idle_play_wording")
+ out328["return_wording"] = "closing implicit return wording only; no literal return value exists on this path and the modelled animal assignments are never applied to production records"
+ acts328.append("return_wording")
+ out328["actions"] = acts328
+ return out328
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
