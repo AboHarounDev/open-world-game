@@ -46753,6 +46753,1078 @@ func _step_plan_v329(rec329) -> Dictionary:
  out329["actions"] = acts329
  return out329
 
+func _tick_copy_v330(v330):
+ if typeof(v330) == TYPE_DICTIONARY:
+  return (v330 as Dictionary).duplicate(true)
+ if typeof(v330) == TYPE_ARRAY:
+  return (v330 as Array).duplicate(true)
+ return v330
+func _tick_is_num_v330(v330) -> bool:
+ if typeof(v330) == TYPE_INT or typeof(v330) == TYPE_FLOAT:
+  return is_finite(float(v330))
+ return false
+func _tick_fail_v330(failed330: Dictionary, pres330: Dictionary) -> Dictionary:
+ var out330: Dictionary = failed330.duplicate(true)
+ var keys330: Array = ["f36_present", "q_present", "active_present", "f_present", "started_present", "loadx_present", "done_present", "models_present", "now_present", "wq_present", "dt_present", "spt_present", "wolfok_present", "fn_present", "vist_present", "list_present", "player_present", "px_present", "pz_present", "hide_present", "pop_present", "groups_present", "wolves_present", "shadow_present", "org_present", "orgx_present", "orgz_present", "shd_present", "mixd_present", "heights_present", "frustum_present"]
+ for k330 in keys330:
+  if pres330.has(k330):
+   out330[k330] = pres330[k330]
+ out330["actions"] = []
+ return out330
+func _tick_next_v330(st330: Dictionary, rd330: Dictionary, key330: String) -> Array:
+ if not st330["ready"]:
+  if not rd330.has(key330):
+   return [false, null, false, -1]
+  var praw330 = rd330[key330]
+  if typeof(praw330) != TYPE_ARRAY:
+   return [false, null, true, -1]
+  st330["list"] = (praw330 as Array).duplicate(true)
+  st330["ready"] = true
+ if st330["idx"] >= st330["list"].size():
+  return [false, null, true, -1]
+ var i330: int = st330["idx"]
+ st330["idx"] = i330 + 1
+ return [true, _tick_copy_v330(st330["list"][i330]), true, i330]
+func _tick_plan_v330(rec330) -> Dictionary:
+ # Frame declarations plus F.preload and F.pending plus tick part-002:1518-1540 as caller-record data plan, batch 330: the FR, M4 and SPH declarations at :1518 grouped with the F.preload and F.pending assignments at :1519 and tick alone at :1520-1540 as one caller plan on the modern single-function pattern, preferred over any grouping with the F.tick wrapper that follows, because the declaration line binds FR, M4, SPH plus the fN and started counters with no separator and tick reads and writes all of them throughout its body, so the declaration line, the two assignments and tick form one contiguous block on the batch 318 declarations-with-function and batch 322 declarations-with-manage precedents; the preload and pending assignments sit between the declarations and tick with no separator; the frame section comment at :1517 is a bound note only, on the batch 328 behaviour-comment precedent.
+ # Executor decision on grouping, settled before writing: the wrapper is NOT grouped into this slice and stays the following bound, because tick itself has no try block of its own and grouping the try-catch wrapper at :1541 with the window export and the IIFE closing at :1542-1543 would change the err-consultation modelling for the whole block, so the wrapper, the export, the closing, the blank line at :1544 and the next section from :1545 onward are never executed here; the wrapper is left to its own later literal reading on the batch 297 and batch 298 catch patterns. Preceding bounds: step at :1511-1516 (batch 329) as the preceding executed bound, the TAU and angD declarations at :1487 grouped with think at :1488-1510 (batch 328), the behaviour section comment at :1486 as a bound note, huntTick at :1476-1485 (batch 327), spawnHunt at :1469-1475 (batch 326), huntSite at :1464-1468 (batch 325), perchThink at :1456-1463 (batch 324), the declarations at :1444 with :1445 and crows at :1446-1455 (batch 323), the blank line at :1442 and the comment at :1443 as bound notes, manage at :1429-1441 with the declarations at :1428 (batch 322), and every earlier bound preserved.
+ # Executor decision on binding substitutes, settled before writing: no binding substitute is taken for FR, M4, SPH, F, F36, Q, active, LOADX, MODELS, need, reskinWolves, manage, wolfTick, huntTick, camera, PL, ORG, HIDE, SHD, MIXD, S, WOLVES, H, perchThink, think, THREE, Math or any exported name, and every such production step stays wording only in declaration_wording, preload_wording, pending_wording, loadx_wording, models_wording, boot_assign_wording, boot_early_wording, warmup_wording, wq_need_wording, manage_wording, wolftick_wording, hunttick_wording, camera_wording, m4_wording, fr_wording, sort_wording, position_wording, rotation_wording, sphere_wording, visible_wording, cast_wording, mixer_wording and return_wording; any such name in the caller record is therefore unconsulted garbage, and the literal constructors, the preload and pending bodies as production calls, the tick body, every need, reskinWolves, manage, wolfTick, huntTick, perchThink, think, camera, frustum, mixer and height call, and every production assignment are never executed against production values. The only caller substitutes taken are f_in for the modelled F record including the carried local counters and timers started, fn, spT and visT as fields of that record, dt_in for the dt argument, now_in as the performance.now substitute consulted only at its literal points, loadx_in and models_in consulted only inside the falsy-started gate in literal short-circuit order, f36_in for the preload key table, q_in and active_in for the pending sum, player_in consulted at the first scan distance and reused, org_in consulted at the first position assignment and reused, hide_in, shd_in, mixd_in, pop_in and shadow_in each consulted once at their first literal gates and reused, wolves_in for the stats wolves list, heights_in as the running height results list consulted only on the non-perch path and frustum_in as the running frustum results list consulted only inside the visible gate. The caller record is never mutated; the modelled F copy, the modelled animal list copy and every modelled group copy start as deep copies and every modelled assignment below lands on those copies only, with f_in recorded as the original snapshot.
+ # Declaration, preload and pending steps: the FR, M4 and SPH constructors stay wording only in declaration_wording with no recorded numeric data; the literal zero starts for fn and started are recorded as data in fn_start_out and started_start_out with the carried field values consulted later at their literal uses, an absent carried fn or started field following the literal declaration value and a present value put on the finite rule at its first computational use. The preload step consults f36_in first at the Object.keys step on a dictionary receiver only, an absent or present non-dictionary table failing closed there only as a documented deviation, recording the modelled insertion-order keys plus the literal eagle key as data in preload_keys_out with the need calls wording only and their count recorded. The pending step consults q_in next on an array receiver only and active_in next on the finite rule, an absent or wrong-shape q_in or an absent or non-numeric active_in failing closed at its consultation point only as documented deviations, recording the literal length-plus-active sum as data in pending_out with the pending assignment itself wording only; neither preload nor pending is ever called as a production function in this plan.
+ # Boot gates: the carried started field is consulted first at the literal falsy test with presence flag, deep copy and JS truthiness through the proven twin, an absent field recording a false truthiness exactly as the literal zero start and no started consultation happening before it. Only on a falsy started are loadx_in consulted at the done read and then models_in at the ready read, each on a dictionary receiver only with presence flags and JS truthiness, an absent or non-dictionary table failing closed at its read only as a documented deviation and every unconsulted short-circuit field staying null; a falsy done or a falsy ready records the tick_boot_early recorded path on the batch 303 precedent with result false, the phase recorded as data and every later field unconsulted. Only when both hold is now_in consulted at the assignment on the finite rule, an absent or non-numeric value failing closed there only as a documented deviation, recording the assigned started value and the F.started true flag as data with the assignment wording only on the same recorded boot path. On a truthy started, now_in is consulted at the 1500-millisecond gate in literal operand order and the carried started value is put on the finite rule at the subtraction, the elapsed value recorded as data and the below-1500 test recorded in not-at-least negation form; below the bound records the tick_warmup_early recorded path on the batch 303 precedent with result false and every later field unconsulted.
+ var failed330: Dictionary = {}
+ failed330["branch"] = "tick_failed"
+ failed330["ok"] = true
+ failed330["result"] = false
+ failed330["actions"] = null
+ failed330["declaration_wording"] = null
+ failed330["fn_start_out"] = null
+ failed330["started_start_out"] = null
+ failed330["preload_wording"] = null
+ failed330["f36_present"] = null
+ failed330["f36_in"] = null
+ failed330["preload_keys_out"] = null
+ failed330["preload_need_count_out"] = null
+ failed330["pending_wording"] = null
+ failed330["q_present"] = null
+ failed330["q_in"] = null
+ failed330["q_len_out"] = null
+ failed330["active_present"] = null
+ failed330["active_in"] = null
+ failed330["pending_out"] = null
+ failed330["f_present"] = null
+ failed330["f_in"] = null
+ failed330["started_present"] = null
+ failed330["started_in"] = null
+ failed330["started_truthy_out"] = null
+ failed330["loadx_present"] = null
+ failed330["loadx_in"] = null
+ failed330["done_present"] = null
+ failed330["done_in"] = null
+ failed330["done_truthy_out"] = null
+ failed330["models_present"] = null
+ failed330["models_in"] = null
+ failed330["ready_present"] = null
+ failed330["ready_in"] = null
+ failed330["ready_truthy_out"] = null
+ failed330["loadx_wording"] = null
+ failed330["models_wording"] = null
+ failed330["boot_phase_out"] = null
+ failed330["boot_assign_wording"] = null
+ failed330["boot_early_wording"] = null
+ failed330["now_present"] = null
+ failed330["now_in"] = null
+ failed330["started_assigned_out"] = null
+ failed330["fstarted_set_out"] = null
+ failed330["elapsed1500_out"] = null
+ failed330["below1500_out"] = null
+ failed330["warmup_wording"] = null
+ failed330["wq_present"] = null
+ failed330["wq_in"] = null
+ failed330["wq_truthy_out"] = null
+ failed330["wq_set_out"] = null
+ failed330["wq_need_wording"] = null
+ failed330["dt_present"] = null
+ failed330["dt_in"] = null
+ failed330["spt_present"] = null
+ failed330["spt_in"] = null
+ failed330["spt_after_dec_out"] = null
+ failed330["spt_atbelow0_out"] = null
+ failed330["spt_reset_out"] = null
+ failed330["manage_wording"] = null
+ failed330["wolfok_present"] = null
+ failed330["wolfok_in"] = null
+ failed330["wolfok_truthy_out"] = null
+ failed330["wolftick_wording"] = null
+ failed330["hunttick_wording"] = null
+ failed330["fn_present"] = null
+ failed330["fn_in"] = null
+ failed330["fn_after_out"] = null
+ failed330["camera_wording"] = null
+ failed330["m4_wording"] = null
+ failed330["fr_wording"] = null
+ failed330["vist_present"] = null
+ failed330["vist_in"] = null
+ failed330["vist_after_dec_out"] = null
+ failed330["vist_atbelow0_out"] = null
+ failed330["vist_reset_out"] = null
+ failed330["list_present"] = null
+ failed330["list_in"] = null
+ failed330["player_present"] = null
+ failed330["player_in"] = null
+ failed330["px_present"] = null
+ failed330["px_in"] = null
+ failed330["pz_present"] = null
+ failed330["pz_in"] = null
+ failed330["hide_present"] = null
+ failed330["hide_in"] = null
+ failed330["scan_records_out"] = null
+ failed330["near_indices_out"] = null
+ failed330["sort_wording"] = null
+ failed330["sorted_near_indices_out"] = null
+ failed330["pop_present"] = null
+ failed330["pop_in"] = null
+ failed330["pop_below0p6_out"] = null
+ failed330["maxv_out"] = null
+ failed330["vis_true_indices_out"] = null
+ failed330["groups_present"] = null
+ failed330["groups_in"] = null
+ failed330["groups_len_out"] = null
+ failed330["wolves_present"] = null
+ failed330["wolves_in"] = null
+ failed330["wolves_len_out"] = null
+ failed330["wolves_v14_records_out"] = null
+ failed330["wolves_v14_count_out"] = null
+ failed330["stats_out"] = null
+ failed330["shadow_present"] = null
+ failed330["shadow_in"] = null
+ failed330["shon_out"] = null
+ failed330["org_present"] = null
+ failed330["org_in"] = null
+ failed330["orgx_present"] = null
+ failed330["orgx_in"] = null
+ failed330["orgz_present"] = null
+ failed330["orgz_in"] = null
+ failed330["shd_present"] = null
+ failed330["shd_in"] = null
+ failed330["mixd_present"] = null
+ failed330["mixd_in"] = null
+ failed330["heights_present"] = null
+ failed330["frustum_present"] = null
+ failed330["animal_records_out"] = null
+ failed330["return_wording"] = null
+ if typeof(rec330) != TYPE_DICTIONARY:
+  var nr330: Dictionary = failed330.duplicate(true)
+  nr330["ok"] = false
+  nr330["branch"] = "no_record"
+  return nr330
+ var out330: Dictionary = failed330.duplicate(true)
+ out330["branch"] = "tick_recorded"
+ out330["result"] = true
+ var pres330: Dictionary = {}
+ var acts330: Array = []
+ var mf330: Dictionary = {}
+ var animals330: Array = []
+ var dtf330: float = 0.0
+ var fn_after330: float = 1.0
+ var shon330: bool = false
+ var org_ready330: bool = false
+ var orgx330: float = 0.0
+ var orgz330: float = 0.0
+ var shd_ready330: bool = false
+ var shdf330: float = 0.0
+ var mixd_ready330: bool = false
+ var mixdf330: float = 0.0
+ var hst330: Dictionary = {"ready": false, "list": [], "idx": 0}
+ var fst330: Dictionary = {"ready": false, "list": [], "idx": 0}
+ out330["declaration_wording"] = "FR M4 SPH declaration wording only; the literal constructors at part-002:1518 are never executed against production values"
+ acts330.append("declaration_wording")
+ out330["fn_start_out"] = 0.0
+ acts330.append("fn_start_out")
+ out330["started_start_out"] = 0.0
+ acts330.append("started_start_out")
+ if not rec330.has("f36_in"):
+  pres330["f36_present"] = false
+  out330["f36_present"] = false
+  return _tick_fail_v330(failed330, pres330)
+ var f36raw330 = rec330["f36_in"]
+ pres330["f36_present"] = true
+ out330["f36_present"] = true
+ out330["f36_in"] = _tick_copy_v330(f36raw330)
+ if typeof(f36raw330) != TYPE_DICTIONARY:
+  return _tick_fail_v330(failed330, pres330)
+ var pkeys330: Array = []
+ for pk330 in (f36raw330 as Dictionary).keys():
+  pkeys330.append(_tick_copy_v330(pk330))
+ pkeys330.append("eagle")
+ out330["preload_keys_out"] = pkeys330
+ acts330.append("preload_keys_out")
+ out330["preload_need_count_out"] = pkeys330.size()
+ acts330.append("preload_need_count_out")
+ out330["preload_wording"] = "F.preload assignment wording only; one need call with an empty callback per recorded key including the literal eagle key, never executed against production values"
+ acts330.append("preload_wording")
+ if not rec330.has("q_in"):
+  pres330["q_present"] = false
+  out330["q_present"] = false
+  return _tick_fail_v330(failed330, pres330)
+ var qraw330 = rec330["q_in"]
+ pres330["q_present"] = true
+ out330["q_present"] = true
+ out330["q_in"] = _tick_copy_v330(qraw330)
+ if typeof(qraw330) != TYPE_ARRAY:
+  return _tick_fail_v330(failed330, pres330)
+ out330["q_len_out"] = (qraw330 as Array).size()
+ acts330.append("q_len_out")
+ if not rec330.has("active_in"):
+  pres330["active_present"] = false
+  out330["active_present"] = false
+  return _tick_fail_v330(failed330, pres330)
+ var actraw330 = rec330["active_in"]
+ pres330["active_present"] = true
+ out330["active_present"] = true
+ out330["active_in"] = _tick_copy_v330(actraw330)
+ if not _tick_is_num_v330(actraw330):
+  return _tick_fail_v330(failed330, pres330)
+ out330["pending_out"] = float((qraw330 as Array).size()) + float(actraw330)
+ acts330.append("pending_out")
+ out330["pending_wording"] = "F.pending assignment wording only; the literal queue length plus active sum is recorded as data and the function is never called against production values"
+ acts330.append("pending_wording")
+ # Bootstrap steps on the recorded path: F.wq is consulted at its literal gate with presence flag, deep copy and JS truthiness through the proven twin, an absent field recording a false truthiness exactly as the literal falsy path, and only a falsy field records the wq true flag as data with the need wolf call wording only and the reskinWolves callback never executed. dt_in is consulted next at the spT decrement on the finite rule with an absent or non-numeric value failing closed there only as a documented deviation. The carried spT field is consulted at that decrement with presence flag and deep copy, an absent field following the literal zero declaration and a present value put on the finite rule at the subtraction, with the decremented value and the at-or-below-zero test recorded as data and the literal 1 reset plus the manage call wording only on a taken gate. F.wolfOk is consulted next with presence flag, deep copy and JS truthiness, an absent field recording the literal falsy path, with the wolfTick call wording only on truthiness and the huntTick call wording only unconditionally at its literal point. The carried fn field is consulted at the increment with presence flag and deep copy, an absent field following the literal zero declaration and a present value put on the finite rule at the increment. The camera matrix update, M4 multiplication and FR set-from-projection steps stay wording only with no camera, matrix or frustum read.
+ # Visibility steps: the carried visT field is consulted at its decrement exactly like spT with the literal 0.25 reset recorded as data on a taken gate. Only inside that gate is the modelled list consulted at its first scan iteration on an array receiver only, an absent list recording the literal empty iteration and a present non-array failing closed there only as a documented deviation. Each scanned element is modelled on a dictionary receiver only at its x read, x then player x then the first difference with its finiteness checked before z is consulted, then z then player z, with player_in consulted once at the first PL read on a dictionary receiver only and reused, each field on the finite rule at its first computational use and any non-finite difference, square sum or distance failing closed at its calculation. hide_in is consulted once at the first HIDE comparison on the finite rule and reused, the recorded distance and the cleared visible flag landing on the modelled animal copies only, and animals below the HIDE bound collected into the modelled near list in scan order. The sort step is wording only with a stable ascending ordering of the recorded near indices by recorded distance as data and no production sort outside recorded data. pop_in is consulted only inside the visT reset block at the MAXV choice on the finite rule, the literal 14 when the modelled pop value is below 0.6 else the literal 24 recorded as data, and the first MAXV near animals get the visible flag recorded as data on the modelled copies. The stats record stores the list length, near length, groups length, wolves length and the v14-filtered wolves count as data computed on substitutes only, with groups consulted at its length read on an array receiver only and each wolves element modelled on a dictionary receiver only at its v14 read, trusted-fail closures documented at those points.
+ if not rec330.has("f_in"):
+  pres330["f_present"] = false
+  out330["f_present"] = false
+  return _tick_fail_v330(failed330, pres330)
+ var fraw330 = rec330["f_in"]
+ pres330["f_present"] = true
+ out330["f_present"] = true
+ out330["f_in"] = _tick_copy_v330(fraw330)
+ if typeof(fraw330) != TYPE_DICTIONARY:
+  return _tick_fail_v330(failed330, pres330)
+ mf330 = (fraw330 as Dictionary).duplicate(true)
+ var sraw330 = null
+ var struthy330: bool = false
+ var dtruthy330: bool = false
+ var rtruthy330: bool = false
+ if mf330.has("started"):
+  pres330["started_present"] = true
+  out330["started_present"] = true
+  sraw330 = mf330["started"]
+  out330["started_in"] = _tick_copy_v330(sraw330)
+  struthy330 = _hp_paint_truthy_v279(sraw330)
+ else:
+  pres330["started_present"] = false
+  out330["started_present"] = false
+  out330["started_in"] = null
+ out330["started_truthy_out"] = struthy330
+ acts330.append("started_truthy_out")
+ if not struthy330:
+  var boot_pass330: bool = true
+  if not rec330.has("loadx_in"):
+   pres330["loadx_present"] = false
+   out330["loadx_present"] = false
+   return _tick_fail_v330(failed330, pres330)
+  var lxraw330 = rec330["loadx_in"]
+  pres330["loadx_present"] = true
+  out330["loadx_present"] = true
+  out330["loadx_in"] = _tick_copy_v330(lxraw330)
+  if typeof(lxraw330) != TYPE_DICTIONARY:
+   return _tick_fail_v330(failed330, pres330)
+  if (lxraw330 as Dictionary).has("done"):
+   pres330["done_present"] = true
+   out330["done_present"] = true
+   out330["done_in"] = _tick_copy_v330((lxraw330 as Dictionary)["done"])
+   dtruthy330 = _hp_paint_truthy_v279((lxraw330 as Dictionary)["done"])
+  else:
+   pres330["done_present"] = false
+   out330["done_present"] = false
+   out330["done_in"] = null
+  out330["done_truthy_out"] = dtruthy330
+  acts330.append("done_truthy_out")
+  out330["loadx_wording"] = "LOADX.done read wording only; no production LOADX read occurs"
+  acts330.append("loadx_wording")
+  if not dtruthy330:
+   boot_pass330 = false
+  if boot_pass330:
+   if not rec330.has("models_in"):
+    pres330["models_present"] = false
+    out330["models_present"] = false
+    return _tick_fail_v330(failed330, pres330)
+   var md330 = rec330["models_in"]
+   pres330["models_present"] = true
+   out330["models_present"] = true
+   out330["models_in"] = _tick_copy_v330(md330)
+   if typeof(md330) != TYPE_DICTIONARY:
+    return _tick_fail_v330(failed330, pres330)
+   if (md330 as Dictionary).has("ready"):
+    pres330["ready_present"] = true
+    out330["ready_present"] = true
+    out330["ready_in"] = _tick_copy_v330((md330 as Dictionary)["ready"])
+    rtruthy330 = _hp_paint_truthy_v279((md330 as Dictionary)["ready"])
+   else:
+    pres330["ready_present"] = false
+    out330["ready_present"] = false
+    out330["ready_in"] = null
+   out330["ready_truthy_out"] = rtruthy330
+   acts330.append("ready_truthy_out")
+   out330["models_wording"] = "MODELS.ready read wording only; no production MODELS read occurs"
+   acts330.append("models_wording")
+   if not rtruthy330:
+    boot_pass330 = false
+  if not boot_pass330:
+   out330["boot_phase_out"] = "wait_load" if not dtruthy330 else "wait_models"
+   acts330.append("boot_phase_out")
+   out330["boot_early_wording"] = "tick early return wording only at the boot gate; no production return occurs and every later field stays unconsulted"
+   acts330.append("boot_early_wording")
+   out330["branch"] = "tick_boot_early"
+   out330["result"] = false
+   out330["actions"] = acts330
+   return out330
+  if not rec330.has("now_in"):
+   pres330["now_present"] = false
+   out330["now_present"] = false
+   return _tick_fail_v330(failed330, pres330)
+  var nowb330 = rec330["now_in"]
+  pres330["now_present"] = true
+  out330["now_present"] = true
+  out330["now_in"] = _tick_copy_v330(nowb330)
+  if not _tick_is_num_v330(nowb330):
+   return _tick_fail_v330(failed330, pres330)
+  out330["started_assigned_out"] = float(nowb330)
+  acts330.append("started_assigned_out")
+  out330["fstarted_set_out"] = true
+  acts330.append("fstarted_set_out")
+  out330["boot_phase_out"] = "started_assigned"
+  acts330.append("boot_phase_out")
+  out330["boot_assign_wording"] = "started assignment from the performance.now substitute and F.started true assignment wording only; no production assignment occurs"
+  acts330.append("boot_assign_wording")
+  out330["branch"] = "tick_boot_early"
+  out330["result"] = false
+  out330["actions"] = acts330
+  return out330
+ if not rec330.has("now_in"):
+  pres330["now_present"] = false
+  out330["now_present"] = false
+  return _tick_fail_v330(failed330, pres330)
+ var nowraw330 = rec330["now_in"]
+ pres330["now_present"] = true
+ out330["now_present"] = true
+ out330["now_in"] = _tick_copy_v330(nowraw330)
+ if not _tick_is_num_v330(nowraw330):
+  return _tick_fail_v330(failed330, pres330)
+ if not _tick_is_num_v330(sraw330):
+  return _tick_fail_v330(failed330, pres330)
+ var elapsed330: float = float(nowraw330) - float(sraw330)
+ if not is_finite(elapsed330):
+  return _tick_fail_v330(failed330, pres330)
+ out330["elapsed1500_out"] = elapsed330
+ acts330.append("elapsed1500_out")
+ out330["below1500_out"] = not (elapsed330 >= 1500.0)
+ acts330.append("below1500_out")
+ if out330["below1500_out"]:
+  out330["warmup_wording"] = "tick early return wording only at the 1500 millisecond gate; no production return occurs and every later field stays unconsulted"
+  acts330.append("warmup_wording")
+  out330["branch"] = "tick_warmup_early"
+  out330["result"] = false
+  out330["actions"] = acts330
+  return out330
+ var wqraw330 = null
+ var wqtruthy330: bool = false
+ if mf330.has("wq"):
+  pres330["wq_present"] = true
+  out330["wq_present"] = true
+  wqraw330 = mf330["wq"]
+  out330["wq_in"] = _tick_copy_v330(wqraw330)
+  wqtruthy330 = _hp_paint_truthy_v279(wqraw330)
+ else:
+  pres330["wq_present"] = false
+  out330["wq_present"] = false
+  out330["wq_in"] = null
+ out330["wq_truthy_out"] = wqtruthy330
+ acts330.append("wq_truthy_out")
+ if not wqtruthy330:
+  out330["wq_set_out"] = true
+  acts330.append("wq_set_out")
+  out330["wq_need_wording"] = "F.wq true assignment and need wolf with reskinWolves callback wording only; no production assignment or call occurs"
+  acts330.append("wq_need_wording")
+ if not rec330.has("dt_in"):
+  pres330["dt_present"] = false
+  out330["dt_present"] = false
+  return _tick_fail_v330(failed330, pres330)
+ var dtraw330 = rec330["dt_in"]
+ pres330["dt_present"] = true
+ out330["dt_present"] = true
+ out330["dt_in"] = _tick_copy_v330(dtraw330)
+ if not _tick_is_num_v330(dtraw330):
+  return _tick_fail_v330(failed330, pres330)
+ dtf330 = float(dtraw330)
+ var sptf330: float = 0.0
+ if mf330.has("spT"):
+  pres330["spt_present"] = true
+  out330["spt_present"] = true
+  out330["spt_in"] = _tick_copy_v330(mf330["spT"])
+  if not _tick_is_num_v330(mf330["spT"]):
+   return _tick_fail_v330(failed330, pres330)
+  sptf330 = float(mf330["spT"])
+ else:
+  pres330["spt_present"] = false
+  out330["spt_present"] = false
+  out330["spt_in"] = null
+ var spt_after330: float = sptf330 - dtf330
+ if not is_finite(spt_after330):
+  return _tick_fail_v330(failed330, pres330)
+ out330["spt_after_dec_out"] = spt_after330
+ acts330.append("spt_after_dec_out")
+ out330["spt_atbelow0_out"] = not (spt_after330 > 0.0)
+ acts330.append("spt_atbelow0_out")
+ if out330["spt_atbelow0_out"]:
+  out330["spt_reset_out"] = 1.0
+  acts330.append("spt_reset_out")
+  out330["manage_wording"] = "spT literal 1 reset and manage call wording only; no production assignment or call occurs"
+  acts330.append("manage_wording")
+ var wokraw330 = null
+ var woktruthy330: bool = false
+ if mf330.has("wolfOk"):
+  pres330["wolfok_present"] = true
+  out330["wolfok_present"] = true
+  wokraw330 = mf330["wolfOk"]
+  out330["wolfok_in"] = _tick_copy_v330(wokraw330)
+  woktruthy330 = _hp_paint_truthy_v279(wokraw330)
+ else:
+  pres330["wolfok_present"] = false
+  out330["wolfok_present"] = false
+  out330["wolfok_in"] = null
+ out330["wolfok_truthy_out"] = woktruthy330
+ acts330.append("wolfok_truthy_out")
+ if woktruthy330:
+  out330["wolftick_wording"] = "wolfTick call wording only; no production call occurs"
+  acts330.append("wolftick_wording")
+ out330["hunttick_wording"] = "huntTick call wording only; no production call occurs"
+ acts330.append("hunttick_wording")
+ var fnf330: float = 0.0
+ if mf330.has("fn"):
+  pres330["fn_present"] = true
+  out330["fn_present"] = true
+  out330["fn_in"] = _tick_copy_v330(mf330["fn"])
+  if not _tick_is_num_v330(mf330["fn"]):
+   return _tick_fail_v330(failed330, pres330)
+  fnf330 = float(mf330["fn"])
+ else:
+  pres330["fn_present"] = false
+  out330["fn_present"] = false
+  out330["fn_in"] = null
+ fn_after330 = fnf330 + 1.0
+ if not is_finite(fn_after330):
+  return _tick_fail_v330(failed330, pres330)
+ out330["fn_after_out"] = fn_after330
+ acts330.append("fn_after_out")
+ out330["camera_wording"] = "camera matrixWorld update wording only; no production camera read or update occurs"
+ acts330.append("camera_wording")
+ out330["m4_wording"] = "M4 multiplyMatrices wording only; no production matrix operation occurs"
+ acts330.append("m4_wording")
+ out330["fr_wording"] = "FR setFromProjectionMatrix wording only; no production frustum operation occurs"
+ acts330.append("fr_wording")
+ var vistf330: float = 0.0
+ if mf330.has("visT"):
+  pres330["vist_present"] = true
+  out330["vist_present"] = true
+  out330["vist_in"] = _tick_copy_v330(mf330["visT"])
+  if not _tick_is_num_v330(mf330["visT"]):
+   return _tick_fail_v330(failed330, pres330)
+  vistf330 = float(mf330["visT"])
+ else:
+  pres330["vist_present"] = false
+  out330["vist_present"] = false
+  out330["vist_in"] = null
+ var vist_after330: float = vistf330 - dtf330
+ if not is_finite(vist_after330):
+  return _tick_fail_v330(failed330, pres330)
+ out330["vist_after_dec_out"] = vist_after330
+ acts330.append("vist_after_dec_out")
+ out330["vist_atbelow0_out"] = not (vist_after330 > 0.0)
+ acts330.append("vist_atbelow0_out")
+ var list_ready330: bool = false
+ var player_ready330: bool = false
+ var hide_ready330: bool = false
+ var pxf330: float = 0.0
+ var pzf330: float = 0.0
+ var hidef330: float = 0.0
+ if out330["vist_atbelow0_out"]:
+  out330["vist_reset_out"] = 0.25
+  acts330.append("vist_reset_out")
+  if not list_ready330:
+   if not mf330.has("list"):
+    pres330["list_present"] = false
+    out330["list_present"] = false
+    out330["list_in"] = null
+    animals330 = []
+    list_ready330 = true
+   else:
+    pres330["list_present"] = true
+    out330["list_present"] = true
+    out330["list_in"] = _tick_copy_v330(mf330["list"])
+    if typeof(mf330["list"]) != TYPE_ARRAY:
+     return _tick_fail_v330(failed330, pres330)
+    animals330 = (mf330["list"] as Array).duplicate(true)
+    list_ready330 = true
+  var scan330: Array = []
+  var near330: Array = []
+  for sidx330 in range(animals330.size()):
+   var el330 = animals330[sidx330]
+   if typeof(el330) != TYPE_DICTIONARY:
+    return _tick_fail_v330(failed330, pres330)
+   var eld330: Dictionary = el330
+   if not eld330.has("x"):
+    return _tick_fail_v330(failed330, pres330)
+   if not _tick_is_num_v330(eld330["x"]):
+    return _tick_fail_v330(failed330, pres330)
+   var ax330: float = float(eld330["x"])
+   if not player_ready330:
+    if not rec330.has("player_in"):
+     pres330["player_present"] = false
+     out330["player_present"] = false
+     return _tick_fail_v330(failed330, pres330)
+    var plraw330 = rec330["player_in"]
+    pres330["player_present"] = true
+    out330["player_present"] = true
+    out330["player_in"] = _tick_copy_v330(plraw330)
+    if typeof(plraw330) != TYPE_DICTIONARY:
+     return _tick_fail_v330(failed330, pres330)
+    var pld330: Dictionary = plraw330
+    if not pld330.has("x"):
+     pres330["px_present"] = false
+     return _tick_fail_v330(failed330, pres330)
+    pres330["px_present"] = true
+    out330["px_present"] = true
+    out330["px_in"] = _tick_copy_v330(pld330["x"])
+    if not _tick_is_num_v330(pld330["x"]):
+     return _tick_fail_v330(failed330, pres330)
+    pxf330 = float(pld330["x"])
+   var dx330: float = ax330 - pxf330
+   if not is_finite(dx330):
+    return _tick_fail_v330(failed330, pres330)
+   if not eld330.has("z"):
+    return _tick_fail_v330(failed330, pres330)
+   if not _tick_is_num_v330(eld330["z"]):
+    return _tick_fail_v330(failed330, pres330)
+   var az330: float = float(eld330["z"])
+   if not player_ready330:
+    var pld2_330: Dictionary = rec330["player_in"]
+    if not pld2_330.has("z"):
+     pres330["pz_present"] = false
+     return _tick_fail_v330(failed330, pres330)
+    pres330["pz_present"] = true
+    out330["pz_present"] = true
+    out330["pz_in"] = _tick_copy_v330(pld2_330["z"])
+    if not _tick_is_num_v330(pld2_330["z"]):
+     return _tick_fail_v330(failed330, pres330)
+    pzf330 = float(pld2_330["z"])
+    player_ready330 = true
+   var dz330: float = az330 - pzf330
+   if not is_finite(dz330):
+    return _tick_fail_v330(failed330, pres330)
+   var dsq330: float = dx330 * dx330 + dz330 * dz330
+   if not is_finite(dsq330):
+    return _tick_fail_v330(failed330, pres330)
+   var dist330: float = sqrt(dsq330)
+   if not is_finite(dist330):
+    return _tick_fail_v330(failed330, pres330)
+   if not hide_ready330:
+    if not rec330.has("hide_in"):
+     pres330["hide_present"] = false
+     out330["hide_present"] = false
+     return _tick_fail_v330(failed330, pres330)
+    var hdraw330 = rec330["hide_in"]
+    pres330["hide_present"] = true
+    out330["hide_present"] = true
+    out330["hide_in"] = _tick_copy_v330(hdraw330)
+    if not _tick_is_num_v330(hdraw330):
+     return _tick_fail_v330(failed330, pres330)
+    hidef330 = float(hdraw330)
+    hide_ready330 = true
+   var near_out330: bool = not (dist330 >= hidef330)
+   eld330["d"] = dist330
+   eld330["vis"] = false
+   scan330.append({"idx": sidx330, "ax_in": ax330, "px_in": pxf330, "dx_out": dx330, "az_in": az330, "pz_in": pzf330, "dz_out": dz330, "dist_sq_out": dsq330, "dist_out": dist330, "vis_set_out": false, "near_out": near_out330})
+   if near_out330:
+    near330.append(sidx330)
+  out330["scan_records_out"] = scan330
+  acts330.append("scan_records_out")
+  out330["near_indices_out"] = near330.duplicate()
+  acts330.append("near_indices_out")
+  var sorted330: Array = near330.duplicate()
+  var si330: int = 1
+  while not (si330 >= sorted330.size()):
+   var key330: int = int(sorted330[si330])
+   var sj330: int = si330 - 1
+   while sj330 >= 0:
+    var prev330: int = int(sorted330[sj330])
+    if not (float(scan330[prev330]["dist_out"]) > float(scan330[key330]["dist_out"])):
+     break
+    sorted330[sj330 + 1] = prev330
+    sj330 -= 1
+   sorted330[sj330 + 1] = key330
+   si330 += 1
+  out330["sort_wording"] = "near list sort wording only; a stable ascending ordering of the recorded near indices by recorded distance is recorded as data and no production sort occurs outside recorded data"
+  acts330.append("sort_wording")
+  out330["sorted_near_indices_out"] = sorted330
+  acts330.append("sorted_near_indices_out")
+  if not rec330.has("pop_in"):
+   pres330["pop_present"] = false
+   out330["pop_present"] = false
+   return _tick_fail_v330(failed330, pres330)
+  var popraw330 = rec330["pop_in"]
+  pres330["pop_present"] = true
+  out330["pop_present"] = true
+  out330["pop_in"] = _tick_copy_v330(popraw330)
+  if not _tick_is_num_v330(popraw330):
+   return _tick_fail_v330(failed330, pres330)
+  out330["pop_below0p6_out"] = not (float(popraw330) >= 0.6)
+  acts330.append("pop_below0p6_out")
+  out330["maxv_out"] = 14 if out330["pop_below0p6_out"] else 24
+  acts330.append("maxv_out")
+  var vt330: Array = []
+  var vi330: int = 0
+  while not (vi330 >= sorted330.size()):
+   if vi330 >= int(out330["maxv_out"]):
+    break
+   var vidx330: int = int(sorted330[vi330])
+   vt330.append(vidx330)
+   var vtd330: Dictionary = animals330[vidx330]
+   vtd330["vis"] = true
+   vi330 += 1
+  out330["vis_true_indices_out"] = vt330
+  acts330.append("vis_true_indices_out")
+  if not mf330.has("groups"):
+   pres330["groups_present"] = false
+   out330["groups_present"] = false
+   return _tick_fail_v330(failed330, pres330)
+  pres330["groups_present"] = true
+  out330["groups_present"] = true
+  out330["groups_in"] = _tick_copy_v330(mf330["groups"])
+  if typeof(mf330["groups"]) != TYPE_ARRAY:
+   return _tick_fail_v330(failed330, pres330)
+  out330["groups_len_out"] = (mf330["groups"] as Array).size()
+  acts330.append("groups_len_out")
+  var wrecs330: Array = []
+  var wcount330: int = 0
+  if not rec330.has("wolves_in"):
+   pres330["wolves_present"] = false
+   out330["wolves_present"] = false
+   out330["wolves_in"] = null
+   out330["wolves_len_out"] = 0
+   acts330.append("wolves_len_out")
+  else:
+   var wraw330 = rec330["wolves_in"]
+   pres330["wolves_present"] = true
+   out330["wolves_present"] = true
+   out330["wolves_in"] = _tick_copy_v330(wraw330)
+   if typeof(wraw330) != TYPE_ARRAY:
+    return _tick_fail_v330(failed330, pres330)
+   out330["wolves_len_out"] = (wraw330 as Array).size()
+   acts330.append("wolves_len_out")
+   for widx330 in range((wraw330 as Array).size()):
+    var wel330 = (wraw330 as Array)[widx330]
+    if typeof(wel330) != TYPE_DICTIONARY:
+     return _tick_fail_v330(failed330, pres330)
+    var weld330: Dictionary = wel330
+    var wv330 = {"idx": widx330, "v14_present": weld330.has("v14"), "v14_in": _tick_copy_v330(weld330["v14"]) if weld330.has("v14") else null, "v14_truthy_out": _hp_paint_truthy_v279(weld330["v14"]) if weld330.has("v14") else false}
+    wrecs330.append(wv330)
+    if wv330["v14_truthy_out"]:
+     wcount330 += 1
+  out330["wolves_v14_records_out"] = wrecs330
+  acts330.append("wolves_v14_records_out")
+  out330["wolves_v14_count_out"] = wcount330
+  acts330.append("wolves_v14_count_out")
+  out330["stats_out"] = {"n": animals330.size(), "near": near330.size(), "groups": out330["groups_len_out"], "wolves": out330["wolves_len_out"], "wolvesV14": wcount330}
+  acts330.append("stats_out")
+ var shraw330 = null
+ if not rec330.has("shadow_in"):
+  pres330["shadow_present"] = false
+  out330["shadow_present"] = false
+  out330["shadow_in"] = null
+  shon330 = false
+ else:
+  pres330["shadow_present"] = true
+  out330["shadow_present"] = true
+  shraw330 = rec330["shadow_in"]
+  out330["shadow_in"] = _tick_copy_v330(shraw330)
+  if not _tick_is_num_v330(shraw330):
+   return _tick_fail_v330(failed330, pres330)
+  shon330 = float(shraw330) > 0.0
+ out330["shon_out"] = shon330
+ acts330.append("shon_out")
+ # Per-animal loop steps: each modelled list element skips on a truthy hunt flag through the proven twin with every later field null as the literal continue. The perch test consults the modelled group on a dictionary receiver only at the perch read, an absent or non-dictionary group failing closed there only as a documented deviation, recording the strict not-undefined test as data where a present null perch counts as defined exactly as in the literal source. The think gate requires the recorded d field on the finite rule at its comparison and dt above zero only on the literal short-circuit, with perchThink or think wording only. Height on the perch path is the withheld perch value plus the hy-or-zero value on the finite rule at the addition, a truthy hy put on the finite rule and a falsy or absent hy recording the literal zero, while the non-perch path consults the next running height result on the finite rule, absent, non-array, exhausted or non-numeric height lists failing closed at that consultation only as documented deviations. Position consults x then ORG x then z then ORG z in literal order with org_in consulted once on a dictionary receiver only and reused, each field on the finite rule at its first computational use, the ORG-relative coordinates recorded as data and the position and rotation assignments wording only; face is consulted at the rotation assignment with no shape or finiteness rule. The frustum gate consults the modelled sphere only when the visible flag is truthy through the proven twin, centre and radius computed on substitutes only with any non-finite intermediate failing closed, and the intersects-sphere result taken from the single running frustum list consulted only there, absent, non-array or exhausted lists failing closed at that consultation only as documented deviations. The visible assignment is recorded as data, and the cast-shadow flag combines the shadow-on flag from the modelled shadow value above zero with the distance below the SHD bound, shd_in consulted once at the first truthy mesh field and reused. The mixer block increments the modelled accumulator by dt as data only on the visible-under-MIXD path with mixd_in consulted once at its first literal gate and reused, updates the mixer wording only when the distance is below the literal 35 bound or the parity gate on fn_after plus hx times 7 truncated toward zero modulo 2 holds, resets the accumulator to literal zero as data on update, and otherwise caps the accumulator at the literal 0.6 minimum as data on the modelled copy only.
+ # Closing and deviations: tick ends with an implicit return that stays wording only, following the recorded-path precedent with result true on the recorded path and result false on the two recorded early paths. The failed template retains only the presence scalars recorded up to the consultation point, with actions empty and every value, list, record and wording field null, as a documented decision following the recent fail-closed patterns; no err substitute is taken because tick itself has no try block and the wrapper at :1541 is excluded. The documented deviations are exactly the fail-closed receiver closures (F record, F36 table, queue list, LOADX and MODELS tables at their reads, player and ORG records, animal elements and groups at their reads, wolves elements at the v14 read and the modelled group at the perch read), the finite-rule closures named above, the absent-or-exhausted running-list closures, the absent list and absent wolves empty-iteration modelling, the absent shadow and absent timer and absent fn falsy or literal-start modelling, and the absent groups length closure; no other semantic deviation from the literal source is recorded, and no production read or write on the F record, its list, its groups, the player record, the ORG record, the wolves list or any exported name beyond recorded caller data occurs.
+ if not list_ready330:
+  if not mf330.has("list"):
+   pres330["list_present"] = false
+   out330["list_present"] = false
+   out330["list_in"] = null
+   animals330 = []
+   list_ready330 = true
+  else:
+   pres330["list_present"] = true
+   out330["list_present"] = true
+   out330["list_in"] = _tick_copy_v330(mf330["list"])
+   if typeof(mf330["list"]) != TYPE_ARRAY:
+    return _tick_fail_v330(failed330, pres330)
+   animals330 = (mf330["list"] as Array).duplicate(true)
+   list_ready330 = true
+ var arecs330: Array = []
+ for aidx330 in range(animals330.size()):
+  var ael330 = animals330[aidx330]
+  var ar330: Dictionary = {}
+  ar330["idx"] = null
+  ar330["outcome"] = null
+  ar330["hunt_present"] = null
+  ar330["hunt_in"] = null
+  ar330["hunt_truthy_out"] = null
+  ar330["grp_present"] = null
+  ar330["grp_in"] = null
+  ar330["perch_present"] = null
+  ar330["perch_in"] = null
+  ar330["perch_defined_out"] = null
+  ar330["d_present"] = null
+  ar330["d_in"] = null
+  ar330["d_below220_out"] = null
+  ar330["dt_above0_out"] = null
+  ar330["think_gate_out"] = null
+  ar330["think_wording"] = null
+  ar330["perchthink_wording"] = null
+  ar330["hy_present"] = null
+  ar330["hy_in"] = null
+  ar330["hy_truthy_out"] = null
+  ar330["hy_used_out"] = null
+  ar330["height_idx_out"] = null
+  ar330["height_in"] = null
+  ar330["height_out"] = null
+  ar330["ax_present"] = null
+  ar330["ax_in"] = null
+  ar330["az_present"] = null
+  ar330["az_in"] = null
+  ar330["pos_x_out"] = null
+  ar330["pos_y_out"] = null
+  ar330["pos_z_out"] = null
+  ar330["position_wording"] = null
+  ar330["rotation_wording"] = null
+  ar330["face_present"] = null
+  ar330["face_in"] = null
+  ar330["vis_present"] = null
+  ar330["vis_in"] = null
+  ar330["vis_truthy_out"] = null
+  ar330["sz_present"] = null
+  ar330["sz_in"] = null
+  ar330["centre_x_out"] = null
+  ar330["centre_y_out"] = null
+  ar330["centre_z_out"] = null
+  ar330["sphere_radius_out"] = null
+  ar330["frustum_idx_out"] = null
+  ar330["frustum_in"] = null
+  ar330["frustum_truthy_out"] = null
+  ar330["sphere_wording"] = null
+  ar330["on_after_out"] = null
+  ar330["visible_out"] = null
+  ar330["visible_wording"] = null
+  ar330["mesh_present"] = null
+  ar330["mesh_in"] = null
+  ar330["mesh_truthy_out"] = null
+  ar330["d_below_shd_out"] = null
+  ar330["cast_shadow_out"] = null
+  ar330["cast_wording"] = null
+  ar330["acc_present"] = null
+  ar330["acc_in"] = null
+  ar330["d_below_mixd_out"] = null
+  ar330["on_mixd_path_out"] = null
+  ar330["acc_after_add_out"] = null
+  ar330["d_below35_out"] = null
+  ar330["hx_present"] = null
+  ar330["hx_in"] = null
+  ar330["parity_arg_out"] = null
+  ar330["parity_raw_out"] = null
+  ar330["parity_out"] = null
+  ar330["update_gate_out"] = null
+  ar330["mixer_wording"] = null
+  ar330["acc_cap_out"] = null
+  ar330["acc_after_out"] = null
+  ar330["idx"] = aidx330
+  if typeof(ael330) != TYPE_DICTIONARY:
+   return _tick_fail_v330(failed330, pres330)
+  var aeld330: Dictionary = ael330
+  var hunttruthy330: bool = false
+  if aeld330.has("hunt"):
+   ar330["hunt_present"] = true
+   ar330["hunt_in"] = _tick_copy_v330(aeld330["hunt"])
+   hunttruthy330 = _hp_paint_truthy_v279(aeld330["hunt"])
+  else:
+   ar330["hunt_present"] = false
+  ar330["hunt_truthy_out"] = hunttruthy330
+  if hunttruthy330:
+   ar330["outcome"] = "skip_hunt"
+   arecs330.append(ar330)
+   continue
+  if not aeld330.has("grp"):
+   return _tick_fail_v330(failed330, pres330)
+  var agrp330 = aeld330["grp"]
+  ar330["grp_present"] = true
+  ar330["grp_in"] = _tick_copy_v330(agrp330)
+  if typeof(agrp330) != TYPE_DICTIONARY:
+   return _tick_fail_v330(failed330, pres330)
+  var agrpd330: Dictionary = agrp330
+  var perch_defined330: bool = agrpd330.has("perch")
+  ar330["perch_present"] = perch_defined330
+  ar330["perch_in"] = _tick_copy_v330(agrpd330["perch"]) if perch_defined330 else null
+  ar330["perch_defined_out"] = perch_defined330
+  if not aeld330.has("d"):
+   return _tick_fail_v330(failed330, pres330)
+  ar330["d_present"] = true
+  ar330["d_in"] = _tick_copy_v330(aeld330["d"])
+  if not _tick_is_num_v330(aeld330["d"]):
+   return _tick_fail_v330(failed330, pres330)
+  var adf330: float = float(aeld330["d"])
+  ar330["d_below220_out"] = not (adf330 >= 220.0)
+  var think_gate330: bool = false
+  if ar330["d_below220_out"]:
+   ar330["dt_above0_out"] = dtf330 > 0.0
+   think_gate330 = dtf330 > 0.0
+  ar330["think_gate_out"] = think_gate330
+  if think_gate330:
+   if perch_defined330:
+    ar330["perchthink_wording"] = "perchThink call wording only; no production call occurs"
+   else:
+    ar330["think_wording"] = "think call wording only; no production call occurs"
+  var height_out330: float = 0.0
+  if perch_defined330:
+   if not _tick_is_num_v330(agrpd330["perch"]):
+    return _tick_fail_v330(failed330, pres330)
+   var hytruthy330: bool = false
+   if aeld330.has("hy"):
+    ar330["hy_present"] = true
+    ar330["hy_in"] = _tick_copy_v330(aeld330["hy"])
+    hytruthy330 = _hp_paint_truthy_v279(aeld330["hy"])
+   else:
+    ar330["hy_present"] = false
+   ar330["hy_truthy_out"] = hytruthy330
+   var hy_used330: float = 0.0
+   if hytruthy330:
+    if not _tick_is_num_v330(aeld330["hy"]):
+     return _tick_fail_v330(failed330, pres330)
+    hy_used330 = float(aeld330["hy"])
+   ar330["hy_used_out"] = hy_used330
+   height_out330 = float(agrpd330["perch"]) + hy_used330
+   if not is_finite(height_out330):
+    return _tick_fail_v330(failed330, pres330)
+  else:
+   var hr330: Array = _tick_next_v330(hst330, rec330, "heights_in")
+   pres330["heights_present"] = hr330[2]
+   out330["heights_present"] = hr330[2]
+   if not hr330[0]:
+    return _tick_fail_v330(failed330, pres330)
+   ar330["height_idx_out"] = hr330[3]
+   ar330["height_in"] = hr330[1]
+   if not _tick_is_num_v330(hr330[1]):
+    return _tick_fail_v330(failed330, pres330)
+   height_out330 = float(hr330[1])
+  ar330["height_out"] = height_out330
+  if not aeld330.has("x"):
+   return _tick_fail_v330(failed330, pres330)
+  ar330["ax_present"] = true
+  ar330["ax_in"] = _tick_copy_v330(aeld330["x"])
+  if not _tick_is_num_v330(aeld330["x"]):
+   return _tick_fail_v330(failed330, pres330)
+  var aax330: float = float(aeld330["x"])
+  if not org_ready330:
+   if not rec330.has("org_in"):
+    pres330["org_present"] = false
+    out330["org_present"] = false
+    return _tick_fail_v330(failed330, pres330)
+   var orgraw330 = rec330["org_in"]
+   pres330["org_present"] = true
+   out330["org_present"] = true
+   out330["org_in"] = _tick_copy_v330(orgraw330)
+   if typeof(orgraw330) != TYPE_DICTIONARY:
+    return _tick_fail_v330(failed330, pres330)
+   var orgd330: Dictionary = orgraw330
+   if not orgd330.has("x"):
+    pres330["orgx_present"] = false
+    return _tick_fail_v330(failed330, pres330)
+   pres330["orgx_present"] = true
+   out330["orgx_present"] = true
+   out330["orgx_in"] = _tick_copy_v330(orgd330["x"])
+   if not _tick_is_num_v330(orgd330["x"]):
+    return _tick_fail_v330(failed330, pres330)
+   orgx330 = float(orgd330["x"])
+  var posx330: float = aax330 - orgx330
+  if not is_finite(posx330):
+   return _tick_fail_v330(failed330, pres330)
+  if not aeld330.has("z"):
+   return _tick_fail_v330(failed330, pres330)
+  ar330["az_present"] = true
+  ar330["az_in"] = _tick_copy_v330(aeld330["z"])
+  if not _tick_is_num_v330(aeld330["z"]):
+   return _tick_fail_v330(failed330, pres330)
+  var aaz330: float = float(aeld330["z"])
+  if not org_ready330:
+   var orgd2_330: Dictionary = rec330["org_in"]
+   if not orgd2_330.has("z"):
+    pres330["orgz_present"] = false
+    return _tick_fail_v330(failed330, pres330)
+   pres330["orgz_present"] = true
+   out330["orgz_present"] = true
+   out330["orgz_in"] = _tick_copy_v330(orgd2_330["z"])
+   if not _tick_is_num_v330(orgd2_330["z"]):
+    return _tick_fail_v330(failed330, pres330)
+   orgz330 = float(orgd2_330["z"])
+   org_ready330 = true
+  var posz330: float = aaz330 - orgz330
+  if not is_finite(posz330):
+   return _tick_fail_v330(failed330, pres330)
+  ar330["pos_x_out"] = posx330
+  ar330["pos_y_out"] = height_out330
+  ar330["pos_z_out"] = posz330
+  ar330["position_wording"] = "group position set wording only; no production assignment occurs"
+  ar330["rotation_wording"] = "group rotation assignment wording only; no production assignment occurs"
+  if aeld330.has("face"):
+   ar330["face_present"] = true
+   ar330["face_in"] = _tick_copy_v330(aeld330["face"])
+  else:
+   ar330["face_present"] = false
+  var vis_truthy330: bool = false
+  if aeld330.has("vis"):
+   ar330["vis_present"] = true
+   ar330["vis_in"] = _tick_copy_v330(aeld330["vis"])
+   vis_truthy330 = _hp_paint_truthy_v279(aeld330["vis"])
+  else:
+   ar330["vis_present"] = false
+  ar330["vis_truthy_out"] = vis_truthy330
+  var on330: bool = vis_truthy330
+  if on330:
+   if not aeld330.has("sz"):
+    return _tick_fail_v330(failed330, pres330)
+   ar330["sz_present"] = true
+   ar330["sz_in"] = _tick_copy_v330(aeld330["sz"])
+   if not _tick_is_num_v330(aeld330["sz"]):
+    return _tick_fail_v330(failed330, pres330)
+   var szf330: float = float(aeld330["sz"])
+   var cy330: float = height_out330 + szf330 * 0.6
+   if not is_finite(cy330):
+    return _tick_fail_v330(failed330, pres330)
+   var rad330: float = szf330 * 1.4 + 1.5
+   if not is_finite(rad330):
+    return _tick_fail_v330(failed330, pres330)
+   ar330["centre_x_out"] = posx330
+   ar330["centre_y_out"] = cy330
+   ar330["centre_z_out"] = posz330
+   ar330["sphere_radius_out"] = rad330
+   ar330["sphere_wording"] = "sphere centre and radius set wording only; no production assignment occurs"
+   var fr330: Array = _tick_next_v330(fst330, rec330, "frustum_in")
+   pres330["frustum_present"] = fr330[2]
+   out330["frustum_present"] = fr330[2]
+   if not fr330[0]:
+    return _tick_fail_v330(failed330, pres330)
+   ar330["frustum_idx_out"] = fr330[3]
+   ar330["frustum_in"] = fr330[1]
+   ar330["frustum_truthy_out"] = _hp_paint_truthy_v279(fr330[1])
+   on330 = ar330["frustum_truthy_out"]
+  ar330["on_after_out"] = on330
+  ar330["visible_out"] = on330
+  ar330["visible_wording"] = "group visible assignment wording only; no production assignment occurs"
+  var meshtruthy330: bool = false
+  if aeld330.has("mesh"):
+   ar330["mesh_present"] = true
+   ar330["mesh_in"] = _tick_copy_v330(aeld330["mesh"])
+   meshtruthy330 = _hp_paint_truthy_v279(aeld330["mesh"])
+  else:
+   ar330["mesh_present"] = false
+  ar330["mesh_truthy_out"] = meshtruthy330
+  if meshtruthy330:
+   if not shd_ready330:
+    if not rec330.has("shd_in"):
+     pres330["shd_present"] = false
+     out330["shd_present"] = false
+     return _tick_fail_v330(failed330, pres330)
+    var shdraw330 = rec330["shd_in"]
+    pres330["shd_present"] = true
+    out330["shd_present"] = true
+    out330["shd_in"] = _tick_copy_v330(shdraw330)
+    if not _tick_is_num_v330(shdraw330):
+     return _tick_fail_v330(failed330, pres330)
+    shdf330 = float(shdraw330)
+    shd_ready330 = true
+   ar330["d_below_shd_out"] = not (adf330 >= shdf330)
+   ar330["cast_shadow_out"] = shon330 and ar330["d_below_shd_out"]
+   ar330["cast_wording"] = "mesh castShadow assignment wording only; no production assignment occurs"
+  if not aeld330.has("acc"):
+   return _tick_fail_v330(failed330, pres330)
+  ar330["acc_present"] = true
+  ar330["acc_in"] = _tick_copy_v330(aeld330["acc"])
+  if not _tick_is_num_v330(aeld330["acc"]):
+   return _tick_fail_v330(failed330, pres330)
+  var accf330: float = float(aeld330["acc"])
+  var path_a330: bool = false
+  if on330:
+   if not mixd_ready330:
+    if not rec330.has("mixd_in"):
+     pres330["mixd_present"] = false
+     out330["mixd_present"] = false
+     return _tick_fail_v330(failed330, pres330)
+    var mixdraw330 = rec330["mixd_in"]
+    pres330["mixd_present"] = true
+    out330["mixd_present"] = true
+    out330["mixd_in"] = _tick_copy_v330(mixdraw330)
+    if not _tick_is_num_v330(mixdraw330):
+     return _tick_fail_v330(failed330, pres330)
+    mixdf330 = float(mixdraw330)
+    mixd_ready330 = true
+   ar330["d_below_mixd_out"] = not (adf330 >= mixdf330)
+   path_a330 = ar330["d_below_mixd_out"]
+  ar330["on_mixd_path_out"] = path_a330
+  if path_a330:
+   var a_add330: float = accf330 + dtf330
+   if not is_finite(a_add330):
+    return _tick_fail_v330(failed330, pres330)
+   ar330["acc_after_add_out"] = a_add330
+   ar330["d_below35_out"] = not (adf330 >= 35.0)
+   var upd330: bool = false
+   if ar330["d_below35_out"]:
+    upd330 = true
+   else:
+    if not aeld330.has("hx"):
+     return _tick_fail_v330(failed330, pres330)
+    ar330["hx_present"] = true
+    ar330["hx_in"] = _tick_copy_v330(aeld330["hx"])
+    if not _tick_is_num_v330(aeld330["hx"]):
+     return _tick_fail_v330(failed330, pres330)
+    var parg330: float = fn_after330 + float(aeld330["hx"]) * 7.0
+    if not is_finite(parg330):
+     return _tick_fail_v330(failed330, pres330)
+    ar330["parity_arg_out"] = parg330
+    ar330["parity_raw_out"] = int(parg330)
+    ar330["parity_out"] = int(parg330) % 2 == 0
+    upd330 = ar330["parity_out"]
+   ar330["update_gate_out"] = upd330
+   if upd330:
+    ar330["mixer_wording"] = "mixer update wording only; no production call occurs"
+    ar330["acc_after_out"] = 0.0
+   else:
+    ar330["acc_after_out"] = a_add330
+  else:
+   var capraw330: float = accf330 + dtf330
+   if not is_finite(capraw330):
+    return _tick_fail_v330(failed330, pres330)
+   var cap330: float = capraw330
+   if cap330 > 0.6:
+    cap330 = 0.6
+   ar330["acc_cap_out"] = cap330
+   ar330["acc_after_out"] = cap330
+  ar330["outcome"] = "recorded"
+  arecs330.append(ar330)
+ out330["animal_records_out"] = arecs330
+ acts330.append("animal_records_out")
+ out330["return_wording"] = "closing implicit return wording only; no literal return value exists on this path and the modelled assignments are never applied to production records"
+ acts330.append("return_wording")
+ out330["actions"] = acts330
+ return out330
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
