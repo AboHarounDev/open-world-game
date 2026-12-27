@@ -57226,6 +57226,331 @@ func _map20_opening_plan_v352(rec352) -> Dictionary:
  out352["actions"] = ["maprelief_wording", "lib_height_wording", "iife_opening_wording", "now_wording", "helpers_wording", "map_wording", "warn_wording", "bump_wording", "fonts_try_wording", "fonts_catch_wording"]
  return out352
 
+func _terr_opening_copy_v353(v353):
+ if typeof(v353) == TYPE_DICTIONARY:
+  return (v353 as Dictionary).duplicate(true)
+ if typeof(v353) == TYPE_ARRAY:
+  return (v353 as Array).duplicate(true)
+ return v353
+func _terr_opening_is_num_v353(v353) -> bool:
+ if typeof(v353) == TYPE_INT:
+  return true
+ if typeof(v353) == TYPE_FLOAT:
+  return is_finite(v353)
+ return false
+func _terr_opening_fail_v353(failed353: Dictionary, pres353: Dictionary) -> Dictionary:
+ var out353f: Dictionary = failed353.duplicate(true)
+ var keys353: Array = ["terr_present", "t_x0_present", "t_z0_present", "t_step_present", "t_nx_present", "t_nz_present", "t_ex_present", "t_ci_present", "hjob_present", "h_nx_present", "h_z0_present", "h_step_present", "h_x0_present", "h_r_present"]
+ for k353 in keys353:
+  if pres353.has(k353):
+   out353f[k353] = pres353[k353]
+ out353f["actions"] = []
+ return out353f
+func _terr_opening_plan_v353(rec353) -> Dictionary:
+ # light constants line at part-002:1776 grouped with terrNew at :1777 and hRow at :1778 as one caller-record connected plan, batch 353, slice 245.
+ # Prior bounds: mapRelief at :1754 grouped with the MAP20 IIFE opening at :1755-1773 (batch 352, slice 244), GOLD20 at :1744 grouped with goldSave20 at :1745-1747 (batch 351, slice 243), the window export, return and IIFE closing alone at :1742 (batch 350, slice 242), tick alone at :1741 (batch 349, slice 241), crowdUpdate alone at :1739-1740 (batch 348, slice 240), and every earlier bound preserved. The blank line at :1774 and the terrain section comment at :1775 are boundary notes only. Following bound: terrRun from :1779 onward, never executed here.
+ # Executor decision on grouping, settled before writing: the light constants line at :1776 is grouped with terrNew at :1777 and hRow at :1778 as proposed, because the three one-line declarations form the contiguous terrain-section opening block with no separator between them, the constants line binds the light direction components, terrNew binds the terrain-job record constructor and hRow binds the height-row builder that later terrain runs consume, on the contiguous opening-block precedents of batches 289, 318, 334 and 352; the constants line alone, terrNew alone, hRow alone and grouping the constants line with terrRun from :1779 onward are declined with this reason recorded before writing as the documented alternatives, because any separation would record part of the opening block without the constructor or the row builder bound immediately beside it or would pull the excluded terrRun body into this slice, with the following bound remaining terrRun from :1779 onward on the adopted grouping.
+ # Executor decision on binding substitutes, settled before writing: no substitute is taken for the light constants, terrNew, hRow, Math, ImageData, Uint8Array, Float32Array, mapRelief, LIB, MAP20 or any exported name, and every production step stays wording only in literal order except the recorded caller substitutes terr_in, job_in and r_in consulted only at the literal points below; any such production name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349 and batch 331 precedents. Every modelling step is on recorded copies only and never modifies the caller record. No ImageData, Uint8Array or Float32Array construction, no mapRelief call and no terrNew or hRow execution runs against production values, and no terrain height, light component beyond the literal constants below, noise value or colour result is invented outside the recorded data.
+ # Light constants decision: the hypot length and the three normalized components are computed on the literal components 0.62, 0.62 and 0.48 only and recorded as data, with the literal numerators and their signs in literal order and finiteness checked at the length and at every division point, on the batch 352 literal-computation precedent; the northwest light comment stays wording only.
+ # Job record decision: the terrNew record fields are recorded as data in literal key order with the seven arguments consulted as caller data from the terr_in dictionary substitute at the record-build point in literal order, each presence flag and deep copy recorded with no shape or finiteness rule at storage on the batch 311 constructor precedent; the ImageData and Uint8Array products are modelled as data shapes only with their size arguments recorded as data and no array built, the two size arguments required as present finite numeric receivers at the ImageData product point and the domain size product computed on caller substitutes only with a finiteness check, those product receivers being the documented closures below; the zero row index, null rows value and false done flag are literal data.
+ # Height-row decision: the hRow array size and the row-z computation are modelled on caller substitutes only, with the job record consulted from the job_in dictionary substitute and the row argument from the flat r_in substitute, each field required as a present finite numeric receiver at its first computational use in literal order (array size first, then row z left operand, then the row argument, then the step factor) with finiteness checked at every arithmetic step, those receivers being the documented closures below; the sample loop itself stays wording only with its literal bounds recorded as data, the mapRelief call inside it stays wording only and is never executed, no sample value is computed or invented, and the job origin x field is consulted only at that loop wording point with presence and copy only and no finiteness rule because the loop body is never run in this plan.
+ # Failed-template decision: the failed template keeps only the presence scalars registered to the consultation point with empty actions, reachable solely on the documented closures above (an absent or non-dictionary terr_in or job_in receiver, an absent, non-numeric or non-finite size, array-size, row or step receiver at its product or computation point, or a non-finite product, domain-size, array-size or row-z intermediate), each with its bad_field_out recorded; the sole other failure-shaped return is the no_record branch for a non-dictionary caller record. No production read or write on the light constants, terrNew, hRow, terrRun, mapRelief, LIB, MAP20 or any exported name beyond recorded caller data occurs.
+ var failed353: Dictionary = {}
+ failed353["branch"] = "terr_opening_failed"
+ failed353["ok"] = true
+ failed353["result"] = false
+ failed353["light_wording"] = null
+ failed353["light_components_out"] = null
+ failed353["light_numerators_out"] = null
+ failed353["ll_out"] = null
+ failed353["lx_out"] = null
+ failed353["ly_out"] = null
+ failed353["lz_out"] = null
+ failed353["terrnew_wording"] = null
+ failed353["terr_present"] = null
+ failed353["t_x0_present"] = null
+ failed353["t_x0_in"] = null
+ failed353["t_z0_present"] = null
+ failed353["t_z0_in"] = null
+ failed353["t_step_present"] = null
+ failed353["t_step_in"] = null
+ failed353["t_nx_present"] = null
+ failed353["t_nx_in"] = null
+ failed353["t_nz_present"] = null
+ failed353["t_nz_in"] = null
+ failed353["t_ex_present"] = null
+ failed353["t_ex_in"] = null
+ failed353["t_ci_present"] = null
+ failed353["t_ci_in"] = null
+ failed353["img_wording"] = null
+ failed353["img_width_out"] = null
+ failed353["img_height_out"] = null
+ failed353["img_shape_out"] = null
+ failed353["dom_wording"] = null
+ failed353["dom_size_out"] = null
+ failed353["dom_shape_out"] = null
+ failed353["terr_record_out"] = null
+ failed353["terr_record_keys_out"] = null
+ failed353["terr_j_out"] = null
+ failed353["terr_rows_out"] = null
+ failed353["terr_done_out"] = null
+ failed353["terr_return_wording"] = null
+ failed353["hrow_wording"] = null
+ failed353["hjob_present"] = null
+ failed353["h_nx_present"] = null
+ failed353["h_nx_in"] = null
+ failed353["h_z0_present"] = null
+ failed353["h_z0_in"] = null
+ failed353["h_step_present"] = null
+ failed353["h_step_in"] = null
+ failed353["h_x0_present"] = null
+ failed353["h_x0_in"] = null
+ failed353["h_r_present"] = null
+ failed353["h_r_in"] = null
+ failed353["h_array_size_out"] = null
+ failed353["h_row_z_out"] = null
+ failed353["h_loop_start_out"] = null
+ failed353["h_loop_end_out"] = null
+ failed353["h_loop_step_out"] = null
+ failed353["h_index_offset_out"] = null
+ failed353["h_sample_wording"] = null
+ failed353["h_maprelief_wording"] = null
+ failed353["h_return_wording"] = null
+ failed353["bad_field_out"] = null
+ failed353["actions"] = []
+ if typeof(rec353) != TYPE_DICTIONARY:
+  var nr353: Dictionary = failed353.duplicate(true)
+  nr353["ok"] = false
+  nr353["branch"] = "no_record"
+  nr353["actions"] = []
+  return nr353
+ var rd353: Dictionary = rec353 as Dictionary
+ var pres353: Dictionary = {}
+ var out353: Dictionary = failed353.duplicate(true)
+ out353["branch"] = "terr_opening_recorded"
+ out353["ok"] = true
+ out353["result"] = true
+ out353["light_wording"] = "light constants declaration wording only in literal order; the northwest light comment stays in words and no production constant is bound"
+ out353["light_components_out"] = [0.62, 0.62, 0.48]
+ out353["light_numerators_out"] = [-0.62, 0.62, -0.48]
+ var ll353: float = sqrt(0.62 * 0.62 + 0.62 * 0.62 + 0.48 * 0.48)
+ if not is_finite(ll353) or ll353 == 0.0:
+  var fl353: Dictionary = _terr_opening_fail_v353(failed353, pres353)
+  fl353["bad_field_out"] = "ll_out"
+  return fl353
+ out353["ll_out"] = ll353
+ var lx353: float = -0.62 / ll353
+ if not is_finite(lx353):
+  var flx353: Dictionary = _terr_opening_fail_v353(failed353, pres353)
+  flx353["bad_field_out"] = "lx_out"
+  return flx353
+ out353["lx_out"] = lx353
+ var ly353: float = 0.62 / ll353
+ if not is_finite(ly353):
+  var fly353: Dictionary = _terr_opening_fail_v353(failed353, pres353)
+  fly353["bad_field_out"] = "ly_out"
+  return fly353
+ out353["ly_out"] = ly353
+ var lz353: float = -0.48 / ll353
+ if not is_finite(lz353):
+  var flz353: Dictionary = _terr_opening_fail_v353(failed353, pres353)
+  flz353["bad_field_out"] = "lz_out"
+  return flz353
+ out353["lz_out"] = lz353
+ var acts353: Array = ["light_wording"]
+ out353["terrnew_wording"] = "terrNew declaration wording only; the constructor declaration is never bound and its body never runs against production values"
+ acts353.append("terrnew_wording")
+ var tpres353: bool = rd353.has("terr_in")
+ pres353["terr_present"] = tpres353
+ out353["terr_present"] = tpres353
+ if not tpres353:
+  var ft353: Dictionary = _terr_opening_fail_v353(failed353, pres353)
+  ft353["bad_field_out"] = "terr_in"
+  return ft353
+ if typeof(rd353["terr_in"]) != TYPE_DICTIONARY:
+  var ft353b: Dictionary = _terr_opening_fail_v353(failed353, pres353)
+  ft353b["bad_field_out"] = "terr_in"
+  return ft353b
+ var terr353: Dictionary = rd353["terr_in"] as Dictionary
+ var t_x0pres353: bool = terr353.has("x0")
+ var t_x0rec353 = null
+ if t_x0pres353:
+  t_x0rec353 = _terr_opening_copy_v353(terr353["x0"])
+ pres353["t_x0_present"] = t_x0pres353
+ out353["t_x0_present"] = t_x0pres353
+ out353["t_x0_in"] = t_x0rec353
+ var t_z0pres353: bool = terr353.has("z0")
+ var t_z0rec353 = null
+ if t_z0pres353:
+  t_z0rec353 = _terr_opening_copy_v353(terr353["z0"])
+ pres353["t_z0_present"] = t_z0pres353
+ out353["t_z0_present"] = t_z0pres353
+ out353["t_z0_in"] = t_z0rec353
+ var t_steppres353: bool = terr353.has("step")
+ var t_steprec353 = null
+ if t_steppres353:
+  t_steprec353 = _terr_opening_copy_v353(terr353["step"])
+ pres353["t_step_present"] = t_steppres353
+ out353["t_step_present"] = t_steppres353
+ out353["t_step_in"] = t_steprec353
+ var t_nxpres353: bool = terr353.has("nx")
+ var t_nxrec353 = null
+ if t_nxpres353:
+  t_nxrec353 = _terr_opening_copy_v353(terr353["nx"])
+ pres353["t_nx_present"] = t_nxpres353
+ out353["t_nx_present"] = t_nxpres353
+ out353["t_nx_in"] = t_nxrec353
+ var t_nzpres353: bool = terr353.has("nz")
+ var t_nzrec353 = null
+ if t_nzpres353:
+  t_nzrec353 = _terr_opening_copy_v353(terr353["nz"])
+ pres353["t_nz_present"] = t_nzpres353
+ out353["t_nz_present"] = t_nzpres353
+ out353["t_nz_in"] = t_nzrec353
+ var t_expres353: bool = terr353.has("ex")
+ var t_exrec353 = null
+ if t_expres353:
+  t_exrec353 = _terr_opening_copy_v353(terr353["ex"])
+ pres353["t_ex_present"] = t_expres353
+ out353["t_ex_present"] = t_expres353
+ out353["t_ex_in"] = t_exrec353
+ var t_cipres353: bool = terr353.has("ci")
+ var t_cirec353 = null
+ if t_cipres353:
+  t_cirec353 = _terr_opening_copy_v353(terr353["ci"])
+ pres353["t_ci_present"] = t_cipres353
+ out353["t_ci_present"] = t_cipres353
+ out353["t_ci_in"] = t_cirec353
+ if not t_nxpres353 or not _terr_opening_is_num_v353(t_nxrec353):
+  var fnx353: Dictionary = _terr_opening_fail_v353(failed353, pres353)
+  fnx353["bad_field_out"] = "t_nx_in"
+  return fnx353
+ if not t_nzpres353 or not _terr_opening_is_num_v353(t_nzrec353):
+  var fnz353: Dictionary = _terr_opening_fail_v353(failed353, pres353)
+  fnz353["bad_field_out"] = "t_nz_in"
+  return fnz353
+ out353["img_wording"] = "ImageData product wording only at its literal point with the two size arguments re-recorded as data only; no ImageData is built and no production image exists"
+ acts353.append("img_wording")
+ out353["img_width_out"] = t_nxrec353
+ out353["img_height_out"] = t_nzrec353
+ out353["img_shape_out"] = {"kind": "ImageData", "width": _terr_opening_copy_v353(t_nxrec353), "height": _terr_opening_copy_v353(t_nzrec353)}
+ out353["dom_wording"] = "Uint8Array product wording only at its literal point with the size product computed on caller substitutes only as data; no Uint8Array is built and no production domain array exists"
+ var dom353: float = float(t_nxrec353) * float(t_nzrec353)
+ if not is_finite(dom353):
+  var fdom353: Dictionary = _terr_opening_fail_v353(failed353, pres353)
+  fdom353["bad_field_out"] = "dom_size_out"
+  return fdom353
+ acts353.append("dom_wording")
+ out353["dom_size_out"] = dom353
+ out353["dom_shape_out"] = {"kind": "Uint8Array", "length": dom353}
+ out353["terr_record_out"] = {"x0": _terr_opening_copy_v353(t_x0rec353), "z0": _terr_opening_copy_v353(t_z0rec353), "step": _terr_opening_copy_v353(t_steprec353), "nx": _terr_opening_copy_v353(t_nxrec353), "nz": _terr_opening_copy_v353(t_nzrec353), "ex": _terr_opening_copy_v353(t_exrec353), "ci": _terr_opening_copy_v353(t_cirec353), "img": _terr_opening_copy_v353(out353["img_shape_out"]), "dom": _terr_opening_copy_v353(out353["dom_shape_out"]), "j": 0, "rows": null, "done": false}
+ out353["terr_record_keys_out"] = ["x0", "z0", "step", "nx", "nz", "ex", "ci", "img", "dom", "j", "rows", "done"]
+ out353["terr_j_out"] = 0
+ out353["terr_rows_out"] = null
+ out353["terr_done_out"] = false
+ out353["terr_return_wording"] = "terrNew return wording only; the built record is recorded as data only and no production record is returned"
+ acts353.append("terr_return_wording")
+ out353["hrow_wording"] = "hRow declaration wording only; the helper declaration is never bound and its body never runs against production values"
+ acts353.append("hrow_wording")
+ var jpres353: bool = rd353.has("job_in")
+ pres353["hjob_present"] = jpres353
+ out353["hjob_present"] = jpres353
+ if not jpres353:
+  var fj353: Dictionary = _terr_opening_fail_v353(failed353, pres353)
+  fj353["bad_field_out"] = "job_in"
+  return fj353
+ if typeof(rd353["job_in"]) != TYPE_DICTIONARY:
+  var fj353b: Dictionary = _terr_opening_fail_v353(failed353, pres353)
+  fj353b["bad_field_out"] = "job_in"
+  return fj353b
+ var job353: Dictionary = rd353["job_in"] as Dictionary
+ var h_nxpres353: bool = job353.has("nx")
+ var h_nxrec353 = null
+ if h_nxpres353:
+  h_nxrec353 = _terr_opening_copy_v353(job353["nx"])
+ pres353["h_nx_present"] = h_nxpres353
+ out353["h_nx_present"] = h_nxpres353
+ out353["h_nx_in"] = h_nxrec353
+ if not h_nxpres353 or not _terr_opening_is_num_v353(h_nxrec353):
+  var fhnx353: Dictionary = _terr_opening_fail_v353(failed353, pres353)
+  fhnx353["bad_field_out"] = "h_nx_in"
+  return fhnx353
+ var arr353: float = float(h_nxrec353) + 2.0
+ if not is_finite(arr353):
+  var farr353: Dictionary = _terr_opening_fail_v353(failed353, pres353)
+  farr353["bad_field_out"] = "h_nx_in"
+  return farr353
+ out353["h_array_size_out"] = arr353
+ var h_z0pres353: bool = job353.has("z0")
+ var h_z0rec353 = null
+ if h_z0pres353:
+  h_z0rec353 = _terr_opening_copy_v353(job353["z0"])
+ pres353["h_z0_present"] = h_z0pres353
+ out353["h_z0_present"] = h_z0pres353
+ out353["h_z0_in"] = h_z0rec353
+ if not h_z0pres353 or not _terr_opening_is_num_v353(h_z0rec353):
+  var fhz353: Dictionary = _terr_opening_fail_v353(failed353, pres353)
+  fhz353["bad_field_out"] = "h_z0_in"
+  return fhz353
+ var h_rpres353: bool = rd353.has("r_in")
+ var h_rrec353 = null
+ if h_rpres353:
+  h_rrec353 = _terr_opening_copy_v353(rd353["r_in"])
+ pres353["h_r_present"] = h_rpres353
+ out353["h_r_present"] = h_rpres353
+ out353["h_r_in"] = h_rrec353
+ if not h_rpres353 or not _terr_opening_is_num_v353(h_rrec353):
+  var fhr353: Dictionary = _terr_opening_fail_v353(failed353, pres353)
+  fhr353["bad_field_out"] = "h_r_in"
+  return fhr353
+ var rhalf353: float = float(h_rrec353) + 0.5
+ if not is_finite(rhalf353):
+  var frh353: Dictionary = _terr_opening_fail_v353(failed353, pres353)
+  frh353["bad_field_out"] = "h_r_in"
+  return frh353
+ var h_steppres353: bool = job353.has("step")
+ var h_steprec353 = null
+ if h_steppres353:
+  h_steprec353 = _terr_opening_copy_v353(job353["step"])
+ pres353["h_step_present"] = h_steppres353
+ out353["h_step_present"] = h_steppres353
+ out353["h_step_in"] = h_steprec353
+ if not h_steppres353 or not _terr_opening_is_num_v353(h_steprec353):
+  var fhs353: Dictionary = _terr_opening_fail_v353(failed353, pres353)
+  fhs353["bad_field_out"] = "h_step_in"
+  return fhs353
+ var rstep353: float = rhalf353 * float(h_steprec353)
+ if not is_finite(rstep353):
+  var frs353: Dictionary = _terr_opening_fail_v353(failed353, pres353)
+  frs353["bad_field_out"] = "h_step_in"
+  return frs353
+ var rowz353: float = float(h_z0rec353) + rstep353
+ if not is_finite(rowz353):
+  var frz353: Dictionary = _terr_opening_fail_v353(failed353, pres353)
+  frz353["bad_field_out"] = "h_z0_in"
+  return frz353
+ out353["h_row_z_out"] = rowz353
+ var h_x0pres353: bool = job353.has("x0")
+ var h_x0rec353 = null
+ if h_x0pres353:
+  h_x0rec353 = _terr_opening_copy_v353(job353["x0"])
+ pres353["h_x0_present"] = h_x0pres353
+ out353["h_x0_present"] = h_x0pres353
+ out353["h_x0_in"] = h_x0rec353
+ out353["h_loop_start_out"] = -1
+ out353["h_loop_end_out"] = h_nxrec353
+ out353["h_loop_step_out"] = 1
+ out353["h_index_offset_out"] = 1
+ out353["h_sample_wording"] = "sample loop wording only in literal order from minus one to the job nx inclusive in unit steps with the index shifted by one; the loop body never runs here, no Float32Array is built, the job origin x datum is re-recorded as data only there and no sample value is computed"
+ acts353.append("h_sample_wording")
+ out353["h_maprelief_wording"] = "mapRelief call wording only inside the sample loop with the shifted x expression and the row z recorded in words; the call is never executed against production values and no terrain height is invented"
+ acts353.append("h_maprelief_wording")
+ out353["h_return_wording"] = "hRow return wording only; no production height row is returned and the array size and row z above are recorded as data only"
+ acts353.append("h_return_wording")
+ out353["bad_field_out"] = null
+ out353["actions"] = acts353
+ return out353
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
