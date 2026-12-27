@@ -61090,6 +61090,420 @@ func _tdnat_plan_v373(rec373) -> Dictionary:
  out373["actions"] = acts373
  return out373
 
+func _forestbuild_copy_v374(v374):
+ if typeof(v374) == TYPE_DICTIONARY:
+  return (v374 as Dictionary).duplicate(true)
+ if typeof(v374) == TYPE_ARRAY:
+  return (v374 as Array).duplicate(true)
+ return v374
+func _forestbuild_fail_v374(failed374: Dictionary, pres374: Dictionary) -> Dictionary:
+ var out374f: Dictionary = failed374.duplicate(true)
+ var keys374: Array = ["m_present", "td_present", "forest_present", "b_present"]
+ for k374 in keys374:
+  if pres374.has(k374):
+   out374f[k374] = pres374[k374]
+ out374f["actions"] = []
+ return out374f
+func _forestbuild_plan_v374(rec374) -> Dictionary:
+ # forestBuild helper alone at part-002:1948-1958 as one caller-record connected plan, batch 374, slice 266.
+ # Prior bounds: the tdNat helper alone at :1938-1947 (batch 373, slice 265), the tdNatCells helper alone at :1929-1937 (batch 372, slice 264), the tdOld helper alone at :1923-1927 (batch 371, slice 263), the tdAdd helper alone at :1917-1922 (batch 370, slice 262), the tdInit helper alone at :1912-1916 (batch 369, slice 261), the GC and BK declarations alone at :1911 (batch 368, slice 260), the old tree helper alone at :1895-1910 (batch 367, slice 259), the trees section opening alone at :1891-1894 (batch 366, slice 258), the terrain drawing helper alone at :1877-1889 (batch 365, slice 257), the world blit helper alone at :1871-1876 (batch 364, slice 256), tileRun alone at :1866-1869 (batch 363, slice 255), tilesTrim alone at :1861-1865 (batch 362, slice 254), tileReq alone at :1856-1860 (batch 361, slice 253), the tile size declarations alone at :1855 (batch 360, slice 252), regionLabels alone at :1831-1853 (batch 359, slice 251), L0Finish alone at :1826-1829 (batch 358, slice 250), and every earlier bound preserved. The comment at :1959, the nature comment at :1928, the world canvas section comment at :1870 and the detailed tiles comment at :1854 remain boundary notes only. Following bound: the treesExact helper from :1960 onward, never executed here.
+ # Executor decision on grouping, settled before writing: the forestBuild helper at :1948-1958 stays alone as proposed, because it is one complete function declaration with no declaration line bound immediately before it apart from the already recorded tdNat helper at :1938-1947, on the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372 and 373 and the declarations-alone precedents of batches 360, 366 and 368; grouping with the treesExact helper at :1960-1967 is declined with this reason recorded before writing as the documented alternative, because treesExact reads tree material tied to its own old-tree scan and nature cells rather than the forest record that forestBuild stores, with the following bound remaining the comment at :1959 and the treesExact helper from :1960 on the adopted alone scope (the treesIndexed helper from :1968 on the grouped scope, the comment at :1973 remaining a boundary note).
+ # Executor decision on binding substitutes, settled before writing: no substitute is taken for forestBuild, treesExact, treesIndexed, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, NKIND, CROWN, CFG, window, V19, document, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name, and every production step stays wording only in literal order except the recorded caller substitutes m_in, ctx_in, img_in, denscell_in and step_in and the chain and leaf fields consulted only at the literal points below; any such production name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349 and batch 331 precedents. Every modelling step is on recorded copies only and never modifies the caller record.
+ # Argument modelling, settled before writing: the density record chain is consulted once per link on a dictionary receiver only at the literal density record read point, m_in first at the world read point, then td_in at the density record read point inside it, each with presence and deep copy only, those two receiver closures being documented deviations in this slice, because the density record datum hangs off that record. The forest chain is consulted once per link on a dictionary receiver only at the literal forest canvas read point, forest_in at the forest read point inside the world record, with presence and deep copy only, that receiver closure being a documented deviation in this slice, and its cv field is then consulted at the same literal point as a leaf field. The density record fields fDirty and fT are consulted at the literal dirty flag and stamp assignment point, gx and gz at the literal canvas creation point, dens at the literal density scan point, and the box link b_in at the literal forest record store point on a dictionary receiver only with presence and deep copy only, that receiver closure being a documented deviation in this slice, with its x0 and z0 fields consulted at the same literal store point, each with presence and deep copy only and no shape, numeric, finiteness or bounds rule, because every computational use of them stays wording only in this plan and no returned flag, scan bound or stored value is ever read for execution here; a missing leaf field records presence false with a null datum and is not a failure. The context substitute ctx_in is consulted at the literal context and image data point, the image substitute img_in at the same literal point with its data field inside it, the density cell substitute denscell_in at the literal density scan point with its a, p, c and m component fields inside it recorded as compa, compp, compc and compm at the literal component read point, and the step substitute step_in at the literal forest record store point, each with presence and deep copy only and no shape rule; the image data and density cell substitutes carry no dictionary receiver check, so a non-dictionary image or density cell substitute records its inner fields absent without failure.
+ # Computation modelling, settled before writing: the density record read, the dirty flag assignment, the stamp assignment, the forest canvas read, the canvas creation with its gx and gz sizing fields, the context read, the image data creation and its data field, the density scan loop with its index start and step, the component reads with their literal offsets and factor, the total wording, the threshold skip wording, the weights derivation, the four colour component writes with their literal colour and alpha and sst constants, the scan loop closing, the putImageData step with its literal zero coordinates, the forest record store with its box origin fields and step substitute, the bump step and the closing step stay wording only in literal order with every literal constant recorded as data only at its literal point; no dirty flag is written, no stamp is taken, no canvas is created, no context or image data is read or created, no density scan runs, no component, total, weight or colour value is derived, no image is put, no forest record is stored and no bump runs against caller substitutes or production values, apart from the wording inside the forestBuild helper itself. The following-bound wording records only that the treesExact helper from :1960 onward stays unexecuted in this slice.
+ # Failed-template decision: the failed template keeps only the presence scalars registered to the consultation point with empty actions, reachable solely on the four documented receiver closures above (an absent or non-dictionary m_in at the world read point with bad_field_out recorded as m_in, an absent or non-dictionary density datum inside it with bad_field_out recorded as td_in, an absent or non-dictionary forest datum inside the world record with bad_field_out recorded as forest_in, or an absent or non-dictionary box datum inside the density record with bad_field_out recorded as b_in), following the batch 369 chain pattern and the batch 372 chain pattern and the batch 348 and batch 349 failed-template shapes; the sole other failure-shaped return is the no_record branch for a non-dictionary caller record. No production read or write on forestBuild, treesExact, treesIndexed, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, NKIND, CROWN, CFG, window, V19, document, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name beyond recorded caller data occurs, and nothing from the treesExact helper at :1960 onward is included. The sole documented deviations are the four receiver closures above, at points where no caller value is consulted beyond presence and deep copy.
+ var failed374: Dictionary = {}
+ failed374["branch"] = "forestbuild_failed"
+ failed374["ok"] = true
+ failed374["result"] = false
+ failed374["decl_wording"] = null
+ failed374["densread_wording"] = null
+ failed374["m_present"] = null
+ failed374["m_in"] = null
+ failed374["td_present"] = null
+ failed374["td_in"] = null
+ failed374["fdirty_present"] = null
+ failed374["fdirty_in"] = null
+ failed374["datum_fdirty_false_out"] = null
+ failed374["ft_present"] = null
+ failed374["ft_in"] = null
+ failed374["stamp_wording"] = null
+ failed374["canvasread_wording"] = null
+ failed374["forest_present"] = null
+ failed374["forest_in"] = null
+ failed374["cv_present"] = null
+ failed374["cv_in"] = null
+ failed374["canvascreate_wording"] = null
+ failed374["gx_present"] = null
+ failed374["gx_in"] = null
+ failed374["gz_present"] = null
+ failed374["gz_in"] = null
+ failed374["ctximg_wording"] = null
+ failed374["ctx_present"] = null
+ failed374["ctx_in"] = null
+ failed374["img_present"] = null
+ failed374["img_in"] = null
+ failed374["imgdata_present"] = null
+ failed374["imgdata_in"] = null
+ failed374["scanopen_wording"] = null
+ failed374["datum_q0_out"] = null
+ failed374["datum_qstep_out"] = null
+ failed374["dens_present"] = null
+ failed374["dens_in"] = null
+ failed374["datum_factor_out"] = null
+ failed374["datum_off0_out"] = null
+ failed374["datum_off1_out"] = null
+ failed374["datum_off2_out"] = null
+ failed374["datum_off3_out"] = null
+ failed374["denscell_present"] = null
+ failed374["denscell_in"] = null
+ failed374["compa_present"] = null
+ failed374["compa_in"] = null
+ failed374["compp_present"] = null
+ failed374["compp_in"] = null
+ failed374["compc_present"] = null
+ failed374["compc_in"] = null
+ failed374["compm_present"] = null
+ failed374["compm_in"] = null
+ failed374["tot_wording"] = null
+ failed374["datum_threshold_out"] = null
+ failed374["skip_wording"] = null
+ failed374["weights_wording"] = null
+ failed374["datum_basefactor_out"] = null
+ failed374["color_wording"] = null
+ failed374["datum_r1a_out"] = null
+ failed374["datum_r1b_out"] = null
+ failed374["datum_r2_out"] = null
+ failed374["datum_g1a_out"] = null
+ failed374["datum_g1b_out"] = null
+ failed374["datum_g2_out"] = null
+ failed374["datum_b1a_out"] = null
+ failed374["datum_b1b_out"] = null
+ failed374["datum_b2_out"] = null
+ failed374["datum_alpha255_out"] = null
+ failed374["datum_alpha062_out"] = null
+ failed374["datum_sst_lo_out"] = null
+ failed374["datum_sst_hi_out"] = null
+ failed374["scanclose_wording"] = null
+ failed374["put_wording"] = null
+ failed374["datum_putx_out"] = null
+ failed374["datum_puty_out"] = null
+ failed374["foreststore_wording"] = null
+ failed374["b_present"] = null
+ failed374["b_in"] = null
+ failed374["boxx0_present"] = null
+ failed374["boxx0_in"] = null
+ failed374["boxz0_present"] = null
+ failed374["boxz0_in"] = null
+ failed374["step_present"] = null
+ failed374["step_in"] = null
+ failed374["bump_wording"] = null
+ failed374["close_wording"] = null
+ failed374["next_wording"] = null
+ failed374["bad_field_out"] = null
+ failed374["actions"] = []
+ if typeof(rec374) != TYPE_DICTIONARY:
+  var nr374: Dictionary = failed374.duplicate(true)
+  nr374["ok"] = false
+  nr374["branch"] = "no_record"
+  return nr374
+ var rd374: Dictionary = rec374 as Dictionary
+ var pres374: Dictionary = {}
+ var out374: Dictionary = failed374.duplicate(true)
+ out374["branch"] = "forestbuild_recorded"
+ out374["result"] = true
+ out374["ok"] = true
+ var acts374: Array = []
+ out374["decl_wording"] = "forestBuild helper declaration wording only at part-002:1948-1958; the comment at part-002:1959 stays a boundary note only and the forestBuild binding is never executed against production values and no binding substitute is taken for it"
+ acts374.append("decl_wording")
+ out374["densread_wording"] = "density record read wording only at the literal density record read step; no production world record is read and the density record is re-recorded as caller data only through the recorded chain substitutes"
+ acts374.append("densread_wording")
+ var mpres374: bool = rd374.has("m_in")
+ pres374["m_present"] = mpres374
+ out374["m_present"] = mpres374
+ acts374.append("m_present")
+ if not mpres374:
+  var ffm374: Dictionary = _forestbuild_fail_v374(failed374, pres374)
+  ffm374["bad_field_out"] = "m_in"
+  return ffm374
+ if typeof(rd374["m_in"]) != TYPE_DICTIONARY:
+  var ffm374b: Dictionary = _forestbuild_fail_v374(failed374, pres374)
+  ffm374b["bad_field_out"] = "m_in"
+  return ffm374b
+ var m374: Dictionary = rd374["m_in"] as Dictionary
+ out374["m_in"] = _forestbuild_copy_v374(m374)
+ acts374.append("m_in")
+ var tdpres374: bool = m374.has("TD")
+ pres374["td_present"] = tdpres374
+ out374["td_present"] = tdpres374
+ acts374.append("td_present")
+ if not tdpres374:
+  var fftd374: Dictionary = _forestbuild_fail_v374(failed374, pres374)
+  fftd374["bad_field_out"] = "td_in"
+  return fftd374
+ if typeof(m374["TD"]) != TYPE_DICTIONARY:
+  var fftd374b: Dictionary = _forestbuild_fail_v374(failed374, pres374)
+  fftd374b["bad_field_out"] = "td_in"
+  return fftd374b
+ var td374: Dictionary = m374["TD"] as Dictionary
+ out374["td_in"] = _forestbuild_copy_v374(td374)
+ acts374.append("td_in")
+ var fdirtypres374: bool = td374.has("fDirty")
+ var fdirtyval374 = null
+ if fdirtypres374:
+  fdirtyval374 = _forestbuild_copy_v374(td374["fDirty"])
+ out374["fdirty_present"] = fdirtypres374
+ acts374.append("fdirty_present")
+ out374["fdirty_in"] = fdirtyval374
+ acts374.append("fdirty_in")
+ out374["datum_fdirty_false_out"] = false
+ acts374.append("datum_fdirty_false_out")
+ var ftpres374: bool = td374.has("fT")
+ var ftval374 = null
+ if ftpres374:
+  ftval374 = _forestbuild_copy_v374(td374["fT"])
+ out374["ft_present"] = ftpres374
+ acts374.append("ft_present")
+ out374["ft_in"] = ftval374
+ acts374.append("ft_in")
+ out374["stamp_wording"] = "stamp assignment wording only at the literal stamp assignment step; no current time is taken, no production clock is read and the stamp field datum is recorded as data only there"
+ acts374.append("stamp_wording")
+ out374["canvasread_wording"] = "forest canvas read wording only at the literal forest canvas read step; no production world record is read, no short circuit outcome is computed and the forest chain link and canvas field are re-recorded as caller data only through the recorded substitutes"
+ acts374.append("canvasread_wording")
+ var forestpres374: bool = m374.has("forest")
+ pres374["forest_present"] = forestpres374
+ out374["forest_present"] = forestpres374
+ acts374.append("forest_present")
+ if not forestpres374:
+  var ffforest374: Dictionary = _forestbuild_fail_v374(failed374, pres374)
+  ffforest374["bad_field_out"] = "forest_in"
+  return ffforest374
+ if typeof(m374["forest"]) != TYPE_DICTIONARY:
+  var ffforest374b: Dictionary = _forestbuild_fail_v374(failed374, pres374)
+  ffforest374b["bad_field_out"] = "forest_in"
+  return ffforest374b
+ var forest374: Dictionary = m374["forest"] as Dictionary
+ out374["forest_in"] = _forestbuild_copy_v374(forest374)
+ acts374.append("forest_in")
+ var cvpres374: bool = forest374.has("cv")
+ var cvval374 = null
+ if cvpres374:
+  cvval374 = _forestbuild_copy_v374(forest374["cv"])
+ out374["cv_present"] = cvpres374
+ acts374.append("cv_present")
+ out374["cv_in"] = cvval374
+ acts374.append("cv_in")
+ out374["canvascreate_wording"] = "canvas creation wording only at the literal absent canvas fallback step; no canvas element is created, no production document is consulted and the width and height size datums are recorded as data only there"
+ acts374.append("canvascreate_wording")
+ var gxpres374: bool = td374.has("gx")
+ var gxval374 = null
+ if gxpres374:
+  gxval374 = _forestbuild_copy_v374(td374["gx"])
+ out374["gx_present"] = gxpres374
+ acts374.append("gx_present")
+ out374["gx_in"] = gxval374
+ acts374.append("gx_in")
+ var gzpres374: bool = td374.has("gz")
+ var gzval374 = null
+ if gzpres374:
+  gzval374 = _forestbuild_copy_v374(td374["gz"])
+ out374["gz_present"] = gzpres374
+ acts374.append("gz_present")
+ out374["gz_in"] = gzval374
+ acts374.append("gz_in")
+ out374["ctximg_wording"] = "context and image data wording only at the literal context and image data step; no context is obtained, no image data is created and the context, image and image data datums are recorded as data only there"
+ acts374.append("ctximg_wording")
+ var ctxpres374: bool = rd374.has("ctx_in")
+ var ctxval374 = null
+ if ctxpres374:
+  ctxval374 = _forestbuild_copy_v374(rd374["ctx_in"])
+ out374["ctx_present"] = ctxpres374
+ acts374.append("ctx_present")
+ out374["ctx_in"] = ctxval374
+ acts374.append("ctx_in")
+ var imgpres374: bool = rd374.has("img_in")
+ var imgval374 = null
+ if imgpres374:
+  imgval374 = _forestbuild_copy_v374(rd374["img_in"])
+ out374["img_present"] = imgpres374
+ acts374.append("img_present")
+ out374["img_in"] = imgval374
+ acts374.append("img_in")
+ var imgdict374: Dictionary = {}
+ if typeof(imgval374) == TYPE_DICTIONARY:
+  imgdict374 = imgval374 as Dictionary
+ var imgdatapres374: bool = imgdict374.has("data")
+ var imgdataval374 = null
+ if imgdatapres374:
+  imgdataval374 = _forestbuild_copy_v374(imgdict374["data"])
+ out374["imgdata_present"] = imgdatapres374
+ acts374.append("imgdata_present")
+ out374["imgdata_in"] = imgdataval374
+ acts374.append("imgdata_in")
+ out374["scanopen_wording"] = "density scan loop wording only at the literal scan loop step; no scan loop runs, no scan bound is read for iteration and the index start and step datums are recorded as data only there"
+ acts374.append("scanopen_wording")
+ out374["datum_q0_out"] = 0
+ acts374.append("datum_q0_out")
+ out374["datum_qstep_out"] = 1
+ acts374.append("datum_qstep_out")
+ var denspres374: bool = td374.has("dens")
+ var densval374 = null
+ if denspres374:
+  densval374 = _forestbuild_copy_v374(td374["dens"])
+ out374["dens_present"] = denspres374
+ acts374.append("dens_present")
+ out374["dens_in"] = densval374
+ acts374.append("dens_in")
+ out374["datum_factor_out"] = 4
+ acts374.append("datum_factor_out")
+ out374["datum_off0_out"] = 0
+ acts374.append("datum_off0_out")
+ out374["datum_off1_out"] = 1
+ acts374.append("datum_off1_out")
+ out374["datum_off2_out"] = 2
+ acts374.append("datum_off2_out")
+ out374["datum_off3_out"] = 3
+ acts374.append("datum_off3_out")
+ var denscellpres374: bool = rd374.has("denscell_in")
+ var denscellval374 = null
+ if denscellpres374:
+  denscellval374 = _forestbuild_copy_v374(rd374["denscell_in"])
+ out374["denscell_present"] = denscellpres374
+ acts374.append("denscell_present")
+ out374["denscell_in"] = denscellval374
+ acts374.append("denscell_in")
+ var denscelldict374: Dictionary = {}
+ if typeof(denscellval374) == TYPE_DICTIONARY:
+  denscelldict374 = denscellval374 as Dictionary
+ var compapres374: bool = denscelldict374.has("a")
+ var compaval374 = null
+ if compapres374:
+  compaval374 = _forestbuild_copy_v374(denscelldict374["a"])
+ out374["compa_present"] = compapres374
+ acts374.append("compa_present")
+ out374["compa_in"] = compaval374
+ acts374.append("compa_in")
+ var compppres374: bool = denscelldict374.has("p")
+ var comppval374 = null
+ if compppres374:
+  comppval374 = _forestbuild_copy_v374(denscelldict374["p"])
+ out374["compp_present"] = compppres374
+ acts374.append("compp_present")
+ out374["compp_in"] = comppval374
+ acts374.append("compp_in")
+ var compcpres374: bool = denscelldict374.has("c")
+ var compcval374 = null
+ if compcpres374:
+  compcval374 = _forestbuild_copy_v374(denscelldict374["c"])
+ out374["compc_present"] = compcpres374
+ acts374.append("compc_present")
+ out374["compc_in"] = compcval374
+ acts374.append("compc_in")
+ var compmpres374: bool = denscelldict374.has("m")
+ var compmval374 = null
+ if compmpres374:
+  compmval374 = _forestbuild_copy_v374(denscelldict374["m"])
+ out374["compm_present"] = compmpres374
+ acts374.append("compm_present")
+ out374["compm_in"] = compmval374
+ acts374.append("compm_in")
+ out374["tot_wording"] = "density total wording only at the literal component total step; no component sum is computed and the component datums are recorded as data only there"
+ acts374.append("tot_wording")
+ out374["datum_threshold_out"] = 0.2
+ acts374.append("datum_threshold_out")
+ out374["skip_wording"] = "density threshold skip wording only at the literal under-threshold skip step; no threshold comparison runs, no cell is skipped and the literal threshold datum is recorded as data only there"
+ acts374.append("skip_wording")
+ out374["weights_wording"] = "density weights wording only at the literal weights derivation step; no weight ratio is computed, no base offset is derived and the literal factor datum is recorded as data only there"
+ acts374.append("weights_wording")
+ out374["datum_basefactor_out"] = 4
+ acts374.append("datum_basefactor_out")
+ out374["color_wording"] = "colour component wording only at the literal colour writes step; no colour interpolation runs, no sst value is computed, no image data byte is written and the literal colour, alpha and sst datums are recorded as data only there"
+ acts374.append("color_wording")
+ out374["datum_r1a_out"] = 82
+ acts374.append("datum_r1a_out")
+ out374["datum_r1b_out"] = 58
+ acts374.append("datum_r1b_out")
+ out374["datum_r2_out"] = 132
+ acts374.append("datum_r2_out")
+ out374["datum_g1a_out"] = 108
+ acts374.append("datum_g1a_out")
+ out374["datum_g1b_out"] = 92
+ acts374.append("datum_g1b_out")
+ out374["datum_g2_out"] = 146
+ acts374.append("datum_g2_out")
+ out374["datum_b1a_out"] = 52
+ acts374.append("datum_b1a_out")
+ out374["datum_b1b_out"] = 60
+ acts374.append("datum_b1b_out")
+ out374["datum_b2_out"] = 64
+ acts374.append("datum_b2_out")
+ out374["datum_alpha255_out"] = 255
+ acts374.append("datum_alpha255_out")
+ out374["datum_alpha062_out"] = 0.62
+ acts374.append("datum_alpha062_out")
+ out374["datum_sst_lo_out"] = 0.25
+ acts374.append("datum_sst_lo_out")
+ out374["datum_sst_hi_out"] = 4.5
+ acts374.append("datum_sst_hi_out")
+ out374["scanclose_wording"] = "closing wording only at the literal scan loop closing brace; no production density data is returned or recorded"
+ acts374.append("scanclose_wording")
+ out374["put_wording"] = "put image data wording only at the literal image put step; no image data is put, no production context is consulted and the literal zero coordinate datums are recorded as data only there"
+ acts374.append("put_wording")
+ out374["datum_putx_out"] = 0
+ acts374.append("datum_putx_out")
+ out374["datum_puty_out"] = 0
+ acts374.append("datum_puty_out")
+ out374["foreststore_wording"] = "forest record store wording only at the literal forest record store step; no production world record is written, no forest record is stored and the box origin and step datums are recorded as data only there"
+ acts374.append("foreststore_wording")
+ var bpres374: bool = td374.has("b")
+ pres374["b_present"] = bpres374
+ out374["b_present"] = bpres374
+ acts374.append("b_present")
+ if not bpres374:
+  var ffb374: Dictionary = _forestbuild_fail_v374(failed374, pres374)
+  ffb374["bad_field_out"] = "b_in"
+  return ffb374
+ if typeof(td374["b"]) != TYPE_DICTIONARY:
+  var ffb374b: Dictionary = _forestbuild_fail_v374(failed374, pres374)
+  ffb374b["bad_field_out"] = "b_in"
+  return ffb374b
+ var b374: Dictionary = td374["b"] as Dictionary
+ out374["b_in"] = _forestbuild_copy_v374(b374)
+ acts374.append("b_in")
+ var boxx0pres374: bool = b374.has("x0")
+ var boxx0val374 = null
+ if boxx0pres374:
+  boxx0val374 = _forestbuild_copy_v374(b374["x0"])
+ out374["boxx0_present"] = boxx0pres374
+ acts374.append("boxx0_present")
+ out374["boxx0_in"] = boxx0val374
+ acts374.append("boxx0_in")
+ var boxz0pres374: bool = b374.has("z0")
+ var boxz0val374 = null
+ if boxz0pres374:
+  boxz0val374 = _forestbuild_copy_v374(b374["z0"])
+ out374["boxz0_present"] = boxz0pres374
+ acts374.append("boxz0_present")
+ out374["boxz0_in"] = boxz0val374
+ acts374.append("boxz0_in")
+ var steppres374: bool = rd374.has("step_in")
+ var stepval374 = null
+ if steppres374:
+  stepval374 = _forestbuild_copy_v374(rd374["step_in"])
+ out374["step_present"] = steppres374
+ acts374.append("step_present")
+ out374["step_in"] = stepval374
+ acts374.append("step_in")
+ out374["bump_wording"] = "bump wording only at the literal bump step; no bump call runs, no production bump binding is consulted and no bump result is recorded"
+ acts374.append("bump_wording")
+ out374["close_wording"] = "closing wording only at the literal helper closing brace; no production forest record is returned or recorded"
+ acts374.append("close_wording")
+ out374["next_wording"] = "following bound wording only; the comment at part-002:1959 stays a boundary note and the treesExact helper from part-002:1960 onward stays unexecuted in this slice and no old-tree scan, window nature chain, nature scan, treesIndexed material or sprites step is built or recorded"
+ acts374.append("next_wording")
+ out374["bad_field_out"] = null
+ out374["actions"] = acts374
+ return out374
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
