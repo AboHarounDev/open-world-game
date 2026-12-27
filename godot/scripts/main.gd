@@ -60486,6 +60486,192 @@ func _tdold_plan_v371(rec371) -> Dictionary:
  out371["actions"] = acts371
  return out371
 
+func _tdnatcells_copy_v372(v372):
+ if typeof(v372) == TYPE_DICTIONARY:
+  return (v372 as Dictionary).duplicate(true)
+ if typeof(v372) == TYPE_ARRAY:
+  return (v372 as Array).duplicate(true)
+ return v372
+func _tdnatcells_fail_v372(failed372: Dictionary, pres372: Dictionary) -> Dictionary:
+ var out372f: Dictionary = failed372.duplicate(true)
+ var keys372: Array = ["m_present", "td_present", "b_present"]
+ for k372 in keys372:
+  if pres372.has(k372):
+   out372f[k372] = pres372[k372]
+ out372f["actions"] = []
+ return out372f
+func _tdnatcells_plan_v372(rec372) -> Dictionary:
+ # tdNatCells helper alone at part-002:1929-1937 as one caller-record connected plan, batch 372, slice 264.
+ # Prior bounds: the tdOld helper alone at :1923-1927 (batch 371, slice 263), the tdAdd helper alone at :1917-1922 (batch 370, slice 262), the tdInit helper alone at :1912-1916 (batch 369, slice 261), the GC and BK declarations alone at :1911 (batch 368, slice 260), the old tree helper alone at :1895-1910 (batch 367, slice 259), the trees section opening alone at :1891-1894 (batch 366, slice 258), the terrain drawing helper alone at :1877-1889 (batch 365, slice 257), the world blit helper alone at :1871-1876 (batch 364, slice 256), tileRun alone at :1866-1869 (batch 363, slice 255), tilesTrim alone at :1861-1865 (batch 362, slice 254), tileReq alone at :1856-1860 (batch 361, slice 253), the tile size declarations alone at :1855 (batch 360, slice 252), regionLabels alone at :1831-1853 (batch 359, slice 251), L0Finish alone at :1826-1829 (batch 358, slice 250), L0Start alone at :1822-1825 (batch 357, slice 249), landBox alone at :1815-1821 (batch 356, slice 248), toCanvas alone at :1812 (batch 355, slice 247), terrRun alone at :1779-1811 (batch 354, slice 246), the light constants line at :1776 grouped with terrNew at :1777 and hRow at :1778 (batch 353, slice 245), mapRelief at :1754 grouped with the MAP20 IIFE opening at :1755-1773 (batch 352, slice 244), and every earlier bound preserved. The nature comment at :1928, the world canvas section comment at :1870 and the detailed tiles comment at :1854 remain boundary notes only. Following bound: the tdNat helper at :1938 onward, never executed here.
+ # Executor decision on grouping, settled before writing: the tdNatCells helper at :1929-1937 stays alone as proposed, because it is one complete function declaration with only the nature comment at :1928 immediately before it apart from the already recorded tdOld helper at :1923-1927, on the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370 and 371 and the declarations-alone precedents of batches 360, 366 and 368; grouping with the nature comment at :1928 and grouping with the tdNat helper at :1938-1947 are declined with these reasons recorded before writing as the documented alternatives, because the nature comment at :1928 is an explanatory boundary note for the separate nature cell step rather than a declaration bound to the helper, and tdNat belongs to the separate nature record step with its own nature record reads, lazy cell call, stored cell scan, conditional accumulation, time check and done marking, although tdNat later consumes the nature cells tdNatCells builds, with the following bound remaining the tdNat helper from :1938 on the adopted alone scope (the forestBuild helper from :1948 on the grouped scope).
+ # Executor decision on binding substitutes, settled before writing: no substitute is taken for tdNatCells, tdNat, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, NKIND, CROWN, CFG, window, treeHash, treeBank, treeExcluded, T33, S, VILLAGES or any exported name, and every production step stays wording only in literal order except the recorded caller substitutes m_in, td_in and b_in and the tight box edge fields z0, z1, x0 and x1 consulted only at the literal points below; any such production name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349 and batch 331 precedents. Every modelling step is on recorded copies only and never modifies the caller record.
+ # Argument modelling, settled before writing: the world chain is consulted once per link on a dictionary receiver only at the literal tight box read point, m_in first at the world read point, then td_in at the density record read point inside it, then b_in at the tight box read point inside that, each with presence and deep copy only, those three receiver closures being the documented deviations in this slice, because every scan bound datum hangs off that tight box. Inside the tight box the edge field z0 is consulted first at the literal outer scan loop start point, then z1 at the same loop condition point, then x0 at the literal inner scan loop start point, then x1 at the same loop condition point, each with presence and deep copy only and no shape, numeric, finiteness or bounds rule, because every computational use of them stays wording only in this plan and no scan bound is ever read for iteration here; a missing leaf field records presence false with a null datum and is not a failure.
+ # Computation modelling, settled before writing: the tight box read, the outer scan loop with its cell size datum, the inner scan loop with its column bound datums, the cell centre derivation with its half datum and the coast skip with its coast datum, the city and village full tests with their city and village radius datums and the village loop break, the cell pushes with their full and even weight datums, the loop closing and the return stay wording only in literal order with every literal constant recorded as data only at its literal point; no scan bound is read for iteration, no loop iteration, centre derivation, coast test, full test, cell push or cell list is computed or invented against caller substitutes or production values, apart from the wording inside the tdNatCells helper itself. The following-bound wording records only that the tdNat helper from :1938 onward stays unexecuted in this slice.
+ # Failed-template decision: the failed template keeps only the presence scalars registered to the consultation point with empty actions, reachable solely on the three documented receiver closures above (an absent or non-dictionary m_in at the world read point with bad_field_out recorded as m_in, an absent or non-dictionary density datum inside it with bad_field_out recorded as td_in, or an absent or non-dictionary tight box datum inside that with bad_field_out recorded as b_in), following the batch 369 chain pattern and the batch 358 and batch 359 receiver-closure patterns and the batch 348 and batch 349 failed-template shapes; the sole other failure-shaped return is the no_record branch for a non-dictionary caller record. No production read or write on tdNatCells, tdNat, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, NKIND, CROWN, CFG, window, treeHash, treeBank, treeExcluded, T33, S, VILLAGES or any exported name beyond recorded caller data occurs, and nothing from the tdNat helper at :1938 onward is included. The sole documented deviations are the three receiver closures above, at points where no caller value is consulted beyond presence and deep copy.
+ var failed372: Dictionary = {}
+ failed372["branch"] = "tdnatcells_failed"
+ failed372["ok"] = true
+ failed372["result"] = false
+ failed372["decl_wording"] = null
+ failed372["boxread_wording"] = null
+ failed372["m_present"] = null
+ failed372["m_in"] = null
+ failed372["td_present"] = null
+ failed372["td_in"] = null
+ failed372["b_present"] = null
+ failed372["b_in"] = null
+ failed372["cz_wording"] = null
+ failed372["z0_present"] = null
+ failed372["z0_in"] = null
+ failed372["z1_present"] = null
+ failed372["z1_in"] = null
+ failed372["datum_cell_out"] = null
+ failed372["cx_wording"] = null
+ failed372["x0_present"] = null
+ failed372["x0_in"] = null
+ failed372["x1_present"] = null
+ failed372["x1_in"] = null
+ failed372["centre_wording"] = null
+ failed372["datum_half_out"] = null
+ failed372["datum_coast_out"] = null
+ failed372["full_wording"] = null
+ failed372["datum_city_out"] = null
+ failed372["datum_village_out"] = null
+ failed372["push_wording"] = null
+ failed372["datum_weight_full_out"] = null
+ failed372["datum_weight_even_out"] = null
+ failed372["close_wording"] = null
+ failed372["return_wording"] = null
+ failed372["next_wording"] = null
+ failed372["bad_field_out"] = null
+ failed372["actions"] = []
+ if typeof(rec372) != TYPE_DICTIONARY:
+  var nr372: Dictionary = failed372.duplicate(true)
+  nr372["ok"] = false
+  nr372["branch"] = "no_record"
+  return nr372
+ var rd372: Dictionary = rec372 as Dictionary
+ var pres372: Dictionary = {}
+ var out372: Dictionary = failed372.duplicate(true)
+ out372["branch"] = "tdnatcells_recorded"
+ out372["result"] = true
+ out372["ok"] = true
+ var acts372: Array = []
+ out372["decl_wording"] = "tdNatCells helper declaration wording only at part-002:1929-1937; the nature comment at part-002:1928 stays a boundary note only and the tdNatCells binding is never executed against production values and no binding substitute is taken for it"
+ acts372.append("decl_wording")
+ out372["boxread_wording"] = "tight box read wording only at the literal tight box read step; no production world record is read and the tight box is re-recorded as caller data only through the recorded chain substitutes"
+ acts372.append("boxread_wording")
+ var mpres372: bool = rd372.has("m_in")
+ pres372["m_present"] = mpres372
+ out372["m_present"] = mpres372
+ acts372.append("m_present")
+ if not mpres372:
+  var ffm372: Dictionary = _tdnatcells_fail_v372(failed372, pres372)
+  ffm372["bad_field_out"] = "m_in"
+  return ffm372
+ if typeof(rd372["m_in"]) != TYPE_DICTIONARY:
+  var ffm372b: Dictionary = _tdnatcells_fail_v372(failed372, pres372)
+  ffm372b["bad_field_out"] = "m_in"
+  return ffm372b
+ var m372: Dictionary = rd372["m_in"] as Dictionary
+ out372["m_in"] = _tdnatcells_copy_v372(m372)
+ acts372.append("m_in")
+ var tdpres372: bool = m372.has("TD")
+ pres372["td_present"] = tdpres372
+ out372["td_present"] = tdpres372
+ acts372.append("td_present")
+ if not tdpres372:
+  var fftd372: Dictionary = _tdnatcells_fail_v372(failed372, pres372)
+  fftd372["bad_field_out"] = "td_in"
+  return fftd372
+ if typeof(m372["TD"]) != TYPE_DICTIONARY:
+  var fftd372b: Dictionary = _tdnatcells_fail_v372(failed372, pres372)
+  fftd372b["bad_field_out"] = "td_in"
+  return fftd372b
+ var td372: Dictionary = m372["TD"] as Dictionary
+ out372["td_in"] = _tdnatcells_copy_v372(td372)
+ acts372.append("td_in")
+ var bpres372: bool = td372.has("b")
+ pres372["b_present"] = bpres372
+ out372["b_present"] = bpres372
+ acts372.append("b_present")
+ if not bpres372:
+  var ffb372: Dictionary = _tdnatcells_fail_v372(failed372, pres372)
+  ffb372["bad_field_out"] = "b_in"
+  return ffb372
+ if typeof(td372["b"]) != TYPE_DICTIONARY:
+  var ffb372b: Dictionary = _tdnatcells_fail_v372(failed372, pres372)
+  ffb372b["bad_field_out"] = "b_in"
+  return ffb372b
+ var b372: Dictionary = td372["b"] as Dictionary
+ out372["b_in"] = _tdnatcells_copy_v372(b372)
+ acts372.append("b_in")
+ out372["cz_wording"] = "outer scan loop wording only at the literal outer scan loop step; no scan loop runs, no scan bound is read for iteration and the row bound datums and cell size datum are recorded as data only there"
+ acts372.append("cz_wording")
+ var z0pres372: bool = b372.has("z0")
+ var z0val372 = null
+ if z0pres372:
+  z0val372 = _tdnatcells_copy_v372(b372["z0"])
+ out372["z0_present"] = z0pres372
+ acts372.append("z0_present")
+ out372["z0_in"] = z0val372
+ acts372.append("z0_in")
+ var z1pres372: bool = b372.has("z1")
+ var z1val372 = null
+ if z1pres372:
+  z1val372 = _tdnatcells_copy_v372(b372["z1"])
+ out372["z1_present"] = z1pres372
+ acts372.append("z1_present")
+ out372["z1_in"] = z1val372
+ acts372.append("z1_in")
+ out372["datum_cell_out"] = 64
+ acts372.append("datum_cell_out")
+ out372["cx_wording"] = "inner scan loop wording only at the literal inner scan loop step; no inner loop runs, no column bound is read for iteration and the column bound datums are recorded as data only there"
+ acts372.append("cx_wording")
+ var x0pres372: bool = b372.has("x0")
+ var x0val372 = null
+ if x0pres372:
+  x0val372 = _tdnatcells_copy_v372(b372["x0"])
+ out372["x0_present"] = x0pres372
+ acts372.append("x0_present")
+ out372["x0_in"] = x0val372
+ acts372.append("x0_in")
+ var x1pres372: bool = b372.has("x1")
+ var x1val372 = null
+ if x1pres372:
+  x1val372 = _tdnatcells_copy_v372(b372["x1"])
+ out372["x1_present"] = x1pres372
+ acts372.append("x1_present")
+ out372["x1_in"] = x1val372
+ acts372.append("x1_in")
+ out372["centre_wording"] = "cell centre and coast skip wording only at the literal centre derivation and coast test step; no cell centre is derived, no coast distance is read and the half datum and coast datum are recorded as data only there"
+ acts372.append("centre_wording")
+ out372["datum_half_out"] = 0.5
+ acts372.append("datum_half_out")
+ out372["datum_coast_out"] = -30
+ acts372.append("datum_coast_out")
+ out372["full_wording"] = "full cell test wording only at the literal city and village full test step; no city distance is computed, no village is scanned and the city and village radius datums are recorded as data only there"
+ acts372.append("full_wording")
+ out372["datum_city_out"] = 640
+ acts372.append("datum_city_out")
+ out372["datum_village_out"] = 290
+ acts372.append("datum_village_out")
+ out372["push_wording"] = "cell push wording only at the literal cell push step; no cell is pushed, no parity test runs and the full and even weight datums are recorded as data only there"
+ acts372.append("push_wording")
+ out372["datum_weight_full_out"] = 1
+ acts372.append("datum_weight_full_out")
+ out372["datum_weight_even_out"] = 4
+ acts372.append("datum_weight_even_out")
+ out372["close_wording"] = "closing wording only at the literal scan loop closing brace; no production cell list is built or returned"
+ acts372.append("close_wording")
+ out372["return_wording"] = "return wording only at the literal return step; no production cell list is computed and no cell centre, coast value, full flag or pushed cell is invented outside the recorded data"
+ acts372.append("return_wording")
+ out372["next_wording"] = "following bound wording only; the tdNat helper from part-002:1938 onward stays unexecuted in this slice and no nature record read, lazy cell call, stored cell scan, tree accumulation, done marking or forestBuild material is built or recorded"
+ acts372.append("next_wording")
+ out372["bad_field_out"] = null
+ out372["actions"] = acts372
+ return out372
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
