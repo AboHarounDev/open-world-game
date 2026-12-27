@@ -41588,6 +41588,637 @@ func _manage_plan_v322(rec322) -> Dictionary:
  out322["actions"] = acts322
  return out322
 
+func _crows_copy_v323(v323):
+ if typeof(v323) == TYPE_DICTIONARY:
+  return (v323 as Dictionary).duplicate(true)
+ if typeof(v323) == TYPE_ARRAY:
+  return (v323 as Array).duplicate(true)
+ return v323
+func _crows_is_num_v323(v323) -> bool:
+ if typeof(v323) == TYPE_INT:
+  return true
+ if typeof(v323) == TYPE_FLOAT:
+  return is_finite(v323)
+ return false
+func _crows_fail_v323(failed323: Dictionary, pres323: Dictionary) -> Dictionary:
+ var out323: Dictionary = failed323.duplicate(true)
+ var keys323: Array = ["city_present", "citylive_present", "solid_present", "cityr_present", "h_present", "cityd_present", "hash_present", "hit_present", "liveg_present"]
+ for k323 in keys323:
+  if pres323.has(k323):
+   out323[k323] = pres323[k323]
+ return out323
+func _crows_numdraw_v323(st323: Dictionary, rd323: Dictionary, key323: String) -> Array:
+ if not st323["ready"]:
+  if not rd323.has(key323):
+   return [false, 0.0, null, false, -1]
+  var praw323 = rd323[key323]
+  if typeof(praw323) != TYPE_ARRAY:
+   return [false, 0.0, null, true, -1]
+  st323["list"] = (praw323 as Array).duplicate(true)
+  st323["ready"] = true
+ if st323["idx"] >= st323["list"].size():
+  return [false, 0.0, null, true, -1]
+ var i323: int = st323["idx"]
+ st323["idx"] = i323 + 1
+ var vraw323 = st323["list"][i323]
+ if not _crows_is_num_v323(vraw323):
+  return [false, 0.0, vraw323, true, i323]
+ var vf323: float = float(vraw323)
+ if not is_finite(vf323):
+  return [false, 0.0, vraw323, true, i323]
+ return [true, vf323, vraw323, true, i323]
+func _crows_anydraw_v323(st323: Dictionary, rd323: Dictionary, key323: String) -> Array:
+ if not st323["ready"]:
+  if not rd323.has(key323):
+   return [false, null, false, -1]
+  var praw323 = rd323[key323]
+  if typeof(praw323) != TYPE_ARRAY:
+   return [false, null, true, -1]
+  st323["list"] = (praw323 as Array).duplicate(true)
+  st323["ready"] = true
+ if st323["idx"] >= st323["list"].size():
+  return [false, null, true, -1]
+ var i323: int = st323["idx"]
+ st323["idx"] = i323 + 1
+ return [true, st323["list"][i323], true, i323]
+func _crows_plan_v323(rec323) -> Dictionary:
+ # Crows declarations-plus-function part-002:1444-1455 as caller-record data plan, batch 323: the HROOT, HUNTS, HMOD and hReq declarations :1444 together with the RC36 and V36 declarations :1445 and crows :1446-1455 as one caller plan on the modern single-function pattern, grouped because the two declaration lines and crows form one contiguous block with no separator on the batch 318 declarations precedent, even though HROOT and HUNTS are not read inside crows itself, and preferred over any grouping with perchThink that follows.
+ # Preceding bounds: manage :1429-1441 with the spT, visT and live declarations :1428 (batch 322) as the preceding executed bound, the blank line :1442 as a bound note, the v36 crows and hunt section comment :1443 as a bound note, wolfTick :1422-1426 (batch 321), the visibility-management section comment :1427 as a bound note, reskinWolves :1418-1421 (batch 320), the existing-wolves section comment :1417 as a bound note, spawnWild :1410-1416 (batch 319), and every earlier bound. Following bound: perchThink :1456-1463, then huntSite :1464-1468, then spawnHunt from :1469 onward, never executed here.
+ # Executor decision: no binding substitute is taken for HROOT, HUNTS, HMOD, hReq, RC36, V36, DN36, crows, CITYV, H, cityD, hash, group, need, inst, F, scene, ORG or CITY_R, and every such production step stays wording only in declaration_wording, sort_wording, the per-candidate ray wording fields and the per-accepted need callback wording; any such name in the caller record is therefore unconsulted garbage, and the declarations, the function body and every group, need, inst, raycast or scene call are never executed against production values. The only caller substitutes taken are city_in for the CITYV record, cityr_in for the CITY_R reserve consulted only at the city-distance gate, h_in and cityd_in as running result lists for the H and cityD calls in scan order, hash_in as the single running hash list, and hit_in as the running raycast hit list. The caller record is never mutated; every modelled list and record below is built from deep copies of caller data only.
+ # Declaration steps: the declarations are recorded as data with the hunt root name hunt36, the empty hunts list, the literal null HMOD and the literal false hReq, with no invented assignment to HMOD or hReq anywhere inside crows because the literal body never assigns either name; the F.HUNTS and F.perches assignments and the RC36 camera assignment stay wording only inside declaration_wording, the downward vector DN36 and the zero V36 vector are recorded as data lists, and no raycaster far bound is recorded at declaration time because the literal far assignment exists only inside the try step of an accepted candidate.
+ # City and solid steps: CITYV.live is consulted first through city_in: an absent city_in records false presence with a null value and a falsy live path, a present non-dictionary city_in fails closed at that read only as a documented deviation because the live field is modelled only on a dictionary receiver, and a present dictionary records the live field with presence flag, deep-copied value and JS truthiness through the proven twin, with an absent or falsy live value taking the recorded early null path with the solid field never consulted exactly as the literal short-circuit leaves it unevaluated. On a truthy live value the solid field is consulted next with presence flag, deep-copied value and JS truthiness: an absent or falsy solid value also takes the recorded early null path, a truthy non-dictionary live value fails closed at the solid read only as a documented deviation because the solid field is modelled only on a dictionary receiver, and a truthy solid value must be an array receiver for the scan loop or it fails closed at that consultation only as a documented deviation because the loop is modelled only on a list receiver. The recorded early null returns stay on the batch 303 precedent: they are recorded paths with result false, not consultation failures.
+ # Scan steps: each solid entry is modelled only on a dictionary receiver carrying the literal top field and the literal indexed elements under the string keys 0, 1, 3 and 4, so a present non-dictionary entry fails closed at its iteration point only as a documented deviation. The top field is consulted first per entry with presence flag, deep-copied value and JS truthiness, and a falsy top records the skip-top outcome with every later per-entry field null. Only on a truthy top are the third and fourth elements consulted in literal size-gate order, each on a present finite numeric receiver or failing closed at that comparison only as a documented deviation because the bound comparisons are modelled only on such receivers, recording each gate result and leaving every unconsulted gate null exactly as the literal short-circuit does. Only on a size-surviving entry is the top value put on the finite numeric rule at its first arithmetic use, then the first and second elements are consulted in literal H-argument order on the same rule, then the next h_in result is consulted and the height above H is computed on caller substitutes only with any non-finite intermediate failing closed; the height gates at the literal 3.2 and 13 bounds are recorded in literal order, and only when the height lies inside both bounds is the CITY_R substitute consulted once at the city gate and reused thereafter, followed by the next cityd_in result against that threshold, with any failed gate recording its skip outcome and leaving every later per-entry field null.
+ # Sort steps: the candidate sort is modelled as recorded data only, because the literal comparator would re-consult the hash function in an engine-specific comparison order: one salt 41 hash draw is consulted per surviving candidate in scan order through the single hash_in running list, each draw a present finite numeric element or failing closed at that consultation only as a documented deviation, the multiplied arguments are recorded as data with any non-finite product failing closed, and the modelled order is the stable ascending order of the recorded keys with the scan indexes recorded in sorted_order_out; no production hash call and no production ordering beyond this recorded data occurs.
+ # Accepted, ray and callback steps: per candidate in modelled sorted order the seven-group cap gate is tested first and records a break outcome with every later field null, then the used-points gate computes each distance to an already accepted point on caller substitutes only and records the minimum and the literal 28 bound test, with an empty used list recording a null minimum and a false near test exactly as the literal some-scan does. Only past both gates are the salt 43 and salt 47 hash draws consulted in literal order and the point offsets and perch height computed on caller substitutes only with any non-finite intermediate failing closed. The live group field is consulted once at the first ray attempt with presence flag, deep-copied value and JS truthiness and reused thereafter; only when it holds does the try step record its wording with the literal far value 9 as data and the empty catch as wording only, the next hit_in element is consulted at that point only, a falsy hit keeps the top height, and a truthy hit is modelled as a flat dictionary carrying the hit point height under the y key, consulted only on that truthy hit on a present finite numeric receiver or failing closed at that read only as a documented deviation. The kind word comes from the output count modulo three ending in raven, the group key and the perch value at the computed height plus the literal 0.01 are recorded as data, the perches record uses the fixed-decimal rounded coordinates as data, the group call stays wording only at the literal 0.3 radius with the false ok callback as data, and the need callback is stored as unexecuted data with its template and dead gates and its inst step as wording only and the salt 51 face hash recorded as argument data only, so no hash draw is consumed for the unexecuted callback and no template, dead, inst or face step is ever executed, on the batch 319 stored-callback precedent. The closing literal return of the output list stays recorded group data only in return_wording with result true on the recorded path.
+ # No crows execution and no group, need, inst, raycast or scene call against production values occurs, and no production read or write on HROOT, HUNTS, HMOD, hReq, RC36, V36, CITYV, F.perches, F.HUNTS, the scene or any exported name beyond recorded caller data occurs. The failed template retains only the presence scalars recorded up to the consultation point, with actions empty and every value, list, record and wording field null, as a documented decision following the recent fail-closed patterns; no err substitute is taken because the literal catch is empty and stays wording only.
+ var failed323: Dictionary = {}
+ failed323["branch"] = "crows_failed"
+ failed323["ok"] = true
+ failed323["result"] = false
+ failed323["declaration_wording"] = null
+ failed323["hroot_name_out"] = null
+ failed323["hunts_out"] = null
+ failed323["hmod_out"] = null
+ failed323["hreq_out"] = null
+ failed323["dn36_out"] = null
+ failed323["v36_init_out"] = null
+ failed323["city_present"] = null
+ failed323["city_in"] = null
+ failed323["citylive_present"] = null
+ failed323["citylive_in"] = null
+ failed323["citylive_truthy_out"] = null
+ failed323["solid_present"] = null
+ failed323["solid_in"] = null
+ failed323["solid_truthy_out"] = null
+ failed323["solid_count_out"] = null
+ failed323["cityr_present"] = null
+ failed323["cityr_in"] = null
+ failed323["cityr_threshold_out"] = null
+ failed323["h_present"] = null
+ failed323["cityd_present"] = null
+ failed323["hash_present"] = null
+ failed323["hit_present"] = null
+ failed323["liveg_present"] = null
+ failed323["liveg_in"] = null
+ failed323["liveg_truthy_out"] = null
+ failed323["scan_records_out"] = null
+ failed323["candidates_count_out"] = null
+ failed323["sort_wording"] = null
+ failed323["sort_records_out"] = null
+ failed323["sorted_order_out"] = null
+ failed323["accepted_records_out"] = null
+ failed323["groups_out"] = null
+ failed323["perches_out"] = null
+ failed323["out_count_out"] = null
+ failed323["return_wording"] = null
+ failed323["actions"] = []
+ if typeof(rec323) != TYPE_DICTIONARY:
+  var nr323: Dictionary = failed323.duplicate(true)
+  nr323["ok"] = false
+  nr323["branch"] = "no_record"
+  return nr323
+ var rd323: Dictionary = rec323 as Dictionary
+ var out323: Dictionary = failed323.duplicate(true)
+ out323["branch"] = "crows_recorded"
+ out323["result"] = true
+ var acts323: Array = []
+ var pres323: Dictionary = {}
+ var hst323: Dictionary = {"ready": false, "idx": 0, "list": []}
+ var citydst323: Dictionary = {"ready": false, "idx": 0, "list": []}
+ var hashst323: Dictionary = {"ready": false, "idx": 0, "list": []}
+ var hitst323: Dictionary = {"ready": false, "idx": 0, "list": []}
+ var livecopy323: Dictionary = {}
+ var solidcopy323: Array = []
+ var cityrready323: bool = false
+ var citythresh323: float = 0.0
+ var livegcons323: bool = false
+ var livegtruth323: bool = false
+ var scanlist323: Array = []
+ var candlist323: Array = []
+ var sortlist323: Array = []
+ var sortedcand323: Array = []
+ var sortedorder323: Array = []
+ var acclist323: Array = []
+ var groups323: Array = []
+ var perches323: Array = []
+ var used323: Array = []
+ out323["declaration_wording"] = "declarations wording only; HROOT creation and scene addition, the F.HUNTS and F.perches assignments and the RC36 camera assignment are never executed against production values and no binding substitute is taken for any declaration name"
+ acts323.append("declaration_wording")
+ out323["hroot_name_out"] = "hunt36"
+ acts323.append("hroot_name_out")
+ out323["hunts_out"] = []
+ acts323.append("hunts_out")
+ out323["hmod_out"] = null
+ acts323.append("hmod_out")
+ out323["hreq_out"] = false
+ acts323.append("hreq_out")
+ out323["dn36_out"] = [0.0, -1.0, 0.0]
+ acts323.append("dn36_out")
+ out323["v36_init_out"] = [0.0, 0.0, 0.0]
+ acts323.append("v36_init_out")
+ var citypres323: bool = rd323.has("city_in")
+ pres323["city_present"] = citypres323
+ if not citypres323:
+  out323["city_present"] = false
+  acts323.append("city_present")
+  out323["city_in"] = null
+  acts323.append("city_in")
+  pres323["citylive_present"] = false
+  out323["citylive_present"] = false
+  acts323.append("citylive_present")
+  out323["citylive_in"] = null
+  acts323.append("citylive_in")
+  out323["citylive_truthy_out"] = false
+  acts323.append("citylive_truthy_out")
+  out323["branch"] = "crows_null"
+  out323["result"] = false
+  out323["return_wording"] = "early null return wording only; an absent city record records a falsy live path and returns null in words with the solid field never consulted"
+  acts323.append("return_wording")
+  out323["actions"] = acts323
+  return out323
+ var cityraw323 = rd323["city_in"]
+ if typeof(cityraw323) != TYPE_DICTIONARY:
+  return _crows_fail_v323(failed323, pres323)
+ var citycopy323: Dictionary = (cityraw323 as Dictionary).duplicate(true)
+ out323["city_present"] = true
+ acts323.append("city_present")
+ out323["city_in"] = citycopy323.duplicate(true)
+ acts323.append("city_in")
+ var livefield323: bool = citycopy323.has("live")
+ pres323["citylive_present"] = livefield323
+ var liveval323 = null
+ var livettruth323: bool = false
+ if livefield323:
+  liveval323 = _crows_copy_v323(citycopy323["live"])
+  livettruth323 = _hp_paint_truthy_v279(liveval323)
+ out323["citylive_present"] = livefield323
+ acts323.append("citylive_present")
+ out323["citylive_in"] = _crows_copy_v323(liveval323)
+ acts323.append("citylive_in")
+ out323["citylive_truthy_out"] = livettruth323
+ acts323.append("citylive_truthy_out")
+ if not livettruth323:
+  out323["branch"] = "crows_null"
+  out323["result"] = false
+  out323["return_wording"] = "early null return wording only; a falsy live value returns null in words in literal short-circuit order and the solid field is never consulted"
+  acts323.append("return_wording")
+  out323["actions"] = acts323
+  return out323
+ if typeof(liveval323) != TYPE_DICTIONARY:
+  return _crows_fail_v323(failed323, pres323)
+ livecopy323 = liveval323 as Dictionary
+ var solidpres323: bool = livecopy323.has("solid")
+ pres323["solid_present"] = solidpres323
+ var solidval323 = null
+ var solidtruth323: bool = false
+ if solidpres323:
+  solidval323 = _crows_copy_v323(livecopy323["solid"])
+  solidtruth323 = _hp_paint_truthy_v279(solidval323)
+ out323["solid_present"] = solidpres323
+ acts323.append("solid_present")
+ out323["solid_in"] = _crows_copy_v323(solidval323)
+ acts323.append("solid_in")
+ out323["solid_truthy_out"] = solidtruth323
+ acts323.append("solid_truthy_out")
+ if not solidtruth323:
+  out323["branch"] = "crows_null"
+  out323["result"] = false
+  out323["return_wording"] = "early null return wording only; an absent or falsy solid value returns null in words and the scan loop is never entered"
+  acts323.append("return_wording")
+  out323["actions"] = acts323
+  return out323
+ if typeof(solidval323) != TYPE_ARRAY:
+  return _crows_fail_v323(failed323, pres323)
+ solidcopy323 = solidval323 as Array
+ out323["solid_count_out"] = solidcopy323.size()
+ acts323.append("solid_count_out")
+ for idx323 in range(solidcopy323.size()):
+  var erec323: Dictionary = {}
+  erec323["idx_out"] = idx323
+  erec323["top_present"] = null
+  erec323["top_in"] = null
+  erec323["top_truthy_out"] = null
+  erec323["e3_present"] = null
+  erec323["e3_in"] = null
+  erec323["e3_gt1p6_out"] = null
+  erec323["e4_present"] = null
+  erec323["e4_in"] = null
+  erec323["e4_gt1p6_out"] = null
+  erec323["e3_lt9_out"] = null
+  erec323["e4_lt9_out"] = null
+  erec323["e0_present"] = null
+  erec323["e0_in"] = null
+  erec323["e1_present"] = null
+  erec323["e1_in"] = null
+  erec323["h_idx_out"] = null
+  erec323["h_value_out"] = null
+  erec323["h_out"] = null
+  erec323["height_lt_out"] = null
+  erec323["height_gt_out"] = null
+  erec323["cityd_idx_out"] = null
+  erec323["cityd_value_out"] = null
+  erec323["cityd_gt_out"] = null
+  erec323["candidate_out"] = null
+  erec323["outcome_out"] = null
+  var entryraw323 = solidcopy323[idx323]
+  if typeof(entryraw323) != TYPE_DICTIONARY:
+   return _crows_fail_v323(failed323, pres323)
+  var entry323: Dictionary = entryraw323
+  var toppres323: bool = entry323.has("top")
+  var topraw323 = null
+  var toptruth323: bool = false
+  if toppres323:
+   topraw323 = _crows_copy_v323(entry323["top"])
+   toptruth323 = _hp_paint_truthy_v279(topraw323)
+  erec323["top_present"] = toppres323
+  erec323["top_in"] = _crows_copy_v323(topraw323)
+  erec323["top_truthy_out"] = toptruth323
+  if not toptruth323:
+   erec323["outcome_out"] = "skip_top"
+   scanlist323.append(erec323)
+   continue
+  var e3pres323: bool = entry323.has("3")
+  erec323["e3_present"] = e3pres323
+  if not e3pres323:
+   return _crows_fail_v323(failed323, pres323)
+  var e3raw323 = _crows_copy_v323(entry323["3"])
+  erec323["e3_in"] = _crows_copy_v323(e3raw323)
+  if not _crows_is_num_v323(e3raw323):
+   return _crows_fail_v323(failed323, pres323)
+  var e3f323: float = float(e3raw323)
+  var e3gt323: bool = e3f323 > 1.6
+  erec323["e3_gt1p6_out"] = e3gt323
+  if not e3gt323:
+   erec323["outcome_out"] = "skip_size"
+   scanlist323.append(erec323)
+   continue
+  var e4pres323: bool = entry323.has("4")
+  erec323["e4_present"] = e4pres323
+  if not e4pres323:
+   return _crows_fail_v323(failed323, pres323)
+  var e4raw323 = _crows_copy_v323(entry323["4"])
+  erec323["e4_in"] = _crows_copy_v323(e4raw323)
+  if not _crows_is_num_v323(e4raw323):
+   return _crows_fail_v323(failed323, pres323)
+  var e4f323: float = float(e4raw323)
+  var e4gt323: bool = e4f323 > 1.6
+  erec323["e4_gt1p6_out"] = e4gt323
+  if not e4gt323:
+   erec323["outcome_out"] = "skip_size"
+   scanlist323.append(erec323)
+   continue
+  var e3lt323: bool = not (e3f323 >= 9.0)
+  erec323["e3_lt9_out"] = e3lt323
+  if not e3lt323:
+   erec323["outcome_out"] = "skip_size"
+   scanlist323.append(erec323)
+   continue
+  var e4lt323: bool = not (e4f323 >= 9.0)
+  erec323["e4_lt9_out"] = e4lt323
+  if not e4lt323:
+   erec323["outcome_out"] = "skip_size"
+   scanlist323.append(erec323)
+   continue
+  if not _crows_is_num_v323(topraw323):
+   return _crows_fail_v323(failed323, pres323)
+  var topf323: float = float(topraw323)
+  var e0pres323: bool = entry323.has("0")
+  erec323["e0_present"] = e0pres323
+  if not e0pres323:
+   return _crows_fail_v323(failed323, pres323)
+  var e0raw323 = _crows_copy_v323(entry323["0"])
+  erec323["e0_in"] = _crows_copy_v323(e0raw323)
+  if not _crows_is_num_v323(e0raw323):
+   return _crows_fail_v323(failed323, pres323)
+  var e0f323: float = float(e0raw323)
+  var e1pres323: bool = entry323.has("1")
+  erec323["e1_present"] = e1pres323
+  if not e1pres323:
+   return _crows_fail_v323(failed323, pres323)
+  var e1raw323 = _crows_copy_v323(entry323["1"])
+  erec323["e1_in"] = _crows_copy_v323(e1raw323)
+  if not _crows_is_num_v323(e1raw323):
+   return _crows_fail_v323(failed323, pres323)
+  var e1f323: float = float(e1raw323)
+  var hdr323: Array = _crows_numdraw_v323(hst323, rd323, "h_in")
+  pres323["h_present"] = bool(hdr323[3])
+  if not bool(hdr323[0]):
+   return _crows_fail_v323(failed323, pres323)
+  if out323["h_present"] == null:
+   out323["h_present"] = true
+   acts323.append("h_present")
+  var hf323: float = float(hdr323[1])
+  erec323["h_idx_out"] = int(hdr323[4])
+  erec323["h_value_out"] = hf323
+  var hval323: float = topf323 - hf323
+  if not is_finite(hval323):
+   return _crows_fail_v323(failed323, pres323)
+  erec323["h_out"] = hval323
+  var hlt323: bool = not (hval323 >= 3.2)
+  erec323["height_lt_out"] = hlt323
+  var hgt323: bool = hval323 > 13.0
+  erec323["height_gt_out"] = hgt323
+  if hlt323 or hgt323:
+   erec323["outcome_out"] = "skip_height"
+   scanlist323.append(erec323)
+   continue
+  if not cityrready323:
+   var cityrpres323: bool = rd323.has("cityr_in")
+   pres323["cityr_present"] = cityrpres323
+   if not cityrpres323:
+    return _crows_fail_v323(failed323, pres323)
+   var cityrraw323 = rd323["cityr_in"]
+   if not _crows_is_num_v323(cityrraw323):
+    return _crows_fail_v323(failed323, pres323)
+   var cityrf323: float = float(cityrraw323)
+   var citythr323: float = cityrf323 - 10.0
+   if not is_finite(citythr323):
+    return _crows_fail_v323(failed323, pres323)
+   citythresh323 = citythr323
+   out323["cityr_present"] = true
+   acts323.append("cityr_present")
+   out323["cityr_in"] = cityrf323
+   acts323.append("cityr_in")
+   out323["cityr_threshold_out"] = citythr323
+   acts323.append("cityr_threshold_out")
+   cityrready323 = true
+  var cdr323: Array = _crows_numdraw_v323(citydst323, rd323, "cityd_in")
+  pres323["cityd_present"] = bool(cdr323[3])
+  if not bool(cdr323[0]):
+   return _crows_fail_v323(failed323, pres323)
+  if out323["cityd_present"] == null:
+   out323["cityd_present"] = true
+   acts323.append("cityd_present")
+  var cdf323: float = float(cdr323[1])
+  erec323["cityd_idx_out"] = int(cdr323[4])
+  erec323["cityd_value_out"] = cdf323
+  var cdgt323: bool = cdf323 > citythresh323
+  erec323["cityd_gt_out"] = cdgt323
+  if cdgt323:
+   erec323["outcome_out"] = "skip_city"
+   scanlist323.append(erec323)
+   continue
+  erec323["candidate_out"] = true
+  erec323["outcome_out"] = "candidate"
+  scanlist323.append(erec323)
+  candlist323.append({"scan_idx": idx323, "e0": e0f323, "e1": e1f323, "e3": e3f323, "e4": e4f323, "top": topf323})
+ out323["scan_records_out"] = scanlist323
+ acts323.append("scan_records_out")
+ out323["candidates_count_out"] = candlist323.size()
+ acts323.append("candidates_count_out")
+ out323["sort_wording"] = "candidate sort wording only; the literal hash comparator is never executed against production values and no production ordering is performed beyond the recorded sort data"
+ acts323.append("sort_wording")
+ for cpos323 in range(candlist323.size()):
+  var cand323: Dictionary = candlist323[cpos323]
+  var ax323: float = float(cand323["e0"]) * 10.0
+  var az323: float = float(cand323["e1"]) * 10.0
+  if not is_finite(ax323):
+   return _crows_fail_v323(failed323, pres323)
+  if not is_finite(az323):
+   return _crows_fail_v323(failed323, pres323)
+  var sdr323: Array = _crows_numdraw_v323(hashst323, rd323, "hash_in")
+  pres323["hash_present"] = bool(sdr323[3])
+  if not bool(sdr323[0]):
+   return _crows_fail_v323(failed323, pres323)
+  if out323["hash_present"] == null:
+   out323["hash_present"] = true
+   acts323.append("hash_present")
+  var skey323: float = float(sdr323[1])
+  sortlist323.append({"cand_pos_out": cpos323, "scan_idx_out": int(cand323["scan_idx"]), "args_out": [ax323, az323, 41], "hash_idx_out": int(sdr323[4]), "hash_value_out": skey323, "key_out": skey323})
+ out323["sort_records_out"] = sortlist323
+ acts323.append("sort_records_out")
+ var sortedrec323: Array = sortlist323.duplicate(true)
+ for ii323 in range(sortedrec323.size()):
+  var item323: Dictionary = sortedrec323[ii323]
+  var jj323: int = ii323 - 1
+  while jj323 >= 0 and float(sortedrec323[jj323]["key_out"]) > float(item323["key_out"]):
+   sortedrec323[jj323 + 1] = sortedrec323[jj323]
+   jj323 = jj323 - 1
+  sortedrec323[jj323 + 1] = item323
+ for spos323 in range(sortedrec323.size()):
+  var srec323: Dictionary = sortedrec323[spos323]
+  var cposb323: int = int(srec323["cand_pos_out"])
+  sortedcand323.append(candlist323[cposb323])
+  sortedorder323.append(int(srec323["scan_idx_out"]))
+ out323["sorted_order_out"] = sortedorder323
+ acts323.append("sorted_order_out")
+ var outcount323: int = 0
+ for apos323 in range(sortedcand323.size()):
+  var acand323: Dictionary = sortedcand323[apos323]
+  var arec323: Dictionary = {}
+  arec323["sorted_pos_out"] = null
+  arec323["scan_idx_out"] = null
+  arec323["cap_ge7_out"] = null
+  arec323["outcome_out"] = null
+  arec323["used_count_out"] = null
+  arec323["min_used_dist_out"] = null
+  arec323["used_near28_out"] = null
+  arec323["hx_idx_out"] = null
+  arec323["hx_value_out"] = null
+  arec323["hz_idx_out"] = null
+  arec323["hz_value_out"] = null
+  arec323["x_out"] = null
+  arec323["z_out"] = null
+  arec323["ray_g_truthy_out"] = null
+  arec323["ray_wording"] = null
+  arec323["rc36_far_out"] = null
+  arec323["ray_catch_wording"] = null
+  arec323["hit_idx_out"] = null
+  arec323["hit_in_out"] = null
+  arec323["hit_truthy_out"] = null
+  arec323["hit_y_present_out"] = null
+  arec323["hit_y_value_out"] = null
+  arec323["y_out"] = null
+  arec323["kind_mod_out"] = null
+  arec323["kind_raven_out"] = null
+  arec323["kind_out"] = null
+  arec323["group_key_out"] = null
+  arec323["perch_value_out"] = null
+  arec323["perches_record_out"] = null
+  arec323["group_data_out"] = null
+  arec323["need_callback_out"] = null
+  arec323["sorted_pos_out"] = apos323
+  arec323["scan_idx_out"] = int(acand323["scan_idx"])
+  var cap323: bool = outcount323 >= 7
+  arec323["cap_ge7_out"] = cap323
+  if cap323:
+   arec323["outcome_out"] = "break_cap"
+   acclist323.append(arec323)
+   break
+  arec323["used_count_out"] = used323.size()
+  var near323: bool = false
+  var admin323: bool = false
+  var mindf323: float = 0.0
+  for upos323 in range(used323.size()):
+   var upt323: Array = used323[upos323]
+   var udx323: float = float(upt323[0]) - float(acand323["e0"])
+   var udz323: float = float(upt323[1]) - float(acand323["e1"])
+   var usq323: float = udx323 * udx323 + udz323 * udz323
+   if not is_finite(usq323):
+    return _crows_fail_v323(failed323, pres323)
+   var udist323: float = sqrt(usq323)
+   if not is_finite(udist323):
+    return _crows_fail_v323(failed323, pres323)
+   if not admin323:
+    mindf323 = udist323
+    admin323 = true
+   elif not (udist323 >= mindf323):
+    mindf323 = udist323
+   if not (udist323 >= 28.0):
+    near323 = true
+  if admin323:
+   arec323["min_used_dist_out"] = mindf323
+  arec323["used_near28_out"] = near323
+  if near323:
+   arec323["outcome_out"] = "skip_used"
+   acclist323.append(arec323)
+   continue
+  var hxdr323: Array = _crows_numdraw_v323(hashst323, rd323, "hash_in")
+  pres323["hash_present"] = bool(hxdr323[3])
+  if not bool(hxdr323[0]):
+   return _crows_fail_v323(failed323, pres323)
+  var hxf323: float = float(hxdr323[1])
+  arec323["hx_idx_out"] = int(hxdr323[4])
+  arec323["hx_value_out"] = hxf323
+  var hzdr323: Array = _crows_numdraw_v323(hashst323, rd323, "hash_in")
+  pres323["hash_present"] = bool(hzdr323[3])
+  if not bool(hzdr323[0]):
+   return _crows_fail_v323(failed323, pres323)
+  var hzf323: float = float(hzdr323[1])
+  arec323["hz_idx_out"] = int(hzdr323[4])
+  arec323["hz_value_out"] = hzf323
+  var xt1: float = hxf323 - 0.5
+  if not is_finite(xt1):
+   return _crows_fail_v323(failed323, pres323)
+  var xt2: float = xt1 * float(acand323["e3"])
+  if not is_finite(xt2):
+   return _crows_fail_v323(failed323, pres323)
+  var xt3: float = xt2 * 0.5
+  if not is_finite(xt3):
+   return _crows_fail_v323(failed323, pres323)
+  var xf323: float = float(acand323["e0"]) + xt3
+  if not is_finite(xf323):
+   return _crows_fail_v323(failed323, pres323)
+  var zt1: float = hzf323 - 0.5
+  if not is_finite(zt1):
+   return _crows_fail_v323(failed323, pres323)
+  var zt2: float = zt1 * float(acand323["e4"])
+  if not is_finite(zt2):
+   return _crows_fail_v323(failed323, pres323)
+  var zt3: float = zt2 * 0.5
+  if not is_finite(zt3):
+   return _crows_fail_v323(failed323, pres323)
+  var zf323: float = float(acand323["e1"]) + zt3
+  if not is_finite(zf323):
+   return _crows_fail_v323(failed323, pres323)
+  arec323["x_out"] = xf323
+  arec323["z_out"] = zf323
+  if not livegcons323:
+   var livegpres323: bool = livecopy323.has("g")
+   pres323["liveg_present"] = livegpres323
+   var livegval323 = null
+   var livegtruthb323: bool = false
+   if livegpres323:
+    livegval323 = _crows_copy_v323(livecopy323["g"])
+    livegtruthb323 = _hp_paint_truthy_v279(livegval323)
+   out323["liveg_present"] = livegpres323
+   acts323.append("liveg_present")
+   out323["liveg_in"] = _crows_copy_v323(livegval323)
+   acts323.append("liveg_in")
+   out323["liveg_truthy_out"] = livegtruthb323
+   acts323.append("liveg_truthy_out")
+   livegcons323 = true
+   livegtruth323 = livegtruthb323
+  arec323["ray_g_truthy_out"] = livegtruth323
+  var yf323: float = float(acand323["top"])
+  if livegtruth323:
+   arec323["ray_wording"] = "raycast try wording only; the V36 set, RC36 set, RC36 far assignment and intersectObject find steps are never executed against production values"
+   arec323["rc36_far_out"] = 9
+   arec323["ray_catch_wording"] = "empty catch wording only; a production raycast error would be swallowed in words and the top height is kept"
+   var hitdr323: Array = _crows_anydraw_v323(hitst323, rd323, "hit_in")
+   pres323["hit_present"] = bool(hitdr323[2])
+   if not bool(hitdr323[0]):
+    return _crows_fail_v323(failed323, pres323)
+   if out323["hit_present"] == null:
+    out323["hit_present"] = true
+    acts323.append("hit_present")
+   var hitraw323 = hitdr323[1]
+   arec323["hit_idx_out"] = int(hitdr323[3])
+   arec323["hit_in_out"] = _crows_copy_v323(hitraw323)
+   var hittruth323: bool = _hp_paint_truthy_v279(hitraw323)
+   arec323["hit_truthy_out"] = hittruth323
+   if hittruth323:
+    if typeof(hitraw323) != TYPE_DICTIONARY:
+     return _crows_fail_v323(failed323, pres323)
+    var hitdict323: Dictionary = hitraw323
+    var hitypres323: bool = hitdict323.has("y")
+    arec323["hit_y_present_out"] = hitypres323
+    if not hitypres323:
+     return _crows_fail_v323(failed323, pres323)
+    var hityraw323 = hitdict323["y"]
+    if not _crows_is_num_v323(hityraw323):
+     return _crows_fail_v323(failed323, pres323)
+    var hityf323: float = float(hityraw323)
+    arec323["hit_y_value_out"] = hityf323
+    yf323 = hityf323
+  arec323["y_out"] = yf323
+  var mod323: int = outcount323 % 3
+  arec323["kind_mod_out"] = mod323
+  var raven323: bool = mod323 == 2
+  arec323["kind_raven_out"] = raven323
+  var kind323: String = "raven" if raven323 else "crow"
+  arec323["kind_out"] = kind323
+  var gkey323: String = "perch" + str(outcount323)
+  arec323["group_key_out"] = gkey323
+  var perchv323: float = yf323 + 0.01
+  if not is_finite(perchv323):
+   return _crows_fail_v323(failed323, pres323)
+  arec323["perch_value_out"] = perchv323
+  var perchrec323: Dictionary = {"kind": kind323, "x": float(round(xf323 * 10.0)) / 10.0, "z": float(round(zf323 * 10.0)) / 10.0, "y": float(round(yf323 * 100.0)) / 100.0}
+  arec323["perches_record_out"] = perchrec323
+  var grouprec323: Dictionary = {"type": "perch", "x": xf323, "z": zf323, "radius": 0.3, "ok_wording": "ok callback wording only; the literal false-returning placement predicate is never executed", "key": gkey323, "perch": perchv323}
+  arec323["group_data_out"] = grouprec323
+  var needrec323: Dictionary = {"kind": kind323, "template_gate_wording": "need callback template gate wording only; the stored callback is never executed", "dead_gate_wording": "need callback dead gate wording only; the stored callback is never executed", "inst_wording": "inst call wording only inside the stored need callback; never executed", "face_salt": 51, "face_args": [xf323, zf323, 51], "face_scale": 6.283, "executed": false}
+  arec323["need_callback_out"] = needrec323
+  arec323["outcome_out"] = "accepted"
+  acclist323.append(arec323)
+  groups323.append(grouprec323)
+  perches323.append(perchrec323)
+  used323.append([float(acand323["e0"]), float(acand323["e1"])])
+  outcount323 = outcount323 + 1
+ out323["accepted_records_out"] = acclist323
+ acts323.append("accepted_records_out")
+ out323["groups_out"] = groups323
+ acts323.append("groups_out")
+ out323["perches_out"] = perches323
+ acts323.append("perches_out")
+ out323["out_count_out"] = outcount323
+ acts323.append("out_count_out")
+ out323["return_wording"] = "recorded return wording only; the literal return of the output groups list is recorded as groups_out data and no production list is returned"
+ acts323.append("return_wording")
+ out323["actions"] = acts323
+ return out323
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
