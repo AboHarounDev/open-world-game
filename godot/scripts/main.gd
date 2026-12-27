@@ -55335,6 +55335,839 @@ func _stepw_plan_v345(rec345) -> Dictionary:
   out345["actions"] = ["declaration_wording", "lane_wording", "return_wording"]
   return out345
 
+func _crowdtick_copy_v346(v346):
+ if typeof(v346) == TYPE_DICTIONARY:
+  return (v346 as Dictionary).duplicate(true)
+ if typeof(v346) == TYPE_ARRAY:
+  return (v346 as Array).duplicate(true)
+ return v346
+func _crowdtick_is_num_v346(v346) -> bool:
+ if typeof(v346) == TYPE_INT:
+  return is_finite(float(v346))
+ if typeof(v346) == TYPE_FLOAT:
+  return is_finite(v346)
+ return false
+func _crowdtick_plan_v346(rec346) -> Dictionary:
+ # crowdTick at part-002:1709-1735 alone as one caller-record data plan, batch 346, slice 238.
+ # Prior bounds: the shared scratch declaration at :1699 grouped with stepW at :1700-1708 (batch 345, slice 237), R2D at :1651 grouped with crowdSetup at :1652-1698 (batch 344, slice 236), the blank line at :1650 as a bound note, DYN at :1642 grouped with dyn20 at :1643-1646 and dynTick20 at :1647-1649 (batch 343, slice 235), benchGeo at :1639 grouped with basketGeo at :1640 (batch 342, slice 234), the WD tables at :1619 grouped with stallGeo at :1620-1638 (batch 341, slice 233), and every earlier bound preserved. Following bound: crowdLoad from :1736 onward, never executed here.
+ # Executor decision on grouping, settled before writing: crowdTick at :1709-1735 stays alone as proposed, because it is one complete function declaration with no declaration line bound immediately before it, on the vatPaint-alone batch 337 and golden-alone batch 333 precedents, and grouping with crowdLoad or any later function is declined with this reason recorded before writing as the disfavoured alternative in the specification, with the following bound remaining crowdLoad from :1736. The shared scratch values declared at :1699 are read literally inside the emit steps of this function, and that read does not justify any grouping claim about batch 345.
+ # Executor decision on binding substitutes, settled before writing: no substitute is taken for crowdTick, CW, HQ, PL, camera, ORG, DYN, dynTick20, stepW, MNT, THREE, Math, Map, Set, console, window or any exported name, and every production step stays wording only in literal order; any such name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests. The only caller substitutes consulted are ok_in, l_in, ut_in, dt_in, hq_in, pl_in, t_in, w_in, sg_in, mnt_in, m_in, bk_in, cam_in, org_in and s_in, each only at its literal consultation point below, and every modelling step is on recorded copies only and never modifies the caller record. No crowdTick execution, stepW or dynTick20 call, random draw, grid insertion, separation, emit, matrix compose or walker mutation runs against production values, and no walker position, movement result, separation outcome, emit count or return value is invented outside the recorded data below.
+ # Opening modelling decision: the three early gates are consulted in literal short-circuit order and are recorded as one recorded early-exit path on the batch 303 precedent, not as failed closures: ok_in first with presence, copy and JS truthiness through the proven twin _hp_paint_truthy_v279, absence following the literal falsy path; then l_in on a dictionary receiver only, with absence taking the literal early path and a non-dictionary value failing closed at that point as a documented deviation because the live-record read and the following group-parent read are modelled on a dictionary receiver only; then the g field of the live copy on a dictionary receiver only with absence or a non-dictionary value failing closed at that point as a second documented deviation, because the parent read is modelled on a dictionary receiver only, followed by the parent field with presence, copy inside the recorded group copy and JS truthiness, absence taking the literal early path. The time uniform is then consulted on a dictionary receiver only with its value on a present finite numeric receiver, and dt_in on a present finite numeric receiver at the advance, both failing closed at their consultation points as documented deviations, and the advanced value is recorded as data. The v18 field is consulted on a dictionary receiver only with absence or a non-dictionary value failing closed as a third documented deviation, its centre fields recorded by presence and copy only with no shape or finiteness rule because every later centre use stays wording only in the compose steps. hq_in is consulted once at the literal quality-flag call with presence, copy and JS truthiness, absence following the literal falsy path with the low radii and cap as a documented modelling choice on the batch 343 precedent; the HQ call itself stays wording only. pl_in is consulted on a dictionary receiver only with absence or a non-dictionary value failing closed as a fourth documented deviation, its x and z fields recorded by presence and copy only with no finiteness rule because every later player-position use stays wording only in the timer filter, walker, obstacle and separation steps. The det field is then consulted on a dictionary receiver only with absence or a non-dictionary value failing closed as a fifth documented deviation, its visible field with presence, copy inside the recorded det copy and JS truthiness.
+ # Main-path modelling decision: t_in is consulted on a present finite numeric receiver at the literal timer decrement, with the decremented value, the reset gate in not-above-zero negation form, the final timer value and the literal reset value recorded as data, the dyn tick call and the near-npc rebuild staying wording only. The npcs field of the live copy is recorded by presence and copy only with an absence flag, because the literal empty-list fallback is modelled as recorded data and the filter and map outcomes stay wording only. w_in is consulted on a list receiver only at the walker movement loop, sg_in by presence and copy only because the strip list is only passed through to the wording stepW calls in this function, and the far random substep, the activation square, the grid key form and every stepW result stay wording only with the literal gates recorded as data. The neighbour avoidance, the obstacle avoidance, the slow smoothing factor and the lane or wanderer fix stay wording only in literal order with their literal gates recorded as data, except the smoothing factor itself, which is computed on the recorded dt substitute as data. The mount gate is consulted at its literal point with mnt_in presence, a dictionary receiver only as a documented deviation, and JS truthiness of its on field; when the block runs, s_in is consulted on a list receiver only at the separation loop, and when the block does not run, s_in is consulted on a list receiver only at the stationary emit loop instead, with the consultation point recorded either way. m_in is consulted on a list receiver only at the member reset loop in the emit preparation, bk_in on a dictionary receiver only at the basket count reset with its count field by presence and copy, cam_in on a dictionary receiver only at the emit preparation with its position field on a dictionary receiver only and the position components by presence and copy only, and org_in likewise on a dictionary receiver only with its components by presence and copy only, all failing closed at their consultation points as documented deviations because those reads are modelled on dictionary receivers only and no camera or origin sum is computed. The quality radii and cap are recorded as data from the recorded HQ truthiness at their literal values on each branch. The emit definition, the member choice, the matrix compose from the scratch values against the v18 centre, the clip and fps choices, the animation and tint writes including the slow-walking idle override, the basket bob branch, the final member, basket and near-count assignments all stay wording only in literal order with their literal gates recorded as data, and no emit index, count or matrix value is recorded, because those are outcomes of the wording-only loops.
+ # Failed-template decision: the failed template keeps only the presence scalars and recorded copies registered to the consultation point, with every wording field nulled, empty actions and all not-yet-registered value fields null, and no err substitute is taken because crowdTick has no try. No production read or write on crowdTick, CW, HQ, PL, camera, ORG, DYN, dynTick20, stepW, MNT, the scratch names or any exported name beyond recorded caller data occurs. The sole documented deviations are the dictionary and list receiver closures, the finite-numeric closures at the time advance and the timer decrement, the absence modelling choices for hq_in and the npcs field, the two consultation points for s_in, and the presence-and-copy-only modelling of the centre, player, camera and origin components, each at its stated consultation point.
+ var failed346: Dictionary = {}
+ failed346["branch"] = null
+ failed346["ok"] = null
+ failed346["result"] = null
+ failed346["declaration_wording"] = null
+ failed346["early_gate_out"] = null
+ failed346["early_return_wording"] = null
+ failed346["opening_wording"] = null
+ failed346["ok_present"] = null
+ failed346["ok_in"] = null
+ failed346["ok_truthy_out"] = null
+ failed346["l_present"] = null
+ failed346["l_in"] = null
+ failed346["g_present"] = null
+ failed346["g_in"] = null
+ failed346["g_parent_present"] = null
+ failed346["g_parent_truthy_out"] = null
+ failed346["ut_present"] = null
+ failed346["ut_in"] = null
+ failed346["ut_value_present"] = null
+ failed346["ut_value_in"] = null
+ failed346["ut_after_out"] = null
+ failed346["dt_present"] = null
+ failed346["dt_in"] = null
+ failed346["v18_present"] = null
+ failed346["v18_in"] = null
+ failed346["cx_present"] = null
+ failed346["cx_in"] = null
+ failed346["cz_present"] = null
+ failed346["cz_in"] = null
+ failed346["hq_present"] = null
+ failed346["hq_in"] = null
+ failed346["hq_truthy_out"] = null
+ failed346["pl_present"] = null
+ failed346["pl_in"] = null
+ failed346["pl_x_present"] = null
+ failed346["pl_x_in"] = null
+ failed346["pl_z_present"] = null
+ failed346["pl_z_in"] = null
+ failed346["det_present"] = null
+ failed346["det_in"] = null
+ failed346["det_visible_present"] = null
+ failed346["det_visible_truthy_out"] = null
+ failed346["det_zero_wording"] = null
+ failed346["t_present"] = null
+ failed346["t_in"] = null
+ failed346["t_after_out"] = null
+ failed346["timer_reset_out"] = null
+ failed346["t_final_out"] = null
+ failed346["timer_wording"] = null
+ failed346["near_gates_out"] = null
+ failed346["npcs_present"] = null
+ failed346["npcs_in"] = null
+ failed346["npcs_absent_out"] = null
+ failed346["w_present"] = null
+ failed346["w_in"] = null
+ failed346["sg_present"] = null
+ failed346["sg_in"] = null
+ failed346["move_wording"] = null
+ failed346["move_gates_out"] = null
+ failed346["avoid_wording"] = null
+ failed346["avoid_gates_out"] = null
+ failed346["obs_gates_out"] = null
+ failed346["smooth_factor_out"] = null
+ failed346["lane_fix_out"] = null
+ failed346["mnt_present"] = null
+ failed346["mnt_in"] = null
+ failed346["mnt_on_present"] = null
+ failed346["mnt_on_truthy_out"] = null
+ failed346["sep_block_runs_out"] = null
+ failed346["sep_wording"] = null
+ failed346["sep_gates_out"] = null
+ failed346["m_present"] = null
+ failed346["m_in"] = null
+ failed346["bk_present"] = null
+ failed346["bk_in"] = null
+ failed346["bk_count_present"] = null
+ failed346["cam_present"] = null
+ failed346["cam_in"] = null
+ failed346["cam_pos_present"] = null
+ failed346["cam_pos_in"] = null
+ failed346["cam_x_present"] = null
+ failed346["cam_x_in"] = null
+ failed346["cam_z_present"] = null
+ failed346["cam_z_in"] = null
+ failed346["org_present"] = null
+ failed346["org_in"] = null
+ failed346["org_x_present"] = null
+ failed346["org_x_in"] = null
+ failed346["org_z_present"] = null
+ failed346["org_z_in"] = null
+ failed346["rn_out"] = null
+ failed346["rf_out"] = null
+ failed346["capn_out"] = null
+ failed346["emit_prep_wording"] = null
+ failed346["s_present"] = null
+ failed346["s_in"] = null
+ failed346["s_consult_point_out"] = null
+ failed346["emit_wording"] = null
+ failed346["emit_gates_out"] = null
+ failed346["basket_gates_out"] = null
+ failed346["final_wording"] = null
+ failed346["return_wording"] = null
+ failed346["bad_field_out"] = null
+ failed346["actions"] = null
+ failed346["branch"] = "crowd_failed"
+ failed346["ok"] = true
+ failed346["result"] = false
+ failed346["actions"] = null
+ if typeof(rec346) != TYPE_DICTIONARY:
+  var nr346: Dictionary = failed346.duplicate(true)
+  nr346["ok"] = false
+  nr346["branch"] = "no_record"
+  return nr346
+ var out346: Dictionary = failed346.duplicate(true)
+ out346["branch"] = "crowd_recorded"
+ out346["result"] = true
+ out346["declaration_wording"] = "crowdTick declaration wording only; the crowdTick function declaration is never bound or called against production values"
+ if not rec346.has("ok_in"):
+  out346["ok_present"] = false
+  out346["ok_in"] = null
+  out346["ok_truthy_out"] = false
+  var e346_1: Dictionary = out346.duplicate(true)
+  e346_1["branch"] = "crowd_early"
+  e346_1["result"] = false
+  e346_1["early_gate_out"] = "ok"
+  e346_1["early_return_wording"] = "early return wording only; the crowdTick return fires at this gate in literal short-circuit order and the time advance, timer, walker movement, separation and emit steps never run"
+  for wke346_1 in ["opening_wording", "det_zero_wording", "timer_wording", "move_wording", "avoid_wording", "sep_wording", "emit_prep_wording", "emit_wording", "final_wording", "return_wording"]:
+   e346_1[wke346_1] = null
+  e346_1["actions"] = ["declaration_wording", "early_return_wording"]
+  return e346_1
+ out346["ok_present"] = true
+ out346["ok_in"] = _crowdtick_copy_v346(rec346["ok_in"])
+ out346["ok_truthy_out"] = _hp_paint_truthy_v279(rec346["ok_in"])
+ if not out346["ok_truthy_out"]:
+  var e346_2: Dictionary = out346.duplicate(true)
+  e346_2["branch"] = "crowd_early"
+  e346_2["result"] = false
+  e346_2["early_gate_out"] = "ok"
+  e346_2["early_return_wording"] = "early return wording only; the crowdTick return fires at this gate in literal short-circuit order and the time advance, timer, walker movement, separation and emit steps never run"
+  for wke346_2 in ["opening_wording", "det_zero_wording", "timer_wording", "move_wording", "avoid_wording", "sep_wording", "emit_prep_wording", "emit_wording", "final_wording", "return_wording"]:
+   e346_2[wke346_2] = null
+  e346_2["actions"] = ["declaration_wording", "early_return_wording"]
+  return e346_2
+ if not rec346.has("l_in"):
+  out346["l_present"] = false
+  out346["l_in"] = null
+  var e346_3: Dictionary = out346.duplicate(true)
+  e346_3["branch"] = "crowd_early"
+  e346_3["result"] = false
+  e346_3["early_gate_out"] = "l"
+  e346_3["early_return_wording"] = "early return wording only; the crowdTick return fires at this gate in literal short-circuit order and the time advance, timer, walker movement, separation and emit steps never run"
+  for wke346_3 in ["opening_wording", "det_zero_wording", "timer_wording", "move_wording", "avoid_wording", "sep_wording", "emit_prep_wording", "emit_wording", "final_wording", "return_wording"]:
+   e346_3[wke346_3] = null
+  e346_3["actions"] = ["declaration_wording", "early_return_wording"]
+  return e346_3
+ var l346raw = rec346["l_in"]
+ if typeof(l346raw) != TYPE_DICTIONARY:
+  out346["l_present"] = true
+  out346["l_in"] = _crowdtick_copy_v346(l346raw)
+  var f346_4: Dictionary = out346.duplicate(true)
+  f346_4["branch"] = "crowd_failed"
+  f346_4["result"] = false
+  f346_4["bad_field_out"] = "l"
+  for wk346_4 in ["declaration_wording", "early_return_wording", "opening_wording", "det_zero_wording", "timer_wording", "move_wording", "avoid_wording", "sep_wording", "emit_prep_wording", "emit_wording", "final_wording", "return_wording"]:
+   f346_4[wk346_4] = null
+  f346_4["actions"] = []
+  return f346_4
+ out346["l_present"] = true
+ out346["l_in"] = _crowdtick_copy_v346(l346raw)
+ var l346: Dictionary = _crowdtick_copy_v346(l346raw)
+ if not l346.has("g"):
+  out346["g_present"] = false
+  out346["g_in"] = null
+  var f346_5: Dictionary = out346.duplicate(true)
+  f346_5["branch"] = "crowd_failed"
+  f346_5["result"] = false
+  f346_5["bad_field_out"] = "g"
+  for wk346_5 in ["declaration_wording", "early_return_wording", "opening_wording", "det_zero_wording", "timer_wording", "move_wording", "avoid_wording", "sep_wording", "emit_prep_wording", "emit_wording", "final_wording", "return_wording"]:
+   f346_5[wk346_5] = null
+  f346_5["actions"] = []
+  return f346_5
+ var g346raw = l346["g"]
+ if typeof(g346raw) != TYPE_DICTIONARY:
+  out346["g_present"] = true
+  out346["g_in"] = _crowdtick_copy_v346(g346raw)
+  var f346_6: Dictionary = out346.duplicate(true)
+  f346_6["branch"] = "crowd_failed"
+  f346_6["result"] = false
+  f346_6["bad_field_out"] = "g"
+  for wk346_6 in ["declaration_wording", "early_return_wording", "opening_wording", "det_zero_wording", "timer_wording", "move_wording", "avoid_wording", "sep_wording", "emit_prep_wording", "emit_wording", "final_wording", "return_wording"]:
+   f346_6[wk346_6] = null
+  f346_6["actions"] = []
+  return f346_6
+ out346["g_present"] = true
+ out346["g_in"] = _crowdtick_copy_v346(g346raw)
+ var g346: Dictionary = _crowdtick_copy_v346(g346raw)
+ if not g346.has("parent"):
+  out346["g_parent_present"] = false
+  out346["g_parent_truthy_out"] = false
+  var e346_7: Dictionary = out346.duplicate(true)
+  e346_7["branch"] = "crowd_early"
+  e346_7["result"] = false
+  e346_7["early_gate_out"] = "g_parent"
+  e346_7["early_return_wording"] = "early return wording only; the crowdTick return fires at this gate in literal short-circuit order and the time advance, timer, walker movement, separation and emit steps never run"
+  for wke346_7 in ["opening_wording", "det_zero_wording", "timer_wording", "move_wording", "avoid_wording", "sep_wording", "emit_prep_wording", "emit_wording", "final_wording", "return_wording"]:
+   e346_7[wke346_7] = null
+  e346_7["actions"] = ["declaration_wording", "early_return_wording"]
+  return e346_7
+ out346["g_parent_present"] = true
+ out346["g_parent_truthy_out"] = _hp_paint_truthy_v279(g346["parent"])
+ if not out346["g_parent_truthy_out"]:
+  var e346_8: Dictionary = out346.duplicate(true)
+  e346_8["branch"] = "crowd_early"
+  e346_8["result"] = false
+  e346_8["early_gate_out"] = "g_parent"
+  e346_8["early_return_wording"] = "early return wording only; the crowdTick return fires at this gate in literal short-circuit order and the time advance, timer, walker movement, separation and emit steps never run"
+  for wke346_8 in ["opening_wording", "det_zero_wording", "timer_wording", "move_wording", "avoid_wording", "sep_wording", "emit_prep_wording", "emit_wording", "final_wording", "return_wording"]:
+   e346_8[wke346_8] = null
+  e346_8["actions"] = ["declaration_wording", "early_return_wording"]
+  return e346_8
+ if not rec346.has("ut_in"):
+  out346["ut_present"] = false
+  out346["ut_in"] = null
+  var f346_9: Dictionary = out346.duplicate(true)
+  f346_9["branch"] = "crowd_failed"
+  f346_9["result"] = false
+  f346_9["bad_field_out"] = "ut"
+  for wk346_9 in ["declaration_wording", "early_return_wording", "opening_wording", "det_zero_wording", "timer_wording", "move_wording", "avoid_wording", "sep_wording", "emit_prep_wording", "emit_wording", "final_wording", "return_wording"]:
+   f346_9[wk346_9] = null
+  f346_9["actions"] = []
+  return f346_9
+ var ut346raw = rec346["ut_in"]
+ if typeof(ut346raw) != TYPE_DICTIONARY:
+  out346["ut_present"] = true
+  out346["ut_in"] = _crowdtick_copy_v346(ut346raw)
+  var f346_10: Dictionary = out346.duplicate(true)
+  f346_10["branch"] = "crowd_failed"
+  f346_10["result"] = false
+  f346_10["bad_field_out"] = "ut"
+  for wk346_10 in ["declaration_wording", "early_return_wording", "opening_wording", "det_zero_wording", "timer_wording", "move_wording", "avoid_wording", "sep_wording", "emit_prep_wording", "emit_wording", "final_wording", "return_wording"]:
+   f346_10[wk346_10] = null
+  f346_10["actions"] = []
+  return f346_10
+ out346["ut_present"] = true
+ out346["ut_in"] = _crowdtick_copy_v346(ut346raw)
+ var ut346: Dictionary = _crowdtick_copy_v346(ut346raw)
+ if not ut346.has("value"):
+  out346["ut_value_present"] = false
+  out346["ut_value_in"] = null
+  var f346_11: Dictionary = out346.duplicate(true)
+  f346_11["branch"] = "crowd_failed"
+  f346_11["result"] = false
+  f346_11["bad_field_out"] = "ut_value"
+  for wk346_11 in ["declaration_wording", "early_return_wording", "opening_wording", "det_zero_wording", "timer_wording", "move_wording", "avoid_wording", "sep_wording", "emit_prep_wording", "emit_wording", "final_wording", "return_wording"]:
+   f346_11[wk346_11] = null
+  f346_11["actions"] = []
+  return f346_11
+ if not _crowdtick_is_num_v346(ut346["value"]):
+  out346["ut_value_present"] = true
+  out346["ut_value_in"] = _crowdtick_copy_v346(ut346["value"])
+  var f346_12: Dictionary = out346.duplicate(true)
+  f346_12["branch"] = "crowd_failed"
+  f346_12["result"] = false
+  f346_12["bad_field_out"] = "ut_value"
+  for wk346_12 in ["declaration_wording", "early_return_wording", "opening_wording", "det_zero_wording", "timer_wording", "move_wording", "avoid_wording", "sep_wording", "emit_prep_wording", "emit_wording", "final_wording", "return_wording"]:
+   f346_12[wk346_12] = null
+  f346_12["actions"] = []
+  return f346_12
+ out346["ut_value_present"] = true
+ out346["ut_value_in"] = _crowdtick_copy_v346(ut346["value"])
+ if not rec346.has("dt_in"):
+  out346["dt_present"] = false
+  out346["dt_in"] = null
+  var f346_13: Dictionary = out346.duplicate(true)
+  f346_13["branch"] = "crowd_failed"
+  f346_13["result"] = false
+  f346_13["bad_field_out"] = "dt"
+  for wk346_13 in ["declaration_wording", "early_return_wording", "opening_wording", "det_zero_wording", "timer_wording", "move_wording", "avoid_wording", "sep_wording", "emit_prep_wording", "emit_wording", "final_wording", "return_wording"]:
+   f346_13[wk346_13] = null
+  f346_13["actions"] = []
+  return f346_13
+ if not _crowdtick_is_num_v346(rec346["dt_in"]):
+  out346["dt_present"] = true
+  out346["dt_in"] = _crowdtick_copy_v346(rec346["dt_in"])
+  var f346_14: Dictionary = out346.duplicate(true)
+  f346_14["branch"] = "crowd_failed"
+  f346_14["result"] = false
+  f346_14["bad_field_out"] = "dt"
+  for wk346_14 in ["declaration_wording", "early_return_wording", "opening_wording", "det_zero_wording", "timer_wording", "move_wording", "avoid_wording", "sep_wording", "emit_prep_wording", "emit_wording", "final_wording", "return_wording"]:
+   f346_14[wk346_14] = null
+  f346_14["actions"] = []
+  return f346_14
+ out346["dt_present"] = true
+ out346["dt_in"] = _crowdtick_copy_v346(rec346["dt_in"])
+ var dtf346: float = float(rec346["dt_in"])
+ var utf346: float = float(ut346["value"])
+ out346["ut_after_out"] = utf346 + dtf346
+ if not l346.has("v18"):
+  out346["v18_present"] = false
+  out346["v18_in"] = null
+  var f346_15: Dictionary = out346.duplicate(true)
+  f346_15["branch"] = "crowd_failed"
+  f346_15["result"] = false
+  f346_15["bad_field_out"] = "v18"
+  for wk346_15 in ["declaration_wording", "early_return_wording", "opening_wording", "det_zero_wording", "timer_wording", "move_wording", "avoid_wording", "sep_wording", "emit_prep_wording", "emit_wording", "final_wording", "return_wording"]:
+   f346_15[wk346_15] = null
+  f346_15["actions"] = []
+  return f346_15
+ var v346raw = l346["v18"]
+ if typeof(v346raw) != TYPE_DICTIONARY:
+  out346["v18_present"] = true
+  out346["v18_in"] = _crowdtick_copy_v346(v346raw)
+  var f346_16: Dictionary = out346.duplicate(true)
+  f346_16["branch"] = "crowd_failed"
+  f346_16["result"] = false
+  f346_16["bad_field_out"] = "v18"
+  for wk346_16 in ["declaration_wording", "early_return_wording", "opening_wording", "det_zero_wording", "timer_wording", "move_wording", "avoid_wording", "sep_wording", "emit_prep_wording", "emit_wording", "final_wording", "return_wording"]:
+   f346_16[wk346_16] = null
+  f346_16["actions"] = []
+  return f346_16
+ out346["v18_present"] = true
+ out346["v18_in"] = _crowdtick_copy_v346(v346raw)
+ var v346: Dictionary = _crowdtick_copy_v346(v346raw)
+ if v346.has("cx"):
+  out346["cx_present"] = true
+  out346["cx_in"] = _crowdtick_copy_v346(v346["cx"])
+ else:
+  out346["cx_present"] = false
+  out346["cx_in"] = null
+ if v346.has("cz"):
+  out346["cz_present"] = true
+  out346["cz_in"] = _crowdtick_copy_v346(v346["cz"])
+ else:
+  out346["cz_present"] = false
+  out346["cz_in"] = null
+ if rec346.has("hq_in"):
+  out346["hq_present"] = true
+  out346["hq_in"] = _crowdtick_copy_v346(rec346["hq_in"])
+  out346["hq_truthy_out"] = _hp_paint_truthy_v279(rec346["hq_in"])
+ else:
+  out346["hq_present"] = false
+  out346["hq_in"] = null
+  out346["hq_truthy_out"] = false
+ var hq346: bool = out346["hq_truthy_out"]
+ if not rec346.has("pl_in"):
+  out346["pl_present"] = false
+  out346["pl_in"] = null
+  var f346_17: Dictionary = out346.duplicate(true)
+  f346_17["branch"] = "crowd_failed"
+  f346_17["result"] = false
+  f346_17["bad_field_out"] = "pl"
+  for wk346_17 in ["declaration_wording", "early_return_wording", "opening_wording", "det_zero_wording", "timer_wording", "move_wording", "avoid_wording", "sep_wording", "emit_prep_wording", "emit_wording", "final_wording", "return_wording"]:
+   f346_17[wk346_17] = null
+  f346_17["actions"] = []
+  return f346_17
+ var pl346raw = rec346["pl_in"]
+ if typeof(pl346raw) != TYPE_DICTIONARY:
+  out346["pl_present"] = true
+  out346["pl_in"] = _crowdtick_copy_v346(pl346raw)
+  var f346_18: Dictionary = out346.duplicate(true)
+  f346_18["branch"] = "crowd_failed"
+  f346_18["result"] = false
+  f346_18["bad_field_out"] = "pl"
+  for wk346_18 in ["declaration_wording", "early_return_wording", "opening_wording", "det_zero_wording", "timer_wording", "move_wording", "avoid_wording", "sep_wording", "emit_prep_wording", "emit_wording", "final_wording", "return_wording"]:
+   f346_18[wk346_18] = null
+  f346_18["actions"] = []
+  return f346_18
+ out346["pl_present"] = true
+ out346["pl_in"] = _crowdtick_copy_v346(pl346raw)
+ var pl346: Dictionary = _crowdtick_copy_v346(pl346raw)
+ if pl346.has("x"):
+  out346["pl_x_present"] = true
+  out346["pl_x_in"] = _crowdtick_copy_v346(pl346["x"])
+ else:
+  out346["pl_x_present"] = false
+  out346["pl_x_in"] = null
+ if pl346.has("z"):
+  out346["pl_z_present"] = true
+  out346["pl_z_in"] = _crowdtick_copy_v346(pl346["z"])
+ else:
+  out346["pl_z_present"] = false
+  out346["pl_z_in"] = null
+ out346["opening_wording"] = "opening wording only; the live record read, the three early gates, the time advance by the recorded dt substitute, the v18 centre reads, the quality flag call and the player position reads stay in words in literal order and no time value, centre, flag or position is read against production values"
+ if not l346.has("det"):
+  out346["det_present"] = false
+  out346["det_in"] = null
+  var f346_19: Dictionary = out346.duplicate(true)
+  f346_19["branch"] = "crowd_failed"
+  f346_19["result"] = false
+  f346_19["bad_field_out"] = "det"
+  for wk346_19 in ["declaration_wording", "early_return_wording", "opening_wording", "det_zero_wording", "timer_wording", "move_wording", "avoid_wording", "sep_wording", "emit_prep_wording", "emit_wording", "final_wording", "return_wording"]:
+   f346_19[wk346_19] = null
+  f346_19["actions"] = []
+  return f346_19
+ var det346raw = l346["det"]
+ if typeof(det346raw) != TYPE_DICTIONARY:
+  out346["det_present"] = true
+  out346["det_in"] = _crowdtick_copy_v346(det346raw)
+  var f346_20: Dictionary = out346.duplicate(true)
+  f346_20["branch"] = "crowd_failed"
+  f346_20["result"] = false
+  f346_20["bad_field_out"] = "det"
+  for wk346_20 in ["declaration_wording", "early_return_wording", "opening_wording", "det_zero_wording", "timer_wording", "move_wording", "avoid_wording", "sep_wording", "emit_prep_wording", "emit_wording", "final_wording", "return_wording"]:
+   f346_20[wk346_20] = null
+  f346_20["actions"] = []
+  return f346_20
+ out346["det_present"] = true
+ out346["det_in"] = _crowdtick_copy_v346(det346raw)
+ var det346: Dictionary = _crowdtick_copy_v346(det346raw)
+ if det346.has("visible"):
+  out346["det_visible_present"] = true
+  out346["det_visible_truthy_out"] = _hp_paint_truthy_v279(det346["visible"])
+ else:
+  out346["det_visible_present"] = false
+  out346["det_visible_truthy_out"] = false
+ if not out346["det_visible_truthy_out"]:
+  var m346rawD = rec346["m_in"] if rec346.has("m_in") else null
+  if not rec346.has("m_in"):
+   out346["m_present"] = false
+   out346["m_in"] = null
+   var f346_21: Dictionary = out346.duplicate(true)
+   f346_21["branch"] = "crowd_failed"
+   f346_21["result"] = false
+   f346_21["bad_field_out"] = "m_list"
+   for wk346_21 in ["declaration_wording", "early_return_wording", "opening_wording", "det_zero_wording", "timer_wording", "move_wording", "avoid_wording", "sep_wording", "emit_prep_wording", "emit_wording", "final_wording", "return_wording"]:
+    f346_21[wk346_21] = null
+   f346_21["actions"] = []
+   return f346_21
+  if typeof(m346rawD) != TYPE_ARRAY:
+   out346["m_present"] = true
+   out346["m_in"] = _crowdtick_copy_v346(m346rawD)
+   var f346_22: Dictionary = out346.duplicate(true)
+   f346_22["branch"] = "crowd_failed"
+   f346_22["result"] = false
+   f346_22["bad_field_out"] = "m_list"
+   for wk346_22 in ["declaration_wording", "early_return_wording", "opening_wording", "det_zero_wording", "timer_wording", "move_wording", "avoid_wording", "sep_wording", "emit_prep_wording", "emit_wording", "final_wording", "return_wording"]:
+    f346_22[wk346_22] = null
+   f346_22["actions"] = []
+   return f346_22
+  out346["m_present"] = true
+  out346["m_in"] = _crowdtick_copy_v346(m346rawD)
+  if not rec346.has("bk_in"):
+   out346["bk_present"] = false
+   out346["bk_in"] = null
+   var f346_23: Dictionary = out346.duplicate(true)
+   f346_23["branch"] = "crowd_failed"
+   f346_23["result"] = false
+   f346_23["bad_field_out"] = "bk"
+   for wk346_23 in ["declaration_wording", "early_return_wording", "opening_wording", "det_zero_wording", "timer_wording", "move_wording", "avoid_wording", "sep_wording", "emit_prep_wording", "emit_wording", "final_wording", "return_wording"]:
+    f346_23[wk346_23] = null
+   f346_23["actions"] = []
+   return f346_23
+  var bk346rawD = rec346["bk_in"]
+  if typeof(bk346rawD) != TYPE_DICTIONARY:
+   out346["bk_present"] = true
+   out346["bk_in"] = _crowdtick_copy_v346(bk346rawD)
+   var f346_24: Dictionary = out346.duplicate(true)
+   f346_24["branch"] = "crowd_failed"
+   f346_24["result"] = false
+   f346_24["bad_field_out"] = "bk"
+   for wk346_24 in ["declaration_wording", "early_return_wording", "opening_wording", "det_zero_wording", "timer_wording", "move_wording", "avoid_wording", "sep_wording", "emit_prep_wording", "emit_wording", "final_wording", "return_wording"]:
+    f346_24[wk346_24] = null
+   f346_24["actions"] = []
+   return f346_24
+  out346["bk_present"] = true
+  out346["bk_in"] = _crowdtick_copy_v346(bk346rawD)
+  var bk346D: Dictionary = _crowdtick_copy_v346(bk346rawD)
+  out346["bk_count_present"] = bk346D.has("count")
+  out346["det_zero_wording"] = "det-invisible wording only; the member count and visibility zeroing loop and the basket count zeroing stay in words and no member or basket count is written against production values"
+  out346["early_return_wording"] = "det-invisible early return wording only; the crowdTick return fires here and the timer, walker movement, separation and emit steps never run"
+  var d346: Dictionary = out346.duplicate(true)
+  d346["branch"] = "crowd_det_invisible"
+  d346["result"] = false
+  for wk346 in ["timer_wording", "move_wording", "avoid_wording", "sep_wording", "emit_prep_wording", "emit_wording", "final_wording", "return_wording"]:
+   d346[wk346] = null
+  d346["actions"] = ["declaration_wording", "opening_wording", "det_zero_wording", "early_return_wording"]
+  return d346
+ if not rec346.has("t_in"):
+  out346["t_present"] = false
+  out346["t_in"] = null
+  var f346_25: Dictionary = out346.duplicate(true)
+  f346_25["branch"] = "crowd_failed"
+  f346_25["result"] = false
+  f346_25["bad_field_out"] = "t"
+  for wk346_25 in ["declaration_wording", "early_return_wording", "opening_wording", "det_zero_wording", "timer_wording", "move_wording", "avoid_wording", "sep_wording", "emit_prep_wording", "emit_wording", "final_wording", "return_wording"]:
+   f346_25[wk346_25] = null
+  f346_25["actions"] = []
+  return f346_25
+ if not _crowdtick_is_num_v346(rec346["t_in"]):
+  out346["t_present"] = true
+  out346["t_in"] = _crowdtick_copy_v346(rec346["t_in"])
+  var f346_26: Dictionary = out346.duplicate(true)
+  f346_26["branch"] = "crowd_failed"
+  f346_26["result"] = false
+  f346_26["bad_field_out"] = "t"
+  for wk346_26 in ["declaration_wording", "early_return_wording", "opening_wording", "det_zero_wording", "timer_wording", "move_wording", "avoid_wording", "sep_wording", "emit_prep_wording", "emit_wording", "final_wording", "return_wording"]:
+   f346_26[wk346_26] = null
+  f346_26["actions"] = []
+  return f346_26
+ out346["t_present"] = true
+ out346["t_in"] = _crowdtick_copy_v346(rec346["t_in"])
+ var t346f: float = float(rec346["t_in"])
+ var tafter346: float = t346f - dtf346
+ out346["t_after_out"] = tafter346
+ var treset346: bool = not (tafter346 > 0.0)
+ out346["timer_reset_out"] = treset346
+ out346["t_final_out"] = 0.25 if treset346 else tafter346
+ out346["timer_wording"] = "timer wording only; the decrement by the recorded dt substitute is recorded as data, and the reset assignment, the dyn tick call with camera-relative differences and the near-npc filter and map rebuild stay in words and no timer, dyn registry or near list is touched against production values"
+ out346["near_gates_out"] = _crowdtick_copy_v346({"reset_value": 0.25, "near_gate": 45})
+ if l346.has("npcs"):
+  out346["npcs_present"] = true
+  out346["npcs_in"] = _crowdtick_copy_v346(l346["npcs"])
+  out346["npcs_absent_out"] = false
+ else:
+  out346["npcs_present"] = false
+  out346["npcs_in"] = null
+  out346["npcs_absent_out"] = true
+ if not rec346.has("w_in"):
+  out346["w_present"] = false
+  out346["w_in"] = null
+  var f346_27: Dictionary = out346.duplicate(true)
+  f346_27["branch"] = "crowd_failed"
+  f346_27["result"] = false
+  f346_27["bad_field_out"] = "w_list"
+  for wk346_27 in ["declaration_wording", "early_return_wording", "opening_wording", "det_zero_wording", "timer_wording", "move_wording", "avoid_wording", "sep_wording", "emit_prep_wording", "emit_wording", "final_wording", "return_wording"]:
+   f346_27[wk346_27] = null
+  f346_27["actions"] = []
+  return f346_27
+ var w346raw = rec346["w_in"]
+ if typeof(w346raw) != TYPE_ARRAY:
+  out346["w_present"] = true
+  out346["w_in"] = _crowdtick_copy_v346(w346raw)
+  var f346_28: Dictionary = out346.duplicate(true)
+  f346_28["branch"] = "crowd_failed"
+  f346_28["result"] = false
+  f346_28["bad_field_out"] = "w_list"
+  for wk346_28 in ["declaration_wording", "early_return_wording", "opening_wording", "det_zero_wording", "timer_wording", "move_wording", "avoid_wording", "sep_wording", "emit_prep_wording", "emit_wording", "final_wording", "return_wording"]:
+   f346_28[wk346_28] = null
+  f346_28["actions"] = []
+  return f346_28
+ out346["w_present"] = true
+ out346["w_in"] = _crowdtick_copy_v346(w346raw)
+ if rec346.has("sg_in"):
+  out346["sg_present"] = true
+  out346["sg_in"] = _crowdtick_copy_v346(rec346["sg_in"])
+ else:
+  out346["sg_present"] = false
+  out346["sg_in"] = null
+ out346["move_wording"] = "walker movement wording only; the activation-square random substep at the literal 0.8 with a draw below dt times the literal 0.5 factor, the full stepW calls through the recorded strip-list copy, the moved flags and the fresh grid insertion keyed by the literal halving and 7919 multiplier form all stay in words and no stepW call, random draw, grid insertion or walker mutation runs against production values"
+ out346["move_gates_out"] = _crowdtick_copy_v346({"act": 8100, "far_step": 0.8, "far_dt_factor": 0.5, "cell_divisor": 2, "key_multiplier": 7919})
+ out346["avoid_wording"] = "avoidance wording only; the three-by-three neighbour scan, the forward and side components, the slow and push accumulations, the obstacle scan, the slow smoothing, the lane offset clamp and the wanderer push displacement all stay in words in literal order and no walker slow, push, offset or position is written against production values"
+ out346["avoid_gates_out"] = _crowdtick_copy_v346({"neighbour_gate": 1.1, "tiny": 0.001, "forward_gate": 0.3, "side_push": 1, "slow_base": 0.35, "slow_slope": 0.5})
+ out346["obs_gates_out"] = _crowdtick_copy_v346({"gate": 1.6, "forward_gate": 0.2, "below": 0.8, "slow_zero": 0, "slow_else": 0.4, "side_push": 2})
+ out346["smooth_factor_out"] = minf(1.0, dtf346 * 4.0)
+ out346["lane_fix_out"] = _crowdtick_copy_v346({"lane_factor": 0.9, "wanderer_factor": 0.25})
+ if rec346.has("mnt_in"):
+  out346["mnt_present"] = true
+  out346["mnt_in"] = _crowdtick_copy_v346(rec346["mnt_in"])
+ else:
+  out346["mnt_present"] = false
+  out346["mnt_in"] = null
+ var mnt346truthy: bool = false
+ if out346["mnt_present"]:
+  if typeof(rec346["mnt_in"]) != TYPE_DICTIONARY:
+   var f346_29: Dictionary = out346.duplicate(true)
+   f346_29["branch"] = "crowd_failed"
+   f346_29["result"] = false
+   f346_29["bad_field_out"] = "mnt"
+   for wk346_29 in ["declaration_wording", "early_return_wording", "opening_wording", "det_zero_wording", "timer_wording", "move_wording", "avoid_wording", "sep_wording", "emit_prep_wording", "emit_wording", "final_wording", "return_wording"]:
+    f346_29[wk346_29] = null
+   f346_29["actions"] = []
+   return f346_29
+  var mnt346: Dictionary = _crowdtick_copy_v346(rec346["mnt_in"])
+  out346["mnt_on_present"] = mnt346.has("on")
+  if mnt346.has("on"):
+   mnt346truthy = _hp_paint_truthy_v279(mnt346["on"])
+ else:
+  out346["mnt_on_present"] = null
+ out346["mnt_on_truthy_out"] = mnt346truthy
+ var sep346runs: bool = not (out346["mnt_present"] and mnt346truthy)
+ out346["sep_block_runs_out"] = sep346runs
+ out346["sep_wording"] = "player separation wording only; the sep definition with its square gates, tiny lower bound and half or full push factors, the stationary and walker applications and the live-npc application skipping dead records stay in words in literal order, taken only here when the mount gate opens, and no player or person position is written against production values"
+ if sep346runs:
+  out346["sep_gates_out"] = _crowdtick_copy_v346({"tiny": 0.0001, "person_factor": 0.55, "person_fallback": 1, "npc_radius": 0.6})
+  if not rec346.has("s_in"):
+   out346["s_present"] = false
+   out346["s_in"] = null
+   var f346_30: Dictionary = out346.duplicate(true)
+   f346_30["branch"] = "crowd_failed"
+   f346_30["result"] = false
+   f346_30["bad_field_out"] = "s_list"
+   for wk346_30 in ["declaration_wording", "early_return_wording", "opening_wording", "det_zero_wording", "timer_wording", "move_wording", "avoid_wording", "sep_wording", "emit_prep_wording", "emit_wording", "final_wording", "return_wording"]:
+    f346_30[wk346_30] = null
+   f346_30["actions"] = []
+   return f346_30
+  var s346raw_sep = rec346["s_in"]
+  if typeof(s346raw_sep) != TYPE_ARRAY:
+   out346["s_present"] = true
+   out346["s_in"] = _crowdtick_copy_v346(s346raw_sep)
+   var f346_31: Dictionary = out346.duplicate(true)
+   f346_31["branch"] = "crowd_failed"
+   f346_31["result"] = false
+   f346_31["bad_field_out"] = "s_list"
+   for wk346_31 in ["declaration_wording", "early_return_wording", "opening_wording", "det_zero_wording", "timer_wording", "move_wording", "avoid_wording", "sep_wording", "emit_prep_wording", "emit_wording", "final_wording", "return_wording"]:
+    f346_31[wk346_31] = null
+   f346_31["actions"] = []
+   return f346_31
+  out346["s_present"] = true
+  out346["s_in"] = _crowdtick_copy_v346(s346raw_sep)
+  out346["s_consult_point_out"] = "sep"
+ else:
+  out346["sep_gates_out"] = null
+ if not rec346.has("m_in"):
+  out346["m_present"] = false
+  out346["m_in"] = null
+  var f346_32: Dictionary = out346.duplicate(true)
+  f346_32["branch"] = "crowd_failed"
+  f346_32["result"] = false
+  f346_32["bad_field_out"] = "m_list"
+  for wk346_32 in ["declaration_wording", "early_return_wording", "opening_wording", "det_zero_wording", "timer_wording", "move_wording", "avoid_wording", "sep_wording", "emit_prep_wording", "emit_wording", "final_wording", "return_wording"]:
+   f346_32[wk346_32] = null
+  f346_32["actions"] = []
+  return f346_32
+ var m346raw = rec346["m_in"]
+ if typeof(m346raw) != TYPE_ARRAY:
+  out346["m_present"] = true
+  out346["m_in"] = _crowdtick_copy_v346(m346raw)
+  var f346_33: Dictionary = out346.duplicate(true)
+  f346_33["branch"] = "crowd_failed"
+  f346_33["result"] = false
+  f346_33["bad_field_out"] = "m_list"
+  for wk346_33 in ["declaration_wording", "early_return_wording", "opening_wording", "det_zero_wording", "timer_wording", "move_wording", "avoid_wording", "sep_wording", "emit_prep_wording", "emit_wording", "final_wording", "return_wording"]:
+   f346_33[wk346_33] = null
+  f346_33["actions"] = []
+  return f346_33
+ out346["m_present"] = true
+ out346["m_in"] = _crowdtick_copy_v346(m346raw)
+ if not rec346.has("bk_in"):
+  out346["bk_present"] = false
+  out346["bk_in"] = null
+  var f346_34: Dictionary = out346.duplicate(true)
+  f346_34["branch"] = "crowd_failed"
+  f346_34["result"] = false
+  f346_34["bad_field_out"] = "bk"
+  for wk346_34 in ["declaration_wording", "early_return_wording", "opening_wording", "det_zero_wording", "timer_wording", "move_wording", "avoid_wording", "sep_wording", "emit_prep_wording", "emit_wording", "final_wording", "return_wording"]:
+   f346_34[wk346_34] = null
+  f346_34["actions"] = []
+  return f346_34
+ var bk346raw = rec346["bk_in"]
+ if typeof(bk346raw) != TYPE_DICTIONARY:
+  out346["bk_present"] = true
+  out346["bk_in"] = _crowdtick_copy_v346(bk346raw)
+  var f346_35: Dictionary = out346.duplicate(true)
+  f346_35["branch"] = "crowd_failed"
+  f346_35["result"] = false
+  f346_35["bad_field_out"] = "bk"
+  for wk346_35 in ["declaration_wording", "early_return_wording", "opening_wording", "det_zero_wording", "timer_wording", "move_wording", "avoid_wording", "sep_wording", "emit_prep_wording", "emit_wording", "final_wording", "return_wording"]:
+   f346_35[wk346_35] = null
+  f346_35["actions"] = []
+  return f346_35
+ out346["bk_present"] = true
+ out346["bk_in"] = _crowdtick_copy_v346(bk346raw)
+ var bk346: Dictionary = _crowdtick_copy_v346(bk346raw)
+ out346["bk_count_present"] = bk346.has("count")
+ if not rec346.has("cam_in"):
+  out346["cam_present"] = false
+  out346["cam_in"] = null
+  var f346_36: Dictionary = out346.duplicate(true)
+  f346_36["branch"] = "crowd_failed"
+  f346_36["result"] = false
+  f346_36["bad_field_out"] = "cam"
+  for wk346_36 in ["declaration_wording", "early_return_wording", "opening_wording", "det_zero_wording", "timer_wording", "move_wording", "avoid_wording", "sep_wording", "emit_prep_wording", "emit_wording", "final_wording", "return_wording"]:
+   f346_36[wk346_36] = null
+  f346_36["actions"] = []
+  return f346_36
+ var cam346raw = rec346["cam_in"]
+ if typeof(cam346raw) != TYPE_DICTIONARY:
+  out346["cam_present"] = true
+  out346["cam_in"] = _crowdtick_copy_v346(cam346raw)
+  var f346_37: Dictionary = out346.duplicate(true)
+  f346_37["branch"] = "crowd_failed"
+  f346_37["result"] = false
+  f346_37["bad_field_out"] = "cam"
+  for wk346_37 in ["declaration_wording", "early_return_wording", "opening_wording", "det_zero_wording", "timer_wording", "move_wording", "avoid_wording", "sep_wording", "emit_prep_wording", "emit_wording", "final_wording", "return_wording"]:
+   f346_37[wk346_37] = null
+  f346_37["actions"] = []
+  return f346_37
+ out346["cam_present"] = true
+ out346["cam_in"] = _crowdtick_copy_v346(cam346raw)
+ var cam346: Dictionary = _crowdtick_copy_v346(cam346raw)
+ if not cam346.has("position"):
+  out346["cam_pos_present"] = false
+  out346["cam_pos_in"] = null
+  var f346_38: Dictionary = out346.duplicate(true)
+  f346_38["branch"] = "crowd_failed"
+  f346_38["result"] = false
+  f346_38["bad_field_out"] = "cam_position"
+  for wk346_38 in ["declaration_wording", "early_return_wording", "opening_wording", "det_zero_wording", "timer_wording", "move_wording", "avoid_wording", "sep_wording", "emit_prep_wording", "emit_wording", "final_wording", "return_wording"]:
+   f346_38[wk346_38] = null
+  f346_38["actions"] = []
+  return f346_38
+ var campos346raw = cam346["position"]
+ if typeof(campos346raw) != TYPE_DICTIONARY:
+  out346["cam_pos_present"] = true
+  out346["cam_pos_in"] = _crowdtick_copy_v346(campos346raw)
+  var f346_39: Dictionary = out346.duplicate(true)
+  f346_39["branch"] = "crowd_failed"
+  f346_39["result"] = false
+  f346_39["bad_field_out"] = "cam_position"
+  for wk346_39 in ["declaration_wording", "early_return_wording", "opening_wording", "det_zero_wording", "timer_wording", "move_wording", "avoid_wording", "sep_wording", "emit_prep_wording", "emit_wording", "final_wording", "return_wording"]:
+   f346_39[wk346_39] = null
+  f346_39["actions"] = []
+  return f346_39
+ out346["cam_pos_present"] = true
+ out346["cam_pos_in"] = _crowdtick_copy_v346(campos346raw)
+ var campos346: Dictionary = _crowdtick_copy_v346(campos346raw)
+ if campos346.has("x"):
+  out346["cam_x_present"] = true
+  out346["cam_x_in"] = _crowdtick_copy_v346(campos346["x"])
+ else:
+  out346["cam_x_present"] = false
+  out346["cam_x_in"] = null
+ if campos346.has("z"):
+  out346["cam_z_present"] = true
+  out346["cam_z_in"] = _crowdtick_copy_v346(campos346["z"])
+ else:
+  out346["cam_z_present"] = false
+  out346["cam_z_in"] = null
+ if not rec346.has("org_in"):
+  out346["org_present"] = false
+  out346["org_in"] = null
+  var f346_40: Dictionary = out346.duplicate(true)
+  f346_40["branch"] = "crowd_failed"
+  f346_40["result"] = false
+  f346_40["bad_field_out"] = "org"
+  for wk346_40 in ["declaration_wording", "early_return_wording", "opening_wording", "det_zero_wording", "timer_wording", "move_wording", "avoid_wording", "sep_wording", "emit_prep_wording", "emit_wording", "final_wording", "return_wording"]:
+   f346_40[wk346_40] = null
+  f346_40["actions"] = []
+  return f346_40
+ var org346raw = rec346["org_in"]
+ if typeof(org346raw) != TYPE_DICTIONARY:
+  out346["org_present"] = true
+  out346["org_in"] = _crowdtick_copy_v346(org346raw)
+  var f346_41: Dictionary = out346.duplicate(true)
+  f346_41["branch"] = "crowd_failed"
+  f346_41["result"] = false
+  f346_41["bad_field_out"] = "org"
+  for wk346_41 in ["declaration_wording", "early_return_wording", "opening_wording", "det_zero_wording", "timer_wording", "move_wording", "avoid_wording", "sep_wording", "emit_prep_wording", "emit_wording", "final_wording", "return_wording"]:
+   f346_41[wk346_41] = null
+  f346_41["actions"] = []
+  return f346_41
+ out346["org_present"] = true
+ out346["org_in"] = _crowdtick_copy_v346(org346raw)
+ var org346: Dictionary = _crowdtick_copy_v346(org346raw)
+ if org346.has("x"):
+  out346["org_x_present"] = true
+  out346["org_x_in"] = _crowdtick_copy_v346(org346["x"])
+ else:
+  out346["org_x_present"] = false
+  out346["org_x_in"] = null
+ if org346.has("z"):
+  out346["org_z_present"] = true
+  out346["org_z_in"] = _crowdtick_copy_v346(org346["z"])
+ else:
+  out346["org_z_present"] = false
+  out346["org_z_in"] = null
+ if hq346:
+  out346["rn_out"] = 42
+  out346["rf_out"] = 120
+  out346["capn_out"] = 40
+ else:
+  out346["rn_out"] = 27
+  out346["rf_out"] = 82
+  out346["capn_out"] = 22
+ out346["emit_prep_wording"] = "emit preparation wording only; the camera direction read into the forward scratch, the camera position plus origin offsets, the member count resets and the basket count reset stay in words in literal order and no direction, offset position or count is written against production values"
+ if not sep346runs:
+  if not rec346.has("s_in"):
+   out346["s_present"] = false
+   out346["s_in"] = null
+   var f346_42: Dictionary = out346.duplicate(true)
+   f346_42["branch"] = "crowd_failed"
+   f346_42["result"] = false
+   f346_42["bad_field_out"] = "s_list"
+   for wk346_42 in ["declaration_wording", "early_return_wording", "opening_wording", "det_zero_wording", "timer_wording", "move_wording", "avoid_wording", "sep_wording", "emit_prep_wording", "emit_wording", "final_wording", "return_wording"]:
+    f346_42[wk346_42] = null
+   f346_42["actions"] = []
+   return f346_42
+  var s346raw_emit = rec346["s_in"]
+  if typeof(s346raw_emit) != TYPE_ARRAY:
+   out346["s_present"] = true
+   out346["s_in"] = _crowdtick_copy_v346(s346raw_emit)
+   var f346_43: Dictionary = out346.duplicate(true)
+   f346_43["branch"] = "crowd_failed"
+   f346_43["result"] = false
+   f346_43["bad_field_out"] = "s_list"
+   for wk346_43 in ["declaration_wording", "early_return_wording", "opening_wording", "det_zero_wording", "timer_wording", "move_wording", "avoid_wording", "sep_wording", "emit_prep_wording", "emit_wording", "final_wording", "return_wording"]:
+    f346_43[wk346_43] = null
+   f346_43["actions"] = []
+   return f346_43
+  out346["s_present"] = true
+  out346["s_in"] = _crowdtick_copy_v346(s346raw_emit)
+  out346["s_consult_point_out"] = "emit"
+ out346["emit_wording"] = "emit wording only; the far-square gate, the behind-camera gate, the near choice and cap, the member choice by the female flag and the near flag, the scratch matrix compose against the v18 centre, the walk and clip choices with the fps formulas, the animation and tint writes including the slow-walking idle override, and the basket bob branch all stay in words in literal order and no matrix, animation, tint or basket instance is written against production values"
+ out346["emit_gates_out"] = _crowdtick_copy_v346({"behind_bound": -4, "slow_idle_below": 0.15, "slow_idle_fps": 2})
+ out346["basket_gates_out"] = _crowdtick_copy_v346({"bob_factor": 0.03, "height_add": 0.0})
+ out346["final_wording"] = "final wording only; the stationary and walker emit loops with their kind and wait gates, the member and basket count, visibility and needsUpdate assignments and the near count store stay in words in literal order and no count, visibility flag or near count is written against production values"
+ out346["return_wording"] = "implicit return wording only; the crowdTick return stays in words and no production crowd state is touched"
+ out346["bad_field_out"] = null
+ out346["actions"] = ["declaration_wording", "opening_wording", "timer_wording", "move_wording", "avoid_wording", "sep_wording", "emit_prep_wording", "emit_wording", "final_wording", "return_wording"]
+ return out346
+
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
