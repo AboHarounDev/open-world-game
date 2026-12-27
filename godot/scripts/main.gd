@@ -33848,6 +33848,236 @@ func _roadd_plan_v306(rec306) -> Dictionary:
  out306["actions"] = acts306
  return out306
 
+func _vild_copy_v307(v307):
+ if typeof(v307) == TYPE_DICTIONARY:
+  return (v307 as Dictionary).duplicate(true)
+ if typeof(v307) == TYPE_ARRAY:
+  return (v307 as Array).duplicate(true)
+ return v307
+
+func _vild_is_num_v307(v307) -> bool:
+ if typeof(v307) == TYPE_INT:
+  return true
+ if typeof(v307) == TYPE_FLOAT:
+  return is_finite(v307)
+ return false
+
+func _vild_plan_v307(rec307) -> Dictionary:
+ # VillageDistance function part-002:1346 as caller-record data plan, batch 307.
+ # Preceding bounds: roadD :1344-1345 (batch 306) as the preceding executed bound, rgBuild :1341-1343 (batch 305), play :1336-1338 (batch 304), inst :1329-1335 (batch 303), mkTpl :1318-1328 (batch 302), fixMats36 :1314-1317 (batch 301), fixMats :1308-1313 (batch 300), need :1307 (batch 299), fire :1306 (batch 298), pump2 :1300-1305 (batch 297), the lazy-loading section comment :1299 as a bound note, rngF :1298 (batch 296), hash :1297 (batch 295), H :1296 (batch 294), the fauna F initial record :1295 (batch 293), the crow table additions :1294 (batch 292), KB :1293 (batch 291), the F36 model-name table :1290-1292 (batch 290), the v36 section comment :1289 as a bound note, the FAUNA IIFE opening block :1282-1288 (batch 289) and every earlier bound. The helper-maps section comment at :1339 and the road grid declaration line at :1340 are bound notes only in this batch. Following bound: the city-distance arrow at :1347 and everything from :1347 onward, never executed here.
+ # Executor decision: vilD alone as one caller-record plan on the single-statement pattern, because the starting minimum, the villages loop with its falsy-city gate, the hypot update per contributing record and the running-minimum return form one literal statement with no seam; no grouping with the city-distance arrow at :1347 is taken. No vilD binding substitute is taken and the declaration step is recorded in words only in declaration_wording, following the wording-only declaration precedents; any vilD name in the caller record is therefore unconsulted garbage, and the function body is never executed against production values. No VILLAGES substitute under that exported name is taken either; the villages list is modelled only through the caller substitute villages_in below.
+ # Start steps: the literal starting minimum of one followed by nine zeroes is recorded as data in distance_start_out before the loop consultation, exactly as the literal assignment precedes the loop, and the running minimum starts from that recorded value.
+ # Loop steps: the villages list is the caller substitute villages_in consulted at the loop entrance with presence flag villages_present and modelled only on an array receiver, so a present non-array fails closed at that consultation only as a documented deviation, while an absent list records an empty loop with no iterations, following the absent-list pattern. Each element is modelled only on a dictionary receiver, so a non-dictionary element fails closed at its iteration point only as a documented deviation, because the city access is modelled on a dictionary receiver only. The city field of each element is consulted once per element in order with its value recorded as data, its JS truthiness recorded in the per-record city_truthy_out through the proven twin, and a false truthiness alone makes the record contributing; an absent city field records false presence and false truthiness and so contributes exactly as an absent field does literally.
+ # Argument and record steps: the x argument is the caller substitute x_in consulted only at the first contributing record, at the first hypot operand in literal evaluation order, with presence flag x_present and modelled only on a present finite numeric receiver, so an absent or present non-numeric or non-finite x fails closed at that consultation only as a documented deviation. The record x field is consulted next for that record on the same finite numeric rule, then the z argument substitute z_in on the same rule, then the record z field on the same rule, each failing closed at its consultation only as a documented deviation. When no record contributes neither argument is ever consulted and both argument fields stay null. The two axis differences and their squared sum, and the hypot distance computed from them on caller substitutes only, are recorded as data per contributing record, and any non-finite difference, squared sum or distance fails closed at its computation point only as a documented deviation instead of publishing a non-finite result. The running minimum is updated per contributing record and recorded as data in the per-record d_after and finally in distance_out.
+ # Return steps: the final return stays wording only in return_wording, with the recorded running minimum returned as data in distance_out. No vilD, roadD or hypot execution against production values occurs, and no production read or write on VILLAGES, Math.hypot or any exported name beyond recorded caller data occurs. The failed template retains only the scalar presence fields recorded up to the consultation point, with actions empty and every record, list, value and wording field null, as a documented decision following the recent fail-closed patterns.
+ var failed307: Dictionary = {}
+ failed307["branch"] = "vil_failed"
+ failed307["ok"] = true
+ failed307["result"] = false
+ failed307["declaration_wording"] = null
+ failed307["x_present"] = null
+ failed307["x_in"] = null
+ failed307["z_present"] = null
+ failed307["z_in"] = null
+ failed307["villages_present"] = null
+ failed307["villages_in"] = null
+ failed307["distance_start_out"] = null
+ failed307["villages_out"] = null
+ failed307["distance_out"] = null
+ failed307["return_wording"] = null
+ failed307["actions"] = []
+ if typeof(rec307) != TYPE_DICTIONARY:
+  var nr307: Dictionary = failed307.duplicate(true)
+  nr307["ok"] = false
+  nr307["branch"] = "no_record"
+  return nr307
+ var rd307: Dictionary = rec307 as Dictionary
+ var out307: Dictionary = failed307.duplicate(true)
+ out307["branch"] = "vil_recorded"
+ out307["result"] = true
+ var acts307: Array = []
+ var xpres307 = null
+ var zpres307 = null
+ var vilpres307 = null
+ var xconsulted307: bool = false
+ var zconsulted307: bool = false
+ var xf307: float = 0.0
+ var zf307: float = 0.0
+ out307["declaration_wording"] = "vilD declaration wording only; binding recorded in words only, never executed against production values and no binding substitute taken"
+ acts307.append("declaration_wording")
+ var d307: float = 1000000000.0
+ out307["distance_start_out"] = d307
+ acts307.append("distance_start_out")
+ vilpres307 = rd307.has("villages_in")
+ var vils307: Array = []
+ if vilpres307:
+  if typeof(rd307["villages_in"]) != TYPE_ARRAY:
+   var fail307vils: Dictionary = failed307.duplicate(true)
+   fail307vils["x_present"] = xpres307
+   fail307vils["z_present"] = zpres307
+   fail307vils["villages_present"] = vilpres307
+   return fail307vils
+  out307["villages_present"] = true
+  acts307.append("villages_present")
+  out307["villages_in"] = _vild_copy_v307(rd307["villages_in"])
+  acts307.append("villages_in")
+  vils307 = rd307["villages_in"] as Array
+ else:
+  out307["villages_present"] = false
+  acts307.append("villages_present")
+  out307["villages_in"] = null
+  acts307.append("villages_in")
+ var vilsout307: Array = []
+ for vi307 in range(vils307.size()):
+  var vel307 = vils307[vi307]
+  if typeof(vel307) != TYPE_DICTIONARY:
+   var fail307vel: Dictionary = failed307.duplicate(true)
+   fail307vel["x_present"] = xpres307
+   fail307vel["z_present"] = zpres307
+   fail307vel["villages_present"] = vilpres307
+   return fail307vel
+  var veld307: Dictionary = vel307 as Dictionary
+  var vrec307: Dictionary = {}
+  vrec307["index"] = vi307
+  vrec307["village"] = _vild_copy_v307(veld307)
+  var citypres307: bool = veld307.has("city")
+  var cityraw307 = null
+  var citytruthy307: bool = false
+  if citypres307:
+   cityraw307 = _vild_copy_v307(veld307["city"])
+   citytruthy307 = _hp_paint_truthy_v279(veld307["city"])
+  vrec307["city_present"] = citypres307
+  vrec307["city_in"] = cityraw307
+  vrec307["city_truthy_out"] = citytruthy307
+  var contributing307: bool = not citytruthy307
+  vrec307["contributing"] = contributing307
+  vrec307["vx_present"] = null
+  vrec307["vx_in"] = null
+  vrec307["vz_present"] = null
+  vrec307["vz_in"] = null
+  vrec307["dx_out"] = null
+  vrec307["dz_out"] = null
+  vrec307["distance"] = null
+  vrec307["d_after"] = null
+  if contributing307:
+   if not xconsulted307:
+    xpres307 = rd307.has("x_in")
+    if not xpres307:
+     var fail307x: Dictionary = failed307.duplicate(true)
+     fail307x["x_present"] = xpres307
+     fail307x["z_present"] = zpres307
+     fail307x["villages_present"] = vilpres307
+     return fail307x
+    var xraw307 = _vild_copy_v307(rd307["x_in"])
+    if not _vild_is_num_v307(xraw307):
+     var fail307xb: Dictionary = failed307.duplicate(true)
+     fail307xb["x_present"] = xpres307
+     fail307xb["z_present"] = zpres307
+     fail307xb["villages_present"] = vilpres307
+     return fail307xb
+    out307["x_present"] = true
+    acts307.append("x_present")
+    out307["x_in"] = xraw307
+    acts307.append("x_in")
+    xf307 = float(xraw307)
+    xconsulted307 = true
+   var vxpres307: bool = veld307.has("x")
+   if not vxpres307:
+    var fail307vx: Dictionary = failed307.duplicate(true)
+    fail307vx["x_present"] = xpres307
+    fail307vx["z_present"] = zpres307
+    fail307vx["villages_present"] = vilpres307
+    return fail307vx
+   var vxraw307 = _vild_copy_v307(veld307["x"])
+   if not _vild_is_num_v307(vxraw307):
+    var fail307vxb: Dictionary = failed307.duplicate(true)
+    fail307vxb["x_present"] = xpres307
+    fail307vxb["z_present"] = zpres307
+    fail307vxb["villages_present"] = vilpres307
+    return fail307vxb
+   vrec307["vx_present"] = true
+   vrec307["vx_in"] = vxraw307
+   var dx307: float = xf307 - float(vxraw307)
+   if not is_finite(dx307):
+    var fail307dx: Dictionary = failed307.duplicate(true)
+    fail307dx["x_present"] = xpres307
+    fail307dx["z_present"] = zpres307
+    fail307dx["villages_present"] = vilpres307
+    return fail307dx
+   if not zconsulted307:
+    zpres307 = rd307.has("z_in")
+    if not zpres307:
+     var fail307z: Dictionary = failed307.duplicate(true)
+     fail307z["x_present"] = xpres307
+     fail307z["z_present"] = zpres307
+     fail307z["villages_present"] = vilpres307
+     return fail307z
+    var zraw307 = _vild_copy_v307(rd307["z_in"])
+    if not _vild_is_num_v307(zraw307):
+     var fail307zb: Dictionary = failed307.duplicate(true)
+     fail307zb["x_present"] = xpres307
+     fail307zb["z_present"] = zpres307
+     fail307zb["villages_present"] = vilpres307
+     return fail307zb
+    out307["z_present"] = true
+    acts307.append("z_present")
+    out307["z_in"] = zraw307
+    acts307.append("z_in")
+    zf307 = float(zraw307)
+    zconsulted307 = true
+   var vzpres307: bool = veld307.has("z")
+   if not vzpres307:
+    var fail307vz: Dictionary = failed307.duplicate(true)
+    fail307vz["x_present"] = xpres307
+    fail307vz["z_present"] = zpres307
+    fail307vz["villages_present"] = vilpres307
+    return fail307vz
+   var vzraw307 = _vild_copy_v307(veld307["z"])
+   if not _vild_is_num_v307(vzraw307):
+    var fail307vzb: Dictionary = failed307.duplicate(true)
+    fail307vzb["x_present"] = xpres307
+    fail307vzb["z_present"] = zpres307
+    fail307vzb["villages_present"] = vilpres307
+    return fail307vzb
+   vrec307["vz_present"] = true
+   vrec307["vz_in"] = vzraw307
+   var dz307: float = zf307 - float(vzraw307)
+   if not is_finite(dz307):
+    var fail307dz: Dictionary = failed307.duplicate(true)
+    fail307dz["x_present"] = xpres307
+    fail307dz["z_present"] = zpres307
+    fail307dz["villages_present"] = vilpres307
+    return fail307dz
+   var sumsq307: float = dx307 * dx307 + dz307 * dz307
+   if not is_finite(sumsq307):
+    var fail307sq: Dictionary = failed307.duplicate(true)
+    fail307sq["x_present"] = xpres307
+    fail307sq["z_present"] = zpres307
+    fail307sq["villages_present"] = vilpres307
+    return fail307sq
+   var dist307: float = sqrt(sumsq307)
+   if not is_finite(dist307):
+    var fail307dist: Dictionary = failed307.duplicate(true)
+    fail307dist["x_present"] = xpres307
+    fail307dist["z_present"] = zpres307
+    fail307dist["villages_present"] = vilpres307
+    return fail307dist
+   var dafter307: float = min(d307, dist307)
+   vrec307["dx_out"] = dx307
+   vrec307["dz_out"] = dz307
+   vrec307["distance"] = dist307
+   vrec307["d_after"] = dafter307
+   d307 = dafter307
+  vilsout307.append(vrec307)
+ out307["villages_out"] = vilsout307
+ acts307.append("villages_out")
+ out307["distance_out"] = d307
+ acts307.append("distance_out")
+ out307["return_wording"] = "return wording only; the recorded running minimum is returned as data and no production distance is returned"
+ acts307.append("return_wording")
+ out307["actions"] = acts307
+ return out307
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and

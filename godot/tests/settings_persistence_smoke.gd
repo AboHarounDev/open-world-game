@@ -19549,3 +19549,74 @@ func _run() -> void:
 	expect(res306y2["branch"] == "no_record" and res306y2["ok"] == false, "306y2 array record")
 	var res306y3: Dictionary = game._roadd_plan_v306("bad306")
 	expect(res306y3["branch"] == "no_record" and res306y3["ok"] == false, "306y3 string record")
+	var rec307a: Dictionary = {"x_in": 0, "z_in": 0, "villages_in": [{"x": 3, "z": 4, "city": false}, {"x": 0, "z": 10}]}
+	var res307a: Dictionary = game._vild_plan_v307(rec307a)
+	expect(res307a["branch"] == "vil_recorded" and res307a["ok"] and res307a["result"] and res307a.size() == 15, "307a1 basic recorded size15")
+	expect(res307a["distance_start_out"] == 1000000000.0 and res307a["distance_out"] == 5.0 and res307a["villages_out"].size() == 2, "307a2 start and final minimum")
+	expect(res307a["villages_out"][0]["distance"] == 5.0 and res307a["villages_out"][0]["dx_out"] == -3.0 and res307a["villages_out"][0]["dz_out"] == -4.0 and res307a["villages_out"][0]["d_after"] == 5.0, "307a3 first contributing distance")
+	expect(res307a["villages_out"][1]["distance"] == 10.0 and res307a["villages_out"][1]["d_after"] == 5.0 and res307a["villages_out"][1]["city_present"] == false and res307a["villages_out"][1]["city_truthy_out"] == false and res307a["villages_out"][1]["contributing"] == true, "307a4 absent city contributes")
+	expect(res307a["actions"].size() == 11 and res307a["actions"][10] == "return_wording" and res307a["x_present"] == true and res307a["z_present"] == true, "307a5 actions with arguments")
+	expect(rec307a["villages_in"][0]["x"] == 3 and rec307a["x_in"] == 0 and rec307a["z_in"] == 0, "307a6 caller untouched")
+	var rec307b: Dictionary = {"x_in": 0, "z_in": 0, "villages_in": [{"x": 3, "z": 4, "city": true}, {"x": 6, "z": 8, "city": 1}]}
+	var res307b: Dictionary = game._vild_plan_v307(rec307b)
+	expect(res307b["branch"] == "vil_recorded" and res307b["distance_out"] == 1000000000.0 and res307b["x_present"] == null and res307b["x_in"] == null and res307b["z_present"] == null, "307b1 all city truthy no contribution and arguments unconsulted")
+	expect(res307b["villages_out"][0]["vx_in"] == null and res307b["villages_out"][1]["contributing"] == false and res307b["actions"].size() == 7, "307b2 skipped records and truncated actions")
+	var rec307c: Dictionary = {"villages_in": []}
+	var res307c: Dictionary = game._vild_plan_v307(rec307c)
+	expect(res307c["branch"] == "vil_recorded" and res307c["villages_present"] == true and res307c["villages_out"] == [] and res307c["distance_out"] == 1000000000.0 and res307c["x_present"] == null, "307c1 empty list recorded")
+	var rec307d: Dictionary = {}
+	var res307d: Dictionary = game._vild_plan_v307(rec307d)
+	expect(res307d["villages_present"] == false and res307d["villages_in"] == null and res307d["villages_out"] == [] and res307d["distance_out"] == 1000000000.0 and res307d["actions"].size() == 7, "307d1 absent list empty loop")
+	var rec307e: Dictionary = {"x_in": 0, "z_in": 0, "villages_in": [{"x": 3, "z": 4, "city": 0}, {"x": 0, "z": 0, "city": "x307"}, {"x": 6, "z": 8, "city": ""}]}
+	var res307e: Dictionary = game._vild_plan_v307(rec307e)
+	expect(res307e["distance_out"] == 5.0 and res307e["villages_out"][0]["contributing"] == true and res307e["villages_out"][1]["contributing"] == false and res307e["villages_out"][2]["contributing"] == true, "307e1 falsy and truthy city variants")
+	expect(res307e["villages_out"][2]["distance"] == 10.0 and res307e["villages_out"][2]["d_after"] == 5.0, "307e2 later larger distance kept minimum")
+	var rec307f: Dictionary = {"x_in": 0, "z_in": 0, "villages_in": [{"x": 10, "z": 0}, {"x": 3, "z": 4}, {"x": 1, "z": 0}]}
+	var res307f: Dictionary = game._vild_plan_v307(rec307f)
+	expect(res307f["villages_out"][0]["d_after"] == 10.0 and res307f["villages_out"][1]["d_after"] == 5.0 and res307f["villages_out"][2]["d_after"] == 1.0 and res307f["distance_out"] == 1.0, "307f1 running minimum steps down")
+	var rec307g: Dictionary = {"x_in": "bad307x", "z_in": 0, "villages_in": [{"x": 3, "z": 4}]}
+	var res307g: Dictionary = game._vild_plan_v307(rec307g)
+	expect(res307g["branch"] == "vil_failed" and res307g["x_present"] == true and res307g["x_in"] == null and res307g["villages_out"] == null and res307g["actions"] == [], "307g1 non-numeric x fails at first contributing record")
+	var rec307h: Dictionary = {"z_in": 0, "villages_in": [{"x": 3, "z": 4}]}
+	var res307h: Dictionary = game._vild_plan_v307(rec307h)
+	expect(res307h["branch"] == "vil_failed" and res307h["x_present"] == false and res307h["z_present"] == null and res307h["villages_present"] == true, "307h1 absent x fails before z")
+	var rec307i: Dictionary = {"x_in": 0, "villages_in": [{"x": 3, "z": 4}]}
+	var res307i: Dictionary = game._vild_plan_v307(rec307i)
+	expect(res307i["branch"] == "vil_failed" and res307i["x_present"] == true and res307i["z_present"] == false and res307i["villages_out"] == null, "307i1 absent z fails after x and vx")
+	var rec307j: Dictionary = {"x_in": 0, "z_in": "bad307z", "villages_in": [{"x": 3, "z": 4}]}
+	var res307j: Dictionary = game._vild_plan_v307(rec307j)
+	expect(res307j["branch"] == "vil_failed" and res307j["z_present"] == true and res307j["z_in"] == null, "307j1 non-numeric z fails closed")
+	var rec307k: Dictionary = {"x_in": 0, "z_in": 0, "villages_in": [{"z": 4}]}
+	var res307k: Dictionary = game._vild_plan_v307(rec307k)
+	expect(res307k["branch"] == "vil_failed" and res307k["x_present"] == true and res307k["z_present"] == null and res307k["villages_out"] == null, "307k1 absent record x fails before z consultation")
+	var rec307l: Dictionary = {"x_in": 0, "z_in": 0, "villages_in": [{"x": 3, "z": "bad307vz"}]}
+	var res307l: Dictionary = game._vild_plan_v307(rec307l)
+	expect(res307l["branch"] == "vil_failed" and res307l["z_present"] == true and res307l["villages_out"] == null, "307l1 non-numeric record z fails closed")
+	var rec307m: Dictionary = {"x_in": 0, "z_in": 0, "villages_in": "bad307vils"}
+	var res307m: Dictionary = game._vild_plan_v307(rec307m)
+	expect(res307m["branch"] == "vil_failed" and res307m["villages_present"] == true and res307m["villages_in"] == null and res307m["x_present"] == null, "307m1 non-array villages fails at loop entrance")
+	var rec307n: Dictionary = {"x_in": 0, "z_in": 0, "villages_in": ["bad307vel"]}
+	var res307n: Dictionary = game._vild_plan_v307(rec307n)
+	expect(res307n["branch"] == "vil_failed" and res307n["villages_present"] == true and res307n["villages_out"] == null, "307n1 non-dictionary element fails at iteration")
+	var rec307o: Dictionary = {"x_in": 0, "z_in": 0, "villages_in": [{"x": 3, "z": 4}], "vilD": "bad307vild", "VILLAGES": "bad307villages", "hypot": "bad307hypot"}
+	var res307o: Dictionary = game._vild_plan_v307(rec307o)
+	expect(res307o["branch"] == "vil_recorded" and res307o["distance_out"] == 5.0 and rec307o["vilD"] == "bad307vild" and rec307o["VILLAGES"] == "bad307villages", "307o1 garbage names unconsulted")
+	expect(rec307o["villages_in"][0]["x"] == 3 and rec307o["hypot"] == "bad307hypot", "307o2 caller inputs untouched")
+	var res307o2: Dictionary = game._vild_plan_v307(rec307o)
+	res307o["villages_out"][0]["village"]["x"] = 999
+	res307o["actions"].append("bad307acts")
+	var res307o3: Dictionary = game._vild_plan_v307(rec307o)
+	expect(res307o3["villages_out"][0]["village"]["x"] == 3 and res307o3["distance_out"] == 5.0 and rec307o["villages_in"][0]["x"] == 3, "307o3 fresh results per call")
+	expect(res307o3["actions"].size() == 11 and res307o3["distance_out"] == 5.0, "307o4 repeat call stable")
+	var rec307q: Dictionary = {"x_in": 0, "z_in": 0, "villages_in": [{"x": 3, "z": 4, "city": {}}, {"x": 6, "z": 8, "city": []}, {"x": 0, "z": 5, "city": null}]}
+	var res307q: Dictionary = game._vild_plan_v307(rec307q)
+	expect(res307q["distance_out"] == 5.0 and res307q["villages_out"][0]["contributing"] == false and res307q["villages_out"][1]["contributing"] == false and res307q["villages_out"][2]["contributing"] == true, "307q1 empty containers truthy and null city contributes")
+	var rec307r: Dictionary = {"x_in": 0, "z_in": 0, "villages_in": [{"x": 1e200, "z": 0}]}
+	var res307r: Dictionary = game._vild_plan_v307(rec307r)
+	expect(res307r["branch"] == "vil_failed" and res307r["villages_out"] == null and res307r["x_present"] == true, "307r1 non-finite squared sum fails closed")
+	var res307y1: Dictionary = game._vild_plan_v307(null)
+	expect(res307y1["branch"] == "no_record" and res307y1["ok"] == false and res307y1["result"] == false and res307y1.size() == 15, "307y1 null record")
+	var res307y2: Dictionary = game._vild_plan_v307([1, 2])
+	expect(res307y2["branch"] == "no_record" and res307y2["ok"] == false, "307y2 array record")
+	var res307y3: Dictionary = game._vild_plan_v307("bad307")
+	expect(res307y3["branch"] == "no_record" and res307y3["ok"] == false, "307y3 string record")
