@@ -59923,6 +59923,204 @@ func _gcbk_plan_v368(rec368) -> Dictionary:
  out368["actions"] = acts368
  return out368
 
+func _tdinit_copy_v369(v369):
+ if typeof(v369) == TYPE_DICTIONARY:
+  return (v369 as Dictionary).duplicate(true)
+ if typeof(v369) == TYPE_ARRAY:
+  return (v369 as Array).duplicate(true)
+ return v369
+func _tdinit_fail_v369(failed369: Dictionary, pres369: Dictionary) -> Dictionary:
+ var out369f: Dictionary = failed369.duplicate(true)
+ var keys369: Array = ["l0_present", "b_present", "tight_present"]
+ for k369 in keys369:
+  if pres369.has(k369):
+   out369f[k369] = pres369[k369]
+ out369f["actions"] = []
+ return out369f
+func _tdinit_plan_v369(rec369) -> Dictionary:
+ # tdInit helper alone at part-002:1912-1916 as one caller-record connected plan, batch 369, slice 261.
+ # Prior bounds: the GC and BK declarations alone at :1911 (batch 368, slice 260), the old tree helper alone at :1895-1910 (batch 367, slice 259), the trees section opening alone at :1891-1894 (batch 366, slice 258), the terrain drawing helper alone at :1877-1889 (batch 365, slice 257), the world blit helper alone at :1871-1876 (batch 364, slice 256), tileRun alone at :1866-1869 (batch 363, slice 255), tilesTrim alone at :1861-1865 (batch 362, slice 254), tileReq alone at :1856-1860 (batch 361, slice 253), the tile size declarations alone at :1855 (batch 360, slice 252), regionLabels alone at :1831-1853 (batch 359, slice 251), L0Finish alone at :1826-1829 (batch 358, slice 250), L0Start alone at :1822-1825 (batch 357, slice 249), landBox alone at :1815-1821 (batch 356, slice 248), toCanvas alone at :1812 (batch 355, slice 247), terrRun alone at :1779-1811 (batch 354, slice 246), the light constants line at :1776 grouped with terrNew at :1777 and hRow at :1778 (batch 353, slice 245), mapRelief at :1754 grouped with the MAP20 IIFE opening at :1755-1773 (batch 352, slice 244), and every earlier bound preserved. The world canvas section comment at :1870 and the detailed tiles comment at :1854 remain boundary notes only. Following bound: the tdAdd helper at :1917 onward, never executed here.
+ # Executor decision on grouping, settled before writing: the tdInit helper at :1912-1916 stays alone as proposed, because it is one complete function declaration with no declaration line bound immediately before it apart from the already recorded GC and BK declarations at :1911, on the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365 and 367 and the declarations-alone precedents of batches 360, 366 and 368; grouping with the tdAdd helper at :1917-1922 is declined with this reason recorded before writing as the documented alternative, because although tdAdd consumes the density record tdInit builds, tdAdd belongs to the separate density accumulation step with its own cell index derivation, conditional density addition, bucket key build and bucket append, with the following bound remaining the tdAdd helper at :1917 on the adopted alone scope (the tdOld helper from :1923 on the grouped scope).
+ # Executor decision on binding substitutes, settled before writing: no substitute is taken for tdInit, tdAdd, tdOld, tdNatCells, tdNat, GC, BK, M, LIB, Math, Float32Array, Map, oldTree, NKIND, CROWN, CFG, window, treeHash, treeBank, treeExcluded, T33, S, VILLAGES or any exported name, and every production step stays wording only in literal order except the recorded caller substitutes l0_in, b_in and tight_in and the tight box fields x1, x0, z1 and z0 consulted only at the literal points below; any such production name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349 and batch 331 precedents. Every modelling step is on recorded copies only and never modifies the caller record.
+ # Tight box decision: the tight box is consulted through the chain substitutes l0_in at the literal M.L0 read point, then b_in at the literal box read point inside it, then tight_in at the literal tight read point inside that, each on a dictionary receiver only, those three receiver closures being the documented deviations in this slice, because the grid count derivation and the old tree scan bounds derivation are all on that tight receiver. Inside the tight record x1 is consulted first at the literal gx expression point, then x0 at the same expression point, then z1 at the literal gz expression point, then z0 at the same expression point, each with presence and deep copy only and no shape or finiteness rule, because every computational use of them stays wording only in this plan (the ceiling grid counts, the float32 density size and the floor scan bounds) and no grid count, scan bound or density value is ever derived from them here; a missing tight field records presence false with a null datum and is not a failure.
+ # Computation modelling, settled before writing: the grid count derivation with its Math.ceil calls over the box spans divided by the GC constant on both axes, the density record build with its tight box, grid counts, the float32 density array sized by the grid product times the literal 4 datum, the old tree scan bounds derived with floor calls over the box edges divided by the literal 14 datum with the literal false done datum, the nature record with its null cells datum, its literal 0 index datum and its literal false done datum, the new map record wording only, the literal 0 count datums, the literal false dirty datum and the literal 0 time datum, and the three record key lists in literal order stay wording only in literal order with every literal constant recorded as data only at its literal point; no grid count, scan bound, density array, density record or tree density result is computed or invented against production values, apart from the wording inside the tdInit helper itself. The following-bound wording records only that the tdAdd helper from :1917 onward stays unexecuted in this slice.
+ # Failed-template decision: the failed template keeps only the presence scalars registered to the consultation point with empty actions, reachable solely on the three documented receiver closures above (an absent or non-dictionary l0_in at the record read point with bad_field_out recorded as l0_in, an absent or non-dictionary b datum inside it with bad_field_out recorded as b_in, or an absent or non-dictionary tight datum inside that with bad_field_out recorded as tight_in), following the batch 358 and batch 359 receiver-closure patterns and the batch 348 and batch 349 failed-template shapes; the sole other failure-shaped return is the no_record branch for a non-dictionary caller record. No production read or write on tdInit, tdAdd, tdOld, tdNatCells, tdNat, GC, BK, M, LIB, Math, Float32Array, Map, oldTree, NKIND, CROWN, CFG, window, treeHash, treeBank, treeExcluded, T33, S, VILLAGES or any exported name beyond recorded caller data occurs, and nothing from the tdAdd helper at :1917 onward is included. The sole documented deviations are the three receiver closures above, at points where no caller value is consulted beyond presence and deep copy.
+ var failed369: Dictionary = {}
+ failed369["branch"] = "tdinit_failed"
+ failed369["ok"] = true
+ failed369["result"] = false
+ failed369["decl_wording"] = null
+ failed369["tightread_wording"] = null
+ failed369["l0_present"] = null
+ failed369["l0_in"] = null
+ failed369["b_present"] = null
+ failed369["b_in"] = null
+ failed369["tight_present"] = null
+ failed369["tight_in"] = null
+ failed369["gx_wording"] = null
+ failed369["x1_present"] = null
+ failed369["x1_in"] = null
+ failed369["x0_present"] = null
+ failed369["x0_in"] = null
+ failed369["z1_present"] = null
+ failed369["z1_in"] = null
+ failed369["z0_present"] = null
+ failed369["z0_in"] = null
+ failed369["record_wording"] = null
+ failed369["datum_dens_factor_out"] = null
+ failed369["scan_wording"] = null
+ failed369["datum_scan_out"] = null
+ failed369["datum_old_done_out"] = null
+ failed369["nat_wording"] = null
+ failed369["datum_nat_cells_out"] = null
+ failed369["datum_nat_k_out"] = null
+ failed369["datum_nat_done_out"] = null
+ failed369["datum_n_out"] = null
+ failed369["datum_nnat_out"] = null
+ failed369["datum_fdirty_out"] = null
+ failed369["datum_ft_out"] = null
+ failed369["td_keys_out"] = null
+ failed369["old_keys_out"] = null
+ failed369["nat_keys_out"] = null
+ failed369["close_wording"] = null
+ failed369["next_wording"] = null
+ failed369["bad_field_out"] = null
+ failed369["actions"] = []
+ if typeof(rec369) != TYPE_DICTIONARY:
+  var nr369: Dictionary = failed369.duplicate(true)
+  nr369["ok"] = false
+  nr369["branch"] = "no_record"
+  return nr369
+ var rd369: Dictionary = rec369 as Dictionary
+ var pres369: Dictionary = {}
+ var out369: Dictionary = failed369.duplicate(true)
+ out369["branch"] = "tdinit_recorded"
+ out369["result"] = true
+ out369["ok"] = true
+ var acts369: Array = []
+ out369["decl_wording"] = "tdInit helper declaration wording only at part-002:1912-1916; the tdInit binding is never executed against production values and no binding substitute is taken for it"
+ acts369.append("decl_wording")
+ out369["tightread_wording"] = "tight box read wording only at the literal tight box read step; no production world record is read and the tight box datum is re-recorded as caller data only through the recorded chain substitutes"
+ acts369.append("tightread_wording")
+ var l0pres369: bool = rd369.has("l0_in")
+ pres369["l0_present"] = l0pres369
+ out369["l0_present"] = l0pres369
+ acts369.append("l0_present")
+ if not l0pres369:
+  var fl0369: Dictionary = _tdinit_fail_v369(failed369, pres369)
+  fl0369["bad_field_out"] = "l0_in"
+  return fl0369
+ if typeof(rd369["l0_in"]) != TYPE_DICTIONARY:
+  var fl0369b: Dictionary = _tdinit_fail_v369(failed369, pres369)
+  fl0369b["bad_field_out"] = "l0_in"
+  return fl0369b
+ var l0369: Dictionary = rd369["l0_in"] as Dictionary
+ out369["l0_in"] = _tdinit_copy_v369(l0369)
+ acts369.append("l0_in")
+ var bpres369: bool = l0369.has("b")
+ pres369["b_present"] = bpres369
+ out369["b_present"] = bpres369
+ acts369.append("b_present")
+ if not bpres369:
+  var fb369: Dictionary = _tdinit_fail_v369(failed369, pres369)
+  fb369["bad_field_out"] = "b_in"
+  return fb369
+ if typeof(l0369["b"]) != TYPE_DICTIONARY:
+  var fb369b: Dictionary = _tdinit_fail_v369(failed369, pres369)
+  fb369b["bad_field_out"] = "b_in"
+  return fb369b
+ var b369: Dictionary = l0369["b"] as Dictionary
+ out369["b_in"] = _tdinit_copy_v369(b369)
+ acts369.append("b_in")
+ var tightpres369: bool = b369.has("tight")
+ pres369["tight_present"] = tightpres369
+ out369["tight_present"] = tightpres369
+ acts369.append("tight_present")
+ if not tightpres369:
+  var ft369: Dictionary = _tdinit_fail_v369(failed369, pres369)
+  ft369["bad_field_out"] = "tight_in"
+  return ft369
+ if typeof(b369["tight"]) != TYPE_DICTIONARY:
+  var ft369b: Dictionary = _tdinit_fail_v369(failed369, pres369)
+  ft369b["bad_field_out"] = "tight_in"
+  return ft369b
+ var tight369: Dictionary = b369["tight"] as Dictionary
+ out369["tight_in"] = _tdinit_copy_v369(tight369)
+ acts369.append("tight_in")
+ out369["gx_wording"] = "grid count derivation wording only at the literal ceiling grid count step; no ceiling call runs, no grid count is derived and the GC divisor and box edge datums are recorded as data only there"
+ acts369.append("gx_wording")
+ var x1pres369: bool = tight369.has("x1")
+ var x1val369 = null
+ if x1pres369:
+  x1val369 = _tdinit_copy_v369(tight369["x1"])
+ out369["x1_present"] = x1pres369
+ acts369.append("x1_present")
+ out369["x1_in"] = x1val369
+ acts369.append("x1_in")
+ var x0pres369: bool = tight369.has("x0")
+ var x0val369 = null
+ if x0pres369:
+  x0val369 = _tdinit_copy_v369(tight369["x0"])
+ out369["x0_present"] = x0pres369
+ acts369.append("x0_present")
+ out369["x0_in"] = x0val369
+ acts369.append("x0_in")
+ var z1pres369: bool = tight369.has("z1")
+ var z1val369 = null
+ if z1pres369:
+  z1val369 = _tdinit_copy_v369(tight369["z1"])
+ out369["z1_present"] = z1pres369
+ acts369.append("z1_present")
+ out369["z1_in"] = z1val369
+ acts369.append("z1_in")
+ var z0pres369: bool = tight369.has("z0")
+ var z0val369 = null
+ if z0pres369:
+  z0val369 = _tdinit_copy_v369(tight369["z0"])
+ out369["z0_present"] = z0pres369
+ acts369.append("z0_present")
+ out369["z0_in"] = z0val369
+ acts369.append("z0_in")
+ out369["record_wording"] = "density record build wording only at the literal density record step; no density record is built, no float32 density array is allocated and no map record is created against production values"
+ acts369.append("record_wording")
+ out369["datum_dens_factor_out"] = 4
+ acts369.append("datum_dens_factor_out")
+ out369["scan_wording"] = "old tree scan bounds wording only at the literal floor scan bounds step; no floor call runs, no scan bound is derived and the literal 14 scan divisor datum is recorded as data only there"
+ acts369.append("scan_wording")
+ out369["datum_scan_out"] = 14
+ acts369.append("datum_scan_out")
+ out369["datum_old_done_out"] = false
+ acts369.append("datum_old_done_out")
+ out369["nat_wording"] = "nature record wording only at the literal nature record step; no nature record is built against production values and its literal datums are recorded as data only there"
+ acts369.append("nat_wording")
+ out369["datum_nat_cells_out"] = null
+ acts369.append("datum_nat_cells_out")
+ out369["datum_nat_k_out"] = 0
+ acts369.append("datum_nat_k_out")
+ out369["datum_nat_done_out"] = false
+ acts369.append("datum_nat_done_out")
+ out369["datum_n_out"] = 0
+ acts369.append("datum_n_out")
+ out369["datum_nnat_out"] = 0
+ acts369.append("datum_nnat_out")
+ out369["datum_fdirty_out"] = false
+ acts369.append("datum_fdirty_out")
+ out369["datum_ft_out"] = 0
+ acts369.append("datum_ft_out")
+ out369["td_keys_out"] = _tdinit_copy_v369(["b", "gx", "gz", "dens", "old", "nat", "bk", "n", "nNat", "fDirty", "fT"])
+ acts369.append("td_keys_out")
+ out369["old_keys_out"] = _tdinit_copy_v369(["i0", "i1", "j", "j1", "done"])
+ acts369.append("old_keys_out")
+ out369["nat_keys_out"] = _tdinit_copy_v369(["cells", "k", "done"])
+ acts369.append("nat_keys_out")
+ out369["close_wording"] = "closing wording only at the literal closing brace; no production density record is returned or recorded"
+ acts369.append("close_wording")
+ out369["next_wording"] = "following bound wording only; the tdAdd helper from part-002:1917 onward stays unexecuted in this slice and no cell index derivation, conditional density addition, bucket key build, bucket append or tdOld material is built or recorded"
+ acts369.append("next_wording")
+ out369["bad_field_out"] = null
+ out369["actions"] = acts369
+ return out369
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
