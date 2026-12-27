@@ -47971,6 +47971,180 @@ func _fauna_tick_plan_v331(rec331) -> Dictionary:
  out331["actions"] = actions331
  return out331
 
+func _v20_copy_v332(v332):
+ if typeof(v332) == TYPE_DICTIONARY:
+  return (v332 as Dictionary).duplicate(true)
+ if typeof(v332) == TYPE_ARRAY:
+  return (v332 as Array).duplicate(true)
+ return v332
+func _v20_is_num_v332(v332) -> bool:
+ if typeof(v332) == TYPE_INT:
+  return true
+ if typeof(v332) == TYPE_FLOAT:
+  return is_finite(v332)
+ return false
+func _v20_fail_v332(failed332: Dictionary, pres332: Dictionary) -> Dictionary:
+ var out332: Dictionary = failed332.duplicate(true)
+ var keys332: Array = ["env_t_present", "dt_present"]
+ for k332 in keys332:
+  if pres332.has(k332):
+   out332[k332] = pres332[k332]
+ out332["actions"] = []
+ return out332
+func _v20_opening_plan_v332(rec332) -> Dictionary:
+ # V20 IIFE opener plus initial assignments and tables plus timeFlow part-002:1546-1553 as caller-record data plan, batch 332, slice 224.
+ # Preceding bounds: the blank line at :1544 as a bound note, the next section header at :1545 as a bound note, the F.tick wrapper at :1541 grouped with the window export and return at :1542 and the IIFE closing at :1543 (batch 331), the FR, M4 and SPH declarations at :1518 grouped with F.preload and F.pending at :1519 and tick alone at :1520-1540 (batch 330), the frame section comment at :1517 as a bound note, step at :1511-1516 (batch 329), the TAU and angD declarations at :1487 grouped with think at :1488-1510 (batch 328), the behaviour section comment at :1486 as a bound note, huntTick at :1476-1485 (batch 327), spawnHunt at :1469-1475 (batch 326), huntSite at :1464-1468 (batch 325), perchThink at :1456-1463 (batch 324), the declarations at :1444 with :1445 and crows at :1446-1455 (batch 323), the blank line at :1442 and the comment at :1443 as bound notes, manage at :1429-1441 with the declarations at :1428 (batch 322), and every earlier bound preserved. Following bound: golden from :1554 onward, never executed here.
+ # Executor decision on grouping, settled before writing: the V20 opener at :1546 grouped with the initial assignments and tables at :1548-1550 and timeFlow at :1551-1553 as one caller-record plan, preferred over an opener-only slice, because the opener binds ST, HQ and C3 with no separator, the following lines assign ENV.T and the ground colour clone, build the G table through C3 and bind the scratch colours and the sm helper, and timeFlow then reads ENV.T throughout, so the three lines form one contiguous opening block on the batch 289 fauna IIFE opening and the batch 318 declarations-with-function precedents; the section header at :1545 and the time comment at :1547 stay bound notes only.
+ # Literal correction settled before writing: the literal source prevails over the h332 summary where they differed. The golden upper bound in the literal test at :1552 is 18.1, because the condition opens at 16.2 and closes before 18.1, and the summary wording that described the interval ending at 17.9 is not followed. The next time at :1553 re-reads ENV.T in words, which is the same recorded env value because no assignment intervenes, and its window opens only strictly above zero and strictly below 23.95.
+ # Executor decision on binding substitutes: no substitute is taken for V20, ST, HQ, C3, G, the scratch colour or vector names, sm, timeFlow, ENV, hemi, window or THREE, and every production step stays wording only in literal order; any such name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests. The only caller substitutes are env_t_in and dt_in, each consulted only at its literal point below and never modified, with all modelling on recorded copies only.
+ # Initial data decision: the ST initial record is recorded as data with its three literal zero fields t, lodN and err in literal key order and no consultation point, following the batch 289 and batch 293 initial-record precedents; the HQ quality test and the C3 colour construction stay wording only with no window read and no colour constructed; the ENV.T literal 17.0 is recorded as data while the ENV.T assignment and the hemi ground colour clone into ST.ground0 stay wording only; the eleven G triples are recorded as data lists in literal key order sA, sB, hS, hG, hA, hB, zA, zB, sun, fA and fB with the C3 calls wording only; the scratch colours and the sm smoothstep forwarder declaration stay wording only with no smoothstep evaluated.
+ # timeFlow decision: env_t_in models ENV.T and is consulted first at the literal T read with a presence flag, then reused for the golden gates, the night gates and the next-time sum, while dt_in is consulted next at the first multiplication with a presence flag; both are modelled only on present finite numeric receivers or fail closed at their consultation points as documented deviations, because the base, the k choices and the next time are computed on caller substitutes only. The golden gate runs in literal short-circuit order with the below-18.1 part written in not-at-or-above form and recorded null when the at-least-16.2 part is false; the night gate runs only when the golden gate is closed, with the at-least-20 part first and the below-5 part consulted only when that part is false, likewise in not-at-or-above form; k records the literal -0.9, 2 or 1 without inventing any other speed. The base, base times k and the next time must each stay finite or the plan fails closed at that calculation point as a documented deviation instead of publishing an unbounded value. The ENV.T writeback stays wording only when the next-time window gate opens, the recorded next value is carried as data either way with the unchanged env value when the window stays closed, and the implicit undefined return stays wording only.
+ # No HQ test, C3 construction, ground clone, scratch construction, smoothstep call, timeFlow execution, ENV write or window read against production values occurs; no production read or write on ENV, hemi, window, THREE or any exported name beyond recorded caller data occurs. The failed template keeps only the recorded presence scalars env_t_present and dt_present to the consultation point with empty actions, and the sole documented deviations are the finite closures at the env, dt, base, base-times-k and next-time calculation points; no err substitute is taken because this block has no try block.
+ var failed332: Dictionary = {}
+ failed332["branch"] = "v20_timeflow_failed"
+ failed332["ok"] = true
+ failed332["result"] = false
+ failed332["declaration_wording"] = null
+ failed332["st_out"] = null
+ failed332["st_keys"] = null
+ failed332["hq_wording"] = null
+ failed332["c3_wording"] = null
+ failed332["initial_wording"] = null
+ failed332["env_t_literal_out"] = null
+ failed332["g_out"] = null
+ failed332["g_keys"] = null
+ failed332["g_wording"] = null
+ failed332["helper_wording"] = null
+ failed332["timeflow_declaration_wording"] = null
+ failed332["env_t_present"] = null
+ failed332["env_t_in"] = null
+ failed332["dt_present"] = null
+ failed332["dt_in"] = null
+ failed332["base_out"] = null
+ failed332["golden_lo_out"] = null
+ failed332["golden_hi_out"] = null
+ failed332["golden_gate_out"] = null
+ failed332["night_hi_out"] = null
+ failed332["night_lo_out"] = null
+ failed332["night_gate_out"] = null
+ failed332["k_out"] = null
+ failed332["base_times_k_out"] = null
+ failed332["nt_out"] = null
+ failed332["nt_lo_out"] = null
+ failed332["nt_hi_out"] = null
+ failed332["nt_gate_out"] = null
+ failed332["env_t_write_wording"] = null
+ failed332["next_env_t_out"] = null
+ failed332["return_wording"] = null
+ failed332["actions"] = []
+ if typeof(rec332) != TYPE_DICTIONARY:
+  var nr332: Dictionary = failed332.duplicate(true)
+  nr332["ok"] = false
+  nr332["branch"] = "no_record"
+  return nr332
+ var rd332: Dictionary = rec332 as Dictionary
+ var pres332: Dictionary = {}
+ var envpres332: bool = rd332.has("env_t_in")
+ pres332["env_t_present"] = envpres332
+ if not envpres332:
+  return _v20_fail_v332(failed332, pres332)
+ var envraw332 = _v20_copy_v332(rd332["env_t_in"])
+ if not _v20_is_num_v332(envraw332):
+  return _v20_fail_v332(failed332, pres332)
+ var envf332: float = float(envraw332)
+ var dtpres332: bool = rd332.has("dt_in")
+ pres332["dt_present"] = dtpres332
+ if not dtpres332:
+  return _v20_fail_v332(failed332, pres332)
+ var dtraw332 = _v20_copy_v332(rd332["dt_in"])
+ if not _v20_is_num_v332(dtraw332):
+  return _v20_fail_v332(failed332, pres332)
+ var dtf332: float = float(dtraw332)
+ var base332: float = dtf332 * 24.0 / 900.0
+ if not is_finite(base332):
+  return _v20_fail_v332(failed332, pres332)
+ var goldenlo332: bool = envf332 >= 16.2
+ var goldenhi332 = null
+ if goldenlo332:
+  goldenhi332 = not (envf332 >= 18.1)
+ var goldengate332: bool = false
+ if goldenlo332:
+  goldengate332 = bool(goldenhi332)
+ var nighthi332 = null
+ var nightlo332 = null
+ var nightgate332 = null
+ var k332 = null
+ if goldengate332:
+  k332 = -0.9
+ else:
+  var nh332: bool = envf332 >= 20.0
+  nighthi332 = nh332
+  var nl332: bool = false
+  if not nh332:
+   nl332 = not (envf332 >= 5.0)
+   nightlo332 = nl332
+  nightgate332 = nh332 or nl332
+  if nightgate332:
+   k332 = 2
+  else:
+   k332 = 1
+ var bk332: float = base332 * float(k332)
+ if not is_finite(bk332):
+  return _v20_fail_v332(failed332, pres332)
+ var nt332: float = envf332 + bk332
+ if not is_finite(nt332):
+  return _v20_fail_v332(failed332, pres332)
+ var ntlo332: bool = nt332 > 0.0
+ var nth332 = null
+ if ntlo332:
+  nth332 = not (nt332 >= 23.95)
+ var ntgate332: bool = false
+ if ntlo332:
+  ntgate332 = bool(nth332)
+ var next332: float = nt332 if ntgate332 else envf332
+ var out332: Dictionary = failed332.duplicate(true)
+ out332["branch"] = "v20_timeflow_recorded"
+ out332["result"] = true
+ out332["declaration_wording"] = "V20 opener declaration wording only; ST, HQ and C3 declarations are modelled as caller-record data only and never executed against production values"
+ out332["st_out"] = {"t": 0, "lodN": 0, "err": 0}
+ out332["st_keys"] = ["t", "lodN", "err"]
+ out332["hq_wording"] = "HQ quality test wording only; the window quality word is never read and no quality flag is invented"
+ out332["c3_wording"] = "C3 colour constructor declaration wording only; no colour is constructed against production values"
+ out332["initial_wording"] = "ENV.T assignment and hemi ground colour clone into ST.ground0 wording only; no assignment or clone against production values occurs"
+ out332["env_t_literal_out"] = 17.0
+ out332["g_out"] = {"sA": [1.0, 0.66, 0.36], "sB": [1.0, 0.5, 0.22], "hS": [1.0, 0.76, 0.55], "hG": [0.66, 0.45, 0.28], "hA": [1.0, 0.66, 0.36], "hB": [1.0, 0.52, 0.26], "zA": [0.56, 0.62, 0.8], "zB": [0.5, 0.5, 0.72], "sun": [1.0, 0.72, 0.42], "fA": [1.0, 0.74, 0.5], "fB": [0.96, 0.6, 0.38]}
+ out332["g_keys"] = ["sA", "sB", "hS", "hG", "hA", "hB", "zA", "zB", "sun", "fA", "fB"]
+ out332["g_wording"] = "G table C3 calls wording only; the eleven triples are recorded as data lists in literal key order and no THREE colour is constructed"
+ out332["helper_wording"] = "scratch colour and vector construction and sm smoothstep forwarder declaration wording only; no scratch value is constructed and no smoothstep is evaluated"
+ out332["timeflow_declaration_wording"] = "timeFlow declaration wording only; its body is modelled on caller substitutes only and never executed against production values"
+ out332["env_t_present"] = true
+ out332["env_t_in"] = envraw332
+ out332["dt_present"] = true
+ out332["dt_in"] = dtraw332
+ out332["base_out"] = base332
+ out332["golden_lo_out"] = goldenlo332
+ out332["golden_hi_out"] = goldenhi332
+ out332["golden_gate_out"] = goldengate332
+ out332["night_hi_out"] = nighthi332
+ out332["night_lo_out"] = nightlo332
+ out332["night_gate_out"] = nightgate332
+ out332["k_out"] = k332
+ out332["base_times_k_out"] = bk332
+ out332["nt_out"] = nt332
+ out332["nt_lo_out"] = ntlo332
+ out332["nt_hi_out"] = nth332
+ out332["nt_gate_out"] = ntgate332
+ if ntgate332:
+  out332["env_t_write_wording"] = "ENV.T writeback wording only inside the open next-time window; production ENV is never written and the recorded next value is carried as data"
+ out332["next_env_t_out"] = next332
+ out332["return_wording"] = "timeFlow implicit undefined return wording only; no return value substitute is taken"
+ var actions332: Array = ["declaration_wording", "hq_wording", "c3_wording", "initial_wording", "g_wording", "helper_wording", "timeflow_declaration_wording"]
+ if ntgate332:
+  actions332.append("env_t_write_wording")
+ actions332.append("return_wording")
+ out332["actions"] = actions332
+ return out332
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
