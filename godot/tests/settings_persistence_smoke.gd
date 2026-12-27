@@ -19452,3 +19452,100 @@ func _run() -> void:
 	expect(res305y2["branch"] == "no_record" and res305y2["ok"] == false, "305y2 array record")
 	var res305y3: Dictionary = game._rgbuild_plan_v305("bad305")
 	expect(res305y3["branch"] == "no_record" and res305y3["ok"] == false, "305y3 string record")
+	var rec306a: Dictionary = {"ready_in": true, "x_in": 5, "rc_in": 96, "z_in": 0, "rg_in": {"0,0": [[0, 0, 10, 0]]}}
+	var res306a: Dictionary = game._roadd_plan_v306(rec306a)
+	expect(res306a["branch"] == "road_recorded" and res306a["ok"] and res306a["result"] and res306a.size() == 24, "306a1 basic recorded size24")
+	expect(res306a["key_out"] == "0,0" and res306a["distance_out"] == 0.0 and res306a["segments_out"].size() == 1, "306a2 key and zero distance")
+	expect(res306a["segments_out"][0]["segment"] == [0, 0, 10, 0] and res306a["segments_out"][0]["dx"] == 10.0 and res306a["segments_out"][0]["dz"] == 0.0, "306a3 segment deltas")
+	expect(res306a["segments_out"][0]["denominator_raw"] == 100.0 and res306a["segments_out"][0]["denominator_out"] == 100.0 and res306a["segments_out"][0]["denominator_fallback"] == false, "306a4 denominator recorded")
+	expect(res306a["segments_out"][0]["t_raw"] == 0.5 and res306a["segments_out"][0]["t"] == 0.5 and res306a["segments_out"][0]["distance"] == 0.0 and res306a["segments_out"][0]["d_after"] == 0.0, "306a5 projection on segment")
+	expect(res306a["actions"].size() == 19 and res306a["actions"][18] == "return_wording" and res306a["build_wording"] == null, "306a6 actions without build")
+	expect(rec306a["rg_in"]["0,0"] == [[0, 0, 10, 0]] and rec306a["x_in"] == 5 and rec306a["ready_in"] == true, "306a7 caller untouched")
+	var rec306b: Dictionary = {"x_in": 5, "rc_in": 96, "z_in": 0, "rg_in": {"0,0": [[0, 0, 10, 0]]}}
+	var res306b: Dictionary = game._roadd_plan_v306(rec306b)
+	expect(res306b["ready_present"] == false and res306b["ready_in"] == null and res306b["ready_truthy_out"] == false and res306b["build_wording"].contains("wording only"), "306b1 absent ready records build wording")
+	expect(res306b["distance_out"] == 0.0 and res306b["actions"].size() == 20, "306b2 absent ready still recorded")
+	var rec306c: Dictionary = {"ready_in": 0, "x_in": -5, "rc_in": 96, "z_in": 0, "rg_in": {"-1,0": [[0, 0, 10, 0]]}}
+	var res306c: Dictionary = game._roadd_plan_v306(rec306c)
+	expect(res306c["key_out"] == "-1,0" and res306c["ready_truthy_out"] == false and res306c["segments_out"][0]["t_raw"] == -0.5 and res306c["segments_out"][0]["t"] == 0.0, "306c1 clamp at start")
+	expect(res306c["segments_out"][0]["distance"] == 5.0 and res306c["distance_out"] == 5.0, "306c2 distance to start point")
+	var rec306d: Dictionary = {"ready_in": "yes306", "x_in": 15, "rc_in": 96, "z_in": 3, "rg_in": {"0,0": [[0, 0, 10, 0]]}}
+	var res306d: Dictionary = game._roadd_plan_v306(rec306d)
+	expect(res306d["ready_truthy_out"] == true and res306d["build_wording"] == null and res306d["segments_out"][0]["t_raw"] == 1.5 and res306d["segments_out"][0]["t"] == 1.0, "306d1 clamp at end")
+	expect(res306d["segments_out"][0]["distance"] == sqrt(34.0) and res306d["distance_out"] == sqrt(34.0), "306d2 distance to end point")
+	var rec306e: Dictionary = {"ready_in": true, "x_in": 3, "rc_in": 96, "z_in": 4, "rg_in": {"0,0": [[3, 4, 3, 4]]}}
+	var res306e: Dictionary = game._roadd_plan_v306(rec306e)
+	expect(res306e["segments_out"][0]["denominator_raw"] == 0.0 and res306e["segments_out"][0]["denominator_fallback"] == true and res306e["segments_out"][0]["denominator_out"] == 1.0, "306e1 degenerate denominator fallback")
+	expect(res306e["segments_out"][0]["t_raw"] == 0.0 and res306e["distance_out"] == 0.0, "306e2 degenerate point on segment")
+	var rec306f: Dictionary = {"ready_in": true, "x_in": 0, "rc_in": 96, "z_in": 4, "rg_in": {"0,0": [[3, 4, 3, 4]]}}
+	var res306f: Dictionary = game._roadd_plan_v306(rec306f)
+	expect(res306f["segments_out"][0]["distance"] == 3.0 and res306f["distance_out"] == 3.0, "306f1 degenerate distance")
+	var rec306g: Dictionary = {"ready_in": true, "x_in": 5, "rc_in": 96, "z_in": 3, "rg_in": {"0,0": [[0, 0, 10, 0], [0, 10, 10, 10]]}}
+	var res306g: Dictionary = game._roadd_plan_v306(rec306g)
+	expect(res306g["segments_out"].size() == 2 and res306g["segments_out"][0]["d_after"] == 3.0 and res306g["segments_out"][1]["distance"] == 7.0 and res306g["segments_out"][1]["d_after"] == 3.0, "306g1 running minimum across segments")
+	expect(res306g["distance_out"] == 3.0 and res306g["segments_out"][1]["index"] == 1, "306g2 final minimum")
+	var rec306h: Dictionary = {"ready_in": true, "x_in": -1, "rc_in": 96, "z_in": -1, "rg_in": {"9,9": [[0, 0, 10, 0]]}}
+	var res306h: Dictionary = game._roadd_plan_v306(rec306h)
+	expect(res306h["branch"] == "road_early" and res306h["ok"] and res306h["result"] and res306h["key_out"] == "-1,-1", "306h1 absent key early return")
+	expect(res306h["distance_out"] == 70.0 and res306h["segments_out"] == null and res306h["ss_present"] == false and res306h["ss_truthy_out"] == false, "306h2 early seventy and unconsulted segments")
+	expect(res306h["return_wording"].contains("early return wording only") and res306h["actions"].size() == 18, "306h3 early actions truncated")
+	var rec306i: Dictionary = {"ready_in": true, "x_in": 5, "rc_in": 96, "z_in": 0}
+	var res306i: Dictionary = game._roadd_plan_v306(rec306i)
+	expect(res306i["branch"] == "road_early" and res306i["rg_present"] == false and res306i["rg_in"] == null and res306i["distance_out"] == 70.0, "306i1 absent grid early return")
+	var rec306j: Dictionary = {"ready_in": true, "x_in": 5, "rc_in": 96, "z_in": 0, "rg_in": {"0,0": null}}
+	var res306j: Dictionary = game._roadd_plan_v306(rec306j)
+	expect(res306j["branch"] == "road_early" and res306j["ss_present"] == true and res306j["ss_in"] == null and res306j["ss_truthy_out"] == false, "306j1 falsy stored list early return")
+	var rec306k: Dictionary = {"ready_in": true, "x_in": 5, "rc_in": 96, "z_in": 0, "rg_in": {"0,0": []}}
+	var res306k: Dictionary = game._roadd_plan_v306(rec306k)
+	expect(res306k["branch"] == "road_recorded" and res306k["segments_out"] == [] and res306k["distance_out"] == 70.0 and res306k["ss_truthy_out"] == true, "306k1 empty stored list is truthy")
+	expect(res306k["actions"].size() == 19, "306k2 empty list recorded actions")
+	var rec306l: Dictionary = {"ready_in": true, "rc_in": 96, "z_in": 0, "rg_in": {}}
+	var res306l: Dictionary = game._roadd_plan_v306(rec306l)
+	expect(res306l["branch"] == "road_failed" and res306l["x_present"] == false and res306l["rc_present"] == null and res306l["z_present"] == null, "306l1 absent x fails before cell size")
+	var rec306m: Dictionary = {"ready_in": true, "x_in": "bad306x", "rc_in": 96, "z_in": 0, "rg_in": {}}
+	var res306m: Dictionary = game._roadd_plan_v306(rec306m)
+	expect(res306m["branch"] == "road_failed" and res306m["x_present"] == true and res306m["x_in"] == null and res306m["rc_present"] == null, "306m1 non-numeric x fails closed")
+	var rec306n: Dictionary = {"ready_in": true, "x_in": 5, "z_in": 0, "rg_in": {}}
+	var res306n: Dictionary = game._roadd_plan_v306(rec306n)
+	expect(res306n["branch"] == "road_failed" and res306n["rc_present"] == false and res306n["z_present"] == null and res306n["rg_present"] == null, "306n1 absent cell size fails before z")
+	var rec306o: Dictionary = {"ready_in": true, "x_in": 5, "rc_in": 0, "z_in": 0, "rg_in": {}}
+	var res306o: Dictionary = game._roadd_plan_v306(rec306o)
+	expect(res306o["branch"] == "road_failed" and res306o["rc_present"] == true and res306o["rc_in"] == null and res306o["z_present"] == null, "306o1 zero cell size fails closed")
+	var rec306p: Dictionary = {"ready_in": true, "x_in": 5, "rc_in": 96, "rg_in": {}}
+	var res306p: Dictionary = game._roadd_plan_v306(rec306p)
+	expect(res306p["branch"] == "road_failed" and res306p["z_present"] == false and res306p["rg_present"] == null and res306p["key_out"] == null, "306p1 absent z fails before grid")
+	var rec306q: Dictionary = {"ready_in": true, "x_in": 5, "rc_in": 96, "z_in": "bad306z", "rg_in": {}}
+	var res306q: Dictionary = game._roadd_plan_v306(rec306q)
+	expect(res306q["branch"] == "road_failed" and res306q["z_present"] == true and res306q["rg_present"] == null, "306q1 non-numeric z fails closed")
+	var rec306r: Dictionary = {"ready_in": true, "x_in": 5, "rc_in": 96, "z_in": 0, "rg_in": "bad306rg"}
+	var res306r: Dictionary = game._roadd_plan_v306(rec306r)
+	expect(res306r["branch"] == "road_failed" and res306r["rg_present"] == true and res306r["ss_present"] == null and res306r["key_out"] == null, "306r1 non-dictionary grid fails at fetch")
+	expect(res306r["segments_out"] == null and res306r["actions"] == [] and res306r["ready_truthy_out"] == true, "306r2 failure retains scalars only")
+	var rec306s: Dictionary = {"ready_in": true, "x_in": 5, "rc_in": 96, "z_in": 0, "rg_in": {"0,0": 5}}
+	var res306s: Dictionary = game._roadd_plan_v306(rec306s)
+	expect(res306s["branch"] == "road_failed" and res306s["ss_present"] == true and res306s["ss_truthy_out"] == true and res306s["segments_out"] == null, "306s1 truthy non-array stored list fails at loop")
+	var rec306t: Dictionary = {"ready_in": true, "x_in": 5, "rc_in": 96, "z_in": 0, "rg_in": {"0,0": ["bad306seg"]}}
+	var res306t: Dictionary = game._roadd_plan_v306(rec306t)
+	expect(res306t["branch"] == "road_failed" and res306t["segments_out"] == null and res306t["distance_out"] == null, "306t1 non-array segment fails at iteration")
+	var rec306u: Dictionary = {"ready_in": true, "x_in": 5, "rc_in": 96, "z_in": 0, "rg_in": {"0,0": [[0, 0, 10]]}}
+	var res306u: Dictionary = game._roadd_plan_v306(rec306u)
+	expect(res306u["branch"] == "road_failed" and res306u["segments_out"] == null, "306u1 short segment fails closed")
+	var rec306v: Dictionary = {"ready_in": true, "x_in": 5, "rc_in": 96, "z_in": 0, "rg_in": {"0,0": [[0, "bad306az", 10, 0]]}}
+	var res306v: Dictionary = game._roadd_plan_v306(rec306v)
+	expect(res306v["branch"] == "road_failed" and res306v["segments_out"] == null, "306v1 non-numeric segment value fails closed")
+	var rec306w: Dictionary = {"ready_in": true, "x_in": 5, "rc_in": 96, "z_in": 0, "rg_in": {"0,0": [[0, 0, 10, 0, 999]]}, "roadD": "bad306roadd", "rgBuild": "bad306rgbuild", "WORLD": "bad306world", "RG": {"bad": 1}, "RC": "bad306rc", "rgReady": false}
+	var res306w: Dictionary = game._roadd_plan_v306(rec306w)
+	expect(res306w["branch"] == "road_recorded" and res306w["segments_out"][0]["segment"] == [0, 0, 10, 0] and rec306w["roadD"] == "bad306roadd" and rec306w["rgReady"] == false, "306w1 garbage names unconsulted and extra segment values ignored")
+	expect(rec306w["rg_in"]["0,0"][0] == [0, 0, 10, 0, 999] and rec306w["RC"] == "bad306rc", "306w2 caller inputs untouched")
+	var res306w2: Dictionary = game._roadd_plan_v306(rec306w)
+	res306w["segments_out"][0]["segment"][0] = 999
+	res306w["actions"].append("bad306acts")
+	var res306w3: Dictionary = game._roadd_plan_v306(rec306w)
+	expect(res306w3["segments_out"][0]["segment"] == [0, 0, 10, 0] and res306w3["segments_out"][0]["distance"] == 0.0 and rec306w["rg_in"]["0,0"][0] == [0, 0, 10, 0, 999], "306w3 fresh results per call")
+	expect(res306w3["actions"].size() == 19 and res306w3["distance_out"] == 0.0, "306w4 repeat call stable")
+	var res306y1: Dictionary = game._roadd_plan_v306(null)
+	expect(res306y1["branch"] == "no_record" and res306y1["ok"] == false and res306y1["result"] == false and res306y1.size() == 24, "306y1 null record")
+	var res306y2: Dictionary = game._roadd_plan_v306([1, 2])
+	expect(res306y2["branch"] == "no_record" and res306y2["ok"] == false, "306y2 array record")
+	var res306y3: Dictionary = game._roadd_plan_v306("bad306")
+	expect(res306y3["branch"] == "no_record" and res306y3["ok"] == false, "306y3 string record")

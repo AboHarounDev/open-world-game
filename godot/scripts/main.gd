@@ -33462,6 +33462,392 @@ func _rgbuild_plan_v305(rec305) -> Dictionary:
  out305["actions"] = acts305
  return out305
 
+func _roadd_copy_v306(v306):
+ if typeof(v306) == TYPE_DICTIONARY:
+  return (v306 as Dictionary).duplicate(true)
+ if typeof(v306) == TYPE_ARRAY:
+  return (v306 as Array).duplicate(true)
+ return v306
+
+func _roadd_is_num_v306(v306) -> bool:
+ if typeof(v306) == TYPE_INT:
+  return true
+ if typeof(v306) == TYPE_FLOAT:
+  return is_finite(v306)
+ return false
+
+func _roadd_plan_v306(rec306) -> Dictionary:
+ # RoadD function part-002:1344-1345 as caller-record data plan, batch 306.
+ # Preceding bounds: rgBuild :1341-1343 (batch 305) as the preceding executed bound, play :1336-1338 (batch 304), inst :1329-1335 (batch 303), mkTpl :1318-1328 (batch 302), fixMats36 :1314-1317 (batch 301), fixMats :1308-1313 (batch 300), need :1307 (batch 299), fire :1306 (batch 298), pump2 :1300-1305 (batch 297), the lazy-loading section comment :1299 as a bound note, rngF :1298 (batch 296), hash :1297 (batch 295), H :1296 (batch 294), the fauna F initial record :1295 (batch 293), the crow table additions :1294 (batch 292), KB :1293 (batch 291), the F36 model-name table :1290-1292 (batch 290), the v36 section comment :1289 as a bound note, the FAUNA IIFE opening block :1282-1288 (batch 289) and every earlier bound. The helper-maps section comment at :1339 and the road grid declaration line at :1340 are bound notes only in this batch. Following bound: the village-distance arrow at :1346 and everything from :1346 onward, never executed here.
+ # Executor decision: roadD alone as one caller-record plan on the single-statement pattern, because the ready gate and build call, the starting seventy result, the floored comma-key fetch with its absent-list early return, the segment destructuring with deltas and clamped projection and hypot update, and the running-minimum return form one literal function statement with no seam; no grouping with the village-distance arrow at :1346 is taken. No roadD binding substitute is taken and the declaration step is recorded in words only in declaration_wording, following the wording-only declaration precedents; any roadD name in the caller record is therefore unconsulted garbage, and the function body is never executed against production values. The declaration-line targets are likewise never substituted or touched beyond the caller substitutes below.
+ # Ready and build steps: the ready flag is the caller substitute ready_in consulted first at the readiness gate, with presence flag ready_present and JS truthiness recorded as data in ready_truthy_out through the proven twin; an absent flag records false presence, a null value and false truthiness and so follows the falsy path exactly as an absent flag does literally. The build call stays wording only in build_wording and is recorded only on the falsy path; no production build runs and no production flag is touched.
+ # Key steps: the x argument is the caller substitute x_in consulted at the first floored quotient with presence flag x_present and modelled only on a present finite numeric receiver, so an absent or present non-numeric or non-finite x fails closed at that consultation only as a documented deviation. The cell size is the caller substitute rc_in consulted next at that same first floored quotient with presence flag rc_present and modelled only on a present finite non-zero numeric receiver, so an absent, present non-numeric or non-finite, or zero cell size fails closed at that consultation only as documented deviations. The z argument is the caller substitute z_in consulted next at the second floored quotient with presence flag z_present on the same finite numeric rule. The comma key formed from the two floored quotients is recorded as data in key_out in literal evaluation order.
+ # Fetch and early-return steps: the road grid map is the caller substitute rg_in consulted at the fetch with presence flag rg_present and modelled only on a dictionary receiver, so a present non-dictionary map fails closed at that consultation only as a documented deviation, while an absent map records the empty modelled lookup. The stored segment list for the key is recorded as data in ss_in with presence flag ss_present, and its JS truthiness is recorded in ss_truthy_out through the proven twin. When that truthiness is false the literal early return is recorded as branch road_early with the literal seventy recorded as data in distance_out and the early return in words only in return_wording, with segments_out never consulted and staying null.
+ # Segment steps: a truthy stored value is modelled only on an array receiver, so a present truthy non-array fails closed at the loop consultation only as a documented deviation. Each element is modelled only on an array receiver with at least the four destructured positions, so a non-array element or a short element fails closed at its iteration point only as documented deviations. The four values are consulted as data, each present non-numeric or non-finite value fails closed at its consultation only as a documented deviation, and any non-finite delta, squared-length sum, projection factor or distance fails closed at its computation point only as a documented deviation instead of publishing a non-finite result. The squared-length sum is recorded as data, the literal fallback denominator of one is used exactly when that sum is falsy and recorded in denominator_fallback, the projection factor is clamped between the literal zero and one bounds as data, the hypot distance from the point to the projected point is computed on caller substitutes only and recorded as data, and the running minimum starting at the literal seventy is updated per segment and recorded as data.
+ # Return steps: the final return stays wording only in return_wording, with the recorded running minimum returned as data in distance_out. No roadD, rgBuild, floor, clamp or hypot execution against production values occurs, and no production read or write on WORLD, RG, RC, rgReady, Math.floor, Math.hypot or any exported name beyond recorded caller data occurs. The failed template retains only the scalar presence and truthiness fields recorded up to the consultation point, with actions empty and every record, list, value and wording field null, as a documented decision following the recent fail-closed patterns.
+ var failed306: Dictionary = {}
+ failed306["branch"] = "road_failed"
+ failed306["ok"] = true
+ failed306["result"] = false
+ failed306["declaration_wording"] = null
+ failed306["ready_present"] = null
+ failed306["ready_in"] = null
+ failed306["ready_truthy_out"] = null
+ failed306["build_wording"] = null
+ failed306["x_present"] = null
+ failed306["x_in"] = null
+ failed306["z_present"] = null
+ failed306["z_in"] = null
+ failed306["rc_present"] = null
+ failed306["rc_in"] = null
+ failed306["rg_present"] = null
+ failed306["rg_in"] = null
+ failed306["key_out"] = null
+ failed306["ss_present"] = null
+ failed306["ss_in"] = null
+ failed306["ss_truthy_out"] = null
+ failed306["segments_out"] = null
+ failed306["distance_out"] = null
+ failed306["return_wording"] = null
+ failed306["actions"] = []
+ if typeof(rec306) != TYPE_DICTIONARY:
+  var nr306: Dictionary = failed306.duplicate(true)
+  nr306["ok"] = false
+  nr306["branch"] = "no_record"
+  return nr306
+ var rd306: Dictionary = rec306 as Dictionary
+ var out306: Dictionary = failed306.duplicate(true)
+ out306["branch"] = "road_recorded"
+ out306["result"] = true
+ var acts306: Array = []
+ var readypres306 = null
+ var readytruthy306 = null
+ var xpres306 = null
+ var zpres306 = null
+ var rcpres306 = null
+ var rgpres306 = null
+ var sspres306 = null
+ var sstruthy306 = null
+ out306["declaration_wording"] = "roadD declaration wording only; binding recorded in words only, never executed against production values and no binding substitute taken"
+ acts306.append("declaration_wording")
+ readypres306 = rd306.has("ready_in")
+ if readypres306:
+  var readyraw306 = _roadd_copy_v306(rd306["ready_in"])
+  out306["ready_present"] = true
+  acts306.append("ready_present")
+  out306["ready_in"] = readyraw306
+  acts306.append("ready_in")
+  readytruthy306 = _hp_paint_truthy_v279(readyraw306)
+  out306["ready_truthy_out"] = readytruthy306
+  acts306.append("ready_truthy_out")
+ else:
+  out306["ready_present"] = false
+  acts306.append("ready_present")
+  out306["ready_in"] = null
+  acts306.append("ready_in")
+  readytruthy306 = false
+  out306["ready_truthy_out"] = false
+  acts306.append("ready_truthy_out")
+ if not readytruthy306:
+  out306["build_wording"] = "build step wording only; building the road grid when the ready flag is falsy is described in words and no production build runs"
+  acts306.append("build_wording")
+ xpres306 = rd306.has("x_in")
+ if not xpres306:
+  var fail306x: Dictionary = failed306.duplicate(true)
+  fail306x["ready_present"] = readypres306
+  fail306x["ready_truthy_out"] = readytruthy306
+  fail306x["x_present"] = xpres306
+  fail306x["z_present"] = zpres306
+  fail306x["rc_present"] = rcpres306
+  fail306x["rg_present"] = rgpres306
+  fail306x["ss_present"] = sspres306
+  fail306x["ss_truthy_out"] = sstruthy306
+  return fail306x
+ var xraw306 = _roadd_copy_v306(rd306["x_in"])
+ if not _roadd_is_num_v306(xraw306):
+  var fail306xb: Dictionary = failed306.duplicate(true)
+  fail306xb["ready_present"] = readypres306
+  fail306xb["ready_truthy_out"] = readytruthy306
+  fail306xb["x_present"] = xpres306
+  fail306xb["z_present"] = zpres306
+  fail306xb["rc_present"] = rcpres306
+  fail306xb["rg_present"] = rgpres306
+  fail306xb["ss_present"] = sspres306
+  fail306xb["ss_truthy_out"] = sstruthy306
+  return fail306xb
+ out306["x_present"] = true
+ acts306.append("x_present")
+ out306["x_in"] = xraw306
+ acts306.append("x_in")
+ var xf306: float = float(xraw306)
+ rcpres306 = rd306.has("rc_in")
+ if not rcpres306:
+  var fail306rc: Dictionary = failed306.duplicate(true)
+  fail306rc["ready_present"] = readypres306
+  fail306rc["ready_truthy_out"] = readytruthy306
+  fail306rc["x_present"] = xpres306
+  fail306rc["z_present"] = zpres306
+  fail306rc["rc_present"] = rcpres306
+  fail306rc["rg_present"] = rgpres306
+  fail306rc["ss_present"] = sspres306
+  fail306rc["ss_truthy_out"] = sstruthy306
+  return fail306rc
+ var rcraw306 = _roadd_copy_v306(rd306["rc_in"])
+ if not _roadd_is_num_v306(rcraw306) or float(rcraw306) == 0.0:
+  var fail306rcb: Dictionary = failed306.duplicate(true)
+  fail306rcb["ready_present"] = readypres306
+  fail306rcb["ready_truthy_out"] = readytruthy306
+  fail306rcb["x_present"] = xpres306
+  fail306rcb["z_present"] = zpres306
+  fail306rcb["rc_present"] = rcpres306
+  fail306rcb["rg_present"] = rgpres306
+  fail306rcb["ss_present"] = sspres306
+  fail306rcb["ss_truthy_out"] = sstruthy306
+  return fail306rcb
+ out306["rc_present"] = true
+ acts306.append("rc_present")
+ out306["rc_in"] = rcraw306
+ acts306.append("rc_in")
+ var rcf306: float = float(rcraw306)
+ zpres306 = rd306.has("z_in")
+ if not zpres306:
+  var fail306z: Dictionary = failed306.duplicate(true)
+  fail306z["ready_present"] = readypres306
+  fail306z["ready_truthy_out"] = readytruthy306
+  fail306z["x_present"] = xpres306
+  fail306z["z_present"] = zpres306
+  fail306z["rc_present"] = rcpres306
+  fail306z["rg_present"] = rgpres306
+  fail306z["ss_present"] = sspres306
+  fail306z["ss_truthy_out"] = sstruthy306
+  return fail306z
+ var zraw306 = _roadd_copy_v306(rd306["z_in"])
+ if not _roadd_is_num_v306(zraw306):
+  var fail306zb: Dictionary = failed306.duplicate(true)
+  fail306zb["ready_present"] = readypres306
+  fail306zb["ready_truthy_out"] = readytruthy306
+  fail306zb["x_present"] = xpres306
+  fail306zb["z_present"] = zpres306
+  fail306zb["rc_present"] = rcpres306
+  fail306zb["rg_present"] = rgpres306
+  fail306zb["ss_present"] = sspres306
+  fail306zb["ss_truthy_out"] = sstruthy306
+  return fail306zb
+ out306["z_present"] = true
+ acts306.append("z_present")
+ out306["z_in"] = zraw306
+ acts306.append("z_in")
+ var zf306: float = float(zraw306)
+ var gx306: int = int(floor(xf306 / rcf306))
+ var gz306: int = int(floor(zf306 / rcf306))
+ var key306: String = str(gx306) + "," + str(gz306)
+ out306["key_out"] = key306
+ acts306.append("key_out")
+ rgpres306 = rd306.has("rg_in")
+ var grid306: Dictionary = {}
+ if rgpres306:
+  if typeof(rd306["rg_in"]) != TYPE_DICTIONARY:
+   var fail306rg: Dictionary = failed306.duplicate(true)
+   fail306rg["ready_present"] = readypres306
+   fail306rg["ready_truthy_out"] = readytruthy306
+   fail306rg["x_present"] = xpres306
+   fail306rg["z_present"] = zpres306
+   fail306rg["rc_present"] = rcpres306
+   fail306rg["rg_present"] = rgpres306
+   fail306rg["ss_present"] = sspres306
+   fail306rg["ss_truthy_out"] = sstruthy306
+   return fail306rg
+  out306["rg_present"] = true
+  acts306.append("rg_present")
+  out306["rg_in"] = _roadd_copy_v306(rd306["rg_in"])
+  acts306.append("rg_in")
+  grid306 = _roadd_copy_v306(rd306["rg_in"]) as Dictionary
+ else:
+  out306["rg_present"] = false
+  acts306.append("rg_present")
+  out306["rg_in"] = null
+  acts306.append("rg_in")
+ var ssraw306 = null
+ sspres306 = grid306.has(key306)
+ if sspres306:
+  ssraw306 = grid306[key306]
+  out306["ss_present"] = true
+  acts306.append("ss_present")
+  out306["ss_in"] = _roadd_copy_v306(ssraw306)
+  acts306.append("ss_in")
+  sstruthy306 = _hp_paint_truthy_v279(ssraw306)
+  out306["ss_truthy_out"] = sstruthy306
+  acts306.append("ss_truthy_out")
+ else:
+  out306["ss_present"] = false
+  acts306.append("ss_present")
+  out306["ss_in"] = null
+  acts306.append("ss_in")
+  sstruthy306 = false
+  out306["ss_truthy_out"] = false
+  acts306.append("ss_truthy_out")
+ if not sstruthy306:
+  out306["branch"] = "road_early"
+  out306["distance_out"] = 70.0
+  acts306.append("distance_out")
+  out306["return_wording"] = "early return wording only; the literal seventy result is returned at once as recorded data and no production distance is returned"
+  acts306.append("return_wording")
+  out306["actions"] = acts306
+  return out306
+ if typeof(ssraw306) != TYPE_ARRAY:
+  var fail306ss: Dictionary = failed306.duplicate(true)
+  fail306ss["ready_present"] = readypres306
+  fail306ss["ready_truthy_out"] = readytruthy306
+  fail306ss["x_present"] = xpres306
+  fail306ss["z_present"] = zpres306
+  fail306ss["rc_present"] = rcpres306
+  fail306ss["rg_present"] = rgpres306
+  fail306ss["ss_present"] = sspres306
+  fail306ss["ss_truthy_out"] = sstruthy306
+  return fail306ss
+ var ssarr306: Array = ssraw306 as Array
+ var segments306: Array = []
+ var d306: float = 70.0
+ for si306 in range(ssarr306.size()):
+  var seg306 = ssarr306[si306]
+  if typeof(seg306) != TYPE_ARRAY:
+   var fail306seg: Dictionary = failed306.duplicate(true)
+   fail306seg["ready_present"] = readypres306
+   fail306seg["ready_truthy_out"] = readytruthy306
+   fail306seg["x_present"] = xpres306
+   fail306seg["z_present"] = zpres306
+   fail306seg["rc_present"] = rcpres306
+   fail306seg["rg_present"] = rgpres306
+   fail306seg["ss_present"] = sspres306
+   fail306seg["ss_truthy_out"] = sstruthy306
+   return fail306seg
+  var segarr306: Array = seg306 as Array
+  if segarr306.size() == 0 or segarr306.size() == 1 or segarr306.size() == 2 or segarr306.size() == 3:
+   var fail306short: Dictionary = failed306.duplicate(true)
+   fail306short["ready_present"] = readypres306
+   fail306short["ready_truthy_out"] = readytruthy306
+   fail306short["x_present"] = xpres306
+   fail306short["z_present"] = zpres306
+   fail306short["rc_present"] = rcpres306
+   fail306short["rg_present"] = rgpres306
+   fail306short["ss_present"] = sspres306
+   fail306short["ss_truthy_out"] = sstruthy306
+   return fail306short
+  var axraw306 = _roadd_copy_v306(segarr306[0])
+  var azraw306 = _roadd_copy_v306(segarr306[1])
+  var bxraw306 = _roadd_copy_v306(segarr306[2])
+  var bzraw306 = _roadd_copy_v306(segarr306[3])
+  if not _roadd_is_num_v306(axraw306) or not _roadd_is_num_v306(bxraw306):
+   var fail306gx: Dictionary = failed306.duplicate(true)
+   fail306gx["ready_present"] = readypres306
+   fail306gx["ready_truthy_out"] = readytruthy306
+   fail306gx["x_present"] = xpres306
+   fail306gx["z_present"] = zpres306
+   fail306gx["rc_present"] = rcpres306
+   fail306gx["rg_present"] = rgpres306
+   fail306gx["ss_present"] = sspres306
+   fail306gx["ss_truthy_out"] = sstruthy306
+   return fail306gx
+  var dx306: float = float(bxraw306) - float(axraw306)
+  if not is_finite(dx306):
+   var fail306dx: Dictionary = failed306.duplicate(true)
+   fail306dx["ready_present"] = readypres306
+   fail306dx["ready_truthy_out"] = readytruthy306
+   fail306dx["x_present"] = xpres306
+   fail306dx["z_present"] = zpres306
+   fail306dx["rc_present"] = rcpres306
+   fail306dx["rg_present"] = rgpres306
+   fail306dx["ss_present"] = sspres306
+   fail306dx["ss_truthy_out"] = sstruthy306
+   return fail306dx
+  if not _roadd_is_num_v306(azraw306) or not _roadd_is_num_v306(bzraw306):
+   var fail306gz: Dictionary = failed306.duplicate(true)
+   fail306gz["ready_present"] = readypres306
+   fail306gz["ready_truthy_out"] = readytruthy306
+   fail306gz["x_present"] = xpres306
+   fail306gz["z_present"] = zpres306
+   fail306gz["rc_present"] = rcpres306
+   fail306gz["rg_present"] = rgpres306
+   fail306gz["ss_present"] = sspres306
+   fail306gz["ss_truthy_out"] = sstruthy306
+   return fail306gz
+  var dz306: float = float(bzraw306) - float(azraw306)
+  if not is_finite(dz306):
+   var fail306dz: Dictionary = failed306.duplicate(true)
+   fail306dz["ready_present"] = readypres306
+   fail306dz["ready_truthy_out"] = readytruthy306
+   fail306dz["x_present"] = xpres306
+   fail306dz["z_present"] = zpres306
+   fail306dz["rc_present"] = rcpres306
+   fail306dz["rg_present"] = rgpres306
+   fail306dz["ss_present"] = sspres306
+   fail306dz["ss_truthy_out"] = sstruthy306
+   return fail306dz
+  var denraw306: float = dx306 * dx306 + dz306 * dz306
+  if not is_finite(denraw306):
+   var fail306den: Dictionary = failed306.duplicate(true)
+   fail306den["ready_present"] = readypres306
+   fail306den["ready_truthy_out"] = readytruthy306
+   fail306den["x_present"] = xpres306
+   fail306den["z_present"] = zpres306
+   fail306den["rc_present"] = rcpres306
+   fail306den["rg_present"] = rgpres306
+   fail306den["ss_present"] = sspres306
+   fail306den["ss_truthy_out"] = sstruthy306
+   return fail306den
+  var denfallback306: bool = denraw306 == 0.0
+  var den306: float = 1.0 if denfallback306 else denraw306
+  var traw306: float = ((xf306 - float(axraw306)) * dx306 + (zf306 - float(azraw306)) * dz306) / den306
+  if not is_finite(traw306):
+   var fail306t: Dictionary = failed306.duplicate(true)
+   fail306t["ready_present"] = readypres306
+   fail306t["ready_truthy_out"] = readytruthy306
+   fail306t["x_present"] = xpres306
+   fail306t["z_present"] = zpres306
+   fail306t["rc_present"] = rcpres306
+   fail306t["rg_present"] = rgpres306
+   fail306t["ss_present"] = sspres306
+   fail306t["ss_truthy_out"] = sstruthy306
+   return fail306t
+  var t306: float = max(0.0, min(1.0, traw306))
+  var px306: float = xf306 - float(axraw306) - t306 * dx306
+  var pz306: float = zf306 - float(azraw306) - t306 * dz306
+  var dist306: float = sqrt(px306 * px306 + pz306 * pz306)
+  if not is_finite(dist306):
+   var fail306dist: Dictionary = failed306.duplicate(true)
+   fail306dist["ready_present"] = readypres306
+   fail306dist["ready_truthy_out"] = readytruthy306
+   fail306dist["x_present"] = xpres306
+   fail306dist["z_present"] = zpres306
+   fail306dist["rc_present"] = rcpres306
+   fail306dist["rg_present"] = rgpres306
+   fail306dist["ss_present"] = sspres306
+   fail306dist["ss_truthy_out"] = sstruthy306
+   return fail306dist
+  var dafter306: float = min(d306, dist306)
+  var segrec306: Dictionary = {}
+  segrec306["index"] = si306
+  segrec306["segment"] = [_roadd_copy_v306(segarr306[0]), _roadd_copy_v306(segarr306[1]), _roadd_copy_v306(segarr306[2]), _roadd_copy_v306(segarr306[3])]
+  segrec306["dx"] = dx306
+  segrec306["dz"] = dz306
+  segrec306["denominator_raw"] = denraw306
+  segrec306["denominator_out"] = den306
+  segrec306["denominator_fallback"] = denfallback306
+  segrec306["t_raw"] = traw306
+  segrec306["t"] = t306
+  segrec306["distance"] = dist306
+  segrec306["d_after"] = dafter306
+  segments306.append(segrec306)
+  d306 = dafter306
+ out306["segments_out"] = segments306
+ acts306.append("segments_out")
+ out306["distance_out"] = d306
+ acts306.append("distance_out")
+ out306["return_wording"] = "return wording only; the recorded running minimum is returned as data and no production distance is returned"
+ acts306.append("return_wording")
+ out306["actions"] = acts306
+ return out306
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
