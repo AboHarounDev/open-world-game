@@ -42219,6 +42219,860 @@ func _crows_plan_v323(rec323) -> Dictionary:
  out323["actions"] = acts323
  return out323
 
+func _perch_copy_v324(v324):
+ if typeof(v324) == TYPE_DICTIONARY:
+  return (v324 as Dictionary).duplicate(true)
+ if typeof(v324) == TYPE_ARRAY:
+  return (v324 as Array).duplicate(true)
+ return v324
+func _perch_is_num_v324(v324) -> bool:
+ if typeof(v324) == TYPE_INT:
+  return true
+ if typeof(v324) == TYPE_FLOAT:
+  return is_finite(v324)
+ return false
+func _perch_fail_v324(failed324: Dictionary, pres324: Dictionary) -> Dictionary:
+ var out324: Dictionary = failed324.duplicate(true)
+ var keys324: Array = ["a_present", "dt_present", "t_present", "hop_present", "hop_face_present", "draws_present", "pl_present", "ax_present", "px_present", "az_present", "pz_present", "hop_acts_present", "hop_fly_present", "dacts_present", "dfly_present", "dflap_present", "dface_present", "state_present", "extra_present", "extrat_present", "eacts_present", "eflap_present"]
+ for k324 in keys324:
+  if pres324.has(k324):
+   out324[k324] = pres324[k324]
+ return out324
+func _perch_draw_v324(st324: Dictionary, rd324: Dictionary, key324: String) -> Array:
+ if not st324["ready"]:
+  if not rd324.has(key324):
+   return [false, 0.0, null, false, -1]
+  var praw324 = rd324[key324]
+  if typeof(praw324) != TYPE_ARRAY:
+   return [false, 0.0, null, true, -1]
+  st324["list"] = (praw324 as Array).duplicate(true)
+  st324["ready"] = true
+ if st324["idx"] >= st324["list"].size():
+  return [false, 0.0, null, true, -1]
+ var i324: int = st324["idx"]
+ st324["idx"] = i324 + 1
+ var vraw324 = st324["list"][i324]
+ if not _perch_is_num_v324(vraw324):
+  return [false, 0.0, vraw324, true, i324]
+ var vf324: float = float(vraw324)
+ if not is_finite(vf324):
+  return [false, 0.0, vraw324, true, i324]
+ return [true, vf324, vraw324, true, i324]
+func _perch_plan_v324(rec324) -> Dictionary:
+ # PerchThink part-002:1456-1463 as caller-record data plan, batch 324: perchThink alone as one caller plan on the modern single-function pattern, preferred over any grouping with huntSite that follows, because perchThink is one complete function with no declaration line bound to it and no separator problem.
+ # Preceding bounds: the HROOT, HUNTS, HMOD and hReq declarations :1444 with the RC36 and V36 declarations :1445 and crows :1446-1455 (batch 323) as the preceding executed bound, the blank line :1442 as a bound note, the v36 crows and hunt section comment :1443 as a bound note, manage :1429-1441 with the spT, visT and live declarations :1428 (batch 322), wolfTick :1422-1426 (batch 321), the visibility-management section comment :1427 as a bound note, reskinWolves :1418-1421 (batch 320), the existing-wolves section comment :1417 as a bound note, spawnWild :1410-1416 (batch 319), and every earlier bound. Following bound: huntSite :1464-1468, then spawnHunt :1469-1475, huntTick :1476-1485, the behaviour section comment :1486, the TAU and angD declarations :1487, and think from :1488 onward, never executed here.
+ # Executor decision: no binding substitute is taken for perchThink, PL, play, Math or any exported name, and every such production step stays wording only in declaration_wording, the hop and new-hop return wordings, the per-branch play wordings and the Flap clip-duration wording; any such name in the caller record is therefore unconsulted garbage, and the literal body and every play call are never executed against production values. The only caller substitutes taken are a_in for the animal record, pl_in for the player record at the dp computation, dt_in for the dt argument, and draws_in as the single running random list consulted in literal order. The caller record is never mutated; the modelled animal copy starts as a deep copy of a_in and every modelled assignment below lands on that copy only, with a_in recorded as the original snapshot.
+ # Entry and hop steps: a_in is consulted first at entry on a dictionary receiver only, an absent or present non-dictionary value failing closed at that consultation only as a documented deviation, then dt_in is consulted at the unconditional t decrement on a present finite numeric receiver or failing closed there only as a documented deviation, then the t field of the copy is consulted on the same rule, and the decremented t is computed on caller substitutes only with any non-finite intermediate failing closed. The hop gate then records the hop field with presence, deep copy and the above-zero test: an absent hop records false presence with a null value and a false gate following the falsy path literally, a present value is put on the finite numeric rule at that comparison or fails closed there only as a documented deviation, and only on a truthy gate do the hop decrement, the sine hy computation with the literal 2.4 denominator and 1.5 amplitude, the face advance by dt times 1.4 and the at-or-below-zero reset block run, in literal order, each arithmetic step computed on caller substitutes only with any non-finite intermediate failing closed at its calculation. The reset timer draw is consulted only inside the reset block at its literal point in the single running draws list, the Fly field is consulted at the play choice with presence, deep copy and JS truthiness through the proven twin, an absent acts record recording a falsy Fly path and a present non-dictionary acts failing closed at that consultation only as a documented deviation, and the hop branch then returns in words as a recorded early path on the batch 303 precedent with result false.
+ # Distance and decision steps: on the non-hop path the player record pl_in is consulted at the first PL field read on a dictionary receiver only, an absent or present non-dictionary value failing closed at that read only as a documented deviation, and the dp inputs are then consulted in literal hypot argument order, a.x then PL.x with the first difference computed and checked before a.z is consulted, then a.z then PL.z, each field on a present finite numeric receiver or failing closed at its first computational use only as a documented deviation, with the differences, the sum of squares and the root computed on caller substitutes only and any non-finite intermediate failing closed. The decision gate records the decremented t at-or-below-zero test first, and only when that test is false records the dp below-5 test and, only when that test holds, consults the next draws element against the dt times 2 threshold, leaving every unconsulted gate and draw field null exactly as the literal short-circuit does. Inside a taken decision branch the q draw is consulted first, the new-hop left condition records the q below-0.16 test and the dp below-5 test in literal order, and the acts Fly then Flap fields are consulted only when that left condition holds, Fly first with Flap consulted only on a falsy Fly exactly as the literal short-circuit does, a present non-dictionary acts failing closed at its consultation only as a documented deviation; a taken new-hop condition sets the literal 2.4 hop value as data and returns in words as the second recorded early path on the batch 303 precedent. Otherwise the graze-or-idle state assignment at the literal 0.55 q bound, the timer draw with the 2 plus draw times 4 formula, and the face-turn draw at the literal 0.35 bound with its inner draw and face advance run in literal order, each computed on caller substitutes only with any non-finite intermediate failing closed and with the face copy field put on the finite numeric rule at its advance step.
+ # Branch steps: the state field of the modelled copy is consulted at the graze test with presence, deep copy and a strict text equality test, an absent state recording false presence and a false test following the non-graze path literally. Only on a non-graze state is the extra field consulted with presence, deep copy and JS truthiness, and only on a truthy extra is extraT consulted at its above-zero gate, an absent extraT recording a false gate following the else path literally and a present value put on the finite numeric rule at that gate or failing closed there only as a documented deviation; a taken extra branch records the extraT decrement, the extra clip value and the at-or-below-zero clearing test as data with the play step as wording only. In the final else the next draws element is consulted against the dt times 0.06 threshold and the acts Flap field is consulted only when that draw test holds, with the taken Flap assignment recorded as data, the clip-duration step as wording only with no duration value recorded, and the Idle play step as wording only. The closing implicit return stays wording only with result true on the recorded path.
+ # No perchThink execution and no play call against production values occurs, and no production read or write on the original animal record, on PL, on acts or on any exported name beyond recorded caller data occurs. The failed template retains only the presence scalars recorded up to the consultation point, with actions empty and every value, list, record and wording field null, as a documented decision following the recent fail-closed patterns; no err substitute is taken because the literal body has no try block. The documented deviations are exactly the fail-closed receiver and finite-rule closures named above, each closing only at its own consultation point; no other semantic deviation from the literal source is recorded.
+ var failed324: Dictionary = {}
+ failed324["branch"] = "perch_failed"
+ failed324["ok"] = true
+ failed324["result"] = false
+ failed324["declaration_wording"] = null
+ failed324["a_present"] = null
+ failed324["a_in"] = null
+ failed324["dt_present"] = null
+ failed324["dt_in"] = null
+ failed324["t_present"] = null
+ failed324["t_before_in"] = null
+ failed324["t_after_out"] = null
+ failed324["hop_present"] = null
+ failed324["hop_in"] = null
+ failed324["hop_above_zero_out"] = null
+ failed324["hop_after_out"] = null
+ failed324["hy_out"] = null
+ failed324["hop_face_present"] = null
+ failed324["hop_face_in"] = null
+ failed324["hop_face_delta_out"] = null
+ failed324["hop_face_after_out"] = null
+ failed324["hop_at_or_below_zero_out"] = null
+ failed324["hop_reset_out"] = null
+ failed324["hy_reset_out"] = null
+ failed324["hop_reset_state_out"] = null
+ failed324["hop_timer_draw_present"] = null
+ failed324["hop_timer_draw_in"] = null
+ failed324["hop_timer_draw_out"] = null
+ failed324["hop_timer_draw_idx_out"] = null
+ failed324["hop_timer_after_out"] = null
+ failed324["hop_acts_present"] = null
+ failed324["hop_acts_in"] = null
+ failed324["hop_fly_present"] = null
+ failed324["hop_fly_in"] = null
+ failed324["hop_fly_truthy_out"] = null
+ failed324["hop_clip_out"] = null
+ failed324["hop_play_wording"] = null
+ failed324["hop_return_wording"] = null
+ failed324["pl_present"] = null
+ failed324["pl_in"] = null
+ failed324["ax_present"] = null
+ failed324["ax_in"] = null
+ failed324["px_present"] = null
+ failed324["px_in"] = null
+ failed324["dx_out"] = null
+ failed324["az_present"] = null
+ failed324["az_in"] = null
+ failed324["pz_present"] = null
+ failed324["pz_in"] = null
+ failed324["dz_out"] = null
+ failed324["dp_sumsq_out"] = null
+ failed324["dp_out"] = null
+ failed324["decision_t_at_or_below_out"] = null
+ failed324["decision_dp_below5_out"] = null
+ failed324["decision_threshold_out"] = null
+ failed324["decision_draw_present"] = null
+ failed324["decision_draw_in"] = null
+ failed324["decision_draw_out"] = null
+ failed324["decision_draw_idx_out"] = null
+ failed324["decision_draw_below_out"] = null
+ failed324["decision_gate_out"] = null
+ failed324["q_draw_present"] = null
+ failed324["q_draw_in"] = null
+ failed324["q_draw_out"] = null
+ failed324["q_draw_idx_out"] = null
+ failed324["q_below_0p16_out"] = null
+ failed324["hop_dp_below5_out"] = null
+ failed324["hop_left_out"] = null
+ failed324["dacts_present"] = null
+ failed324["dacts_in"] = null
+ failed324["dfly_present"] = null
+ failed324["dfly_in"] = null
+ failed324["dfly_truthy_out"] = null
+ failed324["dflap_present"] = null
+ failed324["dflap_in"] = null
+ failed324["dflap_truthy_out"] = null
+ failed324["hop_acts_gate_out"] = null
+ failed324["hop_set_out"] = null
+ failed324["newhop_return_wording"] = null
+ failed324["q_below_0p55_out"] = null
+ failed324["decision_state_out"] = null
+ failed324["timer_draw_present"] = null
+ failed324["timer_draw_in"] = null
+ failed324["timer_draw_out"] = null
+ failed324["timer_draw_idx_out"] = null
+ failed324["timer_after_out"] = null
+ failed324["face_turn_draw_present"] = null
+ failed324["face_turn_draw_in"] = null
+ failed324["face_turn_draw_out"] = null
+ failed324["face_turn_draw_idx_out"] = null
+ failed324["face_turn_below_out"] = null
+ failed324["face_inner_draw_present"] = null
+ failed324["face_inner_draw_in"] = null
+ failed324["face_inner_draw_out"] = null
+ failed324["face_inner_draw_idx_out"] = null
+ failed324["dface_present"] = null
+ failed324["dface_in"] = null
+ failed324["dface_delta_out"] = null
+ failed324["dface_after_out"] = null
+ failed324["state_present"] = null
+ failed324["state_in"] = null
+ failed324["state_is_graze_out"] = null
+ failed324["final_branch_out"] = null
+ failed324["graze_play_wording"] = null
+ failed324["extra_present"] = null
+ failed324["extra_in"] = null
+ failed324["extra_truthy_out"] = null
+ failed324["extrat_present"] = null
+ failed324["extrat_in"] = null
+ failed324["extrat_above_zero_out"] = null
+ failed324["extrat_after_out"] = null
+ failed324["extra_clip_out"] = null
+ failed324["extrat_at_or_below_zero_out"] = null
+ failed324["extra_after_out"] = null
+ failed324["extra_play_wording"] = null
+ failed324["ex_threshold_out"] = null
+ failed324["ex_draw_present"] = null
+ failed324["ex_draw_in"] = null
+ failed324["ex_draw_out"] = null
+ failed324["ex_draw_idx_out"] = null
+ failed324["ex_draw_below_out"] = null
+ failed324["eacts_present"] = null
+ failed324["eacts_in"] = null
+ failed324["eflap_present"] = null
+ failed324["eflap_in"] = null
+ failed324["eflap_truthy_out"] = null
+ failed324["extra_set_out"] = null
+ failed324["extrat_set_wording"] = null
+ failed324["idle_play_wording"] = null
+ failed324["return_wording"] = null
+ failed324["draws_present"] = null
+ failed324["actions"] = []
+ if typeof(rec324) != TYPE_DICTIONARY:
+  var nr324: Dictionary = failed324.duplicate(true)
+  nr324["ok"] = false
+  nr324["branch"] = "no_record"
+  return nr324
+ var rd324: Dictionary = rec324 as Dictionary
+ var out324: Dictionary = failed324.duplicate(true)
+ out324["branch"] = "perch_recorded"
+ out324["result"] = true
+ var acts324: Array = []
+ var pres324: Dictionary = {}
+ var drawst324: Dictionary = {"ready": false, "idx": 0, "list": []}
+ var acopy324: Dictionary = {}
+ out324["declaration_wording"] = "perchThink declaration wording only; the literal body and every play call are never executed against production values and no binding substitute is taken for perchThink, PL, play or Math"
+ acts324.append("declaration_wording")
+ var apres324: bool = rd324.has("a_in")
+ pres324["a_present"] = apres324
+ if not apres324:
+  return _perch_fail_v324(failed324, pres324)
+ var araw324 = rd324["a_in"]
+ if typeof(araw324) != TYPE_DICTIONARY:
+  return _perch_fail_v324(failed324, pres324)
+ acopy324 = (araw324 as Dictionary).duplicate(true)
+ out324["a_present"] = true
+ acts324.append("a_present")
+ out324["a_in"] = acopy324.duplicate(true)
+ acts324.append("a_in")
+ var dtpres324: bool = rd324.has("dt_in")
+ pres324["dt_present"] = dtpres324
+ if not dtpres324:
+  return _perch_fail_v324(failed324, pres324)
+ var dtraw324 = rd324["dt_in"]
+ out324["dt_present"] = true
+ acts324.append("dt_present")
+ out324["dt_in"] = _perch_copy_v324(dtraw324)
+ acts324.append("dt_in")
+ if not _perch_is_num_v324(dtraw324):
+  return _perch_fail_v324(failed324, pres324)
+ var dtf324: float = float(dtraw324)
+ var tpres324: bool = acopy324.has("t")
+ pres324["t_present"] = tpres324
+ out324["t_present"] = tpres324
+ acts324.append("t_present")
+ if not tpres324:
+  return _perch_fail_v324(failed324, pres324)
+ var traw324 = _perch_copy_v324(acopy324["t"])
+ out324["t_before_in"] = _perch_copy_v324(traw324)
+ acts324.append("t_before_in")
+ if not _perch_is_num_v324(traw324):
+  return _perch_fail_v324(failed324, pres324)
+ var tf324: float = float(traw324)
+ var tafter324: float = tf324 - dtf324
+ if not is_finite(tafter324):
+  return _perch_fail_v324(failed324, pres324)
+ out324["t_after_out"] = tafter324
+ acts324.append("t_after_out")
+ acopy324["t"] = tafter324
+ var hoppres324: bool = acopy324.has("hop")
+ pres324["hop_present"] = hoppres324
+ var hopabove324: bool = false
+ var hopin324 = null
+ out324["hop_present"] = hoppres324
+ acts324.append("hop_present")
+ if hoppres324:
+  hopin324 = _perch_copy_v324(acopy324["hop"])
+  out324["hop_in"] = _perch_copy_v324(hopin324)
+  acts324.append("hop_in")
+  if not _perch_is_num_v324(hopin324):
+   return _perch_fail_v324(failed324, pres324)
+  hopabove324 = float(hopin324) > 0.0
+ else:
+  out324["hop_in"] = null
+  acts324.append("hop_in")
+ out324["hop_above_zero_out"] = hopabove324
+ acts324.append("hop_above_zero_out")
+ if hopabove324:
+  var hopf324: float = float(hopin324)
+  var hopafter324: float = hopf324 - dtf324
+  if not is_finite(hopafter324):
+   return _perch_fail_v324(failed324, pres324)
+  out324["hop_after_out"] = hopafter324
+  acts324.append("hop_after_out")
+  var hopdiv324: float = hopafter324 / 2.4
+  if not is_finite(hopdiv324):
+   return _perch_fail_v324(failed324, pres324)
+  var one324: float = 1.0 - hopdiv324
+  if not is_finite(one324):
+   return _perch_fail_v324(failed324, pres324)
+  var min324: float = 1.0 if one324 >= 1.0 else one324
+  var pi324: float = PI * min324
+  if not is_finite(pi324):
+   return _perch_fail_v324(failed324, pres324)
+  var sin324: float = sin(pi324)
+  if not is_finite(sin324):
+   return _perch_fail_v324(failed324, pres324)
+  var hy324: float = sin324 * 1.5
+  if not is_finite(hy324):
+   return _perch_fail_v324(failed324, pres324)
+  out324["hy_out"] = hy324
+  acts324.append("hy_out")
+  acopy324["hop"] = hopafter324
+  acopy324["hy"] = hy324
+  var hfacepres324: bool = acopy324.has("face")
+  pres324["hop_face_present"] = hfacepres324
+  out324["hop_face_present"] = hfacepres324
+  acts324.append("hop_face_present")
+  if not hfacepres324:
+   return _perch_fail_v324(failed324, pres324)
+  var hfacraw324 = _perch_copy_v324(acopy324["face"])
+  out324["hop_face_in"] = _perch_copy_v324(hfacraw324)
+  acts324.append("hop_face_in")
+  if not _perch_is_num_v324(hfacraw324):
+   return _perch_fail_v324(failed324, pres324)
+  var hfacef324: float = float(hfacraw324)
+  var hdelta324: float = dtf324 * 1.4
+  if not is_finite(hdelta324):
+   return _perch_fail_v324(failed324, pres324)
+  out324["hop_face_delta_out"] = hdelta324
+  acts324.append("hop_face_delta_out")
+  var hfaceafter324: float = hfacef324 + hdelta324
+  if not is_finite(hfaceafter324):
+   return _perch_fail_v324(failed324, pres324)
+  out324["hop_face_after_out"] = hfaceafter324
+  acts324.append("hop_face_after_out")
+  acopy324["face"] = hfaceafter324
+  var hopbelow324: bool = not (hopafter324 > 0.0)
+  out324["hop_at_or_below_zero_out"] = hopbelow324
+  acts324.append("hop_at_or_below_zero_out")
+  if hopbelow324:
+   out324["hop_reset_out"] = 0.0
+   acts324.append("hop_reset_out")
+   out324["hy_reset_out"] = 0.0
+   acts324.append("hy_reset_out")
+   out324["hop_reset_state_out"] = "idle"
+   acts324.append("hop_reset_state_out")
+   acopy324["hop"] = 0.0
+   acopy324["hy"] = 0.0
+   acopy324["state"] = "idle"
+   var htdr324: Array = _perch_draw_v324(drawst324, rd324, "draws_in")
+   pres324["draws_present"] = bool(htdr324[3])
+   if not bool(htdr324[0]):
+    return _perch_fail_v324(failed324, pres324)
+   if out324["draws_present"] == null:
+    out324["draws_present"] = true
+    acts324.append("draws_present")
+   var htval324: float = float(htdr324[1])
+   out324["hop_timer_draw_present"] = true
+   acts324.append("hop_timer_draw_present")
+   out324["hop_timer_draw_in"] = _perch_copy_v324(htdr324[2])
+   acts324.append("hop_timer_draw_in")
+   out324["hop_timer_draw_out"] = htval324
+   acts324.append("hop_timer_draw_out")
+   out324["hop_timer_draw_idx_out"] = int(htdr324[4])
+   acts324.append("hop_timer_draw_idx_out")
+   var ht1_324: float = htval324 * 3.0
+   if not is_finite(ht1_324):
+    return _perch_fail_v324(failed324, pres324)
+   var htfter324: float = 3.0 + ht1_324
+   if not is_finite(htfter324):
+    return _perch_fail_v324(failed324, pres324)
+   out324["hop_timer_after_out"] = htfter324
+   acts324.append("hop_timer_after_out")
+   acopy324["t"] = htfter324
+  var hactpres324: bool = acopy324.has("acts")
+  pres324["hop_acts_present"] = hactpres324
+  out324["hop_acts_present"] = hactpres324
+  acts324.append("hop_acts_present")
+  var hflytruth324: bool = false
+  var hclip324: String = "Flap"
+  if not hactpres324:
+   pres324["hop_fly_present"] = false
+   out324["hop_acts_in"] = null
+   acts324.append("hop_acts_in")
+   out324["hop_fly_present"] = false
+   acts324.append("hop_fly_present")
+   out324["hop_fly_in"] = null
+   acts324.append("hop_fly_in")
+   out324["hop_fly_truthy_out"] = false
+   acts324.append("hop_fly_truthy_out")
+  else:
+   var hactraw324 = acopy324["acts"]
+   if typeof(hactraw324) != TYPE_DICTIONARY:
+    return _perch_fail_v324(failed324, pres324)
+   var hactcopy324: Dictionary = (hactraw324 as Dictionary).duplicate(true)
+   out324["hop_acts_in"] = hactcopy324.duplicate(true)
+   acts324.append("hop_acts_in")
+   var hflypres324: bool = hactcopy324.has("Fly")
+   pres324["hop_fly_present"] = hflypres324
+   out324["hop_fly_present"] = hflypres324
+   acts324.append("hop_fly_present")
+   var hflyval324 = null
+   if hflypres324:
+    hflyval324 = _perch_copy_v324(hactcopy324["Fly"])
+    hflytruth324 = _hp_paint_truthy_v279(hflyval324)
+   out324["hop_fly_in"] = _perch_copy_v324(hflyval324)
+   acts324.append("hop_fly_in")
+   out324["hop_fly_truthy_out"] = hflytruth324
+   acts324.append("hop_fly_truthy_out")
+   if hflytruth324:
+    hclip324 = "Fly"
+  out324["hop_clip_out"] = hclip324
+  acts324.append("hop_clip_out")
+  out324["hop_play_wording"] = "hop play wording only; the literal play step at the 0.15 fade with the recorded clip choice is never executed against production values"
+  acts324.append("hop_play_wording")
+  out324["branch"] = "perch_hop"
+  out324["result"] = false
+  out324["hop_return_wording"] = "early hop return wording only; the literal return after the play step ends perchThink in words and no later field is consulted"
+  acts324.append("hop_return_wording")
+  out324["actions"] = acts324
+  return out324
+ var axpres324: bool = acopy324.has("x")
+ pres324["ax_present"] = axpres324
+ out324["ax_present"] = axpres324
+ acts324.append("ax_present")
+ if not axpres324:
+  return _perch_fail_v324(failed324, pres324)
+ var axraw324 = _perch_copy_v324(acopy324["x"])
+ out324["ax_in"] = _perch_copy_v324(axraw324)
+ acts324.append("ax_in")
+ if not _perch_is_num_v324(axraw324):
+  return _perch_fail_v324(failed324, pres324)
+ var axf324: float = float(axraw324)
+ var plpres324: bool = rd324.has("pl_in")
+ pres324["pl_present"] = plpres324
+ if not plpres324:
+  return _perch_fail_v324(failed324, pres324)
+ var plraw324 = rd324["pl_in"]
+ if typeof(plraw324) != TYPE_DICTIONARY:
+  return _perch_fail_v324(failed324, pres324)
+ var plcopy324: Dictionary = (plraw324 as Dictionary).duplicate(true)
+ out324["pl_present"] = true
+ acts324.append("pl_present")
+ out324["pl_in"] = plcopy324.duplicate(true)
+ acts324.append("pl_in")
+ var pxpres324: bool = plcopy324.has("x")
+ pres324["px_present"] = pxpres324
+ out324["px_present"] = pxpres324
+ acts324.append("px_present")
+ if not pxpres324:
+  return _perch_fail_v324(failed324, pres324)
+ var pxraw324 = _perch_copy_v324(plcopy324["x"])
+ out324["px_in"] = _perch_copy_v324(pxraw324)
+ acts324.append("px_in")
+ if not _perch_is_num_v324(pxraw324):
+  return _perch_fail_v324(failed324, pres324)
+ var pxf324: float = float(pxraw324)
+ var dx324: float = axf324 - pxf324
+ if not is_finite(dx324):
+  return _perch_fail_v324(failed324, pres324)
+ out324["dx_out"] = dx324
+ acts324.append("dx_out")
+ var azpres324: bool = acopy324.has("z")
+ pres324["az_present"] = azpres324
+ out324["az_present"] = azpres324
+ acts324.append("az_present")
+ if not azpres324:
+  return _perch_fail_v324(failed324, pres324)
+ var azraw324 = _perch_copy_v324(acopy324["z"])
+ out324["az_in"] = _perch_copy_v324(azraw324)
+ acts324.append("az_in")
+ if not _perch_is_num_v324(azraw324):
+  return _perch_fail_v324(failed324, pres324)
+ var azf324: float = float(azraw324)
+ var pzpres324: bool = plcopy324.has("z")
+ pres324["pz_present"] = pzpres324
+ out324["pz_present"] = pzpres324
+ acts324.append("pz_present")
+ if not pzpres324:
+  return _perch_fail_v324(failed324, pres324)
+ var pzraw324 = _perch_copy_v324(plcopy324["z"])
+ out324["pz_in"] = _perch_copy_v324(pzraw324)
+ acts324.append("pz_in")
+ if not _perch_is_num_v324(pzraw324):
+  return _perch_fail_v324(failed324, pres324)
+ var pzf324: float = float(pzraw324)
+ var dz324: float = azf324 - pzf324
+ if not is_finite(dz324):
+  return _perch_fail_v324(failed324, pres324)
+ out324["dz_out"] = dz324
+ acts324.append("dz_out")
+ var dxsq324: float = dx324 * dx324
+ if not is_finite(dxsq324):
+  return _perch_fail_v324(failed324, pres324)
+ var dzsq324: float = dz324 * dz324
+ if not is_finite(dzsq324):
+  return _perch_fail_v324(failed324, pres324)
+ var sumsq324: float = dxsq324 + dzsq324
+ if not is_finite(sumsq324):
+  return _perch_fail_v324(failed324, pres324)
+ out324["dp_sumsq_out"] = sumsq324
+ acts324.append("dp_sumsq_out")
+ var dp324: float = sqrt(sumsq324)
+ if not is_finite(dp324):
+  return _perch_fail_v324(failed324, pres324)
+ out324["dp_out"] = dp324
+ acts324.append("dp_out")
+ var tbelow324: bool = not (tafter324 > 0.0)
+ out324["decision_t_at_or_below_out"] = tbelow324
+ acts324.append("decision_t_at_or_below_out")
+ var gate324: bool = tbelow324
+ if not tbelow324:
+  var dpbelow324: bool = not (dp324 >= 5.0)
+  out324["decision_dp_below5_out"] = dpbelow324
+  acts324.append("decision_dp_below5_out")
+  if dpbelow324:
+   var ddr324: Array = _perch_draw_v324(drawst324, rd324, "draws_in")
+   pres324["draws_present"] = bool(ddr324[3])
+   if not bool(ddr324[0]):
+    return _perch_fail_v324(failed324, pres324)
+   if out324["draws_present"] == null:
+    out324["draws_present"] = true
+    acts324.append("draws_present")
+   var ddval324: float = float(ddr324[1])
+   out324["decision_draw_present"] = true
+   acts324.append("decision_draw_present")
+   out324["decision_draw_in"] = _perch_copy_v324(ddr324[2])
+   acts324.append("decision_draw_in")
+   out324["decision_draw_out"] = ddval324
+   acts324.append("decision_draw_out")
+   out324["decision_draw_idx_out"] = int(ddr324[4])
+   acts324.append("decision_draw_idx_out")
+   var dthr324: float = dtf324 * 2.0
+   if not is_finite(dthr324):
+    return _perch_fail_v324(failed324, pres324)
+   out324["decision_threshold_out"] = dthr324
+   acts324.append("decision_threshold_out")
+   var ddbelow324: bool = not (ddval324 >= dthr324)
+   out324["decision_draw_below_out"] = ddbelow324
+   acts324.append("decision_draw_below_out")
+   gate324 = ddbelow324
+  else:
+   gate324 = false
+ out324["decision_gate_out"] = gate324
+ acts324.append("decision_gate_out")
+ if gate324:
+  var qdr324: Array = _perch_draw_v324(drawst324, rd324, "draws_in")
+  pres324["draws_present"] = bool(qdr324[3])
+  if not bool(qdr324[0]):
+   return _perch_fail_v324(failed324, pres324)
+  if out324["draws_present"] == null:
+   out324["draws_present"] = true
+   acts324.append("draws_present")
+  var qval324: float = float(qdr324[1])
+  out324["q_draw_present"] = true
+  acts324.append("q_draw_present")
+  out324["q_draw_in"] = _perch_copy_v324(qdr324[2])
+  acts324.append("q_draw_in")
+  out324["q_draw_out"] = qval324
+  acts324.append("q_draw_out")
+  out324["q_draw_idx_out"] = int(qdr324[4])
+  acts324.append("q_draw_idx_out")
+  var qbelow324: bool = not (qval324 >= 0.16)
+  out324["q_below_0p16_out"] = qbelow324
+  acts324.append("q_below_0p16_out")
+  var hopdpb324: bool = not (dp324 >= 5.0)
+  out324["hop_dp_below5_out"] = hopdpb324
+  acts324.append("hop_dp_below5_out")
+  var left324: bool = qbelow324 or hopdpb324
+  out324["hop_left_out"] = left324
+  acts324.append("hop_left_out")
+  var actsgate324: bool = false
+  if left324:
+   var dactpres324: bool = acopy324.has("acts")
+   pres324["dacts_present"] = dactpres324
+   out324["dacts_present"] = dactpres324
+   acts324.append("dacts_present")
+   if not dactpres324:
+    pres324["dfly_present"] = false
+    pres324["dflap_present"] = false
+    out324["dacts_in"] = null
+    acts324.append("dacts_in")
+    out324["dfly_present"] = false
+    acts324.append("dfly_present")
+    out324["dfly_in"] = null
+    acts324.append("dfly_in")
+    out324["dfly_truthy_out"] = false
+    acts324.append("dfly_truthy_out")
+    out324["dflap_present"] = false
+    acts324.append("dflap_present")
+    out324["dflap_in"] = null
+    acts324.append("dflap_in")
+    out324["dflap_truthy_out"] = false
+    acts324.append("dflap_truthy_out")
+   else:
+    var dactraw324 = acopy324["acts"]
+    if typeof(dactraw324) != TYPE_DICTIONARY:
+     return _perch_fail_v324(failed324, pres324)
+    var dactcopy324: Dictionary = (dactraw324 as Dictionary).duplicate(true)
+    out324["dacts_in"] = dactcopy324.duplicate(true)
+    acts324.append("dacts_in")
+    var dflypres324: bool = dactcopy324.has("Fly")
+    pres324["dfly_present"] = dflypres324
+    out324["dfly_present"] = dflypres324
+    acts324.append("dfly_present")
+    var dflyval324 = null
+    var dflytruth324: bool = false
+    if dflypres324:
+     dflyval324 = _perch_copy_v324(dactcopy324["Fly"])
+     dflytruth324 = _hp_paint_truthy_v279(dflyval324)
+    out324["dfly_in"] = _perch_copy_v324(dflyval324)
+    acts324.append("dfly_in")
+    out324["dfly_truthy_out"] = dflytruth324
+    acts324.append("dfly_truthy_out")
+    if dflytruth324:
+     actsgate324 = true
+    else:
+     var dflappres324: bool = dactcopy324.has("Flap")
+     pres324["dflap_present"] = dflappres324
+     out324["dflap_present"] = dflappres324
+     acts324.append("dflap_present")
+     var dflapval324 = null
+     var dflaptruth324: bool = false
+     if dflappres324:
+      dflapval324 = _perch_copy_v324(dactcopy324["Flap"])
+      dflaptruth324 = _hp_paint_truthy_v279(dflapval324)
+     out324["dflap_in"] = _perch_copy_v324(dflapval324)
+     acts324.append("dflap_in")
+     out324["dflap_truthy_out"] = dflaptruth324
+     acts324.append("dflap_truthy_out")
+     actsgate324 = dflaptruth324
+   out324["hop_acts_gate_out"] = actsgate324
+   acts324.append("hop_acts_gate_out")
+  if left324 and actsgate324:
+   out324["hop_set_out"] = 2.4
+   acts324.append("hop_set_out")
+   acopy324["hop"] = 2.4
+   out324["branch"] = "perch_newhop"
+   out324["result"] = false
+   out324["newhop_return_wording"] = "early new-hop return wording only; the literal hop assignment and return end perchThink in words and no later field is consulted"
+   acts324.append("newhop_return_wording")
+   out324["actions"] = acts324
+   return out324
+  var qbelow55324: bool = not (qval324 >= 0.55)
+  out324["q_below_0p55_out"] = qbelow55324
+  acts324.append("q_below_0p55_out")
+  var dstate324: String = "graze" if qbelow55324 else "idle"
+  out324["decision_state_out"] = dstate324
+  acts324.append("decision_state_out")
+  acopy324["state"] = dstate324
+  var tmdr324: Array = _perch_draw_v324(drawst324, rd324, "draws_in")
+  pres324["draws_present"] = bool(tmdr324[3])
+  if not bool(tmdr324[0]):
+   return _perch_fail_v324(failed324, pres324)
+  if out324["draws_present"] == null:
+   out324["draws_present"] = true
+   acts324.append("draws_present")
+  var tmval324: float = float(tmdr324[1])
+  out324["timer_draw_present"] = true
+  acts324.append("timer_draw_present")
+  out324["timer_draw_in"] = _perch_copy_v324(tmdr324[2])
+  acts324.append("timer_draw_in")
+  out324["timer_draw_out"] = tmval324
+  acts324.append("timer_draw_out")
+  out324["timer_draw_idx_out"] = int(tmdr324[4])
+  acts324.append("timer_draw_idx_out")
+  var tm1_324: float = tmval324 * 4.0
+  if not is_finite(tm1_324):
+   return _perch_fail_v324(failed324, pres324)
+  var tmafter324: float = 2.0 + tm1_324
+  if not is_finite(tmafter324):
+   return _perch_fail_v324(failed324, pres324)
+  out324["timer_after_out"] = tmafter324
+  acts324.append("timer_after_out")
+  acopy324["t"] = tmafter324
+  var ftdr324: Array = _perch_draw_v324(drawst324, rd324, "draws_in")
+  pres324["draws_present"] = bool(ftdr324[3])
+  if not bool(ftdr324[0]):
+   return _perch_fail_v324(failed324, pres324)
+  var ftval324: float = float(ftdr324[1])
+  out324["face_turn_draw_present"] = true
+  acts324.append("face_turn_draw_present")
+  out324["face_turn_draw_in"] = _perch_copy_v324(ftdr324[2])
+  acts324.append("face_turn_draw_in")
+  out324["face_turn_draw_out"] = ftval324
+  acts324.append("face_turn_draw_out")
+  out324["face_turn_draw_idx_out"] = int(ftdr324[4])
+  acts324.append("face_turn_draw_idx_out")
+  var ftbelow324: bool = not (ftval324 >= 0.35)
+  out324["face_turn_below_out"] = ftbelow324
+  acts324.append("face_turn_below_out")
+  if ftbelow324:
+   var fidr324: Array = _perch_draw_v324(drawst324, rd324, "draws_in")
+   pres324["draws_present"] = bool(fidr324[3])
+   if not bool(fidr324[0]):
+    return _perch_fail_v324(failed324, pres324)
+   var fival324: float = float(fidr324[1])
+   out324["face_inner_draw_present"] = true
+   acts324.append("face_inner_draw_present")
+   out324["face_inner_draw_in"] = _perch_copy_v324(fidr324[2])
+   acts324.append("face_inner_draw_in")
+   out324["face_inner_draw_out"] = fival324
+   acts324.append("face_inner_draw_out")
+   out324["face_inner_draw_idx_out"] = int(fidr324[4])
+   acts324.append("face_inner_draw_idx_out")
+   var dfacepres324: bool = acopy324.has("face")
+   pres324["dface_present"] = dfacepres324
+   out324["dface_present"] = dfacepres324
+   acts324.append("dface_present")
+   if not dfacepres324:
+    return _perch_fail_v324(failed324, pres324)
+   var dfaceraw324 = _perch_copy_v324(acopy324["face"])
+   out324["dface_in"] = _perch_copy_v324(dfaceraw324)
+   acts324.append("dface_in")
+   if not _perch_is_num_v324(dfaceraw324):
+    return _perch_fail_v324(failed324, pres324)
+   var dfacef324: float = float(dfaceraw324)
+   var ddelta1_324: float = fival324 - 0.5
+   if not is_finite(ddelta1_324):
+    return _perch_fail_v324(failed324, pres324)
+   var ddelta324: float = ddelta1_324 * 2.2
+   if not is_finite(ddelta324):
+    return _perch_fail_v324(failed324, pres324)
+   out324["dface_delta_out"] = ddelta324
+   acts324.append("dface_delta_out")
+   var dfaceafter324: float = dfacef324 + ddelta324
+   if not is_finite(dfaceafter324):
+    return _perch_fail_v324(failed324, pres324)
+   out324["dface_after_out"] = dfaceafter324
+   acts324.append("dface_after_out")
+   acopy324["face"] = dfaceafter324
+ var statepres324: bool = acopy324.has("state")
+ pres324["state_present"] = statepres324
+ out324["state_present"] = statepres324
+ acts324.append("state_present")
+ var stateval324 = null
+ var isgraze324: bool = false
+ if statepres324:
+  stateval324 = _perch_copy_v324(acopy324["state"])
+  if typeof(stateval324) == TYPE_STRING:
+   isgraze324 = str(stateval324) == "graze"
+ out324["state_in"] = _perch_copy_v324(stateval324)
+ acts324.append("state_in")
+ out324["state_is_graze_out"] = isgraze324
+ acts324.append("state_is_graze_out")
+ if isgraze324:
+  out324["final_branch_out"] = "graze"
+  acts324.append("final_branch_out")
+  out324["graze_play_wording"] = "graze play wording only; the literal Peck play step at the 0.3 fade is never executed against production values"
+  acts324.append("graze_play_wording")
+ else:
+  var extrapres324: bool = acopy324.has("extra")
+  pres324["extra_present"] = extrapres324
+  out324["extra_present"] = extrapres324
+  acts324.append("extra_present")
+  var extraval324 = null
+  var extruth324: bool = false
+  if extrapres324:
+   extraval324 = _perch_copy_v324(acopy324["extra"])
+   extruth324 = _hp_paint_truthy_v279(extraval324)
+  out324["extra_in"] = _perch_copy_v324(extraval324)
+  acts324.append("extra_in")
+  out324["extra_truthy_out"] = extruth324
+  acts324.append("extra_truthy_out")
+  var extratabove324: bool = false
+  var extratf324: float = 0.0
+  if extruth324:
+   var extratpres324: bool = acopy324.has("extraT")
+   pres324["extrat_present"] = extratpres324
+   out324["extrat_present"] = extratpres324
+   acts324.append("extrat_present")
+   if extratpres324:
+    var extratraw324 = _perch_copy_v324(acopy324["extraT"])
+    out324["extrat_in"] = _perch_copy_v324(extratraw324)
+    acts324.append("extrat_in")
+    if not _perch_is_num_v324(extratraw324):
+     return _perch_fail_v324(failed324, pres324)
+    extratf324 = float(extratraw324)
+    extratabove324 = extratf324 > 0.0
+   else:
+    out324["extrat_in"] = null
+    acts324.append("extrat_in")
+   out324["extrat_above_zero_out"] = extratabove324
+   acts324.append("extrat_above_zero_out")
+  if extruth324 and extratabove324:
+   var exafter324: float = extratf324 - dtf324
+   if not is_finite(exafter324):
+    return _perch_fail_v324(failed324, pres324)
+   out324["extrat_after_out"] = exafter324
+   acts324.append("extrat_after_out")
+   out324["extra_clip_out"] = _perch_copy_v324(extraval324)
+   acts324.append("extra_clip_out")
+   var exatbelow324: bool = not (exafter324 > 0.0)
+   out324["extrat_at_or_below_zero_out"] = exatbelow324
+   acts324.append("extrat_at_or_below_zero_out")
+   if exatbelow324:
+    out324["extra_after_out"] = null
+    acopy324["extra"] = null
+    acopy324["extraT"] = exafter324
+   else:
+    out324["extra_after_out"] = _perch_copy_v324(extraval324)
+    acts324.append("extra_after_out")
+    acopy324["extraT"] = exafter324
+   if exatbelow324:
+    acts324.append("extra_after_out")
+   out324["extra_play_wording"] = "extra play wording only; the literal play step for the recorded extra clip at the 0.2 fade is never executed against production values"
+   acts324.append("extra_play_wording")
+   out324["final_branch_out"] = "extra"
+   acts324.append("final_branch_out")
+  else:
+   out324["final_branch_out"] = "idle_else"
+   acts324.append("final_branch_out")
+   var exdr324: Array = _perch_draw_v324(drawst324, rd324, "draws_in")
+   pres324["draws_present"] = bool(exdr324[3])
+   if not bool(exdr324[0]):
+    return _perch_fail_v324(failed324, pres324)
+   if out324["draws_present"] == null:
+    out324["draws_present"] = true
+    acts324.append("draws_present")
+   var exval324: float = float(exdr324[1])
+   out324["ex_draw_present"] = true
+   acts324.append("ex_draw_present")
+   out324["ex_draw_in"] = _perch_copy_v324(exdr324[2])
+   acts324.append("ex_draw_in")
+   out324["ex_draw_out"] = exval324
+   acts324.append("ex_draw_out")
+   out324["ex_draw_idx_out"] = int(exdr324[4])
+   acts324.append("ex_draw_idx_out")
+   var exthr324: float = dtf324 * 0.06
+   if not is_finite(exthr324):
+    return _perch_fail_v324(failed324, pres324)
+   out324["ex_threshold_out"] = exthr324
+   acts324.append("ex_threshold_out")
+   var exbelow324: bool = not (exval324 >= exthr324)
+   out324["ex_draw_below_out"] = exbelow324
+   acts324.append("ex_draw_below_out")
+   var eactsgate324: bool = false
+   if exbelow324:
+    var eactpres324: bool = acopy324.has("acts")
+    pres324["eacts_present"] = eactpres324
+    out324["eacts_present"] = eactpres324
+    acts324.append("eacts_present")
+    if not eactpres324:
+     pres324["eflap_present"] = false
+     out324["eacts_in"] = null
+     acts324.append("eacts_in")
+     out324["eflap_present"] = false
+     acts324.append("eflap_present")
+     out324["eflap_in"] = null
+     acts324.append("eflap_in")
+     out324["eflap_truthy_out"] = false
+     acts324.append("eflap_truthy_out")
+    else:
+     var eactraw324 = acopy324["acts"]
+     if typeof(eactraw324) != TYPE_DICTIONARY:
+      return _perch_fail_v324(failed324, pres324)
+     var eactcopy324: Dictionary = (eactraw324 as Dictionary).duplicate(true)
+     out324["eacts_in"] = eactcopy324.duplicate(true)
+     acts324.append("eacts_in")
+     var eflappres324: bool = eactcopy324.has("Flap")
+     pres324["eflap_present"] = eflappres324
+     out324["eflap_present"] = eflappres324
+     acts324.append("eflap_present")
+     var eflapval324 = null
+     var eflaptruth324: bool = false
+     if eflappres324:
+      eflapval324 = _perch_copy_v324(eactcopy324["Flap"])
+      eflaptruth324 = _hp_paint_truthy_v279(eflapval324)
+     out324["eflap_in"] = _perch_copy_v324(eflapval324)
+     acts324.append("eflap_in")
+     out324["eflap_truthy_out"] = eflaptruth324
+     acts324.append("eflap_truthy_out")
+     eactsgate324 = eflaptruth324
+    if eactsgate324:
+     out324["extra_set_out"] = "Flap"
+     acts324.append("extra_set_out")
+     out324["extrat_set_wording"] = "Flap extra timing wording only; the literal clip-duration step for the Flap clip and the extraT assignment are never executed against production values and no duration value is recorded"
+     acts324.append("extrat_set_wording")
+     acopy324["extra"] = "Flap"
+   out324["idle_play_wording"] = "idle play wording only; the literal Idle play step at the 0.3 fade is never executed against production values"
+   acts324.append("idle_play_wording")
+ out324["return_wording"] = "recorded implicit return wording only; the literal end of perchThink is recorded as data and no production value is returned"
+ acts324.append("return_wording")
+ out324["actions"] = acts324
+ return out324
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
