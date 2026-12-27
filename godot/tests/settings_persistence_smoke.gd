@@ -19365,3 +19365,90 @@ func _run() -> void:
 
 	print("SETTINGS_SMOKE failures=", failures)
 	quit(0 if failures == 0 else 1)
+	var rec305a: Dictionary = {"world_in": {"roads": [[0, 0, 10, 0, 999]]}, "rc_in": 96}
+	var res305a: Dictionary = game._rgbuild_plan_v305(rec305a)
+	expect(res305a["branch"] == "rg_recorded" and res305a["ok"] and res305a["result"] and res305a.size() == 21, "305a1 basic recorded size21")
+	expect(res305a["ready_out"] == true and res305a["ready_wording"].contains("wording only") and res305a["segments_out"].size() == 1 and res305a["segments_out"][0]["segment"] == [0, 0, 10, 0], "305a2 ready and one segment")
+	expect(res305a["segments_out"][0]["polyline_index"] == 0 and res305a["segments_out"][0]["start_index"] == 0 and res305a["segments_out"][0]["cell_count"] == 4, "305a3 segment indices and cells")
+	expect(res305a["segments_out"][0]["gx_start"] == -1 and res305a["segments_out"][0]["gx_end"] == 0 and res305a["segments_out"][0]["gz_start"] == -1 and res305a["segments_out"][0]["gz_end"] == 0, "305a4 floored ranges")
+	expect(res305a["cells_out"].size() == 4 and res305a["cells_out"][0]["key"] == "-1,-1" and res305a["cells_out"][1]["key"] == "-1,0" and res305a["cells_out"][2]["key"] == "0,-1" and res305a["cells_out"][3]["key"] == "0,0", "305a5 cell key order")
+	expect(res305a["cells_out"][0]["created"] == true and res305a["cells_out"][3]["created"] == true and res305a["cells_out"][3]["segment_index"] == 0 and res305a["cells_out"][3]["segment"] == [0, 0, 10, 0], "305a6 cell records created")
+	expect(res305a["grid_out"].size() == 4 and res305a["grid_out"]["-1,-1"] == [[0, 0, 10, 0]] and res305a["grid_out"]["0,0"].size() == 1, "305a7 grid appends")
+	expect(res305a["segment_count_out"] == 1 and res305a["cell_count_out"] == 4 and res305a["actions"].size() == 17 and res305a["actions"][16] == "return_wording", "305a8 counts and actions")
+	expect(rec305a["world_in"]["roads"][0] == [0, 0, 10, 0, 999] and rec305a["rc_in"] == 96 and res305a["rg_present"] == false and res305a["rg_in"] == null, "305a9 caller untouched absent grid")
+	var rec305b: Dictionary = {"world_in": {"roads": [[100, 0, 200, 0, 300, 0, 400, 400]]}, "rc_in": 96}
+	var res305b: Dictionary = game._rgbuild_plan_v305(rec305b)
+	expect(res305b["segment_count_out"] == 3 and res305b["cell_count_out"] == 30, "305b1 stepping counts")
+	expect(res305b["segments_out"][1]["segment"] == [200, 0, 300, 0] and res305b["segments_out"][1]["start_index"] == 2 and res305b["segments_out"][2]["segment"] == [300, 0, 400, 400] and res305b["segments_out"][2]["start_index"] == 4, "305b2 stepped segments")
+	expect(res305b["segments_out"][2]["gx_start"] == 2 and res305b["segments_out"][2]["gx_end"] == 4 and res305b["segments_out"][2]["gz_start"] == -1 and res305b["segments_out"][2]["gz_end"] == 4 and res305b["segments_out"][2]["cell_count"] == 18, "305b3 third segment ranges")
+	expect(res305b["cells_out"][0]["key"] == "0,-1" and res305b["cells_out"][5]["key"] == "2,0" and res305b["cells_out"][5]["segment_index"] == 0, "305b4 first segment cell order")
+	expect(res305b["grid_out"]["2,0"].size() == 3 and res305b["grid_out"]["2,0"][0] == [100, 0, 200, 0] and res305b["grid_out"]["2,0"][1] == [200, 0, 300, 0] and res305b["grid_out"]["2,0"][2] == [300, 0, 400, 400], "305b5 shared cell append order")
+	expect(res305b["cells_out"][6]["key"] == "1,-1" and res305b["cells_out"][6]["created"] == false and res305b["cells_out"][6]["segment_index"] == 1, "305b6 later segment reuses cell")
+	var rec305c: Dictionary = {"world_in": {"roads": []}, "rc_in": 96}
+	var res305c: Dictionary = game._rgbuild_plan_v305(rec305c)
+	expect(res305c["branch"] == "rg_recorded" and res305c["ready_out"] == true and res305c["segment_count_out"] == 0 and res305c["cell_count_out"] == 0, "305c1 empty roads recorded")
+	expect(res305c["rc_present"] == null and res305c["rc_in"] == null and res305c["rg_present"] == null and res305c["grid_out"] == {} and res305c["actions"].size() == 13, "305c2 empty roads consults no cell size or grid")
+	var rec305d: Dictionary = {"world_in": {"roads": [[1, 2, 3]]}}
+	var res305d: Dictionary = game._rgbuild_plan_v305(rec305d)
+	expect(res305d["branch"] == "rg_recorded" and res305d["segments_out"] == [] and res305d["cells_out"] == [] and res305d["rc_present"] == null and res305d["grid_out"] == {}, "305d1 short polyline steps to no segment")
+	var rec305e: Dictionary = {"marker": 305}
+	var res305e: Dictionary = game._rgbuild_plan_v305(rec305e)
+	expect(res305e["branch"] == "rg_failed" and res305e["ok"] and res305e["result"] == false and res305e.size() == 21 and res305e["world_present"] == false and res305e["roads_present"] == null, "305e1 absent world fails closed")
+	expect(res305e["ready_out"] == true and res305e["declaration_wording"] == null and res305e["segments_out"] == null and res305e["actions"] == [], "305e2 failure scalars only")
+	var rec305f: Dictionary = {"world_in": "bad305world"}
+	var res305f: Dictionary = game._rgbuild_plan_v305(rec305f)
+	expect(res305f["branch"] == "rg_failed" and res305f["world_present"] == true and res305f["world_in"] == null, "305f1 non-dictionary world fails closed")
+	var rec305g: Dictionary = {"world_in": {}}
+	var res305g: Dictionary = game._rgbuild_plan_v305(rec305g)
+	expect(res305g["branch"] == "rg_failed" and res305g["roads_present"] == false and res305g["rc_present"] == null, "305g1 absent roads fails closed")
+	var rec305h: Dictionary = {"world_in": {"roads": 42}}
+	var res305h: Dictionary = game._rgbuild_plan_v305(rec305h)
+	expect(res305h["branch"] == "rg_failed" and res305h["roads_present"] == true and res305h["roads_in"] == null, "305h1 non-array roads fails closed")
+	var rec305i: Dictionary = {"world_in": {"roads": ["bad305poly"]}, "rc_in": 96}
+	var res305i: Dictionary = game._rgbuild_plan_v305(rec305i)
+	expect(res305i["branch"] == "rg_failed" and res305i["roads_present"] == true and res305i["rc_present"] == null and res305i["segments_out"] == null and res305i["actions"] == [], "305i1 non-array polyline fails closed")
+	var rec305j: Dictionary = {"world_in": {"roads": [[0, 0, 10, 0]]}}
+	var res305j: Dictionary = game._rgbuild_plan_v305(rec305j)
+	expect(res305j["branch"] == "rg_failed" and res305j["rc_present"] == false and res305j["rc_in"] == null and res305j["segments_out"] == null, "305j1 absent cell size fails at first segment")
+	var rec305k: Dictionary = {"world_in": {"roads": [[0, 0, 10, 0]]}, "rc_in": 0}
+	var res305k: Dictionary = game._rgbuild_plan_v305(rec305k)
+	expect(res305k["branch"] == "rg_failed" and res305k["rc_present"] == true and res305k["rc_in"] == null, "305k1 zero cell size fails closed")
+	var rec305l: Dictionary = {"world_in": {"roads": [[0, 0, 10, 0]]}, "rc_in": "96"}
+	var res305l: Dictionary = game._rgbuild_plan_v305(rec305l)
+	expect(res305l["branch"] == "rg_failed" and res305l["rc_present"] == true, "305l1 non-numeric cell size fails closed")
+	var rec305m: Dictionary = {"world_in": {"roads": [["x305", 0, 10, 0]]}, "rc_in": 96}
+	var res305m: Dictionary = game._rgbuild_plan_v305(rec305m)
+	expect(res305m["branch"] == "rg_failed" and res305m["rc_present"] == true and res305m["rg_present"] == null, "305m1 non-numeric gx value fails at gx consultation")
+	var rec305n: Dictionary = {"world_in": {"roads": [[0, "z305", 10, 0]]}, "rc_in": 96}
+	var res305n: Dictionary = game._rgbuild_plan_v305(rec305n)
+	expect(res305n["branch"] == "rg_failed" and res305n["rc_present"] == true and res305n["segments_out"] == null, "305n1 non-numeric gz value fails at gz consultation")
+	var rec305o: Dictionary = {"world_in": {"roads": [[0, 0, 10, 0]]}, "rc_in": 96, "rg_in": "bad305rg"}
+	var res305o: Dictionary = game._rgbuild_plan_v305(rec305o)
+	expect(res305o["branch"] == "rg_failed" and res305o["rg_present"] == true and res305o["grid_out"] == null, "305o1 non-dictionary grid fails at first cell")
+	var rec305p: Dictionary = {"world_in": {"roads": [[0, 0, 10, 0]]}, "rc_in": 96, "rg_in": {"-1,-1": [[9, 9, 9, 9]], "0,0": []}}
+	var res305p: Dictionary = game._rgbuild_plan_v305(rec305p)
+	expect(res305p["branch"] == "rg_recorded" and res305p["grid_out"]["-1,-1"] == [[9, 9, 9, 9], [0, 0, 10, 0]] and res305p["cells_out"][0]["created"] == false, "305p1 existing cell list appended without creation")
+	expect(res305p["grid_out"]["0,0"].size() == 1 and res305p["cells_out"][3]["created"] == false and rec305p["rg_in"]["-1,-1"].size() == 1 and rec305p["rg_in"]["0,0"].size() == 0, "305p2 empty existing list is truthy and caller grid untouched")
+	var rec305q: Dictionary = {"world_in": {"roads": [[0, 0, 10, 0]]}, "rc_in": 96, "rg_in": {"-1,-1": null}}
+	var res305q: Dictionary = game._rgbuild_plan_v305(rec305q)
+	expect(res305q["branch"] == "rg_recorded" and res305q["cells_out"][0]["created"] == true and res305q["grid_out"]["-1,-1"] == [[0, 0, 10, 0]], "305q1 falsy stored list created anew")
+	var rec305r: Dictionary = {"world_in": {"roads": [[0, 0, 10, 0]]}, "rc_in": 96, "rg_in": {"-1,-1": 5}}
+	var res305r: Dictionary = game._rgbuild_plan_v305(rec305r)
+	expect(res305r["branch"] == "rg_failed" and res305r["rg_present"] == true and res305r["grid_out"] == null, "305r1 truthy non-array stored list fails at append")
+	var rec305s: Dictionary = {"world_in": {"roads": [[0, 0, 10, 0]]}, "rc_in": 96, "rgBuild": "bad305rgbuild", "WORLD": "bad305worldname", "RG": {"bad": 1}, "RC": "bad305rc", "rgReady": false, "roadD": "bad305roadd"}
+	var res305s: Dictionary = game._rgbuild_plan_v305(rec305s)
+	expect(res305s["branch"] == "rg_recorded" and rec305s["rgBuild"] == "bad305rgbuild" and rec305s["WORLD"] == "bad305worldname" and rec305s["rgReady"] == false and rec305s["roadD"] == "bad305roadd", "305s1 garbage names unconsulted")
+	expect(rec305s["world_in"]["roads"][0] == [0, 0, 10, 0] and rec305s["rc_in"] == 96, "305s2 caller inputs untouched")
+	var res305s2: Dictionary = game._rgbuild_plan_v305(rec305s)
+	res305s["grid_out"]["-1,-1"][0][0] = 999
+	res305s["segments_out"][0]["segment"][0] = 888
+	res305s["actions"].append("bad305acts")
+	var res305s3: Dictionary = game._rgbuild_plan_v305(rec305s)
+	expect(res305s3["grid_out"]["-1,-1"] == [[0, 0, 10, 0]] and res305s3["segments_out"][0]["segment"] == [0, 0, 10, 0] and rec305s["world_in"]["roads"][0] == [0, 0, 10, 0], "305s3 fresh results per call")
+	expect(res305s3["actions"].size() == 17 and res305s3["cell_count_out"] == 4, "305s4 repeat call stable")
+	var res305y1: Dictionary = game._rgbuild_plan_v305(null)
+	expect(res305y1["branch"] == "no_record" and res305y1["ok"] == false and res305y1["result"] == false and res305y1.size() == 21, "305y1 null record")
+	var res305y2: Dictionary = game._rgbuild_plan_v305([1, 2])
+	expect(res305y2["branch"] == "no_record" and res305y2["ok"] == false, "305y2 array record")
+	var res305y3: Dictionary = game._rgbuild_plan_v305("bad305")
+	expect(res305y3["branch"] == "no_record" and res305y3["ok"] == false, "305y3 string record")

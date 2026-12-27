@@ -33198,6 +33198,270 @@ func _play_plan_v304(rec304) -> Dictionary:
  out304["actions"] = acts304
  return out304
 
+func _rgbuild_copy_v305(v305):
+ if typeof(v305) == TYPE_DICTIONARY:
+  return (v305 as Dictionary).duplicate(true)
+ if typeof(v305) == TYPE_ARRAY:
+  return (v305 as Array).duplicate(true)
+ return v305
+
+func _rgbuild_is_num_v305(v305) -> bool:
+ if typeof(v305) == TYPE_INT:
+  return true
+ if typeof(v305) == TYPE_FLOAT:
+  return is_finite(v305)
+ return false
+
+func _rgbuild_plan_v305(rec305) -> Dictionary:
+ # RgBuild function part-002:1341-1343 as caller-record data plan, batch 305.
+ # Preceding bounds: play :1336-1338 (batch 304) as the preceding executed bound, inst :1329-1335 (batch 303), mkTpl :1318-1328 (batch 302), fixMats36 :1314-1317 (batch 301), fixMats :1308-1313 (batch 300), need :1307 (batch 299), fire :1306 (batch 298), pump2 :1300-1305 (batch 297), the lazy-loading section comment :1299 as a bound note, rngF :1298 (batch 296), hash :1297 (batch 295), H :1296 (batch 294), the fauna F initial record :1295 (batch 293), the crow table additions :1294 (batch 292), KB :1293 (batch 291), the F36 model-name table :1290-1292 (batch 290), the v36 section comment :1289 as a bound note, the FAUNA IIFE opening block :1282-1288 (batch 289) and every earlier bound. The helper-maps section comment at :1339 and the road grid declaration line at :1340 are bound notes only in this batch. Following bounds: roadD at :1344 and everything from :1344 onward, never executed here.
+ # Executor decision: rgBuild alone as one caller-record plan on the single-statement pattern, because the ready assignment, the polyline and segment loops, the floored cell ranges, the comma key formation and the fetch-or-create append form one literal function statement with no seam; no grouping with the declaration line :1340 or with roadD is taken. No rgBuild binding substitute is taken and the declaration step is recorded in words only in declaration_wording, following the wording-only declaration precedents; any rgBuild name in the caller record is therefore unconsulted garbage, and the function body is never executed against production values. The declaration line targets themselves are likewise never substituted or touched; the cell size and the road grid map enter only as the rc_in and rg_in caller substitutes at their literal consultation points below, and the ready flag assignment stays wording only with its true outcome recorded as data in ready_out.
+ # World and roads steps: the world argument is the caller substitute world_in modelled only on a dictionary receiver, so an absent or present non-dictionary world fails closed at that consultation only as a documented deviation. Its roads field is consulted next at the outer loop with presence flag roads_present and is modelled only on an array receiver, so an absent or present non-array roads field fails closed at that consultation only as a documented deviation because the literal loop iterates that list directly. Each polyline element is likewise modelled only on an array receiver, so a present non-array polyline fails closed at its iteration point only as a documented deviation. The segment stepping follows the literal start index stepping by two while the start plus three is still below the polyline length, and each segment is recorded as data as the four copied values at the start index and the three following positions.
+ # Cell size and range steps: the cell size is the caller substitute rc_in consulted only at the first floored range computation of the first segment actually stepped to, with presence flag rc_present, because the literal cell size is read only inside that computation; when no segment is stepped to the cell size is never consulted and its fields stay null. An absent cell size, a present non-numeric or non-finite cell size, or a zero cell size fails closed at that consultation only as documented deviations because the floored division is modelled only on a present finite non-zero numeric receiver. The two x segment values are consulted next at the gx range computation and the two z segment values at the gz range computation in literal order; a present non-numeric or non-finite consulted value fails closed at its consultation point only as a documented deviation because the minimum, maximum and floored division steps are modelled only on finite numeric receivers. The floored range endpoints themselves are recorded as data per segment using the literal seventy margin on both sides.
+ # Grid steps: the road grid map is the caller substitute rg_in consulted only at the first cell fetch, with presence flag rg_present, because the literal map is read only inside the cell loops; when no cell is reached the map is never consulted and the recorded grid stays an empty dictionary. An absent map records the empty modelled map, and a present non-dictionary map fails closed at that consultation only as a documented deviation. The modelled grid starts from a deep copy of a present map so caller records are never mutated. Per cell in literal gx outer and gz inner order the comma key is formed as data, a missing or JS-falsy stored list is created and stored in the modelled grid exactly as the literal fetch-or-create does, a present truthy non-array stored list fails closed at the append point only as a documented deviation because the append is modelled only on an array receiver, and a fresh copy of the segment is appended as data; each cell append is recorded as data in cells_out with its created flag.
+ # Return steps: the implicit return at the end stays wording only in return_wording, with the recorded outcome returned as data. No rgBuild, roadD or floor execution against production values occurs, and no production read or write on WORLD, RG, RC, rgReady, Math.floor or any exported name beyond recorded caller data occurs. The failed template retains only the scalar presence fields recorded up to the consultation point plus ready_out, with actions empty and every record, list, dictionary and wording field null, as a documented decision following the recent fail-closed patterns.
+ var failed305: Dictionary = {}
+ failed305["branch"] = "rg_failed"
+ failed305["ok"] = true
+ failed305["result"] = false
+ failed305["declaration_wording"] = null
+ failed305["ready_wording"] = null
+ failed305["ready_out"] = null
+ failed305["world_present"] = null
+ failed305["world_in"] = null
+ failed305["roads_present"] = null
+ failed305["roads_in"] = null
+ failed305["rc_present"] = null
+ failed305["rc_in"] = null
+ failed305["rg_present"] = null
+ failed305["rg_in"] = null
+ failed305["segments_out"] = null
+ failed305["cells_out"] = null
+ failed305["grid_out"] = null
+ failed305["segment_count_out"] = null
+ failed305["cell_count_out"] = null
+ failed305["return_wording"] = null
+ failed305["actions"] = []
+ if typeof(rec305) != TYPE_DICTIONARY:
+  var nr305: Dictionary = failed305.duplicate(true)
+  nr305["ok"] = false
+  nr305["branch"] = "no_record"
+  return nr305
+ var rd305: Dictionary = rec305 as Dictionary
+ var out305: Dictionary = failed305.duplicate(true)
+ out305["branch"] = "rg_recorded"
+ out305["result"] = true
+ var acts305: Array = []
+ var worldpres305 = null
+ var roadspres305 = null
+ var rcpres305 = null
+ var rgpres305 = null
+ var readyout305 = null
+ out305["declaration_wording"] = "rgBuild declaration wording only; binding recorded in words only, never executed against production values and no binding substitute taken"
+ acts305.append("declaration_wording")
+ out305["ready_wording"] = "ready flag wording only; fixing the ready flag true is described in words and no production flag is touched"
+ acts305.append("ready_wording")
+ readyout305 = true
+ out305["ready_out"] = true
+ acts305.append("ready_out")
+ worldpres305 = rd305.has("world_in")
+ if not worldpres305:
+  var fail305w: Dictionary = failed305.duplicate(true)
+  fail305w["ready_out"] = readyout305
+  fail305w["world_present"] = worldpres305
+  fail305w["roads_present"] = roadspres305
+  fail305w["rc_present"] = rcpres305
+  fail305w["rg_present"] = rgpres305
+  return fail305w
+ if typeof(rd305["world_in"]) != TYPE_DICTIONARY:
+  var fail305wd: Dictionary = failed305.duplicate(true)
+  fail305wd["ready_out"] = readyout305
+  fail305wd["world_present"] = worldpres305
+  fail305wd["roads_present"] = roadspres305
+  fail305wd["rc_present"] = rcpres305
+  fail305wd["rg_present"] = rgpres305
+  return fail305wd
+ var worlddict305: Dictionary = rd305["world_in"] as Dictionary
+ out305["world_present"] = true
+ acts305.append("world_present")
+ out305["world_in"] = _rgbuild_copy_v305(worlddict305)
+ acts305.append("world_in")
+ roadspres305 = worlddict305.has("roads")
+ if not roadspres305:
+  var fail305r: Dictionary = failed305.duplicate(true)
+  fail305r["ready_out"] = readyout305
+  fail305r["world_present"] = worldpres305
+  fail305r["roads_present"] = roadspres305
+  fail305r["rc_present"] = rcpres305
+  fail305r["rg_present"] = rgpres305
+  return fail305r
+ if typeof(worlddict305["roads"]) != TYPE_ARRAY:
+  var fail305ra: Dictionary = failed305.duplicate(true)
+  fail305ra["ready_out"] = readyout305
+  fail305ra["world_present"] = worldpres305
+  fail305ra["roads_present"] = roadspres305
+  fail305ra["rc_present"] = rcpres305
+  fail305ra["rg_present"] = rgpres305
+  return fail305ra
+ var roads305: Array = worlddict305["roads"] as Array
+ out305["roads_present"] = true
+ acts305.append("roads_present")
+ out305["roads_in"] = _rgbuild_copy_v305(roads305)
+ acts305.append("roads_in")
+ var segments305: Array = []
+ var cells305: Array = []
+ var grid305: Dictionary = {}
+ var rcf305: float = 0.0
+ var segidx305: int = 0
+ for pi305 in range(roads305.size()):
+  var pl305 = roads305[pi305]
+  if typeof(pl305) != TYPE_ARRAY:
+   var fail305pl: Dictionary = failed305.duplicate(true)
+   fail305pl["ready_out"] = readyout305
+   fail305pl["world_present"] = worldpres305
+   fail305pl["roads_present"] = roadspres305
+   fail305pl["rc_present"] = rcpres305
+   fail305pl["rg_present"] = rgpres305
+   return fail305pl
+  var plarr305: Array = pl305 as Array
+  var i305: int = 0
+  while not (i305 + 3 >= plarr305.size()):
+   var s305: Array = [_rgbuild_copy_v305(plarr305[i305]), _rgbuild_copy_v305(plarr305[i305 + 1]), _rgbuild_copy_v305(plarr305[i305 + 2]), _rgbuild_copy_v305(plarr305[i305 + 3])]
+   if rcpres305 == null:
+    rcpres305 = rd305.has("rc_in")
+    if not rcpres305:
+     var fail305rc: Dictionary = failed305.duplicate(true)
+     fail305rc["ready_out"] = readyout305
+     fail305rc["world_present"] = worldpres305
+     fail305rc["roads_present"] = roadspres305
+     fail305rc["rc_present"] = rcpres305
+     fail305rc["rg_present"] = rgpres305
+     return fail305rc
+    var rcraw305 = _rgbuild_copy_v305(rd305["rc_in"])
+    out305["rc_present"] = true
+    acts305.append("rc_present")
+    out305["rc_in"] = rcraw305
+    acts305.append("rc_in")
+    if not _rgbuild_is_num_v305(rcraw305) or float(rcraw305) == 0.0:
+     var fail305rcb: Dictionary = failed305.duplicate(true)
+     fail305rcb["ready_out"] = readyout305
+     fail305rcb["world_present"] = worldpres305
+     fail305rcb["roads_present"] = roadspres305
+     fail305rcb["rc_present"] = rcpres305
+     fail305rcb["rg_present"] = rgpres305
+     return fail305rcb
+    rcf305 = float(rcraw305)
+   if not _rgbuild_is_num_v305(s305[0]) or not _rgbuild_is_num_v305(s305[2]):
+    var fail305gx: Dictionary = failed305.duplicate(true)
+    fail305gx["ready_out"] = readyout305
+    fail305gx["world_present"] = worldpres305
+    fail305gx["roads_present"] = roadspres305
+    fail305gx["rc_present"] = rcpres305
+    fail305gx["rg_present"] = rgpres305
+    return fail305gx
+   var gxstart305: int = int(floor((float(min(s305[0], s305[2])) - 70.0) / rcf305))
+   var gxend305: int = int(floor((float(max(s305[0], s305[2])) + 70.0) / rcf305))
+   if not _rgbuild_is_num_v305(s305[1]) or not _rgbuild_is_num_v305(s305[3]):
+    var fail305gz: Dictionary = failed305.duplicate(true)
+    fail305gz["ready_out"] = readyout305
+    fail305gz["world_present"] = worldpres305
+    fail305gz["roads_present"] = roadspres305
+    fail305gz["rc_present"] = rcpres305
+    fail305gz["rg_present"] = rgpres305
+    return fail305gz
+   var gzstart305: int = int(floor((float(min(s305[1], s305[3])) - 70.0) / rcf305))
+   var gzend305: int = int(floor((float(max(s305[1], s305[3])) + 70.0) / rcf305))
+   var segrec305: Dictionary = {}
+   segrec305["polyline_index"] = pi305
+   segrec305["start_index"] = i305
+   segrec305["segment"] = _rgbuild_copy_v305(s305)
+   segrec305["gx_start"] = gxstart305
+   segrec305["gx_end"] = gxend305
+   segrec305["gz_start"] = gzstart305
+   segrec305["gz_end"] = gzend305
+   segrec305["cell_count"] = 0
+   segments305.append(segrec305)
+   var cellcount305: int = 0
+   var gx305: int = gxstart305
+   while not (gx305 > gxend305):
+    var gz305: int = gzstart305
+    while not (gz305 > gzend305):
+     var key305: String = str(gx305) + "," + str(gz305)
+     if rgpres305 == null:
+      rgpres305 = rd305.has("rg_in")
+      if rgpres305:
+       if typeof(rd305["rg_in"]) != TYPE_DICTIONARY:
+        var fail305rg: Dictionary = failed305.duplicate(true)
+        fail305rg["ready_out"] = readyout305
+        fail305rg["world_present"] = worldpres305
+        fail305rg["roads_present"] = roadspres305
+        fail305rg["rc_present"] = rcpres305
+        fail305rg["rg_present"] = rgpres305
+        return fail305rg
+       out305["rg_present"] = true
+       acts305.append("rg_present")
+       out305["rg_in"] = _rgbuild_copy_v305(rd305["rg_in"])
+       acts305.append("rg_in")
+       grid305 = _rgbuild_copy_v305(rd305["rg_in"]) as Dictionary
+      else:
+       out305["rg_present"] = false
+       acts305.append("rg_present")
+       out305["rg_in"] = null
+       acts305.append("rg_in")
+       grid305 = {}
+     var created305: bool = false
+     var list305: Array = []
+     if grid305.has(key305):
+      var existing305 = grid305[key305]
+      if _hp_paint_truthy_v279(existing305):
+       if typeof(existing305) != TYPE_ARRAY:
+        var fail305cell: Dictionary = failed305.duplicate(true)
+        fail305cell["ready_out"] = readyout305
+        fail305cell["world_present"] = worldpres305
+        fail305cell["roads_present"] = roadspres305
+        fail305cell["rc_present"] = rcpres305
+        fail305cell["rg_present"] = rgpres305
+        return fail305cell
+       list305 = existing305 as Array
+      else:
+       created305 = true
+       list305 = []
+       grid305[key305] = list305
+     else:
+      created305 = true
+      list305 = []
+      grid305[key305] = list305
+     list305.append(_rgbuild_copy_v305(s305))
+     grid305[key305] = list305
+     var cellrec305: Dictionary = {}
+     cellrec305["key"] = key305
+     cellrec305["gx"] = gx305
+     cellrec305["gz"] = gz305
+     cellrec305["created"] = created305
+     cellrec305["segment_index"] = segidx305
+     cellrec305["segment"] = _rgbuild_copy_v305(s305)
+     cells305.append(cellrec305)
+     cellcount305 += 1
+     gz305 += 1
+    gx305 += 1
+   segrec305["cell_count"] = cellcount305
+   segidx305 += 1
+   i305 += 2
+ out305["segments_out"] = segments305
+ acts305.append("segments_out")
+ out305["cells_out"] = cells305
+ acts305.append("cells_out")
+ out305["grid_out"] = grid305
+ acts305.append("grid_out")
+ out305["segment_count_out"] = segments305.size()
+ acts305.append("segment_count_out")
+ out305["cell_count_out"] = cells305.size()
+ acts305.append("cell_count_out")
+ out305["return_wording"] = "implicit return wording only; the recorded rg outcome is returned as data and no production grid is returned"
+ acts305.append("return_wording")
+ out305["actions"] = acts305
+ return out305
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
