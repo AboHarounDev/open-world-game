@@ -49184,6 +49184,135 @@ func _near_build_plan_v334(rec334) -> Dictionary:
   out334r["actions"] = ["declaration_wording", "chain_wording", "det_wording", "hq_wording", "force_wording", "timing_wording", "mesh_parent_wording", "scan_wording", "geo_wording", "bay_loop_wording", "cache_trim_wording", "attrs_wording", "closing_wording", "return_wording"]
  return out334r
 
+func _crowd_opening_copy_v335(v335):
+ if typeof(v335) == TYPE_DICTIONARY:
+  return (v335 as Dictionary).duplicate(true)
+ if typeof(v335) == TYPE_ARRAY:
+  return (v335 as Array).duplicate(true)
+ return v335
+func _crowd_opening_is_num_v335(v335) -> bool:
+ if typeof(v335) == TYPE_INT:
+  return true
+ if typeof(v335) == TYPE_FLOAT:
+  return is_finite(v335)
+ return false
+func _crowd_opening_fail_v335(failed335: Dictionary, pres335: Dictionary) -> Dictionary:
+ var out335: Dictionary = failed335.duplicate(true)
+ var keys335: Array = ["seed_present", "colour_present", "colour_bad_index"]
+ for k335 in keys335:
+  if pres335.has(k335):
+   out335[k335] = pres335[k335]
+ out335["actions"] = []
+ return out335
+func _crowd_opening_plan_v335(rec335) -> Dictionary:
+ # CW declaration grouped with rs20 and lin and the CLO table part-002:1581-1584 as caller-record opening data plan, batch 335, slice 227.
+ # Preceding bounds: the blank line at :1579 as a bound note, the crowd section comment at :1580 as a bound note, the NB declaration at :1565 grouped with nearBuild at :1566-1578 (batch 334, slice 226), the blank line at :1563 as a bound note, the near-plane section comment at :1564 as a bound note, golden alone at :1554-1562 (batch 333, slice 225), the V20 IIFE opener at :1546 grouped with the initial assignments and tables at :1548-1550 and timeFlow at :1551-1553 (batch 332), and every earlier bound preserved. Following bound: the async vatLoad declaration from :1585 onward, never executed here.
+ # Executor decision on grouping, settled before writing: the CW declaration at :1581 grouped with rs20 at :1582 and lin at :1583 and the CLO table at :1584 as one caller-record plan, preferred over a CW-only data slice, because the CW declaration binds the crowd record with its level, ok flag, err, worker and stall lists, time uniform record, view record, timer, stat record, loading flag and near list, rs20 then binds the seeded random factory the crowd builders call, lin binds the linear-to-gamma colour helper the table construction calls, and CLO then binds the fourteen clothing triples mapped through lin, so the four lines form one contiguous opening block with no separator on the batch 318 declarations-with-function, batch 332 V20 opener and batch 334 NB-with-function precedents.
+ # Executor decision on binding substitutes, settled before writing: no substitute is taken for CW itself, rs20, lin, CLO, Math, THREE, window or any exported name, and every production step stays wording only in literal order; any such name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests. The only caller substitutes are seed_in modelling the rs20 factory seed argument and colour_in modelling one lin colour channel list argument, each consulted only at its modelled step below and never modified, with all modelling on recorded copies only.
+ # CW initial record decision: the CW initial record is recorded as data in cw_out with its eleven literal keys in cw_keys and in literal order, including the nested time uniform record holding its single zero value and the empty worker, stall, stat and near containers, following the batch 332 ST initial-record and batch 334 NB initial-record precedents; the record has no consultation point and is never consulted as live crowd state.
+ # rs20 decision: exactly one advance of the inner generator is modelled on the caller seed substitute only, following the batch 296 single-advance precedent, because the generator steps are pure arithmetic on the seed value: the product with the literal 16807 multiplier, the truncating remainder modulo the literal 2147483647 modulus preserving the JS sign rule, and the quotient over that modulus, with finiteness checked at the product, state and quotient points; multiple successive calls are not modelled inside one plan call and a caller may feed rs20_state_out back as the next seed. An absent seed, a present non-numeric seed and a non-finite product fail closed at their consultation points as documented deviations, because the literal undefined or non-numeric seed arithmetic yields NaN outcomes which are not modelled or published here.
+ # lin decision: the literal 2.2 power is applied to caller colour substitutes only, following the batch 332 raw-table precedent in reverse separation of concerns: colour_in is modelled only on a present list receiver, each channel in list order must be a present finite numeric receiver or fail closed at that channel as a documented deviation, and a negative channel fails closed at that channel because the literal fractional power of a negative base yields NaN in JS and no NaN outcome is published, and a non-finite power result likewise fails closed there. The fourteen CLO triples are recorded raw as data in clo_raw_out in literal order with clo_count_out carrying only their count, the map through lin stays wording only with no mapped colour value computed or recorded and no lin execution against the literal table, because the table construction step is a production declaration step kept in words exactly as the batch 332 C3 table calls were kept in words while their triples were recorded raw.
+ # No rs20 call, lin call, CLO map, crowd setup step or vatLoad step against production values occurs; no production read or write on CW, the crowd lists, the time uniform record, THREE, Math or any exported name beyond recorded caller data occurs, and no random draw, gamma colour value or crowd outcome is invented outside the recorded caller substitutes. The failed template keeps only the recorded presence scalars seed_present and colour_present and the colour_bad_index scalar to the consultation point with empty actions, and the sole documented deviations are the numeric, list, channel and finite closures at the consultation and calculation points listed above; no err substitute is taken because these four declaration lines have no try block.
+ var failed335: Dictionary = {}
+ failed335["branch"] = "crowd_opening_failed"
+ failed335["ok"] = true
+ failed335["result"] = false
+ failed335["declaration_wording"] = null
+ failed335["cw_out"] = null
+ failed335["cw_keys"] = null
+ failed335["rs20_wording"] = null
+ failed335["seed_present"] = null
+ failed335["seed_in"] = null
+ failed335["rs20_product_out"] = null
+ failed335["rs20_state_out"] = null
+ failed335["rs20_out"] = null
+ failed335["lin_wording"] = null
+ failed335["colour_present"] = null
+ failed335["colour_in"] = null
+ failed335["colour_count_out"] = null
+ failed335["colour_bad_index"] = null
+ failed335["lin_out"] = null
+ failed335["clo_wording"] = null
+ failed335["clo_raw_out"] = null
+ failed335["clo_count_out"] = null
+ failed335["actions"] = []
+ if typeof(rec335) != TYPE_DICTIONARY:
+  var nr335: Dictionary = failed335.duplicate(true)
+  nr335["ok"] = false
+  nr335["branch"] = "no_record"
+  return nr335
+ var rd335: Dictionary = rec335 as Dictionary
+ var pres335: Dictionary = {}
+ var seedpres335: bool = rd335.has("seed_in")
+ pres335["seed_present"] = seedpres335
+ if not seedpres335:
+  return _crowd_opening_fail_v335(failed335, pres335)
+ var seedraw335 = _crowd_opening_copy_v335(rd335["seed_in"])
+ if not _crowd_opening_is_num_v335(seedraw335):
+  return _crowd_opening_fail_v335(failed335, pres335)
+ var seedf335: float = float(seedraw335)
+ var prod335: float = seedf335 * 16807.0
+ if not is_finite(prod335):
+  return _crowd_opening_fail_v335(failed335, pres335)
+ var modrem335: float = 2147483647.0
+ var quot335: float = float(floor(absf(prod335) / modrem335))
+ var sgn335: float = 1.0
+ if not (prod335 >= 0.0):
+  sgn335 = -1.0
+ var state335: float = prod335 - sgn335 * quot335 * modrem335
+ if not is_finite(state335):
+  return _crowd_opening_fail_v335(failed335, pres335)
+ var rs20out335: float = state335 / modrem335
+ if not is_finite(rs20out335):
+  return _crowd_opening_fail_v335(failed335, pres335)
+ var colpres335: bool = rd335.has("colour_in")
+ pres335["colour_present"] = colpres335
+ if not colpres335:
+  return _crowd_opening_fail_v335(failed335, pres335)
+ var colraw335 = _crowd_opening_copy_v335(rd335["colour_in"])
+ if typeof(colraw335) != TYPE_ARRAY:
+  return _crowd_opening_fail_v335(failed335, pres335)
+ var colarr335: Array = colraw335 as Array
+ var colcount335: int = colarr335.size()
+ var linlist335: Array = []
+ for idx335 in range(colcount335):
+  var chraw335 = _crowd_opening_copy_v335(colarr335[idx335])
+  if not _crowd_opening_is_num_v335(chraw335):
+   pres335["colour_bad_index"] = idx335
+   return _crowd_opening_fail_v335(failed335, pres335)
+  var chf335: float = float(chraw335)
+  if not (chf335 >= 0.0):
+   pres335["colour_bad_index"] = idx335
+   return _crowd_opening_fail_v335(failed335, pres335)
+  var pow335: float = float(pow(chf335, 2.2))
+  if not is_finite(pow335):
+   pres335["colour_bad_index"] = idx335
+   return _crowd_opening_fail_v335(failed335, pres335)
+  linlist335.append(pow335)
+ var out335: Dictionary = failed335.duplicate(true)
+ out335["branch"] = "crowd_opening_recorded"
+ out335["result"] = true
+ out335["declaration_wording"] = "CW declaration wording only; the crowd initial record is recorded as data and no crowd state is read or written against production values"
+ out335["cw_out"] = {"L": null, "ok": false, "err": null, "W": [], "S": [], "uT": {"value": 0}, "V": null, "t": 0, "stat": {}, "loading": false, "near": []}
+ out335["cw_keys"] = ["L", "ok", "err", "W", "S", "uT", "V", "t", "stat", "loading", "near"]
+ out335["rs20_wording"] = "rs20 factory declaration wording only; one generator advance is modelled on the caller seed substitute only with the literal 16807 multiplier and the literal 2147483647 modulus and never against production values"
+ out335["seed_present"] = true
+ out335["seed_in"] = seedraw335
+ out335["rs20_product_out"] = prod335
+ out335["rs20_state_out"] = state335
+ out335["rs20_out"] = rs20out335
+ out335["lin_wording"] = "lin colour helper declaration wording only; the literal 2.2 power is applied to caller colour substitutes only and never against production values"
+ out335["colour_present"] = true
+ out335["colour_in"] = colraw335
+ out335["colour_count_out"] = colcount335
+ out335["lin_out"] = linlist335
+ out335["clo_wording"] = "CLO table declaration wording only; the fourteen triples are recorded raw as data in literal order and the map through lin stays wording only with no mapped colour value computed or recorded"
+ out335["clo_raw_out"] = [[0.86, 0.82, 0.72], [0.78, 0.66, 0.48], [0.4, 0.45, 0.28], [0.2, 0.26, 0.46], [0.6, 0.18, 0.15], [0.46, 0.3, 0.2], [0.13, 0.13, 0.14], [0.82, 0.6, 0.2], [0.16, 0.42, 0.44], [0.55, 0.42, 0.58], [0.93, 0.92, 0.88], [0.5, 0.37, 0.25], [0.7, 0.3, 0.22], [0.3, 0.33, 0.36]]
+ out335["clo_count_out"] = 14
+ out335["actions"] = ["declaration_wording", "rs20_wording", "lin_wording", "clo_wording"]
+ return out335
+
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
