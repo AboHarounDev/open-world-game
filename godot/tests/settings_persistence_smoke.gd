@@ -19684,3 +19684,75 @@ func _run() -> void:
 	expect(res308y2["branch"] == "no_record" and res308y2["ok"] == false, "308y2 array record")
 	var res308y3: Dictionary = game._cityd_plan_v308("bad308")
 	expect(res308y3["branch"] == "no_record" and res308y3["ok"] == false, "308y3 string record")
+	var rec309a: Dictionary = {"x_in": 10, "z_in": 20, "h_in": 5, "hx_p_in": 5, "hx_m_in": 5, "hz_p_in": 5, "hz_m_in": 5}
+	var res309a: Dictionary = game._dry_plan_v309(rec309a)
+	expect(res309a["branch"] == "dry_recorded" and res309a["ok"] and res309a["result"] and res309a.size() == 31, "309a1 basic recorded size31")
+	expect(res309a["offset_out"] == 2.5 and res309a["x_diff_out"] == 0.0 and res309a["z_diff_out"] == 0.0 and res309a["maxdiff_out"] == 0.0 and res309a["slope_out"] == 0.0 and res309a["below_out"] == true, "309a2 flat slope below")
+	expect(res309a["actions"].size() == 26 and res309a["actions"][25] == "return_wording" and res309a["h_below_out"] == false and res309a["early_return_wording"] == null, "309a3 actions and centre gate")
+	expect(rec309a["x_in"] == 10 and rec309a["h_in"] == 5 and rec309a["hx_p_in"] == 5, "309a4 caller untouched")
+	var rec309b: Dictionary = {"x_in": 0, "z_in": 0, "h_in": 2, "hx_p_in": 9, "hx_m_in": 1, "hz_p_in": 3, "hz_m_in": 2}
+	var res309b: Dictionary = game._dry_plan_v309(rec309b)
+	expect(res309b["x_diff_out"] == 8.0 and res309b["x_absdiff_out"] == 8.0 and res309b["z_diff_out"] == 1.0 and res309b["maxdiff_out"] == 8.0 and res309b["slope_out"] == 1.6 and res309b["below_out"] == false, "309b1 steep x slope not below")
+	var rec309c: Dictionary = {"x_in": 1, "z_in": 2, "h_in": 1.3, "hx_p_in": 4, "hx_m_in": 3, "hz_p_in": 10, "hz_m_in": 4}
+	var res309c: Dictionary = game._dry_plan_v309(rec309c)
+	expect(res309c["h_below_out"] == false and res309c["z_diff_out"] == 6.0 and res309c["z_absdiff_out"] == 6.0 and res309c["maxdiff_out"] == 6.0 and res309c["slope_out"] == 1.2 and res309c["below_out"] == false, "309c1 centre threshold exact and z larger")
+	var rec309d: Dictionary = {"x_in": 3, "z_in": 4, "h_in": 1.2}
+	var res309d: Dictionary = game._dry_plan_v309(rec309d)
+	expect(res309d["branch"] == "dry_early" and res309d["ok"] and res309d["result"] == false and res309d["h_below_out"] == true, "309d1 early below threshold")
+	expect(res309d["actions"].size() == 10 and res309d["actions"][9] == "early_return_wording" and res309d["offset_out"] == null and res309d["hx_p_present"] == null and res309d["below_out"] == null, "309d2 early actions no offset consultation")
+	var rec309g: Dictionary = {"x_in": 3, "z_in": 4, "h_in": 0.5, "hx_p_in": "bad309hxp", "hx_m_in": "bad309hxm"}
+	var res309g: Dictionary = game._dry_plan_v309(rec309g)
+	expect(res309g["branch"] == "dry_early" and res309g["hx_p_in"] == null and res309g["hx_m_present"] == null and rec309g["hx_p_in"] == "bad309hxp", "309g1 early ignores offset heights")
+	var rec309e: Dictionary = {"x_in": 0, "z_in": 0, "h_in": 5, "hx_p_in": 5, "hx_m_in": 5, "hz_p_in": 5, "hz_m_in": 5, "dry": "bad309dry", "H": "bad309H"}
+	var res309e: Dictionary = game._dry_plan_v309(rec309e)
+	expect(res309e["branch"] == "dry_recorded" and res309e["below_out"] == true and rec309e["dry"] == "bad309dry" and rec309e["H"] == "bad309H", "309e1 garbage names unconsulted")
+	var res309e2: Dictionary = game._dry_plan_v309(rec309e)
+	res309e["actions"].append("bad309acts")
+	res309e["x_in"] = 999
+	var res309e3: Dictionary = game._dry_plan_v309(rec309e)
+	expect(res309e3["x_in"] == 0 and res309e3["actions"].size() == 26 and res309e3["slope_out"] == 0.0 and rec309e["x_in"] == 0, "309e2 fresh results per call")
+	var rec309f: Dictionary = {"x_in": 0, "z_in": 0, "h_in": 2, "hx_p_in": 3.25, "hx_m_in": 1, "hz_p_in": 1, "hz_m_in": 1}
+	var res309f: Dictionary = game._dry_plan_v309(rec309f)
+	expect(res309f["maxdiff_out"] == 2.25 and res309f["slope_out"] == 0.45 and res309f["below_out"] == false, "309f1 slope threshold exact not below")
+	var rec309h: Dictionary = {"x_in": "bad309x", "z_in": 0, "h_in": 5, "hx_p_in": 5, "hx_m_in": 5, "hz_p_in": 5, "hz_m_in": 5}
+	var res309h: Dictionary = game._dry_plan_v309(rec309h)
+	expect(res309h["branch"] == "dry_failed" and res309h["x_present"] == true and res309h["x_in"] == null and res309h["z_present"] == null and res309h["actions"] == [], "309h1 non-numeric x fails first")
+	var rec309i: Dictionary = {"z_in": 0, "h_in": 5}
+	var res309i: Dictionary = game._dry_plan_v309(rec309i)
+	expect(res309i["branch"] == "dry_failed" and res309i["x_present"] == false and res309i["z_present"] == null and res309i["h_present"] == null, "309i1 absent x fails before z")
+	var rec309j: Dictionary = {"x_in": 0, "h_in": 5}
+	var res309j: Dictionary = game._dry_plan_v309(rec309j)
+	expect(res309j["branch"] == "dry_failed" and res309j["x_present"] == true and res309j["z_present"] == false and res309j["h_present"] == null, "309j1 absent z fails before centre")
+	var rec309k: Dictionary = {"x_in": 0, "z_in": "bad309z", "h_in": 5}
+	var res309k: Dictionary = game._dry_plan_v309(rec309k)
+	expect(res309k["branch"] == "dry_failed" and res309k["z_present"] == true and res309k["z_in"] == null and res309k["h_present"] == null, "309k1 non-numeric z fails closed")
+	var rec309l: Dictionary = {"x_in": 0, "z_in": 0, "hx_p_in": 5}
+	var res309l: Dictionary = game._dry_plan_v309(rec309l)
+	expect(res309l["branch"] == "dry_failed" and res309l["h_present"] == false and res309l["h_in"] == null and res309l["hx_p_present"] == null, "309l1 absent centre height fails before offsets")
+	var rec309m: Dictionary = {"x_in": 0, "z_in": 0, "h_in": "bad309h"}
+	var res309m: Dictionary = game._dry_plan_v309(rec309m)
+	expect(res309m["branch"] == "dry_failed" and res309m["h_present"] == true and res309m["h_in"] == null and res309m["hx_p_present"] == null, "309m1 non-numeric centre height fails closed")
+	var rec309n: Dictionary = {"x_in": 0, "z_in": 0, "h_in": 5, "hx_m_in": 5, "hz_p_in": 5, "hz_m_in": 5}
+	var res309n: Dictionary = game._dry_plan_v309(rec309n)
+	expect(res309n["branch"] == "dry_failed" and res309n["hx_p_present"] == false and res309n["hx_p_in"] == null and res309n["hx_m_present"] == null and res309n["offset_out"] == null, "309n1 absent hx_p fails at first offset")
+	var rec309o: Dictionary = {"x_in": 0, "z_in": 0, "h_in": 5, "hx_p_in": "bad309hxp"}
+	var res309o: Dictionary = game._dry_plan_v309(rec309o)
+	expect(res309o["branch"] == "dry_failed" and res309o["hx_p_present"] == true and res309o["hx_p_in"] == null and res309o["hx_m_present"] == null, "309o1 non-numeric hx_p fails closed")
+	var rec309p: Dictionary = {"x_in": 0, "z_in": 0, "h_in": 5, "hx_p_in": 5, "hz_p_in": 5, "hz_m_in": 5}
+	var res309p: Dictionary = game._dry_plan_v309(rec309p)
+	expect(res309p["branch"] == "dry_failed" and res309p["hx_m_present"] == false and res309p["hx_m_in"] == null and res309p["hz_p_present"] == null, "309p1 absent hx_m fails before hz_p")
+	var rec309q: Dictionary = {"x_in": 0, "z_in": 0, "h_in": 5, "hx_p_in": 5, "hx_m_in": 5, "hz_p_in": "bad309hzp"}
+	var res309q: Dictionary = game._dry_plan_v309(rec309q)
+	expect(res309q["branch"] == "dry_failed" and res309q["hz_p_present"] == true and res309q["hz_p_in"] == null and res309q["hz_m_present"] == null, "309q1 non-numeric hz_p fails closed")
+	var rec309r: Dictionary = {"x_in": 0, "z_in": 0, "h_in": 5, "hx_p_in": 5, "hx_m_in": 5, "hz_p_in": 5}
+	var res309r: Dictionary = game._dry_plan_v309(rec309r)
+	expect(res309r["branch"] == "dry_failed" and res309r["hz_m_present"] == false and res309r["hz_m_in"] == null and res309r["x_diff_out"] == null, "309r1 absent hz_m fails before differences")
+	var rec309s: Dictionary = {"x_in": 0, "z_in": 0, "h_in": 5, "hx_p_in": 1e308, "hx_m_in": -1e308, "hz_p_in": 5, "hz_m_in": 5}
+	var res309s: Dictionary = game._dry_plan_v309(rec309s)
+	expect(res309s["branch"] == "dry_failed" and res309s["hz_m_present"] == true and res309s["x_diff_out"] == null and res309s["slope_out"] == null, "309s1 non-finite x difference fails closed")
+	var res309y1: Dictionary = game._dry_plan_v309(null)
+	expect(res309y1["branch"] == "no_record" and res309y1["ok"] == false and res309y1["result"] == false and res309y1.size() == 31, "309y1 null record")
+	var res309y2: Dictionary = game._dry_plan_v309([1, 2])
+	expect(res309y2["branch"] == "no_record" and res309y2["ok"] == false, "309y2 array record")
+	var res309y3: Dictionary = game._dry_plan_v309("bad309")
+	expect(res309y3["branch"] == "no_record" and res309y3["ok"] == false, "309y3 string record")

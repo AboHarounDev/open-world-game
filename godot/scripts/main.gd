@@ -34298,6 +34298,365 @@ func _cityd_plan_v308(rec308) -> Dictionary:
  out308["actions"] = acts308
  return out308
 
+func _dry_copy_v309(v309):
+ if typeof(v309) == TYPE_DICTIONARY:
+  return (v309 as Dictionary).duplicate(true)
+ if typeof(v309) == TYPE_ARRAY:
+  return (v309 as Array).duplicate(true)
+ return v309
+
+func _dry_is_num_v309(v309) -> bool:
+ if typeof(v309) == TYPE_INT:
+  return true
+ if typeof(v309) == TYPE_FLOAT:
+  return is_finite(v309)
+ return false
+
+func _dry_plan_v309(rec309) -> Dictionary:
+ # Dry-ground predicate part-002:1348 as caller-record data plan, batch 309.
+ # Preceding bounds: cityD :1347 (batch 308) as the preceding executed bound, vilD :1346 (batch 307), roadD :1344-1345 (batch 306), rgBuild :1341-1343 (batch 305), play :1336-1338 (batch 304), inst :1329-1335 (batch 303), mkTpl :1318-1328 (batch 302), fixMats36 :1314-1317 (batch 301), fixMats :1308-1313 (batch 300), need :1307 (batch 299), fire :1306 (batch 298), pump2 :1300-1305 (batch 297), the lazy-loading section comment :1299 as a bound note, rngF :1298 (batch 296), hash :1297 (batch 295), H :1296 (batch 294), the fauna F initial record :1295 (batch 293), the crow table additions :1294 (batch 292), KB :1293 (batch 291), the F36 model-name table :1290-1292 (batch 290), the v36 section comment :1289 as a bound note, the FAUNA IIFE opening block :1282-1288 (batch 289) and every earlier bound. The helper-maps section comment at :1339 and the road grid declaration line at :1340 are bound notes only in this batch. Following bound: the solidHit function at :1349 and everything from :1349 onward, never executed here.
+ # Executor decision: dry alone as one caller-record plan on the single-statement pattern, because the declaration, the centre height evaluation, the below-threshold early return, the offset declaration, the four offset height evaluations, the slope computation and the final return form one literal function statement with no seam; no grouping with solidHit at :1349 is taken. No dry binding substitute is taken and the declaration step is recorded in words only in declaration_wording, following the wording-only declaration precedents; any dry name in the caller record is therefore unconsulted garbage, and the function body is never executed against production values. No H substitute under that exported name is taken either; every height evaluation is modelled only through the caller substitutes below.
+ # Argument and centre steps: the x argument is the caller substitute x_in consulted first at the centre height call with presence flag x_present and modelled only on a present finite numeric receiver, so an absent or present non-numeric or non-finite x fails closed at that consultation only as a documented deviation. The z argument is the caller substitute z_in consulted next at the same call with presence flag z_present on the same finite numeric rule, failing closed at its consultation only as a documented deviation. The centre height call step itself stays wording only in centre_call_wording and is never executed. The centre height result is the caller substitute h_in consulted next at the literal below-threshold comparison with presence flag h_present on the same finite numeric rule, failing closed at its consultation only as a documented deviation, and whether that height is below the literal threshold 1.3 is recorded as data in h_below_out. When it is below, the early return stays wording only in early_return_wording, the literal false result is mirrored in the result field, and the offset and the four offset heights are never consulted on that path.
+ # Offset steps, in literal order and only on the path where the centre height is not below the threshold: the literal offset is recorded as data in offset_out with value 2.5. The four offset height results are the caller substitutes hx_p_in, hx_m_in, hz_p_in and hz_m_in, consulted in that exact order, each with its presence flag and each modelled only on a present finite numeric receiver so an absent or present non-numeric or non-finite value fails closed at its consultation only as a documented deviation. The x-direction difference, the z-direction difference, their absolute values, the larger of the two absolute differences and the slope obtained by dividing by twice the offset are computed on caller substitutes only and recorded as data, and any non-finite difference, absolute difference, larger value or slope fails closed at its computation point only as a documented deviation instead of publishing a non-finite result. Whether the slope is below the literal threshold 0.45 is recorded as data in below_out.
+ # Return steps: the final return stays wording only in return_wording, with the recorded slope-below-threshold boolean returned as data in below_out. No dry, cityD or height execution against production values occurs, and no production read or write on H or any exported name beyond recorded caller data occurs. The failed template retains only the scalar presence fields recorded up to the consultation point, with actions empty and every record, value and wording field null, as a documented decision following the recent fail-closed patterns.
+ var failed309: Dictionary = {}
+ failed309["branch"] = "dry_failed"
+ failed309["ok"] = true
+ failed309["result"] = false
+ failed309["declaration_wording"] = null
+ failed309["x_present"] = null
+ failed309["x_in"] = null
+ failed309["z_present"] = null
+ failed309["z_in"] = null
+ failed309["centre_call_wording"] = null
+ failed309["h_present"] = null
+ failed309["h_in"] = null
+ failed309["h_below_out"] = null
+ failed309["early_return_wording"] = null
+ failed309["offset_out"] = null
+ failed309["hx_p_present"] = null
+ failed309["hx_p_in"] = null
+ failed309["hx_m_present"] = null
+ failed309["hx_m_in"] = null
+ failed309["hz_p_present"] = null
+ failed309["hz_p_in"] = null
+ failed309["hz_m_present"] = null
+ failed309["hz_m_in"] = null
+ failed309["x_diff_out"] = null
+ failed309["x_absdiff_out"] = null
+ failed309["z_diff_out"] = null
+ failed309["z_absdiff_out"] = null
+ failed309["maxdiff_out"] = null
+ failed309["slope_out"] = null
+ failed309["below_out"] = null
+ failed309["return_wording"] = null
+ failed309["actions"] = []
+ if typeof(rec309) != TYPE_DICTIONARY:
+  var nr309: Dictionary = failed309.duplicate(true)
+  nr309["ok"] = false
+  nr309["branch"] = "no_record"
+  return nr309
+ var rd309: Dictionary = rec309 as Dictionary
+ var out309: Dictionary = failed309.duplicate(true)
+ out309["branch"] = "dry_recorded"
+ out309["result"] = true
+ var acts309: Array = []
+ var xpres309 = null
+ var zpres309 = null
+ var hpres309 = null
+ var hxppres309 = null
+ var hxmpres309 = null
+ var hzppres309 = null
+ var hzmpres309 = null
+ out309["declaration_wording"] = "dry declaration wording only; binding recorded in words only, never executed against production values and no binding substitute taken"
+ acts309.append("declaration_wording")
+ xpres309 = rd309.has("x_in")
+ if not xpres309:
+  var fail309x: Dictionary = failed309.duplicate(true)
+  fail309x["x_present"] = xpres309
+  fail309x["z_present"] = zpres309
+  fail309x["h_present"] = hpres309
+  fail309x["hx_p_present"] = hxppres309
+  fail309x["hx_m_present"] = hxmpres309
+  fail309x["hz_p_present"] = hzppres309
+  fail309x["hz_m_present"] = hzmpres309
+  return fail309x
+ var xraw309 = _dry_copy_v309(rd309["x_in"])
+ if not _dry_is_num_v309(xraw309):
+  var fail309xb: Dictionary = failed309.duplicate(true)
+  fail309xb["x_present"] = xpres309
+  fail309xb["z_present"] = zpres309
+  fail309xb["h_present"] = hpres309
+  fail309xb["hx_p_present"] = hxppres309
+  fail309xb["hx_m_present"] = hxmpres309
+  fail309xb["hz_p_present"] = hzppres309
+  fail309xb["hz_m_present"] = hzmpres309
+  return fail309xb
+ out309["x_present"] = true
+ acts309.append("x_present")
+ out309["x_in"] = xraw309
+ acts309.append("x_in")
+ zpres309 = rd309.has("z_in")
+ if not zpres309:
+  var fail309z: Dictionary = failed309.duplicate(true)
+  fail309z["x_present"] = xpres309
+  fail309z["z_present"] = zpres309
+  fail309z["h_present"] = hpres309
+  fail309z["hx_p_present"] = hxppres309
+  fail309z["hx_m_present"] = hxmpres309
+  fail309z["hz_p_present"] = hzppres309
+  fail309z["hz_m_present"] = hzmpres309
+  return fail309z
+ var zraw309 = _dry_copy_v309(rd309["z_in"])
+ if not _dry_is_num_v309(zraw309):
+  var fail309zb: Dictionary = failed309.duplicate(true)
+  fail309zb["x_present"] = xpres309
+  fail309zb["z_present"] = zpres309
+  fail309zb["h_present"] = hpres309
+  fail309zb["hx_p_present"] = hxppres309
+  fail309zb["hx_m_present"] = hxmpres309
+  fail309zb["hz_p_present"] = hzppres309
+  fail309zb["hz_m_present"] = hzmpres309
+  return fail309zb
+ out309["z_present"] = true
+ acts309.append("z_present")
+ out309["z_in"] = zraw309
+ acts309.append("z_in")
+ out309["centre_call_wording"] = "centre height call wording only at the x and z arguments; the call is never executed and its result is modelled only through the h_in substitute"
+ acts309.append("centre_call_wording")
+ hpres309 = rd309.has("h_in")
+ if not hpres309:
+  var fail309h: Dictionary = failed309.duplicate(true)
+  fail309h["x_present"] = xpres309
+  fail309h["z_present"] = zpres309
+  fail309h["h_present"] = hpres309
+  fail309h["hx_p_present"] = hxppres309
+  fail309h["hx_m_present"] = hxmpres309
+  fail309h["hz_p_present"] = hzppres309
+  fail309h["hz_m_present"] = hzmpres309
+  return fail309h
+ var hraw309 = _dry_copy_v309(rd309["h_in"])
+ if not _dry_is_num_v309(hraw309):
+  var fail309hb: Dictionary = failed309.duplicate(true)
+  fail309hb["x_present"] = xpres309
+  fail309hb["z_present"] = zpres309
+  fail309hb["h_present"] = hpres309
+  fail309hb["hx_p_present"] = hxppres309
+  fail309hb["hx_m_present"] = hxmpres309
+  fail309hb["hz_p_present"] = hzppres309
+  fail309hb["hz_m_present"] = hzmpres309
+  return fail309hb
+ out309["h_present"] = true
+ acts309.append("h_present")
+ out309["h_in"] = hraw309
+ acts309.append("h_in")
+ var hf309: float = float(hraw309)
+ var hbelow309: bool = not (hf309 >= 1.3)
+ out309["h_below_out"] = hbelow309
+ acts309.append("h_below_out")
+ if hbelow309:
+  out309["branch"] = "dry_early"
+  out309["result"] = false
+  out309["early_return_wording"] = "early return wording only; the centre height is below the literal threshold, the literal false is mirrored in the result field and no offset height is consulted"
+  acts309.append("early_return_wording")
+  out309["actions"] = acts309
+  return out309
+ out309["offset_out"] = 2.5
+ acts309.append("offset_out")
+ hxppres309 = rd309.has("hx_p_in")
+ if not hxppres309:
+  var fail309hxp: Dictionary = failed309.duplicate(true)
+  fail309hxp["x_present"] = xpres309
+  fail309hxp["z_present"] = zpres309
+  fail309hxp["h_present"] = hpres309
+  fail309hxp["hx_p_present"] = hxppres309
+  fail309hxp["hx_m_present"] = hxmpres309
+  fail309hxp["hz_p_present"] = hzppres309
+  fail309hxp["hz_m_present"] = hzmpres309
+  return fail309hxp
+ var hxpraw309 = _dry_copy_v309(rd309["hx_p_in"])
+ if not _dry_is_num_v309(hxpraw309):
+  var fail309hxpb: Dictionary = failed309.duplicate(true)
+  fail309hxpb["x_present"] = xpres309
+  fail309hxpb["z_present"] = zpres309
+  fail309hxpb["h_present"] = hpres309
+  fail309hxpb["hx_p_present"] = hxppres309
+  fail309hxpb["hx_m_present"] = hxmpres309
+  fail309hxpb["hz_p_present"] = hzppres309
+  fail309hxpb["hz_m_present"] = hzmpres309
+  return fail309hxpb
+ out309["hx_p_present"] = true
+ acts309.append("hx_p_present")
+ out309["hx_p_in"] = hxpraw309
+ acts309.append("hx_p_in")
+ var hxpf309: float = float(hxpraw309)
+ hxmpres309 = rd309.has("hx_m_in")
+ if not hxmpres309:
+  var fail309hxm: Dictionary = failed309.duplicate(true)
+  fail309hxm["x_present"] = xpres309
+  fail309hxm["z_present"] = zpres309
+  fail309hxm["h_present"] = hpres309
+  fail309hxm["hx_p_present"] = hxppres309
+  fail309hxm["hx_m_present"] = hxmpres309
+  fail309hxm["hz_p_present"] = hzppres309
+  fail309hxm["hz_m_present"] = hzmpres309
+  return fail309hxm
+ var hxmraw309 = _dry_copy_v309(rd309["hx_m_in"])
+ if not _dry_is_num_v309(hxmraw309):
+  var fail309hxmb: Dictionary = failed309.duplicate(true)
+  fail309hxmb["x_present"] = xpres309
+  fail309hxmb["z_present"] = zpres309
+  fail309hxmb["h_present"] = hpres309
+  fail309hxmb["hx_p_present"] = hxppres309
+  fail309hxmb["hx_m_present"] = hxmpres309
+  fail309hxmb["hz_p_present"] = hzppres309
+  fail309hxmb["hz_m_present"] = hzmpres309
+  return fail309hxmb
+ out309["hx_m_present"] = true
+ acts309.append("hx_m_present")
+ out309["hx_m_in"] = hxmraw309
+ acts309.append("hx_m_in")
+ var hxm309: float = float(hxmraw309)
+ hzppres309 = rd309.has("hz_p_in")
+ if not hzppres309:
+  var fail309hzp: Dictionary = failed309.duplicate(true)
+  fail309hzp["x_present"] = xpres309
+  fail309hzp["z_present"] = zpres309
+  fail309hzp["h_present"] = hpres309
+  fail309hzp["hx_p_present"] = hxppres309
+  fail309hzp["hx_m_present"] = hxmpres309
+  fail309hzp["hz_p_present"] = hzppres309
+  fail309hzp["hz_m_present"] = hzmpres309
+  return fail309hzp
+ var hzpraw309 = _dry_copy_v309(rd309["hz_p_in"])
+ if not _dry_is_num_v309(hzpraw309):
+  var fail309hzpb: Dictionary = failed309.duplicate(true)
+  fail309hzpb["x_present"] = xpres309
+  fail309hzpb["z_present"] = zpres309
+  fail309hzpb["h_present"] = hpres309
+  fail309hzpb["hx_p_present"] = hxppres309
+  fail309hzpb["hx_m_present"] = hxmpres309
+  fail309hzpb["hz_p_present"] = hzppres309
+  fail309hzpb["hz_m_present"] = hzmpres309
+  return fail309hzpb
+ out309["hz_p_present"] = true
+ acts309.append("hz_p_present")
+ out309["hz_p_in"] = hzpraw309
+ acts309.append("hz_p_in")
+ var hzpf309: float = float(hzpraw309)
+ hzmpres309 = rd309.has("hz_m_in")
+ if not hzmpres309:
+  var fail309hzm: Dictionary = failed309.duplicate(true)
+  fail309hzm["x_present"] = xpres309
+  fail309hzm["z_present"] = zpres309
+  fail309hzm["h_present"] = hpres309
+  fail309hzm["hx_p_present"] = hxppres309
+  fail309hzm["hx_m_present"] = hxmpres309
+  fail309hzm["hz_p_present"] = hzppres309
+  fail309hzm["hz_m_present"] = hzmpres309
+  return fail309hzm
+ var hzmraw309 = _dry_copy_v309(rd309["hz_m_in"])
+ if not _dry_is_num_v309(hzmraw309):
+  var fail309hzmb: Dictionary = failed309.duplicate(true)
+  fail309hzmb["x_present"] = xpres309
+  fail309hzmb["z_present"] = zpres309
+  fail309hzmb["h_present"] = hpres309
+  fail309hzmb["hx_p_present"] = hxppres309
+  fail309hzmb["hx_m_present"] = hxmpres309
+  fail309hzmb["hz_p_present"] = hzppres309
+  fail309hzmb["hz_m_present"] = hzmpres309
+  return fail309hzmb
+ out309["hz_m_present"] = true
+ acts309.append("hz_m_present")
+ out309["hz_m_in"] = hzmraw309
+ acts309.append("hz_m_in")
+ var hzmf309: float = float(hzmraw309)
+ var xdiff309: float = hxpf309 - hxm309
+ if not is_finite(xdiff309):
+  var fail309xdiff: Dictionary = failed309.duplicate(true)
+  fail309xdiff["x_present"] = xpres309
+  fail309xdiff["z_present"] = zpres309
+  fail309xdiff["h_present"] = hpres309
+  fail309xdiff["hx_p_present"] = hxppres309
+  fail309xdiff["hx_m_present"] = hxmpres309
+  fail309xdiff["hz_p_present"] = hzppres309
+  fail309xdiff["hz_m_present"] = hzmpres309
+  return fail309xdiff
+ out309["x_diff_out"] = xdiff309
+ acts309.append("x_diff_out")
+ var xabs309: float = absf(xdiff309)
+ if not is_finite(xabs309):
+  var fail309xabs: Dictionary = failed309.duplicate(true)
+  fail309xabs["x_present"] = xpres309
+  fail309xabs["z_present"] = zpres309
+  fail309xabs["h_present"] = hpres309
+  fail309xabs["hx_p_present"] = hxppres309
+  fail309xabs["hx_m_present"] = hxmpres309
+  fail309xabs["hz_p_present"] = hzppres309
+  fail309xabs["hz_m_present"] = hzmpres309
+  return fail309xabs
+ out309["x_absdiff_out"] = xabs309
+ acts309.append("x_absdiff_out")
+ var zdiff309: float = hzpf309 - hzmf309
+ if not is_finite(zdiff309):
+  var fail309zdiff: Dictionary = failed309.duplicate(true)
+  fail309zdiff["x_present"] = xpres309
+  fail309zdiff["z_present"] = zpres309
+  fail309zdiff["h_present"] = hpres309
+  fail309zdiff["hx_p_present"] = hxppres309
+  fail309zdiff["hx_m_present"] = hxmpres309
+  fail309zdiff["hz_p_present"] = hzppres309
+  fail309zdiff["hz_m_present"] = hzmpres309
+  return fail309zdiff
+ out309["z_diff_out"] = zdiff309
+ acts309.append("z_diff_out")
+ var zabs309: float = absf(zdiff309)
+ if not is_finite(zabs309):
+  var fail309zabs: Dictionary = failed309.duplicate(true)
+  fail309zabs["x_present"] = xpres309
+  fail309zabs["z_present"] = zpres309
+  fail309zabs["h_present"] = hpres309
+  fail309zabs["hx_p_present"] = hxppres309
+  fail309zabs["hx_m_present"] = hxmpres309
+  fail309zabs["hz_p_present"] = hzppres309
+  fail309zabs["hz_m_present"] = hzmpres309
+  return fail309zabs
+ out309["z_absdiff_out"] = zabs309
+ acts309.append("z_absdiff_out")
+ var maxdiff309: float = maxf(xabs309, zabs309)
+ if not is_finite(maxdiff309):
+  var fail309max: Dictionary = failed309.duplicate(true)
+  fail309max["x_present"] = xpres309
+  fail309max["z_present"] = zpres309
+  fail309max["h_present"] = hpres309
+  fail309max["hx_p_present"] = hxppres309
+  fail309max["hx_m_present"] = hxmpres309
+  fail309max["hz_p_present"] = hzppres309
+  fail309max["hz_m_present"] = hzmpres309
+  return fail309max
+ out309["maxdiff_out"] = maxdiff309
+ acts309.append("maxdiff_out")
+ var slope309: float = maxdiff309 / (2.0 * 2.5)
+ if not is_finite(slope309):
+  var fail309slope: Dictionary = failed309.duplicate(true)
+  fail309slope["x_present"] = xpres309
+  fail309slope["z_present"] = zpres309
+  fail309slope["h_present"] = hpres309
+  fail309slope["hx_p_present"] = hxppres309
+  fail309slope["hx_m_present"] = hxmpres309
+  fail309slope["hz_p_present"] = hzppres309
+  fail309slope["hz_m_present"] = hzmpres309
+  return fail309slope
+ out309["slope_out"] = slope309
+ acts309.append("slope_out")
+ var below309: bool = not (slope309 >= 0.45)
+ out309["below_out"] = below309
+ acts309.append("below_out")
+ out309["return_wording"] = "return wording only; the recorded slope below-threshold boolean is returned as data and no production dry result is returned"
+ acts309.append("return_wording")
+ out309["actions"] = acts309
+ return out309
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
