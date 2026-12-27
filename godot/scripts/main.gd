@@ -37513,6 +37513,576 @@ func _farmfor_plan_v315(rec315) -> Dictionary:
  acts315.append("return_wording")
  out315["actions"] = acts315
  return out315
+func _cityfarm_copy_v316(v316):
+ if typeof(v316) == TYPE_DICTIONARY:
+  return (v316 as Dictionary).duplicate(true)
+ if typeof(v316) == TYPE_ARRAY:
+  return (v316 as Array).duplicate(true)
+ return v316
+func _cityfarm_is_num_v316(v316) -> bool:
+ if typeof(v316) == TYPE_INT:
+  return true
+ if typeof(v316) == TYPE_FLOAT:
+  return is_finite(v316)
+ return false
+func _cityfarm_fail_v316(failed316: Dictionary, pres316: Dictionary) -> Dictionary:
+ var out316: Dictionary = failed316.duplicate(true)
+ if pres316.has("city_present"):
+  out316["city_present"] = pres316["city_present"]
+ if pres316.has("x_present"):
+  out316["x_present"] = pres316["x_present"]
+ if pres316.has("z_present"):
+  out316["z_present"] = pres316["z_present"]
+ if pres316.has("fsh_present"):
+  out316["fsh_present"] = pres316["fsh_present"]
+ if pres316.has("msh_present"):
+  out316["msh_present"] = pres316["msh_present"]
+ if pres316.has("citydr_present"):
+  out316["citydr_present"] = pres316["citydr_present"]
+ if pres316.has("spawn_present"):
+  out316["spawn_present"] = pres316["spawn_present"]
+ if pres316.has("road_present"):
+  out316["road_present"] = pres316["road_present"]
+ if pres316.has("dry_present"):
+  out316["dry_present"] = pres316["dry_present"]
+ if pres316.has("cityd_present"):
+  out316["cityd_present"] = pres316["cityd_present"]
+ return out316
+func _cityfarm_plan_v316(rec316) -> Dictionary:
+ # CityFarm function part-002:1377-1389 as caller-record data plan, batch 316.
+ # Preceding bounds: farmFor :1362-1375 (batch 315) as the preceding executed bound, the city-outskirts section comment :1376 as a bound note, POP :1360 (batch 314), the village-livestock section comment :1361 as a bound note, killGroup :1357-1359 (batch 313), fill :1354-1356 (batch 312), group :1353 (batch 311), the groups section comment :1352 as a bound note, solidHit :1349-1351 (batch 310), dry :1348 (batch 309), cityD :1347 (batch 308), vilD :1346 (batch 307), roadD :1344-1345 (batch 306), rgBuild :1341-1343 (batch 305), play :1336-1338 (batch 304), inst :1329-1335 (batch 303), mkTpl :1318-1328 (batch 302), fixMats36 :1314-1317 (batch 301), fixMats :1308-1313 (batch 300), need :1307 (batch 299), fire :1306 (batch 298), pump2 :1300-1305 (batch 297), the lazy-loading section comment :1299 as a bound note, rngF :1298 (batch 296), hash :1297 (batch 295), H :1296 (batch 294), the fauna F initial record :1295 (batch 293), the crow table additions :1294 (batch 292), KB :1293 (batch 291), the F36 model-name table :1290-1292 (batch 290) and every earlier bound. The helper-maps section comment at :1339 and the road grid declaration line at :1340 are bound notes only in this batch. Following bounds: the peacocks section comment at :1390 as a bound note, peacocks at :1391-1395, the wilderness section comment at :1396 as a bound note, and the CELL and WILD declarations from :1397 onward, never executed here.
+ # Executor decision: cityFarm alone as one caller-record plan on the single-function pattern, because the centre binding, the literal field and mill tables with their two mapping steps, the inner okC predicate, the pick loops and the per-pick group and fill steps form one literal function with no seam; no grouping with the city-outskirts comment at :1376 (a bound note), peacocks at :1391-1395 or the wilderness declarations from :1396 onward is taken. No binding substitute is taken for cityFarm, okC, CITY_FSH, CITY_MSH, group, fill, dry, cityD or roadD, and the declaration steps for cityFarm and for the inner okC predicate are recorded in words only in declaration_wording and okc_wording; any cityFarm, okC, CITY_FSH, CITY_MSH, group, fill, dry, cityD, roadD, peacocks, CITY, CITY_DR, SPAWN, FLDR, MILL, WORLD, CFG, LIB, CAMPS, WILD, S, pop or err name in the caller record is therefore unconsulted garbage, and the function body is never executed against production values. The city record is modelled only through the caller substitute city_in, deep-copied and never mutated.
+ # Table and centre steps: the literal seven-entry field table and the literal three-entry mill table are recorded as data in field_table_out and mill_table_out in literal order. The CITY_FSH mapping step is modelled through the caller substitute fsh_in as seven entries of four present finite numeric values in literal order, and the CITY_MSH mapping step through msh_in as three entries of two present finite numeric values, each consulted in order at its mapping step with any absent, non-array, wrong-size, non-array-entry or non-numeric entry failing closed at that consultation as a documented deviation. The city x and z fields are first consulted at the first derived field rectangle, each with its presence flag on a present finite numeric receiver, recorded as data in x_in and z_in and reused for every rectangle, mill point and try point; an absent or non-numeric or non-finite x or z fails closed at that first consultation. Field rectangles and mill points are then derived from the mapped entries and the city centre in literal order as data in fld_out and mill_out, with any non-finite component failing closed at its derivation point as a documented deviation.
+ # Predicate and try steps: the inner okC predicate is modelled only as recorded per-point gates in literal short-circuit order: the dry substitute dry_in at its running index with JS truthiness through the proven twin _hp_paint_truthy_v279, then the cityD substitute cityd_in at its running index on a present finite numeric element against the literal 168 plus the consulted CITY_DR substitute, then the road substitute road_in at its running index against the literal 5, then the field-rectangle exclusion over the derived fld_out rectangles computed as data, then the mill exclusion over the derived mill_out points against the literal 13 computed as data, then the SPAWN centre distance gate against the literal 18 through the caller substitute spawn_in, a dictionary receiver whose x and z fields are first consulted in hypot order at the first point reaching that gate on present finite numeric receivers; a falsy dry or a failed gate records null for every later gate at that point. The CITY_DR substitute citydr_in is a flat present finite numeric receiver first consulted at the first try radius derivation and reused for every radius and every cityD threshold. For each specification entry in literal order, up to the literal 80 tries are recorded as data in attempts_out, each computing its alternating angle from the literal 1.05 with the per-kind offsets and its radius from the literal 178 plus CITY_DR plus the entry radius plus the try-modulo literal 5 scaled by the literal 9, with any non-finite intermediate failing closed at its computation point as a documented deviation. The earlier-pick gate records whether any already recorded pick lies below the literal 28, written through the negated at-least form, and a gated try consults nothing further. The road gate consults road_in at its running index and records whether the road value exceeds the entry radius plus the literal 8. When that gate passes, the eight ring points at the literal 0.785 step are recorded in literal order while the gate holds, and the final centre point is consulted through okC only when the ring passes, recorded as data in centre_out; a surviving try is recorded as a pick and breaks its try loop. The road, dry and cityd substitute lists are each consulted only at their literal call points in one running order across the whole plan; absent or non-array or exhausted lists and non-numeric road or cityd elements fail closed at their consultation point as documented deviations.
+ # Per-pick steps: per recorded pick, the group call, its inner placement callback combining okC with the centre distance below the entry radius plus the literal 3, the k2 assignment, the fill call and the output push stay wording only, with the key built from the literal city prefix and the kind recorded as data, the centre threshold recorded as data, the fill seed derivation from the literal 4242 plus the kind length recorded as data, and the literal per-kind kind lists for cattle, sheep and the poultry fallback recorded as data. No group, fill, dry, cityD, roadD, CITY_FSH, CITY_MSH, okC or okF execution against production values occurs, the stored group placement callback and the stored okC predicate are never executed, and no production read or write on CITY, CITY_DR, SPAWN, FLDR, MILL, WORLD, CFG, LIB, CAMPS, WILD, S, pop or any exported name beyond recorded caller data occurs. The failed template retains only the presence scalars recorded up to the consultation point, with actions empty and every value, list and wording field null, as a documented decision following the recent fail-closed patterns; the function has no try block of its own, so no err substitute is taken.
+ var failed316: Dictionary = {}
+ failed316["branch"] = "cityfarm_failed"
+ failed316["ok"] = true
+ failed316["result"] = false
+ failed316["declaration_wording"] = null
+ failed316["city_present"] = null
+ failed316["city_in"] = null
+ failed316["x_present"] = null
+ failed316["x_in"] = null
+ failed316["z_present"] = null
+ failed316["z_in"] = null
+ failed316["field_table_out"] = null
+ failed316["fsh_present"] = null
+ failed316["fsh_in"] = null
+ failed316["fld_out"] = null
+ failed316["mill_table_out"] = null
+ failed316["msh_present"] = null
+ failed316["msh_in"] = null
+ failed316["mill_out"] = null
+ failed316["okc_wording"] = null
+ failed316["spec_out"] = null
+ failed316["citydr_present"] = null
+ failed316["citydr_in"] = null
+ failed316["spawn_present"] = null
+ failed316["spawn_in"] = null
+ failed316["road_present"] = null
+ failed316["dry_present"] = null
+ failed316["cityd_present"] = null
+ failed316["attempts_out"] = null
+ failed316["picks_out"] = null
+ failed316["groups_out"] = null
+ failed316["return_wording"] = null
+ failed316["actions"] = []
+ if typeof(rec316) != TYPE_DICTIONARY:
+  var nr316: Dictionary = failed316.duplicate(true)
+  nr316["ok"] = false
+  nr316["branch"] = "no_record"
+  return nr316
+ var rd316: Dictionary = rec316 as Dictionary
+ var out316: Dictionary = failed316.duplicate(true)
+ out316["branch"] = "cityfarm_recorded"
+ out316["result"] = true
+ var acts316: Array = []
+ var pres316: Dictionary = {}
+ out316["declaration_wording"] = "cityFarm declaration wording only; no binding substitute taken for cityFarm, okC, CITY_FSH, CITY_MSH, group, fill, dry, cityD or roadD and never executed against production values"
+ acts316.append("declaration_wording")
+ var citypres316: bool = rd316.has("city_in")
+ pres316["city_present"] = citypres316
+ if not citypres316:
+  return _cityfarm_fail_v316(failed316, pres316)
+ var cityraw316 = rd316["city_in"]
+ if typeof(cityraw316) != TYPE_DICTIONARY:
+  return _cityfarm_fail_v316(failed316, pres316)
+ var city316: Dictionary = (cityraw316 as Dictionary).duplicate(true)
+ out316["city_present"] = true
+ acts316.append("city_present")
+ out316["city_in"] = city316
+ acts316.append("city_in")
+ var fieldtable316: Array = [[-90, 175, 80, 50], [10, 175, 80, 50], [110, 150, 60, 60], [160, 60, 60, 70], [165, -40, 60, 60], [-210, 60, 50, 80], [-200, -60, 50, 60]]
+ out316["field_table_out"] = fieldtable316.duplicate(true)
+ acts316.append("field_table_out")
+ var fshpres316: bool = rd316.has("fsh_in")
+ pres316["fsh_present"] = fshpres316
+ if not fshpres316:
+  return _cityfarm_fail_v316(failed316, pres316)
+ var fshraw316 = rd316["fsh_in"]
+ if typeof(fshraw316) != TYPE_ARRAY:
+  return _cityfarm_fail_v316(failed316, pres316)
+ var fshlist316: Array = (fshraw316 as Array).duplicate(true)
+ if not (fshlist316.size() == 7):
+  return _cityfarm_fail_v316(failed316, pres316)
+ var mapped316: Array = []
+ for fi316 in range(7):
+  var fentry316 = fshlist316[fi316]
+  if typeof(fentry316) != TYPE_ARRAY:
+   return _cityfarm_fail_v316(failed316, pres316)
+  var farr316: Array = fentry316
+  if not (farr316.size() == 4):
+   return _cityfarm_fail_v316(failed316, pres316)
+  var fvals316: Array = []
+  for fj316 in range(4):
+   var fval316 = _cityfarm_copy_v316(farr316[fj316])
+   if not _cityfarm_is_num_v316(fval316):
+    return _cityfarm_fail_v316(failed316, pres316)
+   fvals316.append(float(fval316))
+  mapped316.append(fvals316)
+ out316["fsh_present"] = true
+ acts316.append("fsh_present")
+ out316["fsh_in"] = fshlist316.duplicate(true)
+ acts316.append("fsh_in")
+ var xpres316: bool = city316.has("x")
+ pres316["x_present"] = xpres316
+ if not xpres316:
+  return _cityfarm_fail_v316(failed316, pres316)
+ var xraw316 = _cityfarm_copy_v316(city316["x"])
+ if not _cityfarm_is_num_v316(xraw316):
+  return _cityfarm_fail_v316(failed316, pres316)
+ var xf316: float = float(xraw316)
+ out316["x_present"] = true
+ acts316.append("x_present")
+ out316["x_in"] = xraw316
+ acts316.append("x_in")
+ var zpres316: bool = city316.has("z")
+ pres316["z_present"] = zpres316
+ if not zpres316:
+  return _cityfarm_fail_v316(failed316, pres316)
+ var zraw316 = _cityfarm_copy_v316(city316["z"])
+ if not _cityfarm_is_num_v316(zraw316):
+  return _cityfarm_fail_v316(failed316, pres316)
+ var zf316: float = float(zraw316)
+ out316["z_present"] = true
+ acts316.append("z_present")
+ out316["z_in"] = zraw316
+ acts316.append("z_in")
+ var fld316: Array = []
+ for fi316b in range(7):
+  var fm316: Array = mapped316[fi316b]
+  var rect316: Array = [xf316 + float(fm316[0]) - 4.0, zf316 - float(fm316[1]) - float(fm316[3]) - 4.0, xf316 + float(fm316[0]) + float(fm316[2]) + 4.0, zf316 - float(fm316[1]) + 4.0]
+  for fc316 in rect316:
+   if not is_finite(float(fc316)):
+    return _cityfarm_fail_v316(failed316, pres316)
+  fld316.append(rect316)
+ out316["fld_out"] = fld316.duplicate(true)
+ acts316.append("fld_out")
+ var milltable316: Array = [[-150, 190], [190, 110], [-215, -130]]
+ out316["mill_table_out"] = milltable316.duplicate(true)
+ acts316.append("mill_table_out")
+ var mshpres316: bool = rd316.has("msh_in")
+ pres316["msh_present"] = mshpres316
+ if not mshpres316:
+  return _cityfarm_fail_v316(failed316, pres316)
+ var mshraw316 = rd316["msh_in"]
+ if typeof(mshraw316) != TYPE_ARRAY:
+  return _cityfarm_fail_v316(failed316, pres316)
+ var mshlist316: Array = (mshraw316 as Array).duplicate(true)
+ if not (mshlist316.size() == 3):
+  return _cityfarm_fail_v316(failed316, pres316)
+ var mmapped316: Array = []
+ for mi316 in range(3):
+  var mentry316 = mshlist316[mi316]
+  if typeof(mentry316) != TYPE_ARRAY:
+   return _cityfarm_fail_v316(failed316, pres316)
+  var marr316: Array = mentry316
+  if not (marr316.size() == 2):
+   return _cityfarm_fail_v316(failed316, pres316)
+  var mvals316: Array = []
+  for mj316 in range(2):
+   var mval316 = _cityfarm_copy_v316(marr316[mj316])
+   if not _cityfarm_is_num_v316(mval316):
+    return _cityfarm_fail_v316(failed316, pres316)
+   mvals316.append(float(mval316))
+  mmapped316.append(mvals316)
+ out316["msh_present"] = true
+ acts316.append("msh_present")
+ out316["msh_in"] = mshlist316.duplicate(true)
+ acts316.append("msh_in")
+ var mill316: Array = []
+ for mi316b in range(3):
+  var mm316: Array = mmapped316[mi316b]
+  var mpt316: Array = [xf316 + float(mm316[0]), zf316 - float(mm316[1])]
+  for mc316 in mpt316:
+   if not is_finite(float(mc316)):
+    return _cityfarm_fail_v316(failed316, pres316)
+  mill316.append(mpt316)
+ out316["mill_out"] = mill316.duplicate(true)
+ acts316.append("mill_out")
+ out316["okc_wording"] = "okC predicate wording only; dry call then cityD gate against the literal 168 plus CITY_DR then roadD gate against the literal 5 then field rectangle exclusion then mill exclusion against the literal 13 then SPAWN centre distance gate against the literal 18, modelled per point as data and never executed against production values"
+ acts316.append("okc_wording")
+ var spec316: Array = [[12, "cattle"], [10, "sheep"], [5.5, "poultry"]]
+ out316["spec_out"] = spec316.duplicate(true)
+ acts316.append("spec_out")
+ var citydrready316: bool = false
+ var citydrf316: float = 0.0
+ var spawnready316: bool = false
+ var spawnxf316: float = 0.0
+ var spawnzf316: float = 0.0
+ var roadlist316: Array = []
+ var roadready316: bool = false
+ var roadidx316: int = 0
+ var drylist316: Array = []
+ var dryready316: bool = false
+ var dryidx316: int = 0
+ var citydlist316: Array = []
+ var citydready316: bool = false
+ var citydidx316: int = 0
+ var attempts316: Array = []
+ var picks316: Array = []
+ for si316 in range(3):
+  var entry316 = spec316[si316]
+  var radf316: float = float(entry316[0])
+  var kind316: String = String(entry316[1])
+  var picked316: bool = false
+  for t316 in range(80):
+   if picked316:
+    break
+   var sign316: float = 1.0 if (t316 % 2 == 1) else -1.0
+   var offs316: float = 0.45 if kind316 == "sheep" else (-0.4 if kind316 == "poultry" else 0.0)
+   var af316: float = 1.05 + sign316 * floorf(float(t316) / 2.0) * 0.05 + offs316
+   if not citydrready316:
+    var cdpres316: bool = rd316.has("citydr_in")
+    pres316["citydr_present"] = cdpres316
+    if not cdpres316:
+     return _cityfarm_fail_v316(failed316, pres316)
+    var cd316raw = _cityfarm_copy_v316(rd316["citydr_in"])
+    if not _cityfarm_is_num_v316(cd316raw):
+     return _cityfarm_fail_v316(failed316, pres316)
+    citydrf316 = float(cd316raw)
+    citydrready316 = true
+    out316["citydr_present"] = true
+    acts316.append("citydr_present")
+    out316["citydr_in"] = cd316raw
+    acts316.append("citydr_in")
+   var rrf316: float = 178.0 + citydrf316 + radf316 + float(t316 % 5) * 9.0
+   var px316: float = xf316 + cos(af316) * rrf316
+   var pz316: float = zf316 + sin(af316) * rrf316
+   if not is_finite(af316):
+    return _cityfarm_fail_v316(failed316, pres316)
+   if not is_finite(rrf316):
+    return _cityfarm_fail_v316(failed316, pres316)
+   if not is_finite(px316):
+    return _cityfarm_fail_v316(failed316, pres316)
+   if not is_finite(pz316):
+    return _cityfarm_fail_v316(failed316, pres316)
+   var att316: Dictionary = {}
+   att316["spec_idx"] = si316
+   att316["t"] = t316
+   att316["a_out"] = af316
+   att316["rr_out"] = rrf316
+   att316["x_out"] = px316
+   att316["z_out"] = pz316
+   att316["prev_gate_out"] = false
+   att316["road_gate_out"] = null
+   att316["rings_out"] = []
+   att316["ring_good_out"] = false
+   att316["centre_out"] = null
+   att316["good_out"] = false
+   att316["picked_out"] = false
+   var prevg316: bool = false
+   for pick316 in picks316:
+    var pdx316: float = float(pick316[0]) - px316
+    var pdz316: float = float(pick316[1]) - pz316
+    var pdist316: float = sqrt(pdx316 * pdx316 + pdz316 * pdz316)
+    if not is_finite(pdist316):
+     return _cityfarm_fail_v316(failed316, pres316)
+    if not (pdist316 >= 28.0):
+     prevg316 = true
+   att316["prev_gate_out"] = prevg316
+   if prevg316:
+    attempts316.append(att316)
+    continue
+   if not roadready316:
+    var rpres316a: bool = rd316.has("road_in")
+    pres316["road_present"] = rpres316a
+    if not rpres316a:
+     return _cityfarm_fail_v316(failed316, pres316)
+    var rraw316a = rd316["road_in"]
+    if typeof(rraw316a) != TYPE_ARRAY:
+     return _cityfarm_fail_v316(failed316, pres316)
+    roadlist316 = (rraw316a as Array).duplicate(true)
+    roadready316 = true
+    out316["road_present"] = true
+    acts316.append("road_present")
+   if roadidx316 >= roadlist316.size():
+    return _cityfarm_fail_v316(failed316, pres316)
+   var roadraw316a = _cityfarm_copy_v316(roadlist316[roadidx316])
+   roadidx316 += 1
+   if not _cityfarm_is_num_v316(roadraw316a):
+    return _cityfarm_fail_v316(failed316, pres316)
+   var roadf316a: float = float(roadraw316a)
+   var good316: bool = not (radf316 + 8.0 >= roadf316a)
+   att316["road_gate_out"] = good316
+   var rings316: Array = []
+   if good316:
+    for k316 in range(8):
+     if not good316:
+      break
+     var rang316: float = float(k316) * 0.785
+     var rx316: float = px316 + cos(rang316) * radf316
+     var rz316: float = pz316 + sin(rang316) * radf316
+     if not is_finite(rx316):
+      return _cityfarm_fail_v316(failed316, pres316)
+     if not is_finite(rz316):
+      return _cityfarm_fail_v316(failed316, pres316)
+     var ring316: Dictionary = {}
+     ring316["k"] = k316
+     ring316["x_out"] = rx316
+     ring316["z_out"] = rz316
+     ring316["dry_out"] = null
+     ring316["cityd_gate_out"] = null
+     ring316["road_gate_out"] = null
+     ring316["field_gate_out"] = null
+     ring316["mill_gate_out"] = null
+     ring316["spawn_gate_out"] = null
+     ring316["ok_out"] = false
+     var okring316: bool = false
+     if not dryready316:
+      var dpres316a: bool = rd316.has("dry_in")
+      pres316["dry_present"] = dpres316a
+      if not dpres316a:
+       return _cityfarm_fail_v316(failed316, pres316)
+      var draw316a = rd316["dry_in"]
+      if typeof(draw316a) != TYPE_ARRAY:
+       return _cityfarm_fail_v316(failed316, pres316)
+      drylist316 = (draw316a as Array).duplicate(true)
+      dryready316 = true
+      out316["dry_present"] = true
+      acts316.append("dry_present")
+     if dryidx316 >= drylist316.size():
+      return _cityfarm_fail_v316(failed316, pres316)
+     var dryraw316a = _cityfarm_copy_v316(drylist316[dryidx316])
+     dryidx316 += 1
+     var drytruth316a: bool = _hp_paint_truthy_v279(dryraw316a)
+     ring316["dry_out"] = drytruth316a
+     if drytruth316a:
+      if not citydready316:
+       var ccpres316a: bool = rd316.has("cityd_in")
+       pres316["cityd_present"] = ccpres316a
+       if not ccpres316a:
+        return _cityfarm_fail_v316(failed316, pres316)
+       var ccraw316a = rd316["cityd_in"]
+       if typeof(ccraw316a) != TYPE_ARRAY:
+        return _cityfarm_fail_v316(failed316, pres316)
+       citydlist316 = (ccraw316a as Array).duplicate(true)
+       citydready316 = true
+       out316["cityd_present"] = true
+       acts316.append("cityd_present")
+      if citydidx316 >= citydlist316.size():
+       return _cityfarm_fail_v316(failed316, pres316)
+      var craw316a = _cityfarm_copy_v316(citydlist316[citydidx316])
+      citydidx316 += 1
+      if not _cityfarm_is_num_v316(craw316a):
+       return _cityfarm_fail_v316(failed316, pres316)
+      var cf316a: float = float(craw316a)
+      var cthr316a: float = 168.0 + citydrf316
+      if not is_finite(cthr316a):
+       return _cityfarm_fail_v316(failed316, pres316)
+      var cgate316a: bool = not (cthr316a >= cf316a)
+      ring316["cityd_gate_out"] = cgate316a
+      if cgate316a:
+       if roadidx316 >= roadlist316.size():
+        return _cityfarm_fail_v316(failed316, pres316)
+       var roadraw316b = _cityfarm_copy_v316(roadlist316[roadidx316])
+       roadidx316 += 1
+       if not _cityfarm_is_num_v316(roadraw316b):
+        return _cityfarm_fail_v316(failed316, pres316)
+       var roadf316b: float = float(roadraw316b)
+       var rgate316b: bool = not (5.0 >= roadf316b)
+       ring316["road_gate_out"] = rgate316b
+       if rgate316b:
+        var inside316: bool = false
+        for rect316a in fld316:
+         if not (float(rect316a[0]) >= rx316) and not (rx316 >= float(rect316a[2])) and not (float(rect316a[1]) >= rz316) and not (rz316 >= float(rect316a[3])):
+          inside316 = true
+        var fgate316: bool = not inside316
+        ring316["field_gate_out"] = fgate316
+        if fgate316:
+         var near316: bool = false
+         for mpt316a in mill316:
+          var mdx316: float = rx316 - float(mpt316a[0])
+          var mdz316: float = rz316 - float(mpt316a[1])
+          var mdist316: float = sqrt(mdx316 * mdx316 + mdz316 * mdz316)
+          if not is_finite(mdist316):
+           return _cityfarm_fail_v316(failed316, pres316)
+          if not (mdist316 >= 13.0):
+           near316 = true
+         var mgate316: bool = not near316
+         ring316["mill_gate_out"] = mgate316
+         if mgate316:
+          if not spawnready316:
+           var spres316a: bool = rd316.has("spawn_in")
+           pres316["spawn_present"] = spres316a
+           if not spres316a:
+            return _cityfarm_fail_v316(failed316, pres316)
+           var sraw316a = rd316["spawn_in"]
+           if typeof(sraw316a) != TYPE_DICTIONARY:
+            return _cityfarm_fail_v316(failed316, pres316)
+           var spdict316: Dictionary = (sraw316a as Dictionary).duplicate(true)
+           if not spdict316.has("x"):
+            return _cityfarm_fail_v316(failed316, pres316)
+           var sxraw316 = _cityfarm_copy_v316(spdict316["x"])
+           if not _cityfarm_is_num_v316(sxraw316):
+            return _cityfarm_fail_v316(failed316, pres316)
+           if not spdict316.has("z"):
+            return _cityfarm_fail_v316(failed316, pres316)
+           var szraw316 = _cityfarm_copy_v316(spdict316["z"])
+           if not _cityfarm_is_num_v316(szraw316):
+            return _cityfarm_fail_v316(failed316, pres316)
+           spawnxf316 = float(sxraw316)
+           spawnzf316 = float(szraw316)
+           spawnready316 = true
+           out316["spawn_present"] = true
+           acts316.append("spawn_present")
+           out316["spawn_in"] = spdict316
+           acts316.append("spawn_in")
+          var sdx316: float = rx316 - spawnxf316
+          var sdz316: float = rz316 - spawnzf316
+          var sdist316: float = sqrt(sdx316 * sdx316 + sdz316 * sdz316)
+          if not is_finite(sdist316):
+           return _cityfarm_fail_v316(failed316, pres316)
+          var sgate316: bool = not (18.0 >= sdist316)
+          ring316["spawn_gate_out"] = sgate316
+          okring316 = sgate316
+     ring316["ok_out"] = okring316
+     rings316.append(ring316)
+     good316 = okring316
+   att316["rings_out"] = rings316
+   att316["ring_good_out"] = good316
+   if good316:
+    var cent316: Dictionary = {}
+    cent316["k"] = null
+    cent316["x_out"] = px316
+    cent316["z_out"] = pz316
+    cent316["dry_out"] = null
+    cent316["cityd_gate_out"] = null
+    cent316["road_gate_out"] = null
+    cent316["field_gate_out"] = null
+    cent316["mill_gate_out"] = null
+    cent316["spawn_gate_out"] = null
+    cent316["ok_out"] = false
+    var okcent316: bool = false
+    if dryidx316 >= drylist316.size():
+     return _cityfarm_fail_v316(failed316, pres316)
+    var dryraw316b = _cityfarm_copy_v316(drylist316[dryidx316])
+    dryidx316 += 1
+    var drytruth316b: bool = _hp_paint_truthy_v279(dryraw316b)
+    cent316["dry_out"] = drytruth316b
+    if drytruth316b:
+     if citydidx316 >= citydlist316.size():
+      return _cityfarm_fail_v316(failed316, pres316)
+     var craw316b = _cityfarm_copy_v316(citydlist316[citydidx316])
+     citydidx316 += 1
+     if not _cityfarm_is_num_v316(craw316b):
+      return _cityfarm_fail_v316(failed316, pres316)
+     var cf316b: float = float(craw316b)
+     var cthr316b: float = 168.0 + citydrf316
+     if not is_finite(cthr316b):
+      return _cityfarm_fail_v316(failed316, pres316)
+     var cgate316b: bool = not (cthr316b >= cf316b)
+     cent316["cityd_gate_out"] = cgate316b
+     if cgate316b:
+      if roadidx316 >= roadlist316.size():
+       return _cityfarm_fail_v316(failed316, pres316)
+      var roadraw316c = _cityfarm_copy_v316(roadlist316[roadidx316])
+      roadidx316 += 1
+      if not _cityfarm_is_num_v316(roadraw316c):
+       return _cityfarm_fail_v316(failed316, pres316)
+      var roadf316c: float = float(roadraw316c)
+      var rgate316c: bool = not (5.0 >= roadf316c)
+      cent316["road_gate_out"] = rgate316c
+      if rgate316c:
+       var inside316b: bool = false
+       for rect316b in fld316:
+        if not (float(rect316b[0]) >= px316) and not (px316 >= float(rect316b[2])) and not (float(rect316b[1]) >= pz316) and not (pz316 >= float(rect316b[3])):
+         inside316b = true
+       var fgate316b: bool = not inside316b
+       cent316["field_gate_out"] = fgate316b
+       if fgate316b:
+        var near316b: bool = false
+        for mpt316b in mill316:
+         var mdx316b: float = px316 - float(mpt316b[0])
+         var mdz316b: float = pz316 - float(mpt316b[1])
+         var mdist316b: float = sqrt(mdx316b * mdx316b + mdz316b * mdz316b)
+         if not is_finite(mdist316b):
+          return _cityfarm_fail_v316(failed316, pres316)
+         if not (mdist316b >= 13.0):
+          near316b = true
+        var mgate316b: bool = not near316b
+        cent316["mill_gate_out"] = mgate316b
+        if mgate316b:
+         var sdx316b: float = px316 - spawnxf316
+         var sdz316b: float = pz316 - spawnzf316
+         var sdist316b: float = sqrt(sdx316b * sdx316b + sdz316b * sdz316b)
+         if not is_finite(sdist316b):
+          return _cityfarm_fail_v316(failed316, pres316)
+         var sgate316b: bool = not (18.0 >= sdist316b)
+         cent316["spawn_gate_out"] = sgate316b
+         okcent316 = sgate316b
+    cent316["ok_out"] = okcent316
+    att316["centre_out"] = cent316
+    good316 = okcent316
+   att316["good_out"] = good316
+   if good316:
+    att316["picked_out"] = true
+    picks316.append([px316, pz316, radf316, kind316])
+    picked316 = true
+   attempts316.append(att316)
+ out316["attempts_out"] = attempts316
+ acts316.append("attempts_out")
+ out316["picks_out"] = picks316.duplicate(true)
+ acts316.append("picks_out")
+ var groups316: Array = []
+ for pickidx316 in range(picks316.size()):
+  var pkarr316 = picks316[pickidx316]
+  var gx316: float = float(pkarr316[0])
+  var gz316: float = float(pkarr316[1])
+  var grad316: float = float(pkarr316[2])
+  var gkind316: String = String(pkarr316[3])
+  var grp316: Dictionary = {}
+  grp316["kind"] = gkind316
+  grp316["x_out"] = gx316
+  grp316["z_out"] = gz316
+  grp316["rad_out"] = grad316
+  grp316["key_out"] = "city" + gkind316
+  grp316["callback_wording"] = "group placement callback wording only; okC combined with centre distance below rad plus 3, recorded as data and never executed against production values"
+  grp316["callback_gate_out"] = grad316 + 3.0
+  grp316["group_wording"] = "group call wording only; kind, centre, radius, placement callback and key recorded as data and never executed against production values"
+  grp316["k2_wording"] = "k2 assignment wording only; the literal true is recorded as data in k2_out"
+  grp316["k2_out"] = true
+  var kindlen316: int = gkind316.length()
+  grp316["kind_len_out"] = kindlen316
+  grp316["fill_seed_out"] = 4242 + kindlen316
+  var kinds316: Array = []
+  if gkind316 == "cattle":
+   kinds316 = ["cow", "bull", "cow"]
+  elif gkind316 == "sheep":
+   kinds316 = ["sheep", "woolsheep", "sheep", "ram", "raven"]
+  else:
+   kinds316 = ["chicken", "chicken", "goose", "chicken", "goose"]
+  grp316["kinds_out"] = kinds316
+  grp316["fill_wording"] = "fill call wording only; group, chosen kinds and fill seed recorded as data and never executed against production values"
+  grp316["push_wording"] = "output push wording only; the group is recorded as data in groups_out and no production output list is mutated"
+  groups316.append(grp316)
+ out316["groups_out"] = groups316
+ acts316.append("groups_out")
+ out316["return_wording"] = "return wording only; the recorded groups are returned as data in groups_out and no production output list is returned"
+ acts316.append("return_wording")
+ out316["actions"] = acts316
+ return out316
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
