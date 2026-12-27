@@ -47825,6 +47825,152 @@ func _tick_plan_v330(rec330) -> Dictionary:
  out330["actions"] = acts330
  return out330
 
+func _faunatick_copy_v331(v331):
+ if typeof(v331) == TYPE_DICTIONARY:
+  return (v331 as Dictionary).duplicate(true)
+ if typeof(v331) == TYPE_ARRAY:
+  return (v331 as Array).duplicate(true)
+ return v331
+func _faunatick_fail_v331(failed331: Dictionary, pres331: Dictionary) -> Dictionary:
+ var out331: Dictionary = failed331.duplicate(true)
+ if pres331.has("dt_present"):
+  out331["dt_present"] = pres331["dt_present"]
+ if pres331.has("tick_threw_present"):
+  out331["tick_threw_present"] = pres331["tick_threw_present"]
+ out331["actions"] = []
+ return out331
+func _fauna_tick_plan_v331(rec331) -> Dictionary:
+ # F.tick wrapper plus window export and return plus IIFE closing part-002:1541-1543 as caller-record data plan, batch 331.
+ # Preceding bounds: the FR, M4 and SPH declarations at :1518 grouped with F.preload and F.pending at :1519 and tick alone at :1520-1540 (batch 330), the frame section comment at :1517 as a bound note, step at :1511-1516 (batch 329), the TAU and angD declarations at :1487 grouped with think at :1488-1510 (batch 328), the behaviour section comment at :1486 as a bound note, huntTick at :1476-1485 (batch 327), spawnHunt at :1469-1475 (batch 326), huntSite at :1464-1468 (batch 325), perchThink at :1456-1463 (batch 324), the declarations at :1444 with :1445 and crows at :1446-1455 (batch 323), the blank line at :1442 and the comment at :1443 as bound notes, manage at :1429-1441 with the declarations at :1428 (batch 322), and every earlier bound preserved. Following bounds: the blank line at :1544 as a bound note, the next section header at :1545 and the next IIFE from :1546 onward, never executed here.
+ # Executor decision on grouping, settled before writing: the wrapper assignment at :1541 grouped with the window export and return at :1542 and the IIFE closing at :1543 as one caller-record plan, preferred over leaving the closing for a later slice, because the three physical lines form one contiguous tail block with no separator, mirroring the earlier fauna IIFE closing tail taken as one return-plus-close plan; the wrapper body itself is modelled as caller-record data only and is never executed against production values.
+ # Executor decision on binding substitutes: no substitute is taken for F, tick, F.tick, window or String, and every production step stays wording only in literal order; any such name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests. The only caller substitutes are dt_in, tick_threw_present, carried_err_in, caught_in, caught_stack_in and caught_message_in, each consulted only at its literal point below and never modified, with all modelling on deep copies only.
+ # Argument step: dt_in is consulted only at the tick call wording step with presence flag dt_present and no shape or finiteness rule, following the batch 294 height-argument and batch 281 wrapper-argument precedents, because the literal wrapper only passes dt through to the tick call wording and examines it in no way of its own; an absent argument records false presence and null value at that same consultation point with no failure path.
+ # Catch-entry step: tick_threw_present is an optional bool substitute for the outcome of the unexecuted tick trial, consulted once after the tick call wording at the literal catch point; absent or false records that the catch is not entered and every carried and caught field stays null unconsulted, and a present non-bool value fails closed at that consultation only as a documented deviation following the batch 279 presence-gate pattern. No tick success or failure outcome is invented outside this recorded substitute.
+ # Carried error gate: carried_err_in models F.err and is consulted only inside the entered catch, recorded as data deep-copied when dictionary or array with JS truthiness through the proven twin _hp_paint_truthy_v279; an absent carried error records the literal falsy path, and the gate opens only when the carried truthiness is false, exactly as the literal negated test reads it. When the gate stays closed every caught field stays null unconsulted, exactly as the literal block is skipped.
+ # Caught value and stack: inside the open gate, caught_in models the caught value e and is consulted first at the String assignment first operand; caught_stack_in models e.stack and is consulted only when the caught truthiness is true, exactly as the literal guarded read short-circuits, recording null otherwise. err_source_out records stack only when both the caught value and its stack are truthy, and itself otherwise following the literal or-fallback order, with the String conversion itself wording only and no formatted error string recorded.
+ # Warning step: caught_message_in models e.message and is consulted only inside the open gate and only when the caught truthiness is true, exactly where the literal guarded warning argument reads it after the assignment; the warning call itself stays wording only in warn_wording, the animal error tag text stays wording only and is never copied as produced output, and no warning is logged.
+ # Tail steps: the implicit undefined return of the wrapper arrow on the recorded path, the window export, the return of F and the IIFE closing stay wording only in literal tail order after the wrapper steps, following the batch 288 IIFE-tail precedent with no returned-value substitute and no IIFE invocation substitute. The failed template keeps only the recorded presence scalars dt_present and tick_threw_present to the consultation point with empty actions, and the sole documented deviation is the non-bool catch-entry closure at its consultation point.
+ # No tick call, wrapper body execution, String conversion, F.err assignment, console warning, window export, return or IIFE invocation against production values occurs; no production read or write on F, window, tick, String, console or any exported name beyond recorded caller data.
+ var failed331: Dictionary = {}
+ failed331["branch"] = "fauna_tick_failed"
+ failed331["ok"] = true
+ failed331["result"] = false
+ failed331["declaration_wording"] = null
+ failed331["assign_wording"] = null
+ failed331["dt_present"] = null
+ failed331["dt_in"] = null
+ failed331["tick_call_wording"] = null
+ failed331["tick_threw_present"] = null
+ failed331["tick_threw_out"] = null
+ failed331["carried_err_in"] = null
+ failed331["carried_err_truthy"] = null
+ failed331["carried_err_gate"] = null
+ failed331["catch_assign_wording"] = null
+ failed331["caught_in"] = null
+ failed331["caught_truthy"] = null
+ failed331["caught_stack_in"] = null
+ failed331["caught_stack_truthy"] = null
+ failed331["err_source_out"] = null
+ failed331["string_wording"] = null
+ failed331["caught_message_in"] = null
+ failed331["caught_message_truthy"] = null
+ failed331["warn_wording"] = null
+ failed331["wrapper_return_wording"] = null
+ failed331["export_wording"] = null
+ failed331["return_wording"] = null
+ failed331["close_wording"] = null
+ failed331["actions"] = []
+ if typeof(rec331) != TYPE_DICTIONARY:
+  var nr331: Dictionary = failed331.duplicate()
+  nr331["ok"] = false
+  nr331["branch"] = "no_record"
+  return nr331
+ var rd331: Dictionary = rec331 as Dictionary
+ var pres331: Dictionary = {}
+ var dtpres331: bool = false
+ var dtrec331 = null
+ if rd331.has("dt_in"):
+  dtpres331 = true
+  dtrec331 = _faunatick_copy_v331(rd331["dt_in"])
+ pres331["dt_present"] = dtpres331
+ var tickthrew331: bool = false
+ if rd331.has("tick_threw_present"):
+  if typeof(rd331["tick_threw_present"]) != TYPE_BOOL:
+   return _faunatick_fail_v331(failed331, pres331)
+  tickthrew331 = bool(rd331["tick_threw_present"])
+ pres331["tick_threw_present"] = tickthrew331
+ var out331: Dictionary = failed331.duplicate()
+ out331["branch"] = "fauna_tick_recorded"
+ out331["result"] = true
+ out331["declaration_wording"] = "F.tick wrapper declaration wording only; the arrow body is modelled as caller-record data only and never executed against production values"
+ out331["assign_wording"] = "F.tick assignment wording only; no assignment to production F executed and no binding substitute taken"
+ out331["dt_present"] = dtpres331
+ out331["dt_in"] = dtrec331
+ out331["tick_call_wording"] = "tick call inside try wording only with dt passed through as recorded data with no shape or finiteness rule; tick never executed"
+ out331["tick_threw_present"] = tickthrew331
+ out331["tick_threw_out"] = tickthrew331
+ var actions331: Array = ["declaration_wording", "assign_wording", "tick_call_wording"]
+ if tickthrew331:
+  var carriedrec331 = null
+  var carriedtruthy331: bool = false
+  if rd331.has("carried_err_in"):
+   var carriedraw331 = rd331["carried_err_in"]
+   carriedtruthy331 = _hp_paint_truthy_v279(carriedraw331)
+   carriedrec331 = _faunatick_copy_v331(carriedraw331)
+  var carriedgate331: bool = not carriedtruthy331
+  out331["carried_err_in"] = carriedrec331
+  out331["carried_err_truthy"] = carriedtruthy331
+  out331["carried_err_gate"] = carriedgate331
+  if carriedgate331:
+   var caughtrec331 = null
+   var caughttruthy331: bool = false
+   if rd331.has("caught_in"):
+    var caughtraw331 = rd331["caught_in"]
+    caughttruthy331 = _hp_paint_truthy_v279(caughtraw331)
+    caughtrec331 = _faunatick_copy_v331(caughtraw331)
+   var stackrec331 = null
+   var stacktruthy331 = null
+   var sourcerec331: String = "itself"
+   if caughttruthy331:
+    stacktruthy331 = false
+    if rd331.has("caught_stack_in"):
+     var stackraw331 = rd331["caught_stack_in"]
+     stacktruthy331 = _hp_paint_truthy_v279(stackraw331)
+     stackrec331 = _faunatick_copy_v331(stackraw331)
+    if bool(stacktruthy331):
+     sourcerec331 = "stack"
+   var msgrec331 = null
+   var msgtruthy331 = null
+   if caughttruthy331:
+    msgtruthy331 = false
+    if rd331.has("caught_message_in"):
+     var msgraw331 = rd331["caught_message_in"]
+     msgtruthy331 = _hp_paint_truthy_v279(msgraw331)
+     msgrec331 = _faunatick_copy_v331(msgraw331)
+   out331["catch_assign_wording"] = "inside catch under the falsy carried error gate, the carried error assignment wording only; production F.err never written"
+   out331["caught_in"] = caughtrec331
+   out331["caught_truthy"] = caughttruthy331
+   out331["caught_stack_in"] = stackrec331
+   out331["caught_stack_truthy"] = stacktruthy331
+   out331["err_source_out"] = sourcerec331
+   out331["string_wording"] = "String conversion of the guarded stack-or-caught source wording only; String never executed and no formatted error string recorded"
+   out331["caught_message_in"] = msgrec331
+   out331["caught_message_truthy"] = msgtruthy331
+   out331["warn_wording"] = "console warning wording only with the animal error tag in words and the guarded caught message recorded as data; console.warn never executed and no warning logged"
+   actions331.append("catch_assign_wording")
+   actions331.append("string_wording")
+   actions331.append("warn_wording")
+ out331["wrapper_return_wording"] = "wrapper implicit undefined return wording only; no wrapper result value substitute taken"
+ out331["export_wording"] = "window export wording only; no assignment to production window executed and no target substitute taken"
+ out331["return_wording"] = "return F wording only; no returned-value substitute taken and no F read against production values"
+ out331["close_wording"] = "IIFE closing wording only producing the returned F value in words; fauna IIFE never invoked and no invocation substitute taken"
+ actions331.append("wrapper_return_wording")
+ actions331.append("export_wording")
+ actions331.append("return_wording")
+ actions331.append("close_wording")
+ out331["actions"] = actions331
+ return out331
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
