@@ -50997,6 +50997,603 @@ func _benchbasket_plan_v342(rec342) -> Dictionary:
  out342["actions"] = ["declaration_wording", "bench_wording", "basket_wording", "return_wording"]
  return out342
 
+func _dyn20_copy_v343(v343):
+ if typeof(v343) == TYPE_DICTIONARY:
+  return (v343 as Dictionary).duplicate(true)
+ if typeof(v343) == TYPE_ARRAY:
+  return (v343 as Array).duplicate(true)
+ return v343
+func _dyn20_plan_v343(rec343) -> Dictionary:
+ # DYN at part-002:1642 grouped with dyn20 at :1643-1646 and dynTick20 at :1647-1649 as one caller-record data plan, batch 343, slice 235.
+ # Prior bounds: benchGeo at :1639 grouped with basketGeo at :1640 (batch 342, slice 234), the WD, WD2, CAN, CAN2 and CAN3 tables at :1619 grouped with stallGeo at :1620-1638 (batch 341, slice 233), the BX, SPH, CYL and JAR declarations at :1615-1618 (batch 340, slice 232), mergeC alone at :1611-1614 (batch 339, slice 231), the small geometry tools section comment at :1610 as a bound note, the CROWD_FILL declaration at :1602 grouped with vatMat at :1603-1609 (batch 338, slice 230), vatPaint alone at :1596-1601 (batch 337, slice 229), the blank line at :1595 as a bound note, vatLoad alone at :1585-1594 (batch 336, slice 228), the CW declaration at :1581 grouped with rs20 at :1582 and lin at :1583 and the CLO table at :1584 (batch 335, slice 227), the NB declaration at :1565 grouped with nearBuild at :1566-1578 (batch 334, slice 226), golden alone at :1554-1562 (batch 333, slice 225), the V20 opener at :1546 grouped with the initial assignments and tables at :1548-1550 and timeFlow at :1551-1553 (batch 332), and every earlier bound preserved. Following bound: the blank line at :1650, the R2D declaration at :1651 and crowdSetup from :1652 onward, never executed here.
+ # Executor decision on grouping, settled before writing: DYN at :1642 stays grouped with dyn20 at :1643-1646 and dynTick20 at :1647-1649 as proposed, because DYN is the shared near-copy registry declaration bound immediately before dyn20 with no separator, dyn20 pushes a registry record into DYN on its last line and dynTick20 iterates DYN in its loop, on the batch 334 declaration-with-function and batch 318 declarations-with-function precedents. Taking DYN alone, or dyn20 alone without dynTick20, is declined with this reason recorded before writing: both are the disfavoured alternatives in the specification, no separator or intervening reader stands between the declaration and the two functions, and splitting would record a registry declaration without either its only writer or its only reader in this block, so the following bound remains the blank line at :1650.
+ # Executor decision on binding substitutes, settled before writing: no substitute is taken for DYN, dyn20, dynTick20, THREE, Float32Array, Matrix4, Quaternion, Vector3, InstancedMesh or HQ, and every production step stays wording only in literal order; any such name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests. The only caller substitutes consulted are list_in, geo_in, mat_in, l_in, dyn_in, hq_in, tickdyn_in, cxp_in and czp_in, each only at its literal consultation point below, and every modelling step is on recorded copies only and never modifies the caller record. The dyn20 push and the dynTick20 iteration are each modelled on their own caller-supplied registry snapshot (dyn_in for the push base, tickdyn_in for the tick loop), because the plan models each function body against recorded caller data and invents no production sequencing between the two bodies.
+ # dyn20 modelling decision: list_in is consulted first at the literal length test on an array receiver only, with absence or a non-array value failing closed at that point as the sole documented deviation for this consultation because the literal length read is modelled on an array receiver only; an empty list takes the recorded early path dyn20_early on the batch 303 precedent with ok true and result false and no later consultation. geo_in and mat_in are then consulted at the InstancedMesh construction wording step in literal order with presence flags and recorded copies only and no shape or finiteness rule, because the call passes them through without examination. The literal flags are recorded as data only (count start 0, frustumCulled false, castShadow false, receiveShadow true, visible false) with the construction wording only, the matrix buffer length sixteen times the list length is recorded as data only with no array built, and the stride sixteen, the up vector 0, 1, 0 and the initial scale vector 1, 1, 1 are recorded as data only. Each list entry is consulted at its compose step on an array receiver only with a non-array entry failing closed at that entry as a documented deviation; the entry copy is recorded as data with no shape or finiteness rule on its elements because the compose step stays wording only and no element is examined by this plan, the offset i times sixteen is recorded as data computed on the caller index, and the scale is recorded as data by the literal scale-or-one rule with JS truthiness through the proven twin _hp_paint_truthy_v279 and the fallback flag recorded, while no matrix element is composed or invented. l_in is consulted next at the det attach step on a dictionary receiver only with absence or a non-dictionary value failing closed at that point as a documented deviation, its det field is recorded by presence and copy only with no shape rule because the attach stays wording only, and the dyn_in registry base is consulted at the push step with absence modelled as an empty list and a present non-array value failing closed as a documented deviation; the modelled registry record stores the wording-only products im and M as null, the mapped P pairs of entry elements 0 and 2 as data (absent elements recorded null), and L as a copy of l_in, with the push itself wording only and the modelled list recorded as data in dyn_after_out.
+ # dynTick20 modelling decision: hq_in is consulted once at the literal radius choice with presence flag, recorded copy and JS truthiness through the same proven twin, absence following the literal falsy path with radius 55 recorded as a documented modelling choice, the chosen radius 95 or 55 and its square recorded as data only, and the HQ call itself wording only. tickdyn_in is consulted at the loop entry with absence modelled as an empty loop and a present non-array value failing closed as a documented deviation. Each tick record must be a dictionary at its L read with a non-dictionary record failing closed as a documented deviation; absence of L, of its g field, or a falsy parent field records the skipped_detached path for that record with all later fields null exactly as the literal continue does, while a present non-dictionary L at the g read or a present non-dictionary g at the parent read fails closed as documented deviations because those reads are modelled on dictionary receivers only. Only on an attached record is P consulted on an array receiver only with absence or a non-array value failing closed at the length point as a documented deviation, each P entry is consulted on an array receiver only, and its two elements then cxp_in and czp_in in literal subtraction order are consulted on present finite numeric receivers only at their first computational uses with absence or non-finite values failing closed as documented deviations; cxp_in and czp_in are each consulted once at the first entry that reaches them and reused after. Differences, squares, sums and the radius comparison are computed on caller substitutes only with finiteness checked at each step and failure closed at the failing calculation instead of publishing unbounded values, the below-radius gate is recorded in not-at-or-above negation form, and the sixteen-float copy itself stays wording only with the destination index and copied count sixteen recorded as data per in-radius entry. The M field is consulted only at the first in-radius entry of a record on an array receiver only with absence or a non-array value failing closed at that point as a documented deviation, and no matrix value is copied or recorded. Count, visible and needsUpdate are recorded as data with their assignments wording only in literal order after the entry loop.
+ # Failed-template decision: the failed template keeps only the presence scalars recorded to the consultation point, with empty actions and all value, record and wording fields null, and no err substitute is taken because neither dyn20 nor dynTick20 has a try. No InstancedMesh construction, matrix composition, det attach, DYN push or tick copying against production values occurs; no production read or write on DYN, dyn20, dynTick20, THREE, Float32Array, Matrix4, Quaternion, Vector3, InstancedMesh, HQ or any exported name beyond recorded caller data occurs, and no matrix element, position, radius outcome or registry record is invented outside the recorded data.
+ var failed343: Dictionary = {}
+ failed343["branch"] = "dyn_failed"
+ failed343["ok"] = true
+ failed343["result"] = false
+ failed343["declaration_wording"] = null
+ failed343["list_present"] = null
+ failed343["list_in"] = null
+ failed343["list_length_out"] = null
+ failed343["early_wording"] = null
+ failed343["build_wording"] = null
+ failed343["geo_present"] = null
+ failed343["geo_in"] = null
+ failed343["mat_present"] = null
+ failed343["mat_in"] = null
+ failed343["im_count_start_out"] = null
+ failed343["frustum_culled_out"] = null
+ failed343["cast_shadow_out"] = null
+ failed343["receive_shadow_out"] = null
+ failed343["im_visible_start_out"] = null
+ failed343["m_length_out"] = null
+ failed343["stride_out"] = null
+ failed343["up_out"] = null
+ failed343["s_init_out"] = null
+ failed343["entries_out"] = null
+ failed343["entry_count_out"] = null
+ failed343["compose_wording"] = null
+ failed343["det_wording"] = null
+ failed343["l_present"] = null
+ failed343["l_in"] = null
+ failed343["det_present"] = null
+ failed343["det_in"] = null
+ failed343["push_wording"] = null
+ failed343["dyn_present"] = null
+ failed343["dyn_after_out"] = null
+ failed343["registry_out"] = null
+ failed343["registry_keys_out"] = null
+ failed343["hq_present"] = null
+ failed343["hq_in"] = null
+ failed343["hq_truthy_out"] = null
+ failed343["radius_out"] = null
+ failed343["radius2_out"] = null
+ failed343["tickdyn_present"] = null
+ failed343["tick_records_out"] = null
+ failed343["tick_count_out"] = null
+ failed343["cxp_present"] = null
+ failed343["cxp_in"] = null
+ failed343["czp_present"] = null
+ failed343["czp_in"] = null
+ failed343["tick_wording"] = null
+ failed343["return_wording"] = null
+ failed343["bad_field_out"] = null
+ failed343["bad_index_out"] = null
+ failed343["actions"] = null
+ if typeof(rec343) != TYPE_DICTIONARY:
+  var nr343: Dictionary = failed343.duplicate(true)
+  nr343["ok"] = false
+  nr343["branch"] = "no_record"
+  return nr343
+ var out343: Dictionary = failed343.duplicate(true)
+ out343["branch"] = "dyn_recorded"
+ out343["result"] = true
+ out343["declaration_wording"] = "DYN and dyn declarations wording only; the DYN registry declaration and both function declarations are never bound or called against production values"
+ if not rec343.has("list_in"):
+  var f343a: Dictionary = failed343.duplicate(true)
+  f343a["list_present"] = false
+  f343a["bad_field_out"] = "list"
+  f343a["actions"] = []
+  return f343a
+ out343["list_present"] = true
+ var list343v = rec343["list_in"]
+ if typeof(list343v) != TYPE_ARRAY:
+  var f343b: Dictionary = failed343.duplicate(true)
+  f343b["list_present"] = true
+  f343b["bad_field_out"] = "list"
+  f343b["actions"] = []
+  return f343b
+ var list343: Array = _dyn20_copy_v343(list343v)
+ out343["list_in"] = _dyn20_copy_v343(list343v)
+ out343["list_length_out"] = list343.size()
+ if list343.size() == 0:
+  out343["branch"] = "dyn20_early"
+  out343["result"] = false
+  out343["early_wording"] = "empty list early return wording only; the dyn20 return on an empty list stays in words and no later step is consulted"
+  out343["actions"] = ["declaration_wording", "early_wording"]
+  return out343
+ if rec343.has("geo_in"):
+  out343["geo_present"] = true
+  out343["geo_in"] = _dyn20_copy_v343(rec343["geo_in"])
+ else:
+  out343["geo_present"] = false
+ if rec343.has("mat_in"):
+  out343["mat_present"] = true
+  out343["mat_in"] = _dyn20_copy_v343(rec343["mat_in"])
+ else:
+  out343["mat_present"] = false
+ out343["build_wording"] = "build wording only; the InstancedMesh construction, flag assignments and scratch object creations stay in words and no mesh or array is built against production values"
+ out343["im_count_start_out"] = 0
+ out343["frustum_culled_out"] = false
+ out343["cast_shadow_out"] = false
+ out343["receive_shadow_out"] = true
+ out343["im_visible_start_out"] = false
+ out343["m_length_out"] = 16 * list343.size()
+ out343["stride_out"] = 16
+ out343["up_out"] = _dyn20_copy_v343([0, 1, 0])
+ out343["s_init_out"] = _dyn20_copy_v343([1, 1, 1])
+ var entries343: Array = []
+ var pairs343: Array = []
+ for idx343 in range(list343.size()):
+  var e343v = list343[idx343]
+  if typeof(e343v) != TYPE_ARRAY:
+   var f343c: Dictionary = failed343.duplicate(true)
+   f343c["list_present"] = true
+   f343c["geo_present"] = out343["geo_present"]
+   f343c["mat_present"] = out343["mat_present"]
+   f343c["bad_field_out"] = "entry"
+   f343c["bad_index_out"] = idx343
+   f343c["actions"] = []
+   return f343c
+  var e343: Array = e343v
+  var e4present343: bool = e343.size() > 4
+  var e4v343 = e343[4] if e4present343 else null
+  var e4truthy343: bool = _hp_paint_truthy_v279(e4v343) if e4present343 else false
+  var erec343: Dictionary = {}
+  erec343["index"] = idx343
+  erec343["e_out"] = _dyn20_copy_v343(e343v)
+  erec343["offset_out"] = idx343 * 16
+  erec343["scale_fallback_out"] = not e4truthy343
+  if e4truthy343:
+   erec343["scale_out"] = _dyn20_copy_v343(e4v343)
+  else:
+   erec343["scale_out"] = 1
+  entries343.append(erec343)
+  var pair343: Array = []
+  if e343.size() > 0:
+   pair343.append(_dyn20_copy_v343(e343[0]))
+  else:
+   pair343.append(null)
+  if e343.size() > 2:
+   pair343.append(_dyn20_copy_v343(e343[2]))
+  else:
+   pair343.append(null)
+  pairs343.append(pair343)
+ out343["entries_out"] = entries343
+ out343["entry_count_out"] = entries343.size()
+ out343["compose_wording"] = "compose wording only; the per-entry matrix composition and array writes stay in words and no matrix element is composed against production values"
+ if not rec343.has("l_in"):
+  var f343d: Dictionary = failed343.duplicate(true)
+  f343d["list_present"] = true
+  f343d["geo_present"] = out343["geo_present"]
+  f343d["mat_present"] = out343["mat_present"]
+  f343d["l_present"] = false
+  f343d["bad_field_out"] = "l"
+  f343d["actions"] = []
+  return f343d
+ var lv343 = rec343["l_in"]
+ if typeof(lv343) != TYPE_DICTIONARY:
+  var f343e: Dictionary = failed343.duplicate(true)
+  f343e["list_present"] = true
+  f343e["geo_present"] = out343["geo_present"]
+  f343e["mat_present"] = out343["mat_present"]
+  f343e["l_present"] = true
+  f343e["bad_field_out"] = "l"
+  f343e["actions"] = []
+  return f343e
+ out343["l_present"] = true
+ out343["l_in"] = _dyn20_copy_v343(lv343)
+ var ld343: Dictionary = lv343
+ if ld343.has("det"):
+  out343["det_present"] = true
+  out343["det_in"] = _dyn20_copy_v343(ld343["det"])
+ else:
+  out343["det_present"] = false
+ out343["det_wording"] = "det attach wording only; adding the mesh to the det collection stays in words and no mesh is attached against production values"
+ var dynmodel343: Array = []
+ if rec343.has("dyn_in"):
+  out343["dyn_present"] = true
+  var dynv343 = rec343["dyn_in"]
+  if typeof(dynv343) != TYPE_ARRAY:
+   var f343f: Dictionary = failed343.duplicate(true)
+   f343f["list_present"] = true
+   f343f["geo_present"] = out343["geo_present"]
+   f343f["mat_present"] = out343["mat_present"]
+   f343f["l_present"] = true
+   f343f["dyn_present"] = true
+   f343f["bad_field_out"] = "dyn"
+   f343f["actions"] = []
+   return f343f
+  dynmodel343 = _dyn20_copy_v343(dynv343)
+ else:
+  out343["dyn_present"] = false
+ var reg343: Dictionary = {}
+ reg343["im"] = null
+ reg343["M"] = null
+ reg343["P"] = _dyn20_copy_v343(pairs343)
+ reg343["L"] = _dyn20_copy_v343(lv343)
+ out343["registry_out"] = _dyn20_copy_v343(reg343)
+ out343["registry_keys_out"] = ["im", "M", "P", "L"]
+ dynmodel343.append(_dyn20_copy_v343(reg343))
+ out343["dyn_after_out"] = _dyn20_copy_v343(dynmodel343)
+ out343["push_wording"] = "registry push wording only; pushing the record into the shared registry stays in words and no production registry is written"
+ if rec343.has("hq_in"):
+  out343["hq_present"] = true
+  out343["hq_in"] = _dyn20_copy_v343(rec343["hq_in"])
+  out343["hq_truthy_out"] = _hp_paint_truthy_v279(rec343["hq_in"])
+ else:
+  out343["hq_present"] = false
+  out343["hq_truthy_out"] = false
+ if out343["hq_truthy_out"]:
+  out343["radius_out"] = 95
+ else:
+  out343["radius_out"] = 55
+ out343["radius2_out"] = out343["radius_out"] * out343["radius_out"]
+ var tickmodel343: Array = []
+ if rec343.has("tickdyn_in"):
+  out343["tickdyn_present"] = true
+  if typeof(rec343["tickdyn_in"]) != TYPE_ARRAY:
+   var f343g: Dictionary = failed343.duplicate(true)
+   f343g["list_present"] = true
+   f343g["geo_present"] = out343["geo_present"]
+   f343g["mat_present"] = out343["mat_present"]
+   f343g["l_present"] = true
+   f343g["dyn_present"] = out343["dyn_present"]
+   f343g["hq_present"] = out343["hq_present"]
+   f343g["tickdyn_present"] = true
+   f343g["bad_field_out"] = "tickdyn"
+   f343g["actions"] = []
+   return f343g
+  tickmodel343 = _dyn20_copy_v343(rec343["tickdyn_in"])
+ else:
+  out343["tickdyn_present"] = false
+ var tickrecs343: Array = []
+ var cxpdone343: bool = false
+ var czpdone343: bool = false
+ var cxpf343: float = 0.0
+ var czpf343: float = 0.0
+ for j343 in range(tickmodel343.size()):
+  var trecv343 = tickmodel343[j343]
+  if typeof(trecv343) != TYPE_DICTIONARY:
+   var f343h: Dictionary = failed343.duplicate(true)
+   f343h["list_present"] = true
+   f343h["geo_present"] = out343["geo_present"]
+   f343h["mat_present"] = out343["mat_present"]
+   f343h["l_present"] = true
+   f343h["dyn_present"] = out343["dyn_present"]
+   f343h["hq_present"] = out343["hq_present"]
+   f343h["tickdyn_present"] = true
+   f343h["cxp_present"] = out343["cxp_present"]
+   f343h["czp_present"] = out343["czp_present"]
+   f343h["bad_field_out"] = "tick_record"
+   f343h["bad_index_out"] = j343
+   f343h["actions"] = []
+   return f343h
+  var trec343: Dictionary = trecv343
+  var trecord343: Dictionary = {}
+  trecord343["index"] = j343
+  trecord343["branch"] = "skipped_detached"
+  trecord343["l_present"] = false
+  trecord343["g_present"] = false
+  trecord343["parent_present"] = false
+  trecord343["parent_in"] = null
+  trecord343["parent_truthy_out"] = false
+  trecord343["im_present"] = false
+  trecord343["m_present"] = false
+  trecord343["p_present"] = false
+  trecord343["entries_out"] = null
+  trecord343["count_out"] = null
+  trecord343["visible_out"] = null
+  trecord343["needs_update_out"] = null
+  var skip343: bool = false
+  if not trec343.has("L"):
+   skip343 = true
+  else:
+   trecord343["l_present"] = true
+   var tl343 = trec343["L"]
+   if typeof(tl343) != TYPE_DICTIONARY:
+    var f343i: Dictionary = failed343.duplicate(true)
+    f343i["list_present"] = true
+    f343i["geo_present"] = out343["geo_present"]
+    f343i["mat_present"] = out343["mat_present"]
+    f343i["l_present"] = true
+    f343i["dyn_present"] = out343["dyn_present"]
+    f343i["hq_present"] = out343["hq_present"]
+    f343i["tickdyn_present"] = true
+    f343i["cxp_present"] = out343["cxp_present"]
+    f343i["czp_present"] = out343["czp_present"]
+    f343i["bad_field_out"] = "tick_l"
+    f343i["bad_index_out"] = j343
+    f343i["actions"] = []
+    return f343i
+   var tld343: Dictionary = tl343
+   if not tld343.has("g"):
+    skip343 = true
+   else:
+    trecord343["g_present"] = true
+    var tg343 = tld343["g"]
+    if typeof(tg343) != TYPE_DICTIONARY:
+     var f343j: Dictionary = failed343.duplicate(true)
+     f343j["list_present"] = true
+     f343j["geo_present"] = out343["geo_present"]
+     f343j["mat_present"] = out343["mat_present"]
+     f343j["l_present"] = true
+     f343j["dyn_present"] = out343["dyn_present"]
+     f343j["hq_present"] = out343["hq_present"]
+     f343j["tickdyn_present"] = true
+     f343j["cxp_present"] = out343["cxp_present"]
+     f343j["czp_present"] = out343["czp_present"]
+     f343j["bad_field_out"] = "tick_g"
+     f343j["bad_index_out"] = j343
+     f343j["actions"] = []
+     return f343j
+    var tgd343: Dictionary = tg343
+    if tgd343.has("parent"):
+     trecord343["parent_present"] = true
+     trecord343["parent_in"] = _dyn20_copy_v343(tgd343["parent"])
+     trecord343["parent_truthy_out"] = _hp_paint_truthy_v279(tgd343["parent"])
+     if not trecord343["parent_truthy_out"]:
+      skip343 = true
+    else:
+     skip343 = true
+  if skip343:
+   tickrecs343.append(trecord343)
+   continue
+  trecord343["branch"] = "recorded"
+  if trec343.has("im"):
+   trecord343["im_present"] = true
+  if not trec343.has("P"):
+   var f343k: Dictionary = failed343.duplicate(true)
+   f343k["list_present"] = true
+   f343k["geo_present"] = out343["geo_present"]
+   f343k["mat_present"] = out343["mat_present"]
+   f343k["l_present"] = true
+   f343k["dyn_present"] = out343["dyn_present"]
+   f343k["hq_present"] = out343["hq_present"]
+   f343k["tickdyn_present"] = true
+   f343k["cxp_present"] = out343["cxp_present"]
+   f343k["czp_present"] = out343["czp_present"]
+   f343k["bad_field_out"] = "tick_p"
+   f343k["bad_index_out"] = j343
+   f343k["actions"] = []
+   return f343k
+  trecord343["p_present"] = true
+  if typeof(trec343["P"]) != TYPE_ARRAY:
+   var f343l: Dictionary = failed343.duplicate(true)
+   f343l["list_present"] = true
+   f343l["geo_present"] = out343["geo_present"]
+   f343l["mat_present"] = out343["mat_present"]
+   f343l["l_present"] = true
+   f343l["dyn_present"] = out343["dyn_present"]
+   f343l["hq_present"] = out343["hq_present"]
+   f343l["tickdyn_present"] = true
+   f343l["cxp_present"] = out343["cxp_present"]
+   f343l["czp_present"] = out343["czp_present"]
+   f343l["bad_field_out"] = "tick_p"
+   f343l["bad_index_out"] = j343
+   f343l["actions"] = []
+   return f343l
+  var plist343: Array = trec343["P"]
+  var tentries343: Array = []
+  var n343: int = 0
+  var mdone343: bool = false
+  for pi343 in range(plist343.size()):
+   var pentv343 = plist343[pi343]
+   if typeof(pentv343) != TYPE_ARRAY:
+    var f343m: Dictionary = failed343.duplicate(true)
+    f343m["list_present"] = true
+    f343m["geo_present"] = out343["geo_present"]
+    f343m["mat_present"] = out343["mat_present"]
+    f343m["l_present"] = true
+    f343m["dyn_present"] = out343["dyn_present"]
+    f343m["hq_present"] = out343["hq_present"]
+    f343m["tickdyn_present"] = true
+    f343m["cxp_present"] = out343["cxp_present"]
+    f343m["czp_present"] = out343["czp_present"]
+    f343m["bad_field_out"] = "tick_p_entry"
+    f343m["bad_index_out"] = pi343
+    f343m["actions"] = []
+    return f343m
+   var pent343: Array = pentv343
+   var px343 = pent343[0] if pent343.size() > 0 else null
+   if typeof(px343) != TYPE_INT and typeof(px343) != TYPE_FLOAT:
+    var f343n: Dictionary = failed343.duplicate(true)
+    f343n["list_present"] = true
+    f343n["geo_present"] = out343["geo_present"]
+    f343n["mat_present"] = out343["mat_present"]
+    f343n["l_present"] = true
+    f343n["dyn_present"] = out343["dyn_present"]
+    f343n["hq_present"] = out343["hq_present"]
+    f343n["tickdyn_present"] = true
+    f343n["cxp_present"] = out343["cxp_present"]
+    f343n["czp_present"] = out343["czp_present"]
+    f343n["bad_field_out"] = "tick_px"
+    f343n["bad_index_out"] = pi343
+    f343n["actions"] = []
+    return f343n
+   var pxf343: float = float(px343)
+   if not is_finite(pxf343):
+    var f343o: Dictionary = failed343.duplicate(true)
+    f343o["list_present"] = true
+    f343o["geo_present"] = out343["geo_present"]
+    f343o["mat_present"] = out343["mat_present"]
+    f343o["l_present"] = true
+    f343o["dyn_present"] = out343["dyn_present"]
+    f343o["hq_present"] = out343["hq_present"]
+    f343o["tickdyn_present"] = true
+    f343o["cxp_present"] = out343["cxp_present"]
+    f343o["czp_present"] = out343["czp_present"]
+    f343o["bad_field_out"] = "tick_px"
+    f343o["bad_index_out"] = pi343
+    f343o["actions"] = []
+    return f343o
+   if not cxpdone343:
+    cxpdone343 = true
+    if not rec343.has("cxp_in"):
+     out343["cxp_present"] = false
+     var f343p: Dictionary = failed343.duplicate(true)
+     for pk343 in ["list_present", "geo_present", "mat_present", "l_present", "dyn_present", "hq_present", "tickdyn_present", "cxp_present", "czp_present"]:
+      f343p[pk343] = out343[pk343]
+     f343p["bad_field_out"] = "cxp"
+     f343p["bad_index_out"] = pi343
+     f343p["actions"] = []
+     return f343p
+    out343["cxp_present"] = true
+    var cxpv343 = rec343["cxp_in"]
+    if typeof(cxpv343) != TYPE_INT and typeof(cxpv343) != TYPE_FLOAT:
+     var f343q: Dictionary = failed343.duplicate(true)
+     for pk343 in ["list_present", "geo_present", "mat_present", "l_present", "dyn_present", "hq_present", "tickdyn_present", "cxp_present", "czp_present"]:
+      f343q[pk343] = out343[pk343]
+     f343q["bad_field_out"] = "cxp"
+     f343q["bad_index_out"] = pi343
+     f343q["actions"] = []
+     return f343q
+    cxpf343 = float(cxpv343)
+    if not is_finite(cxpf343):
+     var f343r: Dictionary = failed343.duplicate(true)
+     for pk343 in ["list_present", "geo_present", "mat_present", "l_present", "dyn_present", "hq_present", "tickdyn_present", "cxp_present", "czp_present"]:
+      f343r[pk343] = out343[pk343]
+     f343r["bad_field_out"] = "cxp"
+     f343r["bad_index_out"] = pi343
+     f343r["actions"] = []
+     return f343r
+    out343["cxp_in"] = _dyn20_copy_v343(cxpv343)
+   var dx343: float = pxf343 - cxpf343
+   if not is_finite(dx343):
+    var f343s: Dictionary = failed343.duplicate(true)
+    for pk343 in ["list_present", "geo_present", "mat_present", "l_present", "dyn_present", "hq_present", "tickdyn_present", "cxp_present", "czp_present"]:
+     f343s[pk343] = out343[pk343]
+    f343s["bad_field_out"] = "tick_dx"
+    f343s["bad_index_out"] = pi343
+    f343s["actions"] = []
+    return f343s
+   var pz343 = pent343[1] if pent343.size() > 1 else null
+   if typeof(pz343) != TYPE_INT and typeof(pz343) != TYPE_FLOAT:
+    var f343t: Dictionary = failed343.duplicate(true)
+    for pk343 in ["list_present", "geo_present", "mat_present", "l_present", "dyn_present", "hq_present", "tickdyn_present", "cxp_present", "czp_present"]:
+     f343t[pk343] = out343[pk343]
+    f343t["bad_field_out"] = "tick_pz"
+    f343t["bad_index_out"] = pi343
+    f343t["actions"] = []
+    return f343t
+   var pzf343: float = float(pz343)
+   if not is_finite(pzf343):
+    var f343u: Dictionary = failed343.duplicate(true)
+    for pk343 in ["list_present", "geo_present", "mat_present", "l_present", "dyn_present", "hq_present", "tickdyn_present", "cxp_present", "czp_present"]:
+     f343u[pk343] = out343[pk343]
+    f343u["bad_field_out"] = "tick_pz"
+    f343u["bad_index_out"] = pi343
+    f343u["actions"] = []
+    return f343u
+   if not czpdone343:
+    czpdone343 = true
+    if not rec343.has("czp_in"):
+     out343["czp_present"] = false
+     var f343v: Dictionary = failed343.duplicate(true)
+     for pk343 in ["list_present", "geo_present", "mat_present", "l_present", "dyn_present", "hq_present", "tickdyn_present", "cxp_present", "czp_present"]:
+      f343v[pk343] = out343[pk343]
+     f343v["bad_field_out"] = "czp"
+     f343v["bad_index_out"] = pi343
+     f343v["actions"] = []
+     return f343v
+    out343["czp_present"] = true
+    var czpv343 = rec343["czp_in"]
+    if typeof(czpv343) != TYPE_INT and typeof(czpv343) != TYPE_FLOAT:
+     var f343w: Dictionary = failed343.duplicate(true)
+     for pk343 in ["list_present", "geo_present", "mat_present", "l_present", "dyn_present", "hq_present", "tickdyn_present", "cxp_present", "czp_present"]:
+      f343w[pk343] = out343[pk343]
+     f343w["bad_field_out"] = "czp"
+     f343w["bad_index_out"] = pi343
+     f343w["actions"] = []
+     return f343w
+    czpf343 = float(czpv343)
+    if not is_finite(czpf343):
+     var f343x: Dictionary = failed343.duplicate(true)
+     for pk343 in ["list_present", "geo_present", "mat_present", "l_present", "dyn_present", "hq_present", "tickdyn_present", "cxp_present", "czp_present"]:
+      f343x[pk343] = out343[pk343]
+     f343x["bad_field_out"] = "czp"
+     f343x["bad_index_out"] = pi343
+     f343x["actions"] = []
+     return f343x
+    out343["czp_in"] = _dyn20_copy_v343(czpv343)
+   var dz343: float = pzf343 - czpf343
+   if not is_finite(dz343):
+    var f343y: Dictionary = failed343.duplicate(true)
+    for pk343 in ["list_present", "geo_present", "mat_present", "l_present", "dyn_present", "hq_present", "tickdyn_present", "cxp_present", "czp_present"]:
+     f343y[pk343] = out343[pk343]
+    f343y["bad_field_out"] = "tick_dz"
+    f343y["bad_index_out"] = pi343
+    f343y["actions"] = []
+    return f343y
+   var dx2v343: float = dx343 * dx343
+   if not is_finite(dx2v343):
+    var f343z: Dictionary = failed343.duplicate(true)
+    for pk343 in ["list_present", "geo_present", "mat_present", "l_present", "dyn_present", "hq_present", "tickdyn_present", "cxp_present", "czp_present"]:
+     f343z[pk343] = out343[pk343]
+    f343z["bad_field_out"] = "tick_dist2"
+    f343z["bad_index_out"] = pi343
+    f343z["actions"] = []
+    return f343z
+   var dz2v343: float = dz343 * dz343
+   if not is_finite(dz2v343):
+    var f343aa: Dictionary = failed343.duplicate(true)
+    for pk343 in ["list_present", "geo_present", "mat_present", "l_present", "dyn_present", "hq_present", "tickdyn_present", "cxp_present", "czp_present"]:
+     f343aa[pk343] = out343[pk343]
+    f343aa["bad_field_out"] = "tick_dist2"
+    f343aa["bad_index_out"] = pi343
+    f343aa["actions"] = []
+    return f343aa
+   var dist2v343: float = dx2v343 + dz2v343
+   if not is_finite(dist2v343):
+    var f343ab: Dictionary = failed343.duplicate(true)
+    for pk343 in ["list_present", "geo_present", "mat_present", "l_present", "dyn_present", "hq_present", "tickdyn_present", "cxp_present", "czp_present"]:
+     f343ab[pk343] = out343[pk343]
+    f343ab["bad_field_out"] = "tick_dist2"
+    f343ab["bad_index_out"] = pi343
+    f343ab["actions"] = []
+    return f343ab
+   var below343: bool = not (dist2v343 >= float(out343["radius2_out"]))
+   var tentry343: Dictionary = {}
+   tentry343["index"] = pi343
+   tentry343["px_out"] = _dyn20_copy_v343(px343)
+   tentry343["pz_out"] = _dyn20_copy_v343(pz343)
+   tentry343["dx_out"] = dx343
+   tentry343["dz_out"] = dz343
+   tentry343["dist2_out"] = dist2v343
+   tentry343["below_out"] = below343
+   if below343:
+    if not mdone343:
+     mdone343 = true
+     if not trec343.has("M"):
+      var f343ac: Dictionary = failed343.duplicate(true)
+      for pk343 in ["list_present", "geo_present", "mat_present", "l_present", "dyn_present", "hq_present", "tickdyn_present", "cxp_present", "czp_present"]:
+       f343ac[pk343] = out343[pk343]
+      f343ac["bad_field_out"] = "tick_m"
+      f343ac["bad_index_out"] = j343
+      f343ac["actions"] = []
+      return f343ac
+     trecord343["m_present"] = true
+     if typeof(trec343["M"]) != TYPE_ARRAY:
+      var f343ad: Dictionary = failed343.duplicate(true)
+      for pk343 in ["list_present", "geo_present", "mat_present", "l_present", "dyn_present", "hq_present", "tickdyn_present", "cxp_present", "czp_present"]:
+       f343ad[pk343] = out343[pk343]
+      f343ad["bad_field_out"] = "tick_m"
+      f343ad["bad_index_out"] = j343
+      f343ad["actions"] = []
+      return f343ad
+    tentry343["dest_out"] = n343
+    tentry343["copied_out"] = 16
+    n343 += 1
+   else:
+    tentry343["dest_out"] = null
+    tentry343["copied_out"] = 0
+   tentries343.append(tentry343)
+  trecord343["entries_out"] = tentries343
+  trecord343["count_out"] = n343
+  trecord343["visible_out"] = n343 != 0
+  trecord343["needs_update_out"] = true
+  tickrecs343.append(trecord343)
+ out343["tick_records_out"] = tickrecs343
+ out343["tick_count_out"] = tickrecs343.size()
+ out343["tick_wording"] = "tick wording only; the per-record matrix copies and the count, visible and needsUpdate assignments stay in words and no instance matrix is touched against production values"
+ out343["return_wording"] = "implicit returns wording only; both function returns stay in words and no production registry or mesh is touched"
+ out343["actions"] = ["declaration_wording", "build_wording", "compose_wording", "det_wording", "push_wording", "tick_wording", "return_wording"]
+ return out343
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and

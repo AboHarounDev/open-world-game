@@ -21888,3 +21888,78 @@ func _run() -> void:
 	expect(res342y3["branch"] == "no_record" and res342y3["ok"] == false, "342y3 string record")
 	var res342y4: Dictionary = game._benchbasket_plan_v342(342)
 	expect(res342y4["branch"] == "no_record" and res342y4["ok"] == false and res342y4["result"] == false, "342y4 int record")
+	var rec343a: Dictionary = {"DYN": "bad343dyn", "dyn20": "bad343dyn20", "dynTick20": "bad343tick", "THREE": "bad343three", "Float32Array": "bad343f32", "Matrix4": "bad343m4", "Quaternion": "bad343q", "Vector3": "bad343v3", "InstancedMesh": "bad343im", "HQ": "bad343hq", "list_in": [[10.0, 2.0, 20.0, 0.5, 2.0], [30.0, 3.0, 40.0, 1.5, 0.0], [50.0, 4.0, 60.0, 2.5]], "geo_in": {"kind": "geo343"}, "mat_in": "mat343", "l_in": {"det": {"det": 343}, "name": "L343"}, "dyn_in": [{"im": "old343", "M": [], "P": [[0.0, 0.0]], "L": {"g": {"parent": true}}}], "hq_in": true, "cxp_in": 10.0, "czp_in": 20.0, "tickdyn_in": [{"L": {"g": {"parent": {"p": 1}}}, "im": {"im": 1}, "P": [[10.0, 20.0], [200.0, 20.0], [10.0, 60.0]], "M": [1, 2, 3]}, {"L": {"g": {}}, "P": [[1, 2]]}, {"P": [[1, 2]]}, {"L": {"g": {"parent": 0}}, "P": [[1, 2]]}]}
+	var res343a: Dictionary = game._dyn20_plan_v343(rec343a)
+	expect(res343a["branch"] == "dyn_recorded" and res343a["ok"] == true and res343a["result"] == true and res343a.size() == 52 and res343a["actions"].size() == 7 and res343a["bad_field_out"] == null, "343a1 full recorded size actions")
+	expect(res343a["list_length_out"] == 3 and res343a["m_length_out"] == 48 and res343a["stride_out"] == 16 and res343a["up_out"] == [0, 1, 0] and res343a["s_init_out"] == [1, 1, 1] and res343a["im_count_start_out"] == 0 and res343a["frustum_culled_out"] == false and res343a["cast_shadow_out"] == false and res343a["receive_shadow_out"] == true and res343a["im_visible_start_out"] == false, "343a2 literal flags and lengths")
+	var entries343a: Array = res343a["entries_out"]
+	expect(entries343a.size() == 3 and entries343a[0]["scale_out"] == 2.0 and entries343a[0]["scale_fallback_out"] == false and entries343a[0]["offset_out"] == 0 and entries343a[1]["scale_out"] == 1 and entries343a[1]["scale_fallback_out"] == true and entries343a[1]["offset_out"] == 16 and entries343a[2]["scale_out"] == 1 and entries343a[2]["scale_fallback_out"] == true and entries343a[2]["offset_out"] == 32 and entries343a[2]["e_out"] == [50.0, 4.0, 60.0, 2.5], "343a3 entry scales offsets fallback")
+	var reg343a: Dictionary = res343a["registry_out"]
+	var dynafter343a: Array = res343a["dyn_after_out"]
+	expect(reg343a.keys() == ["im", "M", "P", "L"] and reg343a["im"] == null and reg343a["M"] == null and reg343a["P"] == [[10.0, 20.0], [30.0, 40.0], [50.0, 60.0]] and reg343a["L"] == {"det": {"det": 343}, "name": "L343"} and dynafter343a.size() == 2 and dynafter343a[0]["im"] == "old343", "343a4 registry record pairs keys")
+	expect(res343a["radius_out"] == 95 and res343a["radius2_out"] == 9025 and res343a["hq_truthy_out"] == true and res343a["geo_in"] == {"kind": "geo343"} and res343a["mat_in"] == "mat343" and res343a["det_in"] == {"det": 343}, "343a5 radius and wording arguments")
+	var trec343a0: Dictionary = res343a["tick_records_out"][0]
+	var tent343a0: Array = trec343a0["entries_out"]
+	expect(trec343a0["branch"] == "recorded" and trec343a0["count_out"] == 2 and trec343a0["visible_out"] == true and trec343a0["needs_update_out"] == true and tent343a0.size() == 3 and tent343a0[0]["dest_out"] == 0 and tent343a0[0]["copied_out"] == 16 and tent343a0[0]["dist2_out"] == 0.0 and tent343a0[1]["below_out"] == false and tent343a0[1]["dist2_out"] == 36100.0 and tent343a0[2]["dest_out"] == 1 and tent343a0[2]["dist2_out"] == 1600.0, "343a6 tick bins copies count")
+	var tickrecs343a: Array = res343a["tick_records_out"]
+	expect(tickrecs343a.size() == 4 and tickrecs343a[1]["branch"] == "skipped_detached" and tickrecs343a[2]["branch"] == "skipped_detached" and tickrecs343a[3]["branch"] == "skipped_detached" and tickrecs343a[1]["count_out"] == null and res343a["tick_count_out"] == 4, "343a7 detached skips")
+	var dynin343a: Array = rec343a["dyn_in"]
+	expect(dynin343a.size() == 1 and dynin343a[0]["im"] == "old343" and res343a["list_in"].size() == 3 and res343a["cxp_in"] == 10.0 and res343a["czp_in"] == 20.0, "343a8 caller record unmodified")
+	var res343b: Dictionary = game._dyn20_plan_v343({"list_in": [], "l_in": "bad343l"})
+	expect(res343b["branch"] == "dyn20_early" and res343b["ok"] == true and res343b["result"] == false and res343b["actions"].size() == 2 and res343b["list_length_out"] == 0, "343b1 empty list early")
+	expect(res343b["geo_present"] == null and res343b["radius_out"] == null and res343b["tick_records_out"] == null and res343b.size() == 52, "343b2 early later fields null")
+	var base343: Dictionary = {"list_in": [[1.0, 2.0, 3.0, 0.5, 1.0]], "geo_in": "g343", "mat_in": "m343", "l_in": {"det": {}}, "dyn_in": [], "hq_in": false, "tickdyn_in": [], "cxp_in": 0.0, "czp_in": 0.0}
+	var rec343c: Dictionary = base343.duplicate(true)
+	rec343c.erase("hq_in")
+	var res343c: Dictionary = game._dyn20_plan_v343(rec343c)
+	expect(res343c["branch"] == "dyn_recorded" and res343c["hq_present"] == false and res343c["radius_out"] == 55 and res343c["radius2_out"] == 3025, "343c1 absent hq radius 55")
+	expect(res343c["dyn_after_out"].size() == 1 and res343c["tick_count_out"] == 0 and res343c["registry_out"]["P"] == [[1.0, 3.0]], "343c2 absent hq push and empty tick")
+	var rec343d1: Dictionary = base343.duplicate(true)
+	rec343d1["list_in"] = "bad343list"
+	var res343d1: Dictionary = game._dyn20_plan_v343(rec343d1)
+	expect(res343d1["branch"] == "dyn_failed" and res343d1["bad_field_out"] == "list" and res343d1["list_present"] == true and res343d1["actions"].size() == 0, "343d1 non array list fails")
+	var rec343d2: Dictionary = base343.duplicate(true)
+	rec343d2["list_in"] = [[1.0, 2.0, 3.0, 4.0, 5.0], 7]
+	var res343d2: Dictionary = game._dyn20_plan_v343(rec343d2)
+	expect(res343d2["branch"] == "dyn_failed" and res343d2["bad_field_out"] == "entry" and res343d2["bad_index_out"] == 1, "343d2 non array entry fails")
+	var rec343d3: Dictionary = base343.duplicate(true)
+	rec343d3.erase("l_in")
+	var res343d3: Dictionary = game._dyn20_plan_v343(rec343d3)
+	expect(res343d3["branch"] == "dyn_failed" and res343d3["bad_field_out"] == "l" and res343d3["l_present"] == false, "343d3 absent l fails")
+	var rec343d4: Dictionary = base343.duplicate(true)
+	rec343d4["dyn_in"] = "bad343dyn"
+	var res343d4: Dictionary = game._dyn20_plan_v343(rec343d4)
+	expect(res343d4["branch"] == "dyn_failed" and res343d4["bad_field_out"] == "dyn" and res343d4["dyn_present"] == true, "343d4 non array dyn fails")
+	var rec343d5: Dictionary = base343.duplicate(true)
+	rec343d5["tickdyn_in"] = "bad343td"
+	var res343d5: Dictionary = game._dyn20_plan_v343(rec343d5)
+	expect(res343d5["branch"] == "dyn_failed" and res343d5["bad_field_out"] == "tickdyn" and res343d5["tickdyn_present"] == true, "343d5 non array tickdyn fails")
+	var rec343d6: Dictionary = base343.duplicate(true)
+	rec343d6["tickdyn_in"] = [7]
+	var res343d6: Dictionary = game._dyn20_plan_v343(rec343d6)
+	expect(res343d6["branch"] == "dyn_failed" and res343d6["bad_field_out"] == "tick_record" and res343d6["bad_index_out"] == 0, "343d6 non dict tick record fails")
+	var rec343d7: Dictionary = base343.duplicate(true)
+	rec343d7["tickdyn_in"] = [{"L": {"g": {"parent": true}}}]
+	var res343d7: Dictionary = game._dyn20_plan_v343(rec343d7)
+	expect(res343d7["branch"] == "dyn_failed" and res343d7["bad_field_out"] == "tick_p" and res343d7["bad_index_out"] == 0, "343d7 absent tick p fails")
+	var rec343d8: Dictionary = base343.duplicate(true)
+	rec343d8.erase("cxp_in")
+	rec343d8["tickdyn_in"] = [{"L": {"g": {"parent": true}}, "P": [[0.0, 0.0]], "M": [1]}]
+	var res343d8: Dictionary = game._dyn20_plan_v343(rec343d8)
+	expect(res343d8["branch"] == "dyn_failed" and res343d8["bad_field_out"] == "cxp" and res343d8["cxp_present"] == false, "343d8 absent cxp fails")
+	var rec343d9: Dictionary = base343.duplicate(true)
+	rec343d9["tickdyn_in"] = [{"L": {"g": {"parent": true}}, "P": [["x343", 0.0]], "M": [1]}]
+	var res343d9: Dictionary = game._dyn20_plan_v343(rec343d9)
+	expect(res343d9["branch"] == "dyn_failed" and res343d9["bad_field_out"] == "tick_px" and res343d9["bad_index_out"] == 0, "343d9 non numeric px fails")
+	var rec343d10: Dictionary = base343.duplicate(true)
+	rec343d10["tickdyn_in"] = [{"L": {"g": {"parent": true}}, "P": [[0.0, 0.0]]}]
+	var res343d10: Dictionary = game._dyn20_plan_v343(rec343d10)
+	expect(res343d10["branch"] == "dyn_failed" and res343d10["bad_field_out"] == "tick_m" and res343d10["bad_index_out"] == 0, "343d10 absent tick m fails")
+	var res343y1: Dictionary = game._dyn20_plan_v343(null)
+	expect(res343y1["branch"] == "no_record" and res343y1["ok"] == false and res343y1["result"] == false and res343y1.size() == 52, "343y1 null record")
+	var res343y2: Dictionary = game._dyn20_plan_v343([1, 2])
+	expect(res343y2["branch"] == "no_record" and res343y2["ok"] == false, "343y2 array record")
+	var res343y3: Dictionary = game._dyn20_plan_v343("bad343")
+	expect(res343y3["branch"] == "no_record" and res343y3["ok"] == false, "343y3 string record")
+	var res343y4: Dictionary = game._dyn20_plan_v343(343)
+	expect(res343y4["branch"] == "no_record" and res343y4["ok"] == false and res343y4["result"] == false, "343y4 int record")
