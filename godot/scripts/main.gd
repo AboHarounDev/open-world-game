@@ -39592,6 +39592,432 @@ func _wildplan_plan_v318(rec318) -> Dictionary:
  acts318.append("return_wording")
  out318["actions"] = acts318
  return out318
+func _spawn_copy_v319(v319):
+ if typeof(v319) == TYPE_DICTIONARY:
+  return (v319 as Dictionary).duplicate(true)
+ if typeof(v319) == TYPE_ARRAY:
+  return (v319 as Array).duplicate(true)
+ return v319
+func _spawn_is_num_v319(v319) -> bool:
+ if typeof(v319) == TYPE_INT:
+  return true
+ if typeof(v319) == TYPE_FLOAT:
+  return is_finite(v319)
+ return false
+func _spawn_fail_v319(failed319: Dictionary, pres319: Dictionary) -> Dictionary:
+ var out319: Dictionary = failed319.duplicate(true)
+ if pres319.has("p_present"):
+  out319["p_present"] = pres319["p_present"]
+ if pres319.has("type_present"):
+  out319["type_present"] = pres319["type_present"]
+ if pres319.has("px_present"):
+  out319["px_present"] = pres319["px_present"]
+ if pres319.has("pz_present"):
+  out319["pz_present"] = pres319["pz_present"]
+ if pres319.has("key_present"):
+  out319["key_present"] = pres319["key_present"]
+ if pres319.has("n_present"):
+  out319["n_present"] = pres319["n_present"]
+ if pres319.has("v_present"):
+  out319["v_present"] = pres319["v_present"]
+ if pres319.has("pop_present"):
+  out319["pop_present"] = pres319["pop_present"]
+ if pres319.has("hash_present"):
+  out319["hash_present"] = pres319["hash_present"]
+ return out319
+func _spawnwild_plan_v319(rec319) -> Dictionary:
+ # SpawnWild function part-002:1410-1416 as caller-record data plan, batch 319: spawnWild alone as one caller plan on the modern single-function pattern.
+ # Preceding bounds: wildPlan with the CELL and WILD declarations :1397-1409 (batch 318) as the preceding executed bound, the wilderness section comment :1396 as a bound note, peacocks :1391-1395 (batch 317), the peacocks section comment :1390 as a bound note, cityFarm :1377-1389 (batch 316), the city-outskirts section comment :1376 as a bound note, farmFor :1362-1375 (batch 315), the village-livestock section comment :1361 as a bound note, POP :1360 (batch 314), killGroup :1357-1359 (batch 313), fill :1354-1356 (batch 312), group :1353 (batch 311), the groups section comment :1352 as a bound note, solidHit :1349-1351 (batch 310), dry :1348 (batch 309), cityD :1347 (batch 308), vilD :1346 (batch 307), roadD :1344-1345 (batch 306) and every earlier bound. Following bound: reskinWolves from :1418 onward, never executed here.
+ # Executor decision: spawnWild alone as one plan, because the inner wildOk predicate definition, the wolf branch with its group call, kind derivations and stored need callbacks, and the non-wolf branch with its group call, count derivation, kind derivations, flee assignment and fill call form one literal function statement with no seam; no grouping with reskinWolves from :1418 onward is taken. No binding substitute is taken for spawnWild, the inner wildOk predicate, group, need, makeWolf, F, MODELS, WOLVES, hash, POP, dry, vilD, cityD, coast or CITY_WR, and every such step stays wording only in declaration_wording, group_wording, predicate_wording and the per-callback wording fields; any such name in the caller record is therefore unconsulted garbage, and the function body is never executed against production values. The only caller substitutes taken are p_in for the point record, key_in for the group key argument, pop_in for the deer-only POP result, and hash_in for the single fill-seed hash result in the non-wolf branch.
+ # Point record steps: p is modelled only through the p_in dictionary substitute first consulted at the literal type test, needing a dictionary receiver there as a documented deviation, with presence flag p_present. Its type field is consulted next at the wolf equality test with presence flag type_present and no shape rule at that consultation, an absent type recording false presence and null and following the non-wolf path literally; the recorded equality outcomes are data in type_is_wolf_out and type_is_deer_out. Its x and z fields are consulted next at the group call arguments in literal order with presence flags px_present and pz_present and no shape or finiteness rule at that consultation, because the group call stays wording only; each field is required on a present finite numeric receiver only at its first arithmetic use as a documented deviation. The key argument is modelled only through the key_in substitute consulted at the group call after x and z, with presence flag key_present and no shape rule at that consultation.
+ # Wolf steps: the group kind is the literal wolf word and the group radius is the literal 8 recorded as data, with the inner wildOk predicate forwarded directly in wording only. The count field n is consulted at the first loop condition on a present finite numeric receiver. Per index k from zero while k lies below n, the first index consults v at the black gate against the literal 0.3 through the negated at-least form and, only when that gate is false, at the white gate against the literal 0.9, with any other index short-circuiting both gates to null; otherwise the kind comes from the literal four-word list at the truncated variant-times-97-plus-k-times-3 value modulo 4, truncated toward zero and failing closed on a negative remainder or an out-of-range intermediate as documented deviations, because the list indexing is modelled only on non-negative remainder receivers. The guarded loop modelling bound of 10000 kinds fails closed as a documented deviation. Each kind then registers one need call recorded as unevaluated callback data: its three literal gates (group dead flag, template truthiness, fauna wolfOk flag) stay wording only with no caller substitute, its offset point is computed on the caller point substitutes from cos and sin of k times the literal 2.3 scaled by the literal 4 with the x then z finite receiver rules at that derivation, and the wolves length capture, the model swap with its try-finally restore, the makeWolf call at its offset point and seed 100 plus k, and the growth-only v14 and pack marking with the group push all stay wording only, never executed.
+ # Non-wolf steps: the group kind is the recorded point type word and the group radius is the literal 14 for deer and the literal 6 otherwise recorded as data, with a wrapper predicate forwarding wording only. The count comes from the rounded product of n with the deer-only pop_in substitute (consulted only for deer on a present finite numeric receiver, never consulted for other types) or the literal 1 otherwise, rounded half toward positive infinity and raised to at least 1, recorded as data; the same guarded modelling bound applies. Per index the deer kind comes from the literal five-word list at k plus the truncated x-times-7 value modulo 5, with x on a present finite numeric receiver and a negative remainder failing closed as documented deviations, and any other type records the point type word itself as its kind. The flee gate records the deer equality as data, with the flee assignment wording only for deer. The fill seed comes from the single hash_in substitute first consulted at the hash call at salt 5, after x then z on present finite numeric receivers, scaled by the literal 1e9 and truncated toward zero inside the signed 32-bit range, failing closed outside it as a documented deviation, with the fill call wording only. Both return steps stay wording only.
+ # No spawnWild, wildOk, group, need, makeWolf, stored need callback body, hash, POP, dry, vilD, cityD or coast execution against production values occurs, the stored need callbacks and the stored predicate are never executed, and no production read or write on F, MODELS, WOLVES, CITY_WR or any exported name beyond recorded caller data occurs. The failed template retains only the presence scalars recorded up to the consultation point, with actions empty and every value, list and wording field null, as a documented decision following the recent fail-closed patterns; spawnWild has no try block of its own outside the stored callback bodies, so no err substitute is taken.
+ var failed319: Dictionary = {}
+ failed319["branch"] = "spawn_failed"
+ failed319["ok"] = true
+ failed319["result"] = false
+ failed319["declaration_wording"] = null
+ failed319["p_present"] = null
+ failed319["p_in"] = null
+ failed319["type_present"] = null
+ failed319["type_in"] = null
+ failed319["type_is_wolf_out"] = null
+ failed319["type_is_deer_out"] = null
+ failed319["px_present"] = null
+ failed319["px_in"] = null
+ failed319["pz_present"] = null
+ failed319["pz_in"] = null
+ failed319["key_present"] = null
+ failed319["key_in"] = null
+ failed319["group_kind_out"] = null
+ failed319["group_radius_out"] = null
+ failed319["group_wording"] = null
+ failed319["predicate_wording"] = null
+ failed319["n_present"] = null
+ failed319["n_in"] = null
+ failed319["v_present"] = null
+ failed319["v_in"] = null
+ failed319["kinds_out"] = null
+ failed319["kind_records_out"] = null
+ failed319["need_records_out"] = null
+ failed319["pop_present"] = null
+ failed319["pop_in"] = null
+ failed319["count_product_out"] = null
+ failed319["count_rounded_out"] = null
+ failed319["count_out"] = null
+ failed319["flee_gate_out"] = null
+ failed319["flee_out"] = null
+ failed319["flee_wording"] = null
+ failed319["hash_present"] = null
+ failed319["hash_in"] = null
+ failed319["hash_salt_out"] = null
+ failed319["fill_seed_out"] = null
+ failed319["fill_wording"] = null
+ failed319["return_wording"] = null
+ failed319["actions"] = []
+ if typeof(rec319) != TYPE_DICTIONARY:
+  var nr319: Dictionary = failed319.duplicate(true)
+  nr319["ok"] = false
+  nr319["branch"] = "no_record"
+  return nr319
+ var rd319: Dictionary = rec319 as Dictionary
+ var out319: Dictionary = failed319.duplicate(true)
+ out319["branch"] = "spawn_recorded"
+ out319["result"] = true
+ var acts319: Array = []
+ var pres319: Dictionary = {}
+ out319["declaration_wording"] = "spawnWild declaration and inner wildOk predicate definition wording only; no binding substitute taken for spawnWild, wildOk, group, need, makeWolf, F, MODELS, WOLVES, hash, POP, dry, vilD, cityD, coast or CITY_WR and never executed against production values"
+ acts319.append("declaration_wording")
+ var ppres319: bool = rd319.has("p_in")
+ pres319["p_present"] = ppres319
+ if not ppres319:
+  return _spawn_fail_v319(failed319, pres319)
+ var praw319 = rd319["p_in"]
+ if typeof(praw319) != TYPE_DICTIONARY:
+  return _spawn_fail_v319(failed319, pres319)
+ var pdict319: Dictionary = (praw319 as Dictionary).duplicate(true)
+ out319["p_present"] = true
+ acts319.append("p_present")
+ out319["p_in"] = _spawn_copy_v319(praw319)
+ acts319.append("p_in")
+ var tpres319: bool = pdict319.has("type")
+ pres319["type_present"] = tpres319
+ var traw319 = null
+ if tpres319:
+  traw319 = _spawn_copy_v319(pdict319["type"])
+ out319["type_present"] = tpres319
+ acts319.append("type_present")
+ out319["type_in"] = _spawn_copy_v319(traw319)
+ acts319.append("type_in")
+ var iswolf319: bool = tpres319 and typeof(traw319) == TYPE_STRING and traw319 == "wolf"
+ out319["type_is_wolf_out"] = iswolf319
+ acts319.append("type_is_wolf_out")
+ var isdeer319: bool = tpres319 and typeof(traw319) == TYPE_STRING and traw319 == "deer"
+ out319["type_is_deer_out"] = isdeer319
+ acts319.append("type_is_deer_out")
+ var pxpres319: bool = pdict319.has("x")
+ pres319["px_present"] = pxpres319
+ var pxraw319 = null
+ if pxpres319:
+  pxraw319 = _spawn_copy_v319(pdict319["x"])
+ out319["px_present"] = pxpres319
+ acts319.append("px_present")
+ out319["px_in"] = _spawn_copy_v319(pxraw319)
+ acts319.append("px_in")
+ var pzpres319: bool = pdict319.has("z")
+ pres319["pz_present"] = pzpres319
+ var pzraw319 = null
+ if pzpres319:
+  pzraw319 = _spawn_copy_v319(pdict319["z"])
+ out319["pz_present"] = pzpres319
+ acts319.append("pz_present")
+ out319["pz_in"] = _spawn_copy_v319(pzraw319)
+ acts319.append("pz_in")
+ if iswolf319:
+  var kwolf319: bool = rd319.has("key_in")
+  pres319["key_present"] = kwolf319
+  var krawwolf319 = null
+  if kwolf319:
+   krawwolf319 = _spawn_copy_v319(rd319["key_in"])
+  out319["key_present"] = kwolf319
+  acts319.append("key_present")
+  out319["key_in"] = _spawn_copy_v319(krawwolf319)
+  acts319.append("key_in")
+  out319["group_kind_out"] = "wolf"
+  acts319.append("group_kind_out")
+  out319["group_radius_out"] = 8
+  acts319.append("group_radius_out")
+  out319["group_wording"] = "group call wording only; literal wolf kind, recorded centre, literal radius 8, forwarded predicate and recorded key never executed against production values"
+  acts319.append("group_wording")
+  out319["predicate_wording"] = "inner wildOk predicate forwarded directly wording only; the predicate definition stays wording only and is never executed"
+  acts319.append("predicate_wording")
+  var npres319: bool = pdict319.has("n")
+  pres319["n_present"] = npres319
+  if not npres319:
+   return _spawn_fail_v319(failed319, pres319)
+  var nraw319 = _spawn_copy_v319(pdict319["n"])
+  if not _spawn_is_num_v319(nraw319):
+   return _spawn_fail_v319(failed319, pres319)
+  var nf319: float = float(nraw319)
+  out319["n_present"] = true
+  acts319.append("n_present")
+  out319["n_in"] = _spawn_copy_v319(nraw319)
+  acts319.append("n_in")
+  var kinds319: Array = []
+  var krecs319: Array = []
+  var vf319: float = 0.0
+  var wolflist319: Array = ["wolf", "wolf-red", "wolf-olive", "wolf"]
+  var k319: int = 0
+  while not (float(k319) >= nf319):
+   if k319 > 10000:
+    return _spawn_fail_v319(failed319, pres319)
+   var black319 = null
+   var white319 = null
+   var vraw319 = null
+   var vtrunc319 = null
+   var vmod319 = null
+   var vout319 = null
+   var kind319 = null
+   if k319 == 0:
+    var vpres319: bool = pdict319.has("v")
+    pres319["v_present"] = vpres319
+    if not vpres319:
+     return _spawn_fail_v319(failed319, pres319)
+    vraw319 = _spawn_copy_v319(pdict319["v"])
+    if not _spawn_is_num_v319(vraw319):
+     return _spawn_fail_v319(failed319, pres319)
+    vf319 = float(vraw319)
+    out319["v_present"] = true
+    acts319.append("v_present")
+    out319["v_in"] = _spawn_copy_v319(vraw319)
+    acts319.append("v_in")
+    black319 = not (vf319 >= 0.3)
+    if black319:
+     kind319 = "wolf-black"
+    else:
+     white319 = vf319 > 0.9
+     if white319:
+      kind319 = "wolf-white"
+   if kind319 == null:
+    var raw319: float = vf319 * 97.0 + float(k319) * 3.0
+    if not is_finite(raw319):
+     return _spawn_fail_v319(failed319, pres319)
+    if raw319 > 2147483647.0 or not (raw319 >= -2147483647.0):
+     return _spawn_fail_v319(failed319, pres319)
+    vout319 = raw319
+    var tr319: int = int(raw319)
+    vtrunc319 = tr319
+    if not (tr319 >= 0):
+     return _spawn_fail_v319(failed319, pres319)
+    var md319: int = tr319 % 4
+    vmod319 = md319
+    kind319 = wolflist319[md319]
+   var krec319: Dictionary = {}
+   krec319["k_out"] = k319
+   krec319["black_gate_out"] = black319
+   krec319["white_gate_out"] = white319
+   krec319["variant_raw_out"] = vout319
+   krec319["variant_trunc_out"] = vtrunc319
+   krec319["variant_mod_out"] = vmod319
+   krec319["kind_out"] = kind319
+   kinds319.append(kind319)
+   krecs319.append(krec319)
+   k319 += 1
+  var needrecs319: Array = []
+  for nidx319 in range(krecs319.size()):
+   var nk319: int = nidx319
+   var nkind319 = krecs319[nk319]["kind_out"]
+   if not _spawn_is_num_v319(pxraw319):
+    return _spawn_fail_v319(failed319, pres319)
+   var pxf319: float = float(pxraw319)
+   var offx319: float = pxf319 + cos(float(nk319) * 2.3) * 4.0
+   if not is_finite(offx319):
+    return _spawn_fail_v319(failed319, pres319)
+   if not _spawn_is_num_v319(pzraw319):
+    return _spawn_fail_v319(failed319, pres319)
+   var pzf319: float = float(pzraw319)
+   var offz319: float = pzf319 + sin(float(nk319) * 2.3) * 4.0
+   if not is_finite(offz319):
+    return _spawn_fail_v319(failed319, pres319)
+   var nrec319: Dictionary = {}
+   nrec319["k_out"] = nk319
+   nrec319["kind_out"] = nkind319
+   nrec319["dead_gate_wording"] = "group dead flag gate wording only; the stored callback is never executed and no dead-flag substitute is taken"
+   nrec319["template_gate_wording"] = "template truthiness gate wording only; the stored callback is never executed and no template substitute is taken"
+   nrec319["wolfok_gate_wording"] = "fauna wolfOk flag gate wording only; the stored callback is never executed and no wolfOk substitute is taken"
+   nrec319["early_return_wording"] = "callback early return wording only when any of its three gates opens; no callback body is executed in this plan"
+   nrec319["offset_x_out"] = offx319
+   nrec319["offset_z_out"] = offz319
+   nrec319["wolves_len_capture_wording"] = "wolves length capture wording only; no wolves list substitute is taken and no production list is read"
+   nrec319["model_swap_wording"] = "wolf model swap wording only through the try-finally restore; no model substitute is taken and no production model is read or written"
+   nrec319["makewolf_x_out"] = offx319
+   nrec319["makewolf_z_out"] = offz319
+   nrec319["makewolf_seed_out"] = 100 + nk319
+   nrec319["makewolf_wording"] = "makeWolf call wording only at the recorded offset point and seed; never executed against production values"
+   nrec319["restore_wording"] = "finally restore wording only; the kept model is restored in wording only"
+   nrec319["growth_gate_wording"] = "growth gate wording only comparing the wolves length against its captured length; no wolves substitute is taken"
+   nrec319["growth_marking_wording"] = "growth-only marking wording only setting the last wolf v14 and pack and pushing it into the group wolves; never executed"
+   needrecs319.append(nrec319)
+  out319["kinds_out"] = kinds319
+  acts319.append("kinds_out")
+  out319["kind_records_out"] = krecs319
+  acts319.append("kind_records_out")
+  out319["need_records_out"] = needrecs319
+  acts319.append("need_records_out")
+  out319["return_wording"] = "return wording only; the recorded group is returned as data in group_kind_out and group_radius_out and no production group is returned"
+  acts319.append("return_wording")
+  out319["actions"] = acts319
+  return out319
+ var knw319: bool = rd319.has("key_in")
+ pres319["key_present"] = knw319
+ var krawnw319 = null
+ if knw319:
+  krawnw319 = _spawn_copy_v319(rd319["key_in"])
+ out319["key_present"] = knw319
+ acts319.append("key_present")
+ out319["key_in"] = _spawn_copy_v319(krawnw319)
+ acts319.append("key_in")
+ out319["group_kind_out"] = _spawn_copy_v319(traw319)
+ acts319.append("group_kind_out")
+ var rad319: int = 6
+ if isdeer319:
+  rad319 = 14
+ out319["group_radius_out"] = rad319
+ acts319.append("group_radius_out")
+ out319["group_wording"] = "group call wording only; recorded point type word, recorded centre, recorded radius, forwarded wrapper predicate and recorded key never executed against production values"
+ acts319.append("group_wording")
+ out319["predicate_wording"] = "wrapper predicate forwarding wording only calling the inner wildOk predicate; the predicate definition stays wording only and is never executed"
+ acts319.append("predicate_wording")
+ var npresnw319: bool = pdict319.has("n")
+ pres319["n_present"] = npresnw319
+ if not npresnw319:
+  return _spawn_fail_v319(failed319, pres319)
+ var nrawnw319 = _spawn_copy_v319(pdict319["n"])
+ if not _spawn_is_num_v319(nrawnw319):
+  return _spawn_fail_v319(failed319, pres319)
+ var nfnw319: float = float(nrawnw319)
+ out319["n_present"] = true
+ acts319.append("n_present")
+ out319["n_in"] = _spawn_copy_v319(nrawnw319)
+ acts319.append("n_in")
+ var mult319: float = 1.0
+ if isdeer319:
+  var poppres319: bool = rd319.has("pop_in")
+  pres319["pop_present"] = poppres319
+  if not poppres319:
+   return _spawn_fail_v319(failed319, pres319)
+  var popraw319 = _spawn_copy_v319(rd319["pop_in"])
+  if not _spawn_is_num_v319(popraw319):
+   return _spawn_fail_v319(failed319, pres319)
+  mult319 = float(popraw319)
+  out319["pop_present"] = true
+  acts319.append("pop_present")
+  out319["pop_in"] = _spawn_copy_v319(popraw319)
+  acts319.append("pop_in")
+ var prod319: float = nfnw319 * mult319
+ if not is_finite(prod319):
+  return _spawn_fail_v319(failed319, pres319)
+ out319["count_product_out"] = prod319
+ acts319.append("count_product_out")
+ var rounded319: float = floorf(prod319 + 0.5)
+ if not is_finite(rounded319):
+  return _spawn_fail_v319(failed319, pres319)
+ if rounded319 > 2147483647.0 or not (rounded319 >= -2147483647.0):
+  return _spawn_fail_v319(failed319, pres319)
+ var roundedint319: int = int(rounded319)
+ out319["count_rounded_out"] = roundedint319
+ acts319.append("count_rounded_out")
+ var cnt319: int = roundedint319
+ if not (cnt319 >= 1):
+  cnt319 = 1
+ if cnt319 > 10000:
+  return _spawn_fail_v319(failed319, pres319)
+ out319["count_out"] = cnt319
+ acts319.append("count_out")
+ var kindsnw319: Array = []
+ var krecsnw319: Array = []
+ var deerlist319: Array = ["deer", "deer-red", "deer", "deer-olive", "deer-black"]
+ for kkw319 in range(cnt319):
+  var krecnw319: Dictionary = {}
+  krecnw319["k_out"] = kkw319
+  var x7raw319 = null
+  var x7trunc319 = null
+  var idxsum319 = null
+  var idxmod319 = null
+  var kindnw319 = null
+  if isdeer319:
+   if not _spawn_is_num_v319(pxraw319):
+    return _spawn_fail_v319(failed319, pres319)
+   var raw7319: float = float(pxraw319) * 7.0
+   if not is_finite(raw7319):
+    return _spawn_fail_v319(failed319, pres319)
+   if raw7319 > 2147483647.0 or not (raw7319 >= -2147483647.0):
+    return _spawn_fail_v319(failed319, pres319)
+   x7raw319 = raw7319
+   var tr7319: int = int(raw7319)
+   x7trunc319 = tr7319
+   var sum7319: int = kkw319 + tr7319
+   idxsum319 = sum7319
+   if not (sum7319 >= 0):
+    return _spawn_fail_v319(failed319, pres319)
+   var md7319: int = sum7319 % 5
+   idxmod319 = md7319
+   kindnw319 = deerlist319[md7319]
+  else:
+   kindnw319 = _spawn_copy_v319(traw319)
+  krecnw319["index_x7_raw_out"] = x7raw319
+  krecnw319["index_x7_trunc_out"] = x7trunc319
+  krecnw319["index_sum_out"] = idxsum319
+  krecnw319["index_mod_out"] = idxmod319
+  krecnw319["kind_out"] = kindnw319
+  kindsnw319.append(kindnw319)
+  krecsnw319.append(krecnw319)
+ out319["kinds_out"] = kindsnw319
+ acts319.append("kinds_out")
+ out319["kind_records_out"] = krecsnw319
+ acts319.append("kind_records_out")
+ out319["flee_gate_out"] = isdeer319
+ acts319.append("flee_gate_out")
+ if isdeer319:
+  out319["flee_out"] = true
+  acts319.append("flee_out")
+  out319["flee_wording"] = "flee assignment wording only for deer; the literal true is recorded as data in flee_out and no production group is mutated"
+  acts319.append("flee_wording")
+ else:
+  out319["flee_out"] = false
+  acts319.append("flee_out")
+ var hpres319: bool = rd319.has("hash_in")
+ pres319["hash_present"] = hpres319
+ if not hpres319:
+  return _spawn_fail_v319(failed319, pres319)
+ var hraw319 = _spawn_copy_v319(rd319["hash_in"])
+ if not _spawn_is_num_v319(hraw319):
+  return _spawn_fail_v319(failed319, pres319)
+ if not _spawn_is_num_v319(pxraw319):
+  return _spawn_fail_v319(failed319, pres319)
+ if not _spawn_is_num_v319(pzraw319):
+  return _spawn_fail_v319(failed319, pres319)
+ var hf319: float = float(hraw319)
+ var seedraw319: float = hf319 * 1e9
+ if not is_finite(seedraw319):
+  return _spawn_fail_v319(failed319, pres319)
+ if seedraw319 > 2147483647.0 or not (seedraw319 >= -2147483647.0):
+  return _spawn_fail_v319(failed319, pres319)
+ out319["hash_present"] = true
+ acts319.append("hash_present")
+ out319["hash_in"] = _spawn_copy_v319(hraw319)
+ acts319.append("hash_in")
+ out319["hash_salt_out"] = 5
+ acts319.append("hash_salt_out")
+ out319["fill_seed_out"] = int(seedraw319)
+ acts319.append("fill_seed_out")
+ out319["fill_wording"] = "fill call wording only at salt 5 with the truncated scaled hash seed recorded as data; never executed against production values"
+ acts319.append("fill_wording")
+ out319["return_wording"] = "return wording only; the recorded group is returned as data in group_kind_out and group_radius_out and no production group is returned"
+ acts319.append("return_wording")
+ out319["actions"] = acts319
+ return out319
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
