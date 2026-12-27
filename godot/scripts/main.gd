@@ -59875,6 +59875,54 @@ func _oldtree_plan_v367(rec367) -> Dictionary:
  out367["actions"] = acts367
  return out367
 
+func _gcbk_copy_v368(v368):
+ if typeof(v368) == TYPE_DICTIONARY:
+  return (v368 as Dictionary).duplicate(true)
+ if typeof(v368) == TYPE_ARRAY:
+  return (v368 as Array).duplicate(true)
+ return v368
+func _gcbk_plan_v368(rec368) -> Dictionary:
+ # GC and BK declarations alone at part-002:1911 as one caller-record data plan, batch 368, slice 260.
+ # Prior bounds: the old tree helper alone at :1895-1910 (batch 367, slice 259), the trees section opening alone at :1891-1894 (batch 366, slice 258), the terrain drawing helper alone at :1877-1889 (batch 365, slice 257), the world blit helper alone at :1871-1876 (batch 364, slice 256), tileRun alone at :1866-1869 (batch 363, slice 255), tilesTrim alone at :1861-1865 (batch 362, slice 254), tileReq alone at :1856-1860 (batch 361, slice 253), the tile size declarations alone at :1855 (batch 360, slice 252), regionLabels alone at :1831-1853 (batch 359, slice 251), L0Finish alone at :1826-1829 (batch 358, slice 250), L0Start alone at :1822-1825 (batch 357, slice 249), landBox alone at :1815-1821 (batch 356, slice 248), toCanvas alone at :1812 (batch 355, slice 247), terrRun alone at :1779-1811 (batch 354, slice 246), the light constants line at :1776 grouped with terrNew at :1777 and hRow at :1778 (batch 353, slice 245), mapRelief at :1754 grouped with the MAP20 IIFE opening at :1755-1773 (batch 352, slice 244), and every earlier bound preserved. The world canvas section comment at :1870 and the detailed tiles comment at :1854 remain boundary notes only. Following bound: the tdInit helper at :1912 onward, never executed here.
+ # Executor decision on grouping, settled before writing: the GC and BK declarations at :1911 stay alone as proposed, because they are one complete declarations line with no declaration line bound immediately before them apart from the already recorded old tree helper at :1895-1910, on the declarations-alone precedents of batches 360 and 366 and the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365 and 367; grouping with the tdInit helper at :1912-1916 is declined with this reason recorded before writing as the documented alternative, because that helper belongs to the separate tree density initialisation step that builds the grid and the old tree scan bounds and that step is not part of this declarations slice, with the following bound remaining the tdInit helper from :1912 on the adopted alone scope (the tdAdd helper from :1917 on the grouped scope).
+ # Executor decision on binding substitutes, settled before writing: no substitute is taken for GC, BK, tdInit, tdAdd, tdOld, tdNatCells, tdNat, M, LIB, Math, Float32Array, Map, oldTree, NKIND, CROWN, CFG, window, treeHash, treeBank, treeExcluded, T33, S, VILLAGES or any exported name, and every production step stays wording only in literal order; any such name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349, batch 331, batch 360 and batch 366 precedents. No caller substitute is taken at all, because the declarations line reads no caller data: the only record check is the dictionary-record branch itself, every dictionary record including an empty one records the same literal data, and every modelling step is on recorded literal data only and never modifies the caller record.
+ # Declaration and computation modelling, settled before writing: the GC and BK declarations stay wording only at their literal point, with the literal 40 datum for GC and the literal 160 datum for BK recorded as data only at their literal points and the two declaration names recorded as a fresh copy in literal order; no tight box read, grid count derivation, density array build, scan bounds derivation, density record build, in-cell derivation or tree density application is computed, derived or applied against caller substitutes or production values, and no grid count, scan bound, density value or tree density record is invented outside the recorded literal data. The following-bound wording records only that the tdInit helper from :1912 onward stays unexecuted in this slice.
+ # Failed-template decision: with no consulted substitute and no documented receiver closure in this declarations-alone scope, there is no fail-closed consultation point, so the failed template is kept only as the base copied for the no-record branch, with no presence scalars to preserve, bad_field_out staying null on the recorded path, empty actions on any failed return through that base, and the sole other failure-shaped return is the no_record branch for a non-dictionary caller record, following the batch 360 no-substitute pattern and the batch 348 and batch 349 failed-template shapes. No grid count derivation, density array build, scan bounds derivation, density record build or tree density computation against production values occurs, and no production read or write on GC, BK, tdInit, tdAdd, tdOld, tdNatCells, tdNat, M, LIB, Math, Float32Array, Map, oldTree, NKIND, CROWN, CFG, window, treeHash, treeBank, treeExcluded, T33, S, VILLAGES or any exported name beyond recorded literal data occurs. The sole documented deviation is none at any consultation point, because no caller value is consulted at all beyond the dictionary-record branch itself.
+ var failed368: Dictionary = {}
+ failed368["branch"] = "gcbk_failed"
+ failed368["ok"] = true
+ failed368["result"] = false
+ failed368["declaration_wording"] = null
+ failed368["gc_out"] = null
+ failed368["bk_out"] = null
+ failed368["declaration_names_out"] = null
+ failed368["next_wording"] = null
+ failed368["bad_field_out"] = null
+ failed368["actions"] = []
+ if typeof(rec368) != TYPE_DICTIONARY:
+  var nr368: Dictionary = failed368.duplicate(true)
+  nr368["ok"] = false
+  nr368["branch"] = "no_record"
+  return nr368
+ var out368: Dictionary = failed368.duplicate(true)
+ out368["branch"] = "gcbk_recorded"
+ out368["result"] = true
+ out368["ok"] = true
+ var acts368: Array = []
+ out368["declaration_wording"] = "GC and BK declarations wording only at part-002:1911; GC and BK are never bound against production values and the literal datums are recorded as data only"
+ acts368.append("declaration_wording")
+ out368["gc_out"] = 40
+ acts368.append("gc_out")
+ out368["bk_out"] = 160
+ acts368.append("bk_out")
+ out368["declaration_names_out"] = _gcbk_copy_v368(["GC", "BK"])
+ acts368.append("declaration_names_out")
+ out368["next_wording"] = "following bound wording only; the tdInit helper from part-002:1912 onward stays unexecuted in this slice and no tree density grid, density array, scan bounds or density record is built or recorded"
+ acts368.append("next_wording")
+ out368["bad_field_out"] = null
+ out368["actions"] = acts368
+ return out368
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
