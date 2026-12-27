@@ -40197,6 +40197,407 @@ func _reskinwolves_plan_v320(rec320) -> Dictionary:
  out320["actions"] = acts320
  return out320
 
+func _wolftick_copy_v321(v321):
+ if typeof(v321) == TYPE_DICTIONARY:
+  return (v321 as Dictionary).duplicate(true)
+ if typeof(v321) == TYPE_ARRAY:
+  return (v321 as Array).duplicate(true)
+ return v321
+func _wolftick_fail_v321(failed321: Dictionary, pres321: Dictionary) -> Dictionary:
+ var out321: Dictionary = failed321.duplicate(true)
+ if pres321.has("wolves_present"):
+  out321["wolves_present"] = pres321["wolves_present"]
+ if pres321.has("dt_present"):
+  out321["dt_present"] = pres321["dt_present"]
+ if pres321.has("w36_present"):
+  out321["w36_present"] = pres321["w36_present"]
+ return out321
+func _wolftick_plan_v321(rec321) -> Dictionary:
+ # WolfTick function part-002:1422-1426 as caller-record data plan, batch 321: wolfTick alone as one caller plan on the modern single-function pattern.
+ # Preceding bounds: reskinWolves :1418-1421 (batch 320) as the preceding executed bound, the existing-wolves section comment :1417 as a bound note, spawnWild :1410-1416 (batch 319), wildPlan with the CELL and WILD declarations :1397-1409 (batch 318), the wilderness section comment :1396 as a bound note, peacocks :1391-1395 (batch 317), the peacocks section comment :1390 as a bound note, cityFarm :1377-1389 (batch 316) and every earlier bound. Following bound: the visibility-management section comment :1427 as a bound note, then the spT, visT and live declarations :1428 and manage from :1429 onward, never executed here.
+ # Executor decision: wolfTick alone as one plan, because the skip gates, the first-child tilt read, the speed and vs smoothing, the w36 branch with its three timeScale assignments, and the dead target with the tl smoothing and the two tilt assignments form one literal function statement with no seam; no grouping with the visibility declarations or manage from :1427 onward is taken. No binding substitute is taken for wolfTick, WOLVES, F, acts or any Math helper, and every such step stays wording only in declaration_wording, store_wording, timescale_wording and tilt_wording; any such name in the caller record is therefore unconsulted garbage, and the function body is never executed against production values. The only caller substitutes taken are dt_in for the dt argument, w36_in for the fauna w36 flag, and wolves_in for the wolves list, with per-wolf caller data recorded in the wolf records.
+ # Gate steps: per wolf the literal first gate tests the v14 flag first and the group visible field second in short-circuit order, and a taken gate is a literal continue recorded as a per-wolf skip with every later per-wolf field null, exactly as the continue skips it. The v14 field is consulted once per element with presence flag, a deep-copied value and JS truthiness through the proven twin; an absent field records false presence, a null value and false truthiness and skips at once without consulting the group. Only when v14 holds is the old group field consulted with presence flag and a deep-copied value; an absent group records false presence and a null value and the visible test then records false, following the falsy path, while a present non-dictionary group fails closed at the visible consultation only as a documented deviation because the visible read is modelled only on a dictionary receiver. The visible field is consulted only when v14 holds, with presence flag, a deep-copied value and JS truthiness; an absent or falsy visible records a visible skip. Only on a non-skipped wolf is the first-child tilt record modelled through the tilt_in substitute with presence flag, a deep-copied value and JS truthiness and no shape rule, because only its truthiness is examined; an absent or falsy tilt records a tilt skip exactly as the literal continue does.
+ # Speed steps: the dt substitute is consulted once at the first non-skipped wolf at the literal above-zero gate with presence flag dt_present, and an absent, non-numeric or non-finite dt fails closed at that consultation only as a documented deviation because the gate and every dt-scaled factor are modelled only on a finite numeric receiver; with no non-skipped wolf the dt fields stay null and never consulted, exactly as the literal gate is never reached. On the above-zero path the x field is consulted first and px second in literal hypot evaluation order, then z and pz in the same order, each with presence flag and a deep-copied value and a finite numeric receiver rule at that first arithmetic use, failing closed at the failing consultation only as a documented deviation; an absent px falls back to the current x itself and an absent pz falls back to the current z itself, recorded in the fallback flags with the used values as data. The axis differences, their squares sum, the hypot, and the speed quotient are computed on caller substitutes only, and any non-finite intermediate fails closed at its calculation instead of publishing an unbounded value. On the not-above-zero path the literal ternary takes the zero speed without evaluating the hypot branch, so x, z, px and pz are never consulted on that path and their fields and both differences stay null, with speed_out recorded as literal zero. The px and pz store steps stay wording only in store_wording in literal order after the speed step on every processed path. The vs field is consulted next with presence flag and a deep-copied value; an absent or JS-falsy vs records the literal or-zero base, a present truthy non-numeric or non-finite vs fails closed at its arithmetic consultation only as a documented deviation, and the capped speed, the dt-scaled factor and the smoothed vs value are computed on caller substitutes only with non-finite intermediates failing closed.
+ # Branch and tilt steps: the w36 flag substitute is consulted once at the first processed wolf at the literal branch gate with presence flag w36_present, a deep-copied value and JS truthiness, because only that one flag field is consulted per wolf; an absent flag records false presence, a null value and false truthiness and follows the literal else branch, and with no processed wolf the w36 fields stay null. The three timeScale assignments per branch stay wording only in timescale_wording, with the computed clamp values recorded as data per wolf (the w36 branch clamps around the walk and gallop ratios with the literal attack value, the else branch clamps around its other literal bounds and ratios with its literal attack value), and no acts record is read or written. The dead field is consulted once per processed wolf with presence flag, a deep-copied value and JS truthiness and no shape rule, because only the literal one-or-zero target choice examines it; the tl field follows the vs pattern with its literal or-zero base; the smoothed tl, the rotation value and the position value are computed on caller substitutes only with non-finite intermediates failing closed, and the two tilt assignments stay wording only in tilt_wording. The closing implicit return stays wording only in return_wording with result true on the recorded path.
+ # No wolfTick, acts, rotation or position operation against production values occurs, and no production read or write on WOLVES, F, acts records or any exported name beyond recorded caller data occurs. The failed template retains only the presence scalars recorded up to the consultation point, with actions empty and every value, list and wording field null, as a documented decision following the recent fail-closed patterns; the function has no try block of its own, so no err substitute is taken.
+ var failed321: Dictionary = {}
+ failed321["branch"] = "wolf_tick_failed"
+ failed321["ok"] = true
+ failed321["result"] = false
+ failed321["declaration_wording"] = null
+ failed321["wolves_present"] = null
+ failed321["wolves_in"] = null
+ failed321["dt_present"] = null
+ failed321["dt_in"] = null
+ failed321["dt_above_zero_out"] = null
+ failed321["w36_present"] = null
+ failed321["w36_in"] = null
+ failed321["w36_truthy_out"] = null
+ failed321["wolf_records_out"] = null
+ failed321["wolves_count_out"] = null
+ failed321["processed_count_out"] = null
+ failed321["return_wording"] = null
+ failed321["actions"] = []
+ if typeof(rec321) != TYPE_DICTIONARY:
+  var nr321: Dictionary = failed321.duplicate(true)
+  nr321["ok"] = false
+  nr321["branch"] = "no_record"
+  return nr321
+ var rd321: Dictionary = rec321 as Dictionary
+ var out321: Dictionary = failed321.duplicate(true)
+ out321["branch"] = "wolf_tick_recorded"
+ out321["result"] = true
+ var acts321: Array = []
+ var pres321: Dictionary = {}
+ out321["declaration_wording"] = "wolfTick declaration wording only; no binding substitute taken for wolfTick, WOLVES, F, acts or Math helpers and never executed against production values"
+ acts321.append("declaration_wording")
+ var wolpres321: bool = rd321.has("wolves_in")
+ pres321["wolves_present"] = wolpres321
+ out321["wolves_present"] = wolpres321
+ acts321.append("wolves_present")
+ if not wolpres321:
+  out321["wolves_in"] = []
+  acts321.append("wolves_in")
+  out321["wolf_records_out"] = []
+  acts321.append("wolf_records_out")
+  out321["wolves_count_out"] = 0
+  acts321.append("wolves_count_out")
+  out321["processed_count_out"] = 0
+  acts321.append("processed_count_out")
+  out321["return_wording"] = "return wording only; the wolfTick function has no literal return value, an absent wolves list records an empty loop and no production result is returned"
+  acts321.append("return_wording")
+  out321["actions"] = acts321
+  return out321
+ var wolraw321 = rd321["wolves_in"]
+ if typeof(wolraw321) != TYPE_ARRAY:
+  return _wolftick_fail_v321(failed321, pres321)
+ var wolsnap321: Array = _wolftick_copy_v321(wolraw321)
+ out321["wolves_in"] = _wolftick_copy_v321(wolsnap321)
+ acts321.append("wolves_in")
+ var dtcons321: bool = false
+ var dtval321: float = 0.0
+ var dtabove321: bool = false
+ var w36cons321: bool = false
+ var w36truth321: bool = false
+ var wrecs321: Array = []
+ var proc321: int = 0
+ for idx321 in range(wolsnap321.size()):
+  var elraw321 = wolsnap321[idx321]
+  if typeof(elraw321) != TYPE_DICTIONARY:
+   return _wolftick_fail_v321(failed321, pres321)
+  var eldict321: Dictionary = (elraw321 as Dictionary).duplicate(true)
+  var wrec321: Dictionary = {}
+  wrec321["index_out"] = idx321
+  wrec321["v14_present"] = null
+  wrec321["v14_in"] = null
+  wrec321["v14_truthy_out"] = null
+  wrec321["g_present"] = null
+  wrec321["g_in"] = null
+  wrec321["visible_present"] = null
+  wrec321["visible_in"] = null
+  wrec321["visible_truthy_out"] = null
+  wrec321["skipped_out"] = null
+  wrec321["skip_reason_out"] = null
+  wrec321["tilt_present"] = null
+  wrec321["tilt_in"] = null
+  wrec321["tilt_truthy_out"] = null
+  wrec321["x_present"] = null
+  wrec321["x_in"] = null
+  wrec321["z_present"] = null
+  wrec321["z_in"] = null
+  wrec321["px_present"] = null
+  wrec321["px_in"] = null
+  wrec321["px_fallback_out"] = null
+  wrec321["px_used_out"] = null
+  wrec321["pz_present"] = null
+  wrec321["pz_in"] = null
+  wrec321["pz_fallback_out"] = null
+  wrec321["pz_used_out"] = null
+  wrec321["dt_above_zero_out"] = null
+  wrec321["dx_out"] = null
+  wrec321["dz_out"] = null
+  wrec321["speed_out"] = null
+  wrec321["store_wording"] = null
+  wrec321["vs_present"] = null
+  wrec321["vs_in"] = null
+  wrec321["vs_base_out"] = null
+  wrec321["vs_capped_out"] = null
+  wrec321["vs_factor_out"] = null
+  wrec321["vs_after_out"] = null
+  wrec321["w36_truthy_out"] = null
+  wrec321["walk_timescale_out"] = null
+  wrec321["gallop_timescale_out"] = null
+  wrec321["attack_timescale_out"] = null
+  wrec321["timescale_wording"] = null
+  wrec321["dead_present"] = null
+  wrec321["dead_in"] = null
+  wrec321["dead_truthy_out"] = null
+  wrec321["tl_present"] = null
+  wrec321["tl_in"] = null
+  wrec321["tl_base_out"] = null
+  wrec321["tg_out"] = null
+  wrec321["tl_factor_out"] = null
+  wrec321["tl_after_out"] = null
+  wrec321["rotation_z_out"] = null
+  wrec321["position_y_out"] = null
+  wrec321["tilt_wording"] = null
+  var vpres321: bool = eldict321.has("v14")
+  var vval321 = null
+  var vtruth321: bool = false
+  if vpres321:
+   vval321 = _wolftick_copy_v321(eldict321["v14"])
+   vtruth321 = _hp_paint_truthy_v279(vval321)
+  wrec321["v14_present"] = vpres321
+  wrec321["v14_in"] = _wolftick_copy_v321(vval321)
+  wrec321["v14_truthy_out"] = vtruth321
+  if not vtruth321:
+   wrec321["skipped_out"] = true
+   wrec321["skip_reason_out"] = "v14"
+   wrecs321.append(wrec321)
+   continue
+  var gpres321: bool = eldict321.has("g")
+  var gval321 = null
+  if gpres321:
+   gval321 = _wolftick_copy_v321(eldict321["g"])
+  wrec321["g_present"] = gpres321
+  wrec321["g_in"] = _wolftick_copy_v321(gval321)
+  if gpres321 and typeof(gval321) != TYPE_DICTIONARY:
+   return _wolftick_fail_v321(failed321, pres321)
+  var vispres321: bool = false
+  var visval321 = null
+  var vistruth321: bool = false
+  if gpres321:
+   var gdict321: Dictionary = gval321 as Dictionary
+   vispres321 = gdict321.has("visible")
+   if vispres321:
+    visval321 = _wolftick_copy_v321(gdict321["visible"])
+    vistruth321 = _hp_paint_truthy_v279(visval321)
+  wrec321["visible_present"] = vispres321
+  wrec321["visible_in"] = _wolftick_copy_v321(visval321)
+  wrec321["visible_truthy_out"] = vistruth321
+  if not vistruth321:
+   wrec321["skipped_out"] = true
+   wrec321["skip_reason_out"] = "visible"
+   wrecs321.append(wrec321)
+   continue
+  var tpres321: bool = eldict321.has("tilt_in")
+  var tval321 = null
+  var ttruth321: bool = false
+  if tpres321:
+   tval321 = _wolftick_copy_v321(eldict321["tilt_in"])
+   ttruth321 = _hp_paint_truthy_v279(tval321)
+  wrec321["tilt_present"] = tpres321
+  wrec321["tilt_in"] = _wolftick_copy_v321(tval321)
+  wrec321["tilt_truthy_out"] = ttruth321
+  if not ttruth321:
+   wrec321["skipped_out"] = true
+   wrec321["skip_reason_out"] = "tilt"
+   wrecs321.append(wrec321)
+   continue
+  wrec321["skipped_out"] = false
+  if not dtcons321:
+   dtcons321 = true
+   var dtpres321: bool = rd321.has("dt_in")
+   pres321["dt_present"] = dtpres321
+   if not dtpres321:
+    return _wolftick_fail_v321(failed321, pres321)
+   var dtraw321 = _wolftick_copy_v321(rd321["dt_in"])
+   if typeof(dtraw321) != TYPE_INT and typeof(dtraw321) != TYPE_FLOAT:
+    return _wolftick_fail_v321(failed321, pres321)
+   var dtf321: float = float(dtraw321)
+   if not is_finite(dtf321):
+    return _wolftick_fail_v321(failed321, pres321)
+   dtval321 = dtf321
+   dtabove321 = dtf321 > 0.0
+   out321["dt_present"] = dtpres321
+   acts321.append("dt_present")
+   out321["dt_in"] = _wolftick_copy_v321(dtraw321)
+   acts321.append("dt_in")
+   out321["dt_above_zero_out"] = dtabove321
+   acts321.append("dt_above_zero_out")
+  wrec321["dt_above_zero_out"] = dtabove321
+  var speed321: float = 0.0
+  if dtabove321:
+   var xpres321: bool = eldict321.has("x")
+   if not xpres321:
+    return _wolftick_fail_v321(failed321, pres321)
+   var xraw321 = _wolftick_copy_v321(eldict321["x"])
+   if typeof(xraw321) != TYPE_INT and typeof(xraw321) != TYPE_FLOAT:
+    return _wolftick_fail_v321(failed321, pres321)
+   var xf321: float = float(xraw321)
+   if not is_finite(xf321):
+    return _wolftick_fail_v321(failed321, pres321)
+   wrec321["x_present"] = xpres321
+   wrec321["x_in"] = _wolftick_copy_v321(xraw321)
+   var pxpres321: bool = eldict321.has("px")
+   var pxraw321 = null
+   var pxused321: float = xf321
+   if pxpres321:
+    pxraw321 = _wolftick_copy_v321(eldict321["px"])
+    if typeof(pxraw321) != TYPE_INT and typeof(pxraw321) != TYPE_FLOAT:
+     return _wolftick_fail_v321(failed321, pres321)
+    var pxf321: float = float(pxraw321)
+    if not is_finite(pxf321):
+     return _wolftick_fail_v321(failed321, pres321)
+    pxused321 = pxf321
+   var dx321: float = xf321 - pxused321
+   if not is_finite(dx321):
+    return _wolftick_fail_v321(failed321, pres321)
+   wrec321["px_present"] = pxpres321
+   wrec321["px_in"] = _wolftick_copy_v321(pxraw321)
+   wrec321["px_fallback_out"] = not pxpres321
+   wrec321["px_used_out"] = pxused321
+   wrec321["dx_out"] = dx321
+   var zpres321: bool = eldict321.has("z")
+   if not zpres321:
+    return _wolftick_fail_v321(failed321, pres321)
+   var zraw321 = _wolftick_copy_v321(eldict321["z"])
+   if typeof(zraw321) != TYPE_INT and typeof(zraw321) != TYPE_FLOAT:
+    return _wolftick_fail_v321(failed321, pres321)
+   var zf321: float = float(zraw321)
+   if not is_finite(zf321):
+    return _wolftick_fail_v321(failed321, pres321)
+   wrec321["z_present"] = zpres321
+   wrec321["z_in"] = _wolftick_copy_v321(zraw321)
+   var pzpres321: bool = eldict321.has("pz")
+   var pzraw321 = null
+   var pzused321: float = zf321
+   if pzpres321:
+    pzraw321 = _wolftick_copy_v321(eldict321["pz"])
+    if typeof(pzraw321) != TYPE_INT and typeof(pzraw321) != TYPE_FLOAT:
+     return _wolftick_fail_v321(failed321, pres321)
+    var pzf321: float = float(pzraw321)
+    if not is_finite(pzf321):
+     return _wolftick_fail_v321(failed321, pres321)
+    pzused321 = pzf321
+   var dz321: float = zf321 - pzused321
+   if not is_finite(dz321):
+    return _wolftick_fail_v321(failed321, pres321)
+   wrec321["pz_present"] = pzpres321
+   wrec321["pz_in"] = _wolftick_copy_v321(pzraw321)
+   wrec321["pz_fallback_out"] = not pzpres321
+   wrec321["pz_used_out"] = pzused321
+   wrec321["dz_out"] = dz321
+   var sq321: float = dx321 * dx321 + dz321 * dz321
+   if not is_finite(sq321):
+    return _wolftick_fail_v321(failed321, pres321)
+   var hyp321: float = sqrt(sq321)
+   if not is_finite(hyp321):
+    return _wolftick_fail_v321(failed321, pres321)
+   speed321 = hyp321 / dtval321
+   if not is_finite(speed321):
+    return _wolftick_fail_v321(failed321, pres321)
+  wrec321["speed_out"] = speed321
+  wrec321["store_wording"] = "px and pz store wording only in literal order after the speed step; no production wolf record is modified"
+  var vspres321: bool = eldict321.has("vs")
+  var vsraw321 = null
+  var vsbase321: float = 0.0
+  if vspres321:
+   vsraw321 = _wolftick_copy_v321(eldict321["vs"])
+   if _hp_paint_truthy_v279(vsraw321):
+    if typeof(vsraw321) != TYPE_INT and typeof(vsraw321) != TYPE_FLOAT:
+     return _wolftick_fail_v321(failed321, pres321)
+    var vsf321: float = float(vsraw321)
+    if not is_finite(vsf321):
+     return _wolftick_fail_v321(failed321, pres321)
+    vsbase321 = vsf321
+  wrec321["vs_present"] = vspres321
+  wrec321["vs_in"] = _wolftick_copy_v321(vsraw321)
+  wrec321["vs_base_out"] = vsbase321
+  var vscap321: float = minf(speed321, 9.0)
+  var vsfac321: float = minf(1.0, dtval321 * 6.0)
+  if not is_finite(vsfac321):
+   return _wolftick_fail_v321(failed321, pres321)
+  var vsafter321: float = vsbase321 + (vscap321 - vsbase321) * vsfac321
+  if not is_finite(vsafter321):
+   return _wolftick_fail_v321(failed321, pres321)
+  wrec321["vs_capped_out"] = vscap321
+  wrec321["vs_factor_out"] = vsfac321
+  wrec321["vs_after_out"] = vsafter321
+  if not w36cons321:
+   w36cons321 = true
+   var wkpres321: bool = rd321.has("w36_in")
+   pres321["w36_present"] = wkpres321
+   var wkval321 = null
+   w36truth321 = false
+   if wkpres321:
+    wkval321 = _wolftick_copy_v321(rd321["w36_in"])
+    w36truth321 = _hp_paint_truthy_v279(wkval321)
+   out321["w36_present"] = wkpres321
+   acts321.append("w36_present")
+   out321["w36_in"] = _wolftick_copy_v321(wkval321)
+   acts321.append("w36_in")
+   out321["w36_truthy_out"] = w36truth321
+   acts321.append("w36_truthy_out")
+  wrec321["w36_truthy_out"] = w36truth321
+  var walk321: float = 0.0
+  var gal321: float = 0.0
+  var atk321: float = 0.0
+  if w36truth321:
+   walk321 = maxf(0.5, minf(1.9, vsafter321 / 1.3))
+   gal321 = maxf(0.55, minf(1.4, vsafter321 / 8.0))
+   atk321 = 1.3
+   wrec321["timescale_wording"] = "w36 branch timeScale assignments wording only with the literal bounds and ratios recorded as clamp data; no production acts record is written"
+  else:
+   walk321 = maxf(0.45, minf(1.5, vsafter321 / 3.2))
+   gal321 = maxf(0.9, minf(2.1, vsafter321 / 3.2))
+   atk321 = 2.0
+   wrec321["timescale_wording"] = "else branch timeScale assignments wording only with the literal bounds and ratios recorded as clamp data; no production acts record is written"
+  if not is_finite(walk321) or not is_finite(gal321):
+   return _wolftick_fail_v321(failed321, pres321)
+  wrec321["walk_timescale_out"] = walk321
+  wrec321["gallop_timescale_out"] = gal321
+  wrec321["attack_timescale_out"] = atk321
+  var deadpres321: bool = eldict321.has("dead")
+  var deadraw321 = null
+  var deadtruth321: bool = false
+  if deadpres321:
+   deadraw321 = _wolftick_copy_v321(eldict321["dead"])
+   deadtruth321 = _hp_paint_truthy_v279(deadraw321)
+  wrec321["dead_present"] = deadpres321
+  wrec321["dead_in"] = _wolftick_copy_v321(deadraw321)
+  wrec321["dead_truthy_out"] = deadtruth321
+  var tg321: float = 1.0 if deadtruth321 else 0.0
+  wrec321["tg_out"] = tg321
+  var tlpres321: bool = eldict321.has("tl")
+  var tlraw321 = null
+  var tlbase321: float = 0.0
+  if tlpres321:
+   tlraw321 = _wolftick_copy_v321(eldict321["tl"])
+   if _hp_paint_truthy_v279(tlraw321):
+    if typeof(tlraw321) != TYPE_INT and typeof(tlraw321) != TYPE_FLOAT:
+     return _wolftick_fail_v321(failed321, pres321)
+    var tlf321: float = float(tlraw321)
+    if not is_finite(tlf321):
+     return _wolftick_fail_v321(failed321, pres321)
+    tlbase321 = tlf321
+  wrec321["tl_present"] = tlpres321
+  wrec321["tl_in"] = _wolftick_copy_v321(tlraw321)
+  wrec321["tl_base_out"] = tlbase321
+  var tlfac321: float = minf(1.0, dtval321 * 5.0)
+  if not is_finite(tlfac321):
+   return _wolftick_fail_v321(failed321, pres321)
+  var tlafter321: float = tlbase321 + (tg321 - tlbase321) * tlfac321
+  if not is_finite(tlafter321):
+   return _wolftick_fail_v321(failed321, pres321)
+  wrec321["tl_factor_out"] = tlfac321
+  wrec321["tl_after_out"] = tlafter321
+  wrec321["rotation_z_out"] = tlafter321 * 1.45
+  wrec321["position_y_out"] = tlafter321 * 0.1
+  wrec321["tilt_wording"] = "tilt rotation and position assignments wording only with the smoothed values recorded as data; no production tilt record is written"
+  proc321 += 1
+  wrecs321.append(wrec321)
+ out321["wolf_records_out"] = wrecs321
+ acts321.append("wolf_records_out")
+ out321["wolves_count_out"] = wolsnap321.size()
+ acts321.append("wolves_count_out")
+ out321["processed_count_out"] = proc321
+ acts321.append("processed_count_out")
+ out321["return_wording"] = "return wording only; the wolfTick function has no literal return value and no production result is returned"
+ acts321.append("return_wording")
+ out321["actions"] = acts321
+ return out321
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
