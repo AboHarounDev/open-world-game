@@ -60283,6 +60283,209 @@ func _tdadd_plan_v370(rec370) -> Dictionary:
  out370["actions"] = acts370
  return out370
 
+func _tdold_copy_v371(v371):
+ if typeof(v371) == TYPE_DICTIONARY:
+  return (v371 as Dictionary).duplicate(true)
+ if typeof(v371) == TYPE_ARRAY:
+  return (v371 as Array).duplicate(true)
+ return v371
+func _tdold_fail_v371(failed371: Dictionary, pres371: Dictionary) -> Dictionary:
+ var out371f: Dictionary = failed371.duplicate(true)
+ var keys371: Array = ["m_present", "td_present", "old_present"]
+ for k371 in keys371:
+  if pres371.has(k371):
+   out371f[k371] = pres371[k371]
+ out371f["actions"] = []
+ return out371f
+func _tdold_plan_v371(rec371) -> Dictionary:
+ # tdOld helper alone at part-002:1923-1927 as one caller-record connected plan, batch 371, slice 263.
+ # Prior bounds: the tdAdd helper alone at :1917-1922 (batch 370, slice 262), the tdInit helper alone at :1912-1916 (batch 369, slice 261), the GC and BK declarations alone at :1911 (batch 368, slice 260), the old tree helper alone at :1895-1910 (batch 367, slice 259), the trees section opening alone at :1891-1894 (batch 366, slice 258), the terrain drawing helper alone at :1877-1889 (batch 365, slice 257), the world blit helper alone at :1871-1876 (batch 364, slice 256), tileRun alone at :1866-1869 (batch 363, slice 255), tilesTrim alone at :1861-1865 (batch 362, slice 254), tileReq alone at :1856-1860 (batch 361, slice 253), the tile size declarations alone at :1855 (batch 360, slice 252), regionLabels alone at :1831-1853 (batch 359, slice 251), L0Finish alone at :1826-1829 (batch 358, slice 250), L0Start alone at :1822-1825 (batch 357, slice 249), landBox alone at :1815-1821 (batch 356, slice 248), toCanvas alone at :1812 (batch 355, slice 247), terrRun alone at :1779-1811 (batch 354, slice 246), the light constants line at :1776 grouped with terrNew at :1777 and hRow at :1778 (batch 353, slice 245), mapRelief at :1754 grouped with the MAP20 IIFE opening at :1755-1773 (batch 352, slice 244), and every earlier bound preserved. The world canvas section comment at :1870 and the detailed tiles comment at :1854 remain boundary notes only. Following bound: the nature comment at :1928 and the tdNatCells helper at :1929 onward, never executed here.
+ # Executor decision on grouping, settled before writing: the tdOld helper at :1923-1927 stays alone as proposed, because it is one complete function declaration with no declaration line bound immediately before it apart from the already recorded tdAdd helper at :1917-1922, on the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369 and 370 and the declarations-alone precedents of batches 360, 366 and 368; grouping with the nature comment at :1928 and the tdNatCells helper at :1929-1937 is declined with this reason recorded before writing as the documented alternative, because tdOld belongs to the separate old tree scan step with its own old scan record read, scan loops, conditional accumulation call, time check and done marking, whereas tdNatCells belongs to the separate nature cell scan step with its own tight box read, floor scans, coast and full tests and cell pushes, although both feed the tree density fill and tdNat later consumes the nature cells, with the following bound remaining the nature comment at :1928 and the tdNatCells helper from :1929 on the adopted alone scope (the tdNat helper from :1938 on the grouped scope).
+ # Executor decision on binding substitutes, settled before writing: no substitute is taken for tdOld, tdNatCells, tdNat, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, oldTree, NKIND, CROWN, CFG, window, treeHash, treeBank, treeExcluded, T33, S, VILLAGES or any exported name, and every production step stays wording only in literal order except the recorded caller substitutes m_in, td_in and old_in and the old record fields j, j1, i0, i1 and done plus the end-time substitute tend_in consulted only at the literal points below; any such production name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349 and batch 331 precedents. Every modelling step is on recorded copies only and never modifies the caller record.
+ # Argument modelling, settled before writing: the world chain is consulted once per link on a dictionary receiver only at the literal old scan record read point, m_in first at the world read point, then td_in at the density record read point inside it, then old_in at the old scan record read point inside that, each with presence and deep copy only, those three receiver closures being the documented deviations in this slice, because every scan bound datum hangs off that old record. Inside the old record field j is consulted first at the literal outer loop condition point, then j1 at the same condition point, then i0 at the literal inner loop start point, then i1 at the literal inner loop condition point, then done at the literal done marking point, and the end-time argument tend_in at the literal time check point, each with presence and deep copy only and no shape, numeric, finiteness or bounds rule, because every computational use of them stays wording only in this plan and no scan bound is ever read for iteration here; a missing leaf field records presence false with a null datum and is not a failure.
+ # Computation modelling, settled before writing: the old scan record read, the outer scan loop with its row bound datums, the inner scan loop with its column bound datums, the candidate lookup and conditional accumulation call with the literal 1 weight datum and the literal 0 source datum, the row increment with its literal 1 step datum, the time check with the literal false return datum, the done marking with its done field datum and the literal true done and return datums, and the closing step stay wording only in literal order with every literal constant recorded as data only at its literal point; no scan bound is read for iteration, no loop iteration, accumulation call, row increment result, time comparison or done result is computed or invented against caller substitutes or production values, apart from the wording inside the tdOld helper itself. The following-bound wording records only that the nature comment at :1928 and the tdNatCells helper from :1929 onward stay unexecuted in this slice.
+ # Failed-template decision: the failed template keeps only the presence scalars registered to the consultation point with empty actions, reachable solely on the three documented receiver closures above (an absent or non-dictionary m_in at the world read point with bad_field_out recorded as m_in, an absent or non-dictionary density datum inside it with bad_field_out recorded as td_in, or an absent or non-dictionary old datum inside that with bad_field_out recorded as old_in), following the batch 369 chain pattern and the batch 358 and batch 359 receiver-closure patterns and the batch 348 and batch 349 failed-template shapes; the sole other failure-shaped return is the no_record branch for a non-dictionary caller record. No production read or write on tdOld, tdNatCells, tdNat, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, oldTree, NKIND, CROWN, CFG, window, treeHash, treeBank, treeExcluded, T33, S, VILLAGES or any exported name beyond recorded caller data occurs, and nothing from the nature comment at :1928 onward is included. The sole documented deviations are the three receiver closures above, at points where no caller value is consulted beyond presence and deep copy.
+ var failed371: Dictionary = {}
+ failed371["branch"] = "tdold_failed"
+ failed371["ok"] = true
+ failed371["result"] = false
+ failed371["decl_wording"] = null
+ failed371["oldread_wording"] = null
+ failed371["m_present"] = null
+ failed371["m_in"] = null
+ failed371["td_present"] = null
+ failed371["td_in"] = null
+ failed371["old_present"] = null
+ failed371["old_in"] = null
+ failed371["while_wording"] = null
+ failed371["j_present"] = null
+ failed371["j_in"] = null
+ failed371["j1_present"] = null
+ failed371["j1_in"] = null
+ failed371["scan_wording"] = null
+ failed371["i0_present"] = null
+ failed371["i0_in"] = null
+ failed371["i1_present"] = null
+ failed371["i1_in"] = null
+ failed371["accum_wording"] = null
+ failed371["datum_weight_out"] = null
+ failed371["datum_src_out"] = null
+ failed371["rowstep_wording"] = null
+ failed371["datum_row_step_out"] = null
+ failed371["time_wording"] = null
+ failed371["tend_present"] = null
+ failed371["tend_in"] = null
+ failed371["datum_return_false_out"] = null
+ failed371["done_wording"] = null
+ failed371["done_present"] = null
+ failed371["done_in"] = null
+ failed371["datum_done_out"] = null
+ failed371["datum_return_true_out"] = null
+ failed371["close_wording"] = null
+ failed371["next_wording"] = null
+ failed371["bad_field_out"] = null
+ failed371["actions"] = []
+ if typeof(rec371) != TYPE_DICTIONARY:
+  var nr371: Dictionary = failed371.duplicate(true)
+  nr371["ok"] = false
+  nr371["branch"] = "no_record"
+  return nr371
+ var rd371: Dictionary = rec371 as Dictionary
+ var pres371: Dictionary = {}
+ var out371: Dictionary = failed371.duplicate(true)
+ out371["branch"] = "tdold_recorded"
+ out371["result"] = true
+ out371["ok"] = true
+ var acts371: Array = []
+ out371["decl_wording"] = "tdOld helper declaration wording only at part-002:1923-1927; the tdOld binding is never executed against production values and no binding substitute is taken for it"
+ acts371.append("decl_wording")
+ out371["oldread_wording"] = "old scan record read wording only at the literal old scan record read step; no production world record is read and the old scan record is re-recorded as caller data only through the recorded chain substitutes"
+ acts371.append("oldread_wording")
+ var mpres371: bool = rd371.has("m_in")
+ pres371["m_present"] = mpres371
+ out371["m_present"] = mpres371
+ acts371.append("m_present")
+ if not mpres371:
+  var ffm371: Dictionary = _tdold_fail_v371(failed371, pres371)
+  ffm371["bad_field_out"] = "m_in"
+  return ffm371
+ if typeof(rd371["m_in"]) != TYPE_DICTIONARY:
+  var ffm371b: Dictionary = _tdold_fail_v371(failed371, pres371)
+  ffm371b["bad_field_out"] = "m_in"
+  return ffm371b
+ var m371: Dictionary = rd371["m_in"] as Dictionary
+ out371["m_in"] = _tdold_copy_v371(m371)
+ acts371.append("m_in")
+ var tdpres371: bool = m371.has("TD")
+ pres371["td_present"] = tdpres371
+ out371["td_present"] = tdpres371
+ acts371.append("td_present")
+ if not tdpres371:
+  var fftd371: Dictionary = _tdold_fail_v371(failed371, pres371)
+  fftd371["bad_field_out"] = "td_in"
+  return fftd371
+ if typeof(m371["TD"]) != TYPE_DICTIONARY:
+  var fftd371b: Dictionary = _tdold_fail_v371(failed371, pres371)
+  fftd371b["bad_field_out"] = "td_in"
+  return fftd371b
+ var td371: Dictionary = m371["TD"] as Dictionary
+ out371["td_in"] = _tdold_copy_v371(td371)
+ acts371.append("td_in")
+ var oldpres371: bool = td371.has("old")
+ pres371["old_present"] = oldpres371
+ out371["old_present"] = oldpres371
+ acts371.append("old_present")
+ if not oldpres371:
+  var ffold371: Dictionary = _tdold_fail_v371(failed371, pres371)
+  ffold371["bad_field_out"] = "old_in"
+  return ffold371
+ if typeof(td371["old"]) != TYPE_DICTIONARY:
+  var ffold371b: Dictionary = _tdold_fail_v371(failed371, pres371)
+  ffold371b["bad_field_out"] = "old_in"
+  return ffold371b
+ var old371: Dictionary = td371["old"] as Dictionary
+ out371["old_in"] = _tdold_copy_v371(old371)
+ acts371.append("old_in")
+ out371["while_wording"] = "outer scan loop wording only at the literal outer scan loop step; no scan loop runs, no scan bound is read for iteration and the row bound datums are recorded as data only there"
+ acts371.append("while_wording")
+ var jpres371: bool = old371.has("j")
+ var jval371 = null
+ if jpres371:
+  jval371 = _tdold_copy_v371(old371["j"])
+ out371["j_present"] = jpres371
+ acts371.append("j_present")
+ out371["j_in"] = jval371
+ acts371.append("j_in")
+ var j1pres371: bool = old371.has("j1")
+ var j1val371 = null
+ if j1pres371:
+  j1val371 = _tdold_copy_v371(old371["j1"])
+ out371["j1_present"] = j1pres371
+ acts371.append("j1_present")
+ out371["j1_in"] = j1val371
+ acts371.append("j1_in")
+ out371["scan_wording"] = "inner scan loop wording only at the literal inner scan loop step; no inner loop runs, no column bound is read for iteration and the column bound datums are recorded as data only there"
+ acts371.append("scan_wording")
+ var i0pres371: bool = old371.has("i0")
+ var i0val371 = null
+ if i0pres371:
+  i0val371 = _tdold_copy_v371(old371["i0"])
+ out371["i0_present"] = i0pres371
+ acts371.append("i0_present")
+ out371["i0_in"] = i0val371
+ acts371.append("i0_in")
+ var i1pres371: bool = old371.has("i1")
+ var i1val371 = null
+ if i1pres371:
+  i1val371 = _tdold_copy_v371(old371["i1"])
+ out371["i1_present"] = i1pres371
+ acts371.append("i1_present")
+ out371["i1_in"] = i1val371
+ acts371.append("i1_in")
+ out371["accum_wording"] = "old tree accumulation wording only at the literal candidate lookup and conditional accumulation step; no candidate lookup runs, no accumulation call runs and the literal weight and source datums are recorded as data only there"
+ acts371.append("accum_wording")
+ out371["datum_weight_out"] = 1
+ acts371.append("datum_weight_out")
+ out371["datum_src_out"] = 0
+ acts371.append("datum_src_out")
+ out371["rowstep_wording"] = "row increment wording only at the literal row increment step; no row counter is incremented on any record and the literal step datum is recorded as data only there"
+ acts371.append("rowstep_wording")
+ out371["datum_row_step_out"] = 1
+ acts371.append("datum_row_step_out")
+ out371["time_wording"] = "time check wording only at the literal time check step; no clock is read, no time comparison runs and the end-time datum and false return datum are recorded as data only there"
+ acts371.append("time_wording")
+ var tendpres371: bool = rd371.has("tend_in")
+ var tendval371 = null
+ if tendpres371:
+  tendval371 = _tdold_copy_v371(rd371["tend_in"])
+ out371["tend_present"] = tendpres371
+ acts371.append("tend_present")
+ out371["tend_in"] = tendval371
+ acts371.append("tend_in")
+ out371["datum_return_false_out"] = false
+ acts371.append("datum_return_false_out")
+ out371["done_wording"] = "done marking wording only at the literal done marking step; no done flag is written against production values and the done field datum and literal true datums are recorded as data only there"
+ acts371.append("done_wording")
+ var donepres371: bool = old371.has("done")
+ var doneval371 = null
+ if donepres371:
+  doneval371 = _tdold_copy_v371(old371["done"])
+ out371["done_present"] = donepres371
+ acts371.append("done_present")
+ out371["done_in"] = doneval371
+ acts371.append("done_in")
+ out371["datum_done_out"] = true
+ acts371.append("datum_done_out")
+ out371["datum_return_true_out"] = true
+ acts371.append("datum_return_true_out")
+ out371["close_wording"] = "closing wording only at the literal closing brace; no production scan record is returned or recorded"
+ acts371.append("close_wording")
+ out371["next_wording"] = "following bound wording only; the nature comment at part-002:1928 and the tdNatCells helper from part-002:1929 onward stay unexecuted in this slice and no nature cell scan, coast test, full cell test, cell push or tdNat material is built or recorded"
+ acts371.append("next_wording")
+ out371["bad_field_out"] = null
+ out371["actions"] = acts371
+ return out371
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
