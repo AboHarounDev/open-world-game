@@ -56597,6 +56597,235 @@ func _crowdupdate_plan_v348(rec348) -> Dictionary:
  out348["actions"] = ["declaration_wording", "tick_wording", "return_wording"]
  return out348
 
+
+func _tick_copy_v349(v349):
+ if typeof(v349) == TYPE_DICTIONARY:
+  return (v349 as Dictionary).duplicate(true)
+ if typeof(v349) == TYPE_ARRAY:
+  return (v349 as Array).duplicate(true)
+ return v349
+func _tick_is_num_v349(v349) -> bool:
+ if typeof(v349) == TYPE_INT:
+  return true
+ if typeof(v349) == TYPE_FLOAT:
+  return is_finite(v349)
+ return false
+func _tick_fail_v349(failed349: Dictionary, pres349: Dictionary) -> Dictionary:
+ var out349f: Dictionary = failed349.duplicate(true)
+ var keys349: Array = ["dt_present", "inner_err_present", "cw_err2_present", "inner_err_stack_present", "st_t_present", "outer_err_present", "st_err_present"]
+ for k349 in keys349:
+  if pres349.has(k349):
+   out349f[k349] = pres349[k349]
+ out349f["actions"] = []
+ return out349f
+func _tick_plan_v349(rec349) -> Dictionary:
+ # tick at part-002:1741 alone as one caller-record data plan, batch 349, slice 241.
+ # Prior bounds: crowdUpdate alone at :1739-1740 (batch 348, slice 240), crowdLoad alone at :1736-1738 (batch 347, slice 239), crowdTick alone at :1709-1735 (batch 346, slice 238), the shared scratch declaration at :1699 grouped with stepW at :1700-1708 (batch 345, slice 237), R2D at :1651 grouped with crowdSetup at :1652-1698 (batch 344, slice 236), and every earlier bound preserved. Following bound: the window export, return and IIFE closing at :1742 onward, never executed here.
+ # Executor decision on grouping, settled before writing: tick at :1741 stays alone as proposed, because it is one complete function declaration with no declaration line bound immediately before it, on the vatPaint-alone batch 337, golden-alone batch 333, crowdTick-alone batch 346, crowdLoad-alone batch 347 and crowdUpdate-alone batch 348 precedents; grouping with the window export, return and IIFE closing at :1742 is declined with this reason recorded before writing as the disfavoured alternative in the specification (weighed against its batch 331 grouped-tail precedent), with the following bound remaining the window export line from :1742.
+ # Executor decision on binding substitutes, settled before writing: no substitute is taken for tick, timeFlow, golden, crowdUpdate, nearBuild, CW, ST, String, console or window, and every production step stays wording only in literal order; any such name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests. The only caller substitutes consulted are dt_in, inner_err_in, cw_err2_in, inner_err_stack_in, st_t_in, outer_err_in and st_err_in, each only at its literal consultation point below, flat at the top level of the caller record, and every modelling step is on recorded copies only and never modifies the caller record. No tick execution, timeFlow call, golden call, crowdUpdate call, nearBuild call or console warning runs against production values, and no time-flow, golden, crowd, near-build or timer outcome, error string or return value is invented outside the recorded data below.
+ # dt passthrough and timer decision: dt_in is consulted once at the first passthrough step (the timeFlow call) with presence and copy only and no truthiness, shape or finiteness rule because the literal body first only passes dt through, on the batch 281 and batch 294 passthrough precedents; the golden and crowdUpdate calls stay wording only in literal order and re-record that same already-consulted dt datum as data only with no second consultation invented. The timer decrement is the first computational use of dt, so at that step the already-consulted dt datum must be a present finite numeric receiver or the plan fails closed there as a documented deviation, and st_t_in modelling the state timer field is consulted at that same decrement step with presence, copy and the same present finite numeric receiver rule, receiver first in literal order, with absence or a non-finite or non-numeric shape failing closed at that consultation point. The decremented value is recorded as data only when finite, the reset gate is recorded as data in not-above-zero negation form (the literal at-or-below-zero test with the smaller-than character never written), the literal 0.25 reset value is recorded only on the taken reset path, and the near-build helper call with the literal false argument stays wording only on that path with the false datum recorded only there.
+ # Inner catch decision: unlike batch 348 with its single catch, tick has an inner try around the crowdUpdate call, so inner_err_in is consulted once only after the crowdUpdate wording step inside the open inner catch on the batch 297 and batch 298 pattern, with presence, copy and JS truthiness through the proven twin _hp_paint_truthy_v279 and no shape rule; absence or a falsy value records that the inner catch is not entered in this data plan because the crowdUpdate call itself never executes here and no crowd outcome is invented outside this recorded substitute, while a truthy value opens the inner catch at that point and falls through to the timer steps after the catch segment exactly as the literal body does. Inside the open inner catch, cw_err2_in modelling the crowd second-error field is consulted with presence, copy and JS truthiness, and the inner gate records its negation; only inside the open inner gate is inner_err_stack_in consulted, exactly as the literal guarded read short-circuits on the caught value, with the recorded source the stack only when both the caught value and the stack are truthy and the caught value itself otherwise following the literal or-fallback order, the String conversion staying wording only with no formatted error string recorded and no message field consulted anywhere in this body, and the warning staying wording only with the literal v20 crowd tag in words and the raw caught value recorded as data only there.
+ # Outer catch decision: the outer try steps after the inner catch segment are the timer decrement, the reset gate and the near-build wording step, and outer_err_in is a second distinct catch substitute consulted once only after those wording steps inside the open outer catch, with presence, copy and JS truthiness and no shape rule; absence or a falsy value records the full recorded path, while a truthy value opens the outer catch as the terminal segment of this plan. Inside the open outer catch, st_err_in modelling the state error field is consulted with presence, copy and JS truthiness through the proven twin at the outer gate, which records its negation; only inside the open outer gate are the literal 1 assignment value and the warning wording recorded, the warning carrying the literal v20 tick tag in words and the raw caught value recorded as data only there, with no stack or message consultation in the outer catch because the literal outer warning passes the raw caught value and the literal outer assignment is the numeral 1. There is no explicit return in the literal body, so the implicit return stays wording only on both the recorded and the outer-catch paths.
+ # Failed-template decision: the failed template keeps only the presence scalars registered to the consultation point with empty actions, and it is reachable solely on the documented timer-receiver closures above (an absent, non-numeric or non-finite st_t_in receiver at the decrement, an absent, non-numeric or non-finite dt_in receiver at the decrement, or a non-finite decremented result recorded as the st_t_in receiver closure), each with its bad_field_out recorded; the sole other failure-shaped return is the no_record branch for a non-dictionary caller record. No production read or write on tick, timeFlow, golden, crowdUpdate, nearBuild, CW, ST, String, console, window or any exported name beyond recorded caller data occurs.
+ var failed349: Dictionary = {}
+ failed349["branch"] = "tick_failed"
+ failed349["ok"] = true
+ failed349["result"] = false
+ failed349["declaration_wording"] = null
+ failed349["try_wording"] = null
+ failed349["timeflow_wording"] = null
+ failed349["dt_present"] = null
+ failed349["dt_in"] = null
+ failed349["golden_wording"] = null
+ failed349["crowdupdate_wording"] = null
+ failed349["inner_err_present"] = null
+ failed349["inner_err_in"] = null
+ failed349["inner_err_truthy_out"] = null
+ failed349["inner_catch_wording"] = null
+ failed349["cw_err2_present"] = null
+ failed349["cw_err2_in"] = null
+ failed349["cw_err2_truthy_out"] = null
+ failed349["inner_gate_out"] = null
+ failed349["inner_err_stack_present"] = null
+ failed349["inner_err_stack_in"] = null
+ failed349["inner_err_stack_truthy_out"] = null
+ failed349["inner_err_source_out"] = null
+ failed349["inner_assign_wording"] = null
+ failed349["crowd_warn_wording"] = null
+ failed349["timer_wording"] = null
+ failed349["st_t_present"] = null
+ failed349["st_t_in"] = null
+ failed349["timer_after_out"] = null
+ failed349["reset_gate_out"] = null
+ failed349["timer_reset_out"] = null
+ failed349["reset_wording"] = null
+ failed349["nearbuild_wording"] = null
+ failed349["nearbuild_false_out"] = null
+ failed349["outer_err_present"] = null
+ failed349["outer_err_in"] = null
+ failed349["outer_err_truthy_out"] = null
+ failed349["outer_catch_wording"] = null
+ failed349["st_err_present"] = null
+ failed349["st_err_in"] = null
+ failed349["st_err_truthy_out"] = null
+ failed349["outer_gate_out"] = null
+ failed349["err1_assign_wording"] = null
+ failed349["tick_warn_wording"] = null
+ failed349["return_wording"] = null
+ failed349["bad_field_out"] = null
+ failed349["actions"] = []
+ if typeof(rec349) != TYPE_DICTIONARY:
+  var nr349: Dictionary = failed349.duplicate(true)
+  nr349["ok"] = false
+  nr349["branch"] = "no_record"
+  nr349["actions"] = []
+  return nr349
+ var rd349: Dictionary = rec349 as Dictionary
+ var pres349: Dictionary = {}
+ var out349: Dictionary = failed349.duplicate(true)
+ out349["branch"] = "tick_recorded"
+ out349["ok"] = true
+ out349["result"] = true
+ out349["declaration_wording"] = "tick declaration wording only; the tick function declaration is never bound or called against production values"
+ out349["try_wording"] = "outer try opening wording only in literal order; no production step runs inside it"
+ out349["timeflow_wording"] = "time-flow helper call wording only in literal order with dt passed through as recorded data; no helper runs against production values"
+ var acts349: Array = ["declaration_wording", "try_wording", "timeflow_wording"]
+ var dtpres349: bool = false
+ var dtrec349 = null
+ if rd349.has("dt_in"):
+  dtpres349 = true
+  dtrec349 = _tick_copy_v349(rd349["dt_in"])
+ pres349["dt_present"] = dtpres349
+ out349["dt_present"] = dtpres349
+ out349["dt_in"] = dtrec349
+ out349["golden_wording"] = "golden helper call wording only in literal order re-recording the already-consulted dt datum as data only; no helper runs against production values"
+ acts349.append("golden_wording")
+ out349["crowdupdate_wording"] = "inner try opening and crowd update helper call wording only in literal order re-recording the already-consulted dt datum as data only; no helper runs against production values"
+ acts349.append("crowdupdate_wording")
+ var ipres349: bool = false
+ var irec349 = null
+ var itruthy349: bool = false
+ if rd349.has("inner_err_in"):
+  ipres349 = true
+  irec349 = _tick_copy_v349(rd349["inner_err_in"])
+  itruthy349 = _hp_paint_truthy_v279(rd349["inner_err_in"])
+ pres349["inner_err_present"] = ipres349
+ out349["inner_err_present"] = ipres349
+ out349["inner_err_in"] = irec349
+ out349["inner_err_truthy_out"] = itruthy349
+ if itruthy349:
+  out349["inner_catch_wording"] = "inner catch entry wording only with the inner caught value consulted only here inside the open inner catch after the crowd update wording; no production crowd field is written and execution falls through to the timer steps"
+  acts349.append("inner_catch_wording")
+  var cpres349: bool = false
+  var crec349 = null
+  var ctruthy349: bool = false
+  if rd349.has("cw_err2_in"):
+   cpres349 = true
+   crec349 = _tick_copy_v349(rd349["cw_err2_in"])
+   ctruthy349 = _hp_paint_truthy_v279(rd349["cw_err2_in"])
+  pres349["cw_err2_present"] = cpres349
+  out349["cw_err2_present"] = cpres349
+  out349["cw_err2_in"] = crec349
+  out349["cw_err2_truthy_out"] = ctruthy349
+  var igate349: bool = not ctruthy349
+  out349["inner_gate_out"] = igate349
+  if igate349:
+   var spres349: bool = false
+   var srec349 = null
+   var struthy349: bool = false
+   if rd349.has("inner_err_stack_in"):
+    spres349 = true
+    srec349 = _tick_copy_v349(rd349["inner_err_stack_in"])
+    struthy349 = _hp_paint_truthy_v279(rd349["inner_err_stack_in"])
+   pres349["inner_err_stack_present"] = spres349
+   out349["inner_err_stack_present"] = spres349
+   out349["inner_err_stack_in"] = srec349
+   out349["inner_err_stack_truthy_out"] = struthy349
+   var isource349: String = "itself"
+   if struthy349:
+    isource349 = "stack"
+   out349["inner_err_source_out"] = isource349
+   out349["inner_assign_wording"] = "crowd second-error assignment wording only inside the open inner gate with the guarded stack-or-itself source recorded as data and the String conversion wording only; no formatted error string recorded and no production crowd field written"
+   out349["crowd_warn_wording"] = "console warning wording only with the literal v20 crowd tag in words and the raw caught value recorded as data in inner_err_in; console.warn never executed and no warning logged"
+   acts349.append("inner_assign_wording")
+   acts349.append("crowd_warn_wording")
+ out349["timer_wording"] = "state timer decrement wording only in literal order after the inner try or inner catch segment; modelled on recorded copies only and no production state field is written"
+ acts349.append("timer_wording")
+ var tpres349: bool = false
+ var trec349 = null
+ if rd349.has("st_t_in"):
+  tpres349 = true
+  trec349 = _tick_copy_v349(rd349["st_t_in"])
+ pres349["st_t_present"] = tpres349
+ out349["st_t_present"] = tpres349
+ out349["st_t_in"] = trec349
+ if not tpres349 or not _tick_is_num_v349(trec349):
+  var fail349a: Dictionary = _tick_fail_v349(failed349, pres349)
+  fail349a["bad_field_out"] = "st_t_in"
+  return fail349a
+ if not dtpres349 or not _tick_is_num_v349(dtrec349):
+  var fail349b: Dictionary = _tick_fail_v349(failed349, pres349)
+  fail349b["bad_field_out"] = "dt_in"
+  return fail349b
+ var after349: float = float(trec349) - float(dtrec349)
+ if not is_finite(after349):
+  var fail349c: Dictionary = _tick_fail_v349(failed349, pres349)
+  fail349c["bad_field_out"] = "st_t_in"
+  return fail349c
+ out349["timer_after_out"] = after349
+ var resetgate349: bool = not (after349 > 0.0)
+ out349["reset_gate_out"] = resetgate349
+ if resetgate349:
+  out349["timer_reset_out"] = 0.25
+  out349["reset_wording"] = "timer reset wording only inside the open reset gate with the literal 0.25 value recorded as data only on this taken path; no production state field written"
+  out349["nearbuild_wording"] = "near-build helper call wording only on the reset path with the literal false argument recorded as data only there; no helper runs against production values"
+  out349["nearbuild_false_out"] = false
+  acts349.append("reset_wording")
+  acts349.append("nearbuild_wording")
+ var opres349: bool = false
+ var orec349 = null
+ var otruthy349: bool = false
+ if rd349.has("outer_err_in"):
+  opres349 = true
+  orec349 = _tick_copy_v349(rd349["outer_err_in"])
+  otruthy349 = _hp_paint_truthy_v279(rd349["outer_err_in"])
+ pres349["outer_err_present"] = opres349
+ out349["outer_err_present"] = opres349
+ out349["outer_err_in"] = orec349
+ out349["outer_err_truthy_out"] = otruthy349
+ if otruthy349:
+  out349["outer_catch_wording"] = "outer catch entry wording only with the outer caught value consulted only here inside the open outer catch after the timer wording steps as a second distinct catch substitute; no production state field is written"
+  acts349.append("outer_catch_wording")
+  var epres349: bool = false
+  var erec349 = null
+  var etruthy349: bool = false
+  if rd349.has("st_err_in"):
+   epres349 = true
+   erec349 = _tick_copy_v349(rd349["st_err_in"])
+   etruthy349 = _hp_paint_truthy_v279(rd349["st_err_in"])
+  pres349["st_err_present"] = epres349
+  out349["st_err_present"] = epres349
+  out349["st_err_in"] = erec349
+  out349["st_err_truthy_out"] = etruthy349
+  var ogate349: bool = not etruthy349
+  out349["outer_gate_out"] = ogate349
+  if ogate349:
+   out349["err1_assign_wording"] = "state error assignment wording only inside the open outer gate with the literal 1 value in words; no production state field written"
+   out349["tick_warn_wording"] = "console warning wording only with the literal v20 tick tag in words and the raw caught value recorded as data in outer_err_in; console.warn never executed and no stack or message field consulted in the outer catch"
+   acts349.append("err1_assign_wording")
+   acts349.append("tick_warn_wording")
+  out349["branch"] = "tick_outer_catch"
+  out349["result"] = false
+  out349["return_wording"] = "implicit return wording only; there is no explicit return in the tick body and the return stays in words after the outer catch"
+  acts349.append("return_wording")
+  out349["actions"] = acts349
+  return out349
+ out349["return_wording"] = "implicit return wording only; there is no explicit return in the tick body and no production state is touched"
+ acts349.append("return_wording")
+ out349["actions"] = acts349
+ return out349
+
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
