@@ -58234,6 +58234,175 @@ func _l0start_plan_v357(rec357) -> Dictionary:
  out357["actions"] = acts357
  return out357
 
+func _l0finish_copy_v358(v358):
+ if typeof(v358) == TYPE_DICTIONARY:
+  return (v358 as Dictionary).duplicate(true)
+ if typeof(v358) == TYPE_ARRAY:
+  return (v358 as Array).duplicate(true)
+ return v358
+func _l0finish_fail_v358(failed358: Dictionary, pres358: Dictionary) -> Dictionary:
+ var out358f: Dictionary = failed358.duplicate(true)
+ var keys358: Array = ["l0_present", "job_present"]
+ for k358 in keys358:
+  if pres358.has(k358):
+   out358f[k358] = pres358[k358]
+ out358f["actions"] = []
+ return out358f
+func _l0finish_plan_v358(rec358) -> Dictionary:
+ # L0Finish alone at part-002:1826-1829 as one caller-record connected plan, batch 358, slice 250.
+ # Prior bounds: L0Start alone at :1822-1825 (batch 357, slice 249), landBox alone at :1815-1821 (batch 356, slice 248), toCanvas alone at :1812 (batch 355, slice 247), terrRun alone at :1779-1811 (batch 354, slice 246), the light constants line at :1776 grouped with terrNew at :1777 and hRow at :1778 (batch 353, slice 245), mapRelief at :1754 grouped with the MAP20 IIFE opening at :1755-1773 (batch 352, slice 244), GOLD20 at :1744 grouped with goldSave20 at :1745-1747 (batch 351, slice 243), the window export, return and IIFE closing alone at :1742 (batch 350, slice 242), tick alone at :1741 (batch 349, slice 241), crowdUpdate alone at :1739-1740 (batch 348, slice 240), and every earlier bound preserved. The blank line at :1813 and the L0 layer comment at :1814 are boundary notes only. Following bound if this alone scope is adopted: the region labels comment at :1830 and regionLabels from :1831 onward, never executed here.
+ # Executor decision on grouping, settled before writing: L0Finish alone at :1826-1829 is adopted as proposed, because it is one complete function declaration with no declaration line bound immediately before it and its stored record read, canvas conversion, dimension and domain copies, image clear, ready flag, region labels try with warn catch and bump form one literal function statement with no separator, on the function-alone precedents of batches 333, 337, 346, 347, 348, 349, 354, 355, 356 and 357; grouping L0Finish with regionLabels at :1831-1853 onward is declined with this reason recorded before writing as the documented alternative, because L0Finish calls regionLabels only inside its own try and regionLabels belongs to the separate region labels step that reads the converted record, writes the region store and derives the sea labels, with the following bound remaining the region labels comment at :1830 and regionLabels from :1831 on the adopted alone scope.
+ # Executor decision on binding substitutes, settled before writing: no substitute is taken for L0Finish, M, toCanvas, regionLabels, warn, bump, L0Start, landBox, LIB, MAP20, CFG, window, terrNew, the light constants or any exported name, and every production step stays wording only in literal order except the recorded caller substitutes l0_in and err_in consulted only at the literal points below; any such production name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349 and batch 331 precedents. Every modelling step is on recorded copies only and never modifies the caller record. No toCanvas conversion, dimension or domain copy, image clear, ready marking, region labels call, warn emission or bump runs against production values, and no canvas, dimension, domain, region label, sea label or terrain result is invented outside the recorded data.
+ # Stored record decision: the stored L0 record is consulted from the l0_in dictionary substitute at the literal M.L0 read point on a dictionary receiver only, that receiver closure being the first documented deviation in this slice; inside it the J field, modelled as the job_in datum, is consulted at the literal toCanvas argument point on a dictionary receiver only, that receiver closure being the second documented deviation, because the nx, nz, dom and img accesses that follow are all on that job receiver. Inside the job record nx is consulted first at its literal copy point, then nz, then dom, each with presence and deep copy only and no shape or finiteness rule, because every computational use of them stays wording only in this plan (the internal canvas width and height steps of the conversion and the later region labels reads) and no dimension or domain value is ever computed from them here; the img datum is consulted with presence and deep copy only at the literal clear point as the existing datum being cleared, the clear itself staying wording only with the literal null datum recorded as data in img_null_out.
+ # Ready decision: the ready field is consulted with presence only at the literal ready marking point and the literal true datum is recorded as data only in ready_true_out, because the literal body only writes that field and reads no prior value from it, so no prior ready value is consulted or recorded here.
+ # Capture decision: the region labels try stays wording only, and err_in modelling the caught value is consulted once only after the try wording step inside the open catch on the batch 297, batch 298 and batch 349 inner catch patterns, with presence, copy and JS truthiness through the proven twin _hp_paint_truthy_v279 and no shape rule; an absent or falsy value records that the catch is not entered in this data plan because the region labels call itself never executes here and no region outcome is invented outside this recorded substitute, while a truthy value opens the catch at that point with the warn step wording only inside it, the literal regions tag recorded as data only in warn_tag_out and the raw caught value recorded as data only in err_in, with no stack or message field consulted anywhere; the bump step stays wording only after the try in both cases.
+ # Failed-template decision: the failed template keeps only the presence scalars registered to the consultation point with empty actions, reachable solely on the two documented receiver closures above (an absent or non-dictionary l0_in at the record read point with bad_field_out recorded as l0_in, or an absent or non-dictionary job datum at the conversion argument point with bad_field_out recorded as job_in); the sole other failure-shaped return is the no_record branch for a non-dictionary caller record. No production read or write on L0Start, L0Finish, landBox, LIB, MAP20, M, CFG, window, terrNew, toCanvas, the light constants or any exported name beyond recorded caller data occurs, and nothing from the region labels comment at :1830 onward is included.
+ var failed358: Dictionary = {}
+ failed358["branch"] = "l0finish_failed"
+ failed358["ok"] = true
+ failed358["result"] = false
+ failed358["decl_wording"] = null
+ failed358["read_wording"] = null
+ failed358["l0_present"] = null
+ failed358["l0_in"] = null
+ failed358["convert_wording"] = null
+ failed358["job_present"] = null
+ failed358["job_in"] = null
+ failed358["nx_wording"] = null
+ failed358["nx_present"] = null
+ failed358["nx_in"] = null
+ failed358["nz_wording"] = null
+ failed358["nz_present"] = null
+ failed358["nz_in"] = null
+ failed358["dom_wording"] = null
+ failed358["dom_present"] = null
+ failed358["dom_in"] = null
+ failed358["imgclear_wording"] = null
+ failed358["img_present"] = null
+ failed358["img_in"] = null
+ failed358["img_null_out"] = null
+ failed358["ready_wording"] = null
+ failed358["ready_present"] = null
+ failed358["ready_true_out"] = null
+ failed358["try_wording"] = null
+ failed358["err_present"] = null
+ failed358["err_in"] = null
+ failed358["err_truthy_out"] = null
+ failed358["catch_wording"] = null
+ failed358["warn_wording"] = null
+ failed358["warn_tag_out"] = null
+ failed358["bump_wording"] = null
+ failed358["close_wording"] = null
+ failed358["bad_field_out"] = null
+ failed358["actions"] = []
+ if typeof(rec358) != TYPE_DICTIONARY:
+  var nr358: Dictionary = failed358.duplicate(true)
+  nr358["ok"] = false
+  nr358["branch"] = "no_record"
+  nr358["actions"] = []
+  return nr358
+ var rd358: Dictionary = rec358 as Dictionary
+ var pres358: Dictionary = {}
+ var out358: Dictionary = failed358.duplicate(true)
+ out358["branch"] = "l0finish_recorded"
+ out358["ok"] = true
+ out358["result"] = true
+ out358["decl_wording"] = "L0Finish declaration wording only; the declaration binds the L0 finish function in words and its body never runs against production values"
+ var acts358: Array = ["decl_wording"]
+ out358["read_wording"] = "stored L0 record read wording only at the literal record read step; no production record is read against production values and the record datum is re-recorded as caller data only there"
+ acts358.append("read_wording")
+ var l0pres358: bool = rd358.has("l0_in")
+ pres358["l0_present"] = l0pres358
+ out358["l0_present"] = l0pres358
+ if not l0pres358:
+  var fl0358: Dictionary = _l0finish_fail_v358(failed358, pres358)
+  fl0358["bad_field_out"] = "l0_in"
+  return fl0358
+ if typeof(rd358["l0_in"]) != TYPE_DICTIONARY:
+  var fl0358b: Dictionary = _l0finish_fail_v358(failed358, pres358)
+  fl0358b["bad_field_out"] = "l0_in"
+  return fl0358b
+ var l0358: Dictionary = rd358["l0_in"] as Dictionary
+ out358["l0_in"] = _l0finish_copy_v358(l0358)
+ out358["convert_wording"] = "canvas conversion wording only at the literal toCanvas step; no toCanvas call runs against production values, no canvas is created and the job datum is re-recorded as caller data only there"
+ acts358.append("convert_wording")
+ var jobpres358: bool = l0358.has("J")
+ pres358["job_present"] = jobpres358
+ out358["job_present"] = jobpres358
+ if not jobpres358:
+  var fjob358: Dictionary = _l0finish_fail_v358(failed358, pres358)
+  fjob358["bad_field_out"] = "job_in"
+  return fjob358
+ if typeof(l0358["J"]) != TYPE_DICTIONARY:
+  var fjob358b: Dictionary = _l0finish_fail_v358(failed358, pres358)
+  fjob358b["bad_field_out"] = "job_in"
+  return fjob358b
+ var job358: Dictionary = l0358["J"] as Dictionary
+ out358["job_in"] = _l0finish_copy_v358(job358)
+ out358["nx_wording"] = "nx dimension copy wording only at the literal nx copy step; no dimension is copied against production values and the nx datum is recorded as caller data only there"
+ acts358.append("nx_wording")
+ var nxpres358: bool = job358.has("nx")
+ var nxrec358 = null
+ if nxpres358:
+  nxrec358 = _l0finish_copy_v358(job358["nx"])
+ out358["nx_present"] = nxpres358
+ out358["nx_in"] = nxrec358
+ out358["nz_wording"] = "nz dimension copy wording only at the literal nz copy step; no dimension is copied against production values and the nz datum is recorded as caller data only there"
+ acts358.append("nz_wording")
+ var nzpres358: bool = job358.has("nz")
+ var nzrec358 = null
+ if nzpres358:
+  nzrec358 = _l0finish_copy_v358(job358["nz"])
+ out358["nz_present"] = nzpres358
+ out358["nz_in"] = nzrec358
+ out358["dom_wording"] = "dom domain copy wording only at the literal dom copy step; no domain is copied against production values and the dom datum is recorded as caller data only there"
+ acts358.append("dom_wording")
+ var dompres358: bool = job358.has("dom")
+ var domrec358 = null
+ if dompres358:
+  domrec358 = _l0finish_copy_v358(job358["dom"])
+ out358["dom_present"] = dompres358
+ out358["dom_in"] = domrec358
+ out358["imgclear_wording"] = "job image clear wording only at the literal img clear step; no production image is cleared, the existing img datum is recorded as caller data only there and the literal null datum is recorded as data only"
+ acts358.append("imgclear_wording")
+ var imgpres358: bool = job358.has("img")
+ var imgrec358 = null
+ if imgpres358:
+  imgrec358 = _l0finish_copy_v358(job358["img"])
+ out358["img_present"] = imgpres358
+ out358["img_in"] = imgrec358
+ out358["img_null_out"] = null
+ out358["ready_wording"] = "ready marking wording only at the literal ready step; no production record is marked ready and the literal true datum is recorded as data only there"
+ acts358.append("ready_wording")
+ var readypres358: bool = l0358.has("ready")
+ out358["ready_present"] = readypres358
+ out358["ready_true_out"] = true
+ out358["try_wording"] = "region labels try wording only at the literal try step; no regionLabels call runs against production values and no region result is invented"
+ acts358.append("try_wording")
+ var errpres358: bool = false
+ var errrec358 = null
+ var errtruthy358: bool = false
+ if rd358.has("err_in"):
+  errpres358 = true
+  errrec358 = _l0finish_copy_v358(rd358["err_in"])
+  errtruthy358 = _hp_paint_truthy_v279(rd358["err_in"])
+ out358["err_present"] = errpres358
+ out358["err_in"] = errrec358
+ out358["err_truthy_out"] = errtruthy358
+ if errtruthy358:
+  out358["catch_wording"] = "catch entry wording only with the caught value consulted only here inside the open catch after the try wording step; no production region state is written and no stack or message field is consulted"
+  acts358.append("catch_wording")
+  out358["warn_wording"] = "warn wording only inside the open catch with the literal regions tag recorded as data only in warn_tag_out and the raw caught value recorded as data only in err_in; warn never executed and no warning logged"
+  acts358.append("warn_wording")
+  out358["warn_tag_out"] = "regions"
+ out358["bump_wording"] = "bump wording only after the try either way; no bump call runs against production values"
+ acts358.append("bump_wording")
+ out358["close_wording"] = "closing wording only; the implicit return stays in words and no production record is returned or recorded"
+ acts358.append("close_wording")
+ out358["bad_field_out"] = null
+ out358["actions"] = acts358
+ return out358
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
