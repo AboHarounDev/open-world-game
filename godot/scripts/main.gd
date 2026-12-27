@@ -43744,6 +43744,515 @@ func _spawn_plan_v326(rec326) -> Dictionary:
  out326["actions"] = acts326
  return out326
 
+func _hunttick_copy_v327(v327):
+ if typeof(v327) == TYPE_DICTIONARY:
+  return (v327 as Dictionary).duplicate(true)
+ if typeof(v327) == TYPE_ARRAY:
+  return (v327 as Array).duplicate(true)
+ return v327
+func _hunttick_is_num_v327(v327) -> bool:
+ if typeof(v327) == TYPE_INT or typeof(v327) == TYPE_FLOAT:
+  return is_finite(float(v327))
+ return false
+func _hunttick_dist_v327(ax327: float, bx327: float, az327: float, bz327: float) -> float:
+ var dx327: float = ax327 - bx327
+ var dz327: float = az327 - bz327
+ var sq327: float = dx327 * dx327 + dz327 * dz327
+ if not is_finite(sq327):
+  return INF
+ return sqrt(sq327)
+func _hunttick_fail_v327(failed327: Dictionary, pres327: Dictionary) -> Dictionary:
+ var out327: Dictionary = failed327.duplicate(true)
+ var keys327: Array = ["org_present", "orgx_present", "orgz_present", "hunts_present", "dt_present", "pl_present", "plx_present", "plz_present", "hide_present", "hmod_present"]
+ for k327 in keys327:
+  if pres327.has(k327):
+   out327[k327] = pres327[k327]
+ return out327
+func _hunttick_plan_v327(rec327) -> Dictionary:
+ # huntTick part-002:1476-1485 as caller-record data plan, batch 327: huntTick alone as one caller plan on the modern single-function pattern, preferred over any grouping with the behaviour section that follows, because huntTick is one complete function with no declaration line bound to it and no separator problem.
+ # Preceding bounds: spawnHunt :1469-1475 (batch 326) as the preceding executed bound, huntSite :1464-1468 (batch 325), perchThink :1456-1463 (batch 324), the HROOT, HUNTS, HMOD and hReq declarations :1444 with the RC36 and V36 declarations :1445 and crows :1446-1455 (batch 323), the blank line :1442 as a bound note, the v36 crows and hunt section comment :1443 as a bound note, manage :1429-1441 with the spT, visT and live declarations :1428 (batch 322), wolfTick :1422-1426 (batch 321), and every earlier bound. Following bound: the behaviour section comment :1486, the TAU and angD declarations :1487, and think from :1488 onward, never executed here.
+ # Executor decision: no binding substitute is taken for huntTick, HROOT, ORG, HUNTS, HMOD, PL, HIDE, TPL, THREE, H, F, scene, play, WolfHunt, console, Math or any exported name, and every such production step stays wording only in declaration_wording, rootset_wording, loop_wording, visibility_wording, start_wording, build_wording, counter_wording, startcatch_wording, splice_wording, update_wording, updatecatch_wording, copyback_wording, release_wording, mixerupdate_wording and return_wording; any such name in the caller record is therefore unconsulted garbage, and the literal body and every position set, visibility set, mixer stop, hunt-object build, hunt update, splice, scene add, play and mixer update are never executed against production values. The only caller substitutes taken are org_in for the ORG record, hunts_in for the hunts list, pl_in for the PL record, hide_in for the HIDE bound, dt_in for the dt argument, hmod_in for the HMOD field, starterr_in for the start catch, built_in for the built hunt object result and updater_in for the update catch, each consulted only at its literal points stated below. The caller record is never mutated; the modelled hunts list and every group and prey record are modelled on deep copies only.
+ # Root and loop-entry steps: org_in is consulted first at the hunt-root position set on a dictionary receiver only, with x then z consulted in literal order, presence flags and deep copies, each present finite numeric or failing closed at its consultation only as a documented deviation because the position set is modelled only on finite numeric receivers, and the two negated values computed on substitutes only and recorded as data. The hunts list is consulted next at the loop entry with presence flag and array-receiver rule: an absent list records false presence and an empty loop, a present non-array fails closed at that consultation only as a documented deviation, and the modelled list is a deep-copy snapshot in order whose elements are never mutated by this plan.
+ # Global snapshot decisions: pl_in is consulted once at the first player x read inside the first processed group body and reused as a snapshot thereafter, with the player z field consulted once at its first literal read after the first axis difference, because the plan never mutates caller records; hide_in is consulted once at the first visibility comparison and reused; hmod_in is consulted once at the first start-gate module read and reused; dt_in is consulted once at the first literal dt gate reached inside a loop body and reused thereafter, so with no group reaching a dt gate every dt field stays null unconsulted. All writes in the literal body stay wording only, so snapshot reuse changes no recorded value.
+ # Group and distance steps: each modelled group element must be a dictionary at its prey read or fail closed there only as a documented deviation. The prey field is consulted first per group with presence flag, deep copy and JS truthiness through the proven twin; an absent or falsy prey records the skip_prey outcome with every later field null and with the wolf-clone field never consulted, exactly as the literal short-circuit does. Only on a truthy prey is the wolf-clone field consulted with presence flag, deep copy and JS truthiness and no shape rule, and an absent or falsy clone records skip_hw with every later field null. On a surviving group the prey node and its position record are consulted on dictionary receivers only, failing closed at their first reads only as documented deviations, then node x, player x, node z and player z are consulted in literal hypot order, each present finite numeric at its first computational use or failing closed there only as documented deviations, with each axis difference finiteness-checked before the next operand is consulted and the squared-distance root computed on substitutes only through the distance helper with closure on any non-finite intermediate instead of publishing an unbounded value. The visibility test against the hide bound and both visibility assignments are recorded as data and wording only.
+ # Start steps: the initial hunt field is consulted per group with presence flag, deep copy and JS truthiness and no shape rule, and the start gate records its literal short-circuit in order (negated initial hunt, module truthiness consulted only when the initial hunt is falsy, distance below the literal 70 bound consulted only when the module is truthy). Only on a taken gate are the two mixer-stop steps wording only and starterr_in consulted once after them on the batch 297 outer-catch pattern with JS truthiness: a truthy start error records the catch outcome as data (hunt nulled, bad flag 1, guarded-message warning wording only, splice wording only and a recorded loop stop) with the modelled list itself never mutated and with built_in never consulted, while a falsy or absent start error records the hunt-object build wording only, including the literal deer kind, the literal 0.3 escape chance and the literal 6 kill time as data and the ground-height and event callbacks as wording only never executed or stored, plus the started-counter increment wording only, and then consults built_in once as the caller-supplied build result used only for the effective hunt branching below. The effective hunt truthiness is the initial hunt truthiness when the gate is not taken and the built truthiness when the gate is taken without its catch. No hunt object, mixer, clip or height result is invented beyond built_in.
+ # Update, copy-back and release steps: only on a truthy effective hunt is the literal 240 distance gate recorded, with dt consulted only when that gate is true, and the update gate is their conjunction. Only on a taken update gate is the update step wording only with the smaller-of-dt-and-0.05 argument computed on the dt substitute and recorded as data, and updater_in consulted once after it on the batch 297 pattern with JS truthiness; only inside that open catch is the group error field consulted with presence flag, deep copy and JS truthiness, the error-flag setting recorded as data only when that field is falsy, and the guarded warning wording only then, following the batch 298 guarded-message precedent with both warning shapes staying wording only. The prey hunt flag is then consulted per group on a truthy effective hunt with presence flag, deep copy and JS truthiness, and on truthy the copy-back values are the already-consulted node position values reused as data with the assignment wording only. The release gate then consults done on the effective hunt dictionary receiver only, failing closed there only as a documented deviation, outcome only when done is truthy with strict escaped equality recorded as data, and the release field only when both prior tests are truthy, with every release step wording only and the literal idle state, the literal 2 timer, the Idle name and the 0.3 fade recorded as data. In the literal else branch on a falsy effective hunt, the dt gate component is recorded only when visibility is truthy, and both mixer updates stay wording only with the dt argument recorded as data.
+ # Return and failure steps: the function has two try blocks of its own, modelled only by starterr_in at the start catch point and updater_in at the update catch point, each consulted solely at its literal catch point as stated above. The failed template retains only the top-level presence scalars recorded up to the consultation point, with actions empty and every value, list, record and wording field null, as a documented decision following the recent fail-closed patterns. The sole documented deviations are the receiver closures (origin, hunts list, group element, prey node, node position, player record, effective hunt at done) and the finite-numeric closures (origin fields, node and player position fields, hide bound, dt, and any non-finite distance intermediate) at their consultation points; no other semantic deviation from the literal source is recorded.
+ var failed327: Dictionary = {}
+ failed327["branch"] = "hunttick_failed"
+ failed327["ok"] = true
+ failed327["result"] = false
+ failed327["declaration_wording"] = null
+ failed327["rootset_wording"] = null
+ failed327["org_present"] = null
+ failed327["org_in"] = null
+ failed327["orgx_present"] = null
+ failed327["orgx_in"] = null
+ failed327["orgz_present"] = null
+ failed327["orgz_in"] = null
+ failed327["orgnegx_out"] = null
+ failed327["orgnegz_out"] = null
+ failed327["hunts_present"] = null
+ failed327["hunts_in"] = null
+ failed327["dt_present"] = null
+ failed327["dt_in"] = null
+ failed327["pl_present"] = null
+ failed327["pl_in"] = null
+ failed327["plx_present"] = null
+ failed327["plx_in"] = null
+ failed327["plz_present"] = null
+ failed327["plz_in"] = null
+ failed327["hide_present"] = null
+ failed327["hide_in"] = null
+ failed327["hmod_present"] = null
+ failed327["hmod_in"] = null
+ failed327["hmod_truthy_out"] = null
+ failed327["loop_wording"] = null
+ failed327["groups_out"] = null
+ failed327["loop_stop_out"] = null
+ failed327["return_wording"] = null
+ failed327["actions"] = []
+ if typeof(rec327) != TYPE_DICTIONARY:
+  var nr327: Dictionary = failed327.duplicate(true)
+  nr327["ok"] = false
+  nr327["branch"] = "no_record"
+  return nr327
+ var rd327: Dictionary = rec327 as Dictionary
+ var out327: Dictionary = failed327.duplicate(true)
+ out327["branch"] = "hunttick_recorded"
+ out327["result"] = true
+ var acts327: Array = []
+ var pres327: Dictionary = {}
+ out327["declaration_wording"] = "huntTick declaration wording only; the literal body, the root position set, both visibility sets, both mixer stops, the hunt-object build with its ground-height and event callbacks, the hunt update, the splice, the scene add, the Idle play and both mixer updates are never executed against production values and no binding substitute is taken for huntTick, HROOT, ORG, HUNTS, HMOD, PL, HIDE, TPL, THREE, H, F, scene, play, WolfHunt, console or Math"
+ acts327.append("declaration_wording")
+ var orgpres327: bool = rd327.has("org_in")
+ pres327["org_present"] = orgpres327
+ out327["org_present"] = orgpres327
+ acts327.append("org_present")
+ if not orgpres327:
+  out327["org_present"] = false
+  return _hunttick_fail_v327(failed327, pres327)
+ if typeof(rd327["org_in"]) != TYPE_DICTIONARY:
+  return _hunttick_fail_v327(failed327, pres327)
+ var orgraw327: Dictionary = _hunttick_copy_v327(rd327["org_in"])
+ out327["org_in"] = _hunttick_copy_v327(orgraw327)
+ acts327.append("org_in")
+ var orgxpres327: bool = orgraw327.has("x")
+ pres327["orgx_present"] = orgxpres327
+ out327["orgx_present"] = orgxpres327
+ acts327.append("orgx_present")
+ if not orgxpres327:
+  return _hunttick_fail_v327(failed327, pres327)
+ var orgxraw327 = _hunttick_copy_v327(orgraw327["x"])
+ if not _hunttick_is_num_v327(orgxraw327):
+  return _hunttick_fail_v327(failed327, pres327)
+ out327["orgx_in"] = _hunttick_copy_v327(orgxraw327)
+ acts327.append("orgx_in")
+ var orgzpres327: bool = orgraw327.has("z")
+ pres327["orgz_present"] = orgzpres327
+ out327["orgz_present"] = orgzpres327
+ acts327.append("orgz_present")
+ if not orgzpres327:
+  return _hunttick_fail_v327(failed327, pres327)
+ var orgzraw327 = _hunttick_copy_v327(orgraw327["z"])
+ if not _hunttick_is_num_v327(orgzraw327):
+  return _hunttick_fail_v327(failed327, pres327)
+ out327["orgz_in"] = _hunttick_copy_v327(orgzraw327)
+ acts327.append("orgz_in")
+ out327["orgnegx_out"] = -orgxraw327
+ acts327.append("orgnegx_out")
+ out327["orgnegz_out"] = -orgzraw327
+ acts327.append("orgnegz_out")
+ out327["rootset_wording"] = "hunt-root position set wording only with the negated origin x and z values and the literal zero height recorded as data; no production root or origin record is read or written"
+ acts327.append("rootset_wording")
+ var huntspres327: bool = rd327.has("hunts_in")
+ pres327["hunts_present"] = huntspres327
+ out327["hunts_present"] = huntspres327
+ acts327.append("hunts_present")
+ var modelled327: Array = []
+ if huntspres327:
+  if typeof(rd327["hunts_in"]) != TYPE_ARRAY:
+   return _hunttick_fail_v327(failed327, pres327)
+  modelled327 = _hunttick_copy_v327(rd327["hunts_in"])
+  out327["hunts_in"] = _hunttick_copy_v327(modelled327)
+  acts327.append("hunts_in")
+ out327["loop_wording"] = "hunts loop wording only over the modelled snapshot list in order; the literal loop, its continue skips and its break are recorded as per-group data and no production hunts list is read, spliced or written"
+ acts327.append("loop_wording")
+ var plready327: bool = false
+ var plraw327 = null
+ var plxready327: bool = false
+ var plxraw327 = null
+ var plzready327: bool = false
+ var plzraw327 = null
+ var plpres327: bool = false
+ var hideready327: bool = false
+ var hideraw327 = null
+ var hmodready327: bool = false
+ var hmodpres327: bool = false
+ var hmodraw327 = null
+ var hmodtruth327: bool = false
+ var dtready327: bool = false
+ var dtpres327: bool = false
+ var dtraw327 = null
+ var groups327: Array = []
+ var loopstop327: bool = false
+ var gkeys327: Array = ["index_out", "outcome_out", "prey_present", "prey_in", "prey_truthy_out", "hw_present", "hw_in", "hw_truthy_out", "node_present", "node_in", "pos_present", "pos_in", "posx_present", "posx_in", "posz_present", "posz_in", "plx_present", "plx_in", "plz_present", "plz_in", "dx_out", "dz_out", "dist_out", "hide_out", "vis_out", "visibility_wording", "h_present", "h_in", "h_truthy_out", "start_hfalsy_out", "hmod_present_out", "hmod_truthy_out", "below70_out", "start_gate_out", "start_wording", "starterr_present", "starterr_in", "starterr_truthy_out", "startcatch_wording", "bad_out", "splice_wording", "build_wording", "kind_out", "escape_out", "kill_out", "counter_wording", "built_present", "built_in", "built_truthy_out", "heff_truthy_out", "d240_out", "update_gate_out", "dt_present_out", "dt_in_used", "dtpos_out", "update_wording", "update_arg_out", "updater_present", "updater_in", "updater_truthy_out", "errfield_present", "errfield_in", "errfield_truthy_out", "errset_out", "updatecatch_wording", "ahunt_present", "ahunt_in", "ahunt_truthy_out", "copyback_gate_out", "copyback_wording", "copyback_x_out", "copyback_z_out", "done_present", "done_in", "done_truthy_out", "reloutcome_present", "reloutcome_in", "outcome_eq_out", "rel_present", "rel_in", "rel_truthy_out", "release_gate_out", "release_wording", "release_state_out", "release_t_out", "playname_out", "playfade_out", "else_dtpos_out", "else_gate_out", "mixerupdate_wording", "mixerupdate_arg_out"]
+ for idx327 in range(modelled327.size()):
+  var grec327: Dictionary = {}
+  for gk327 in gkeys327:
+   grec327[gk327] = null
+  grec327["index_out"] = idx327
+  var graw327 = modelled327[idx327]
+  if typeof(graw327) != TYPE_DICTIONARY:
+   return _hunttick_fail_v327(failed327, pres327)
+  var gdict327: Dictionary = graw327
+  var preypres327: bool = gdict327.has("prey")
+  grec327["prey_present"] = preypres327
+  var preyraw327 = null
+  var preytruth327: bool = false
+  if preypres327:
+   preyraw327 = _hunttick_copy_v327(gdict327["prey"])
+   grec327["prey_in"] = _hunttick_copy_v327(preyraw327)
+   preytruth327 = _hp_paint_truthy_v279(preyraw327)
+  grec327["prey_truthy_out"] = preytruth327
+  if not preytruth327:
+   grec327["outcome_out"] = "skip_prey"
+   groups327.append(grec327)
+   continue
+  var hwpres327: bool = gdict327.has("hw")
+  grec327["hw_present"] = hwpres327
+  var hwraw327 = null
+  var hwtruth327: bool = false
+  if hwpres327:
+   hwraw327 = _hunttick_copy_v327(gdict327["hw"])
+   grec327["hw_in"] = _hunttick_copy_v327(hwraw327)
+   hwtruth327 = _hp_paint_truthy_v279(hwraw327)
+  grec327["hw_truthy_out"] = hwtruth327
+  if not hwtruth327:
+   grec327["outcome_out"] = "skip_hw"
+   groups327.append(grec327)
+   continue
+  if typeof(preyraw327) != TYPE_DICTIONARY:
+   return _hunttick_fail_v327(failed327, pres327)
+  var prey_dict327: Dictionary = preyraw327
+  var nodepres327: bool = prey_dict327.has("g")
+  grec327["node_present"] = nodepres327
+  if not nodepres327:
+   return _hunttick_fail_v327(failed327, pres327)
+  var noderaw327 = _hunttick_copy_v327(prey_dict327["g"])
+  grec327["node_in"] = _hunttick_copy_v327(noderaw327)
+  if typeof(noderaw327) != TYPE_DICTIONARY:
+   return _hunttick_fail_v327(failed327, pres327)
+  var node_dict327: Dictionary = noderaw327
+  var pospres327: bool = node_dict327.has("position")
+  grec327["pos_present"] = pospres327
+  if not pospres327:
+   return _hunttick_fail_v327(failed327, pres327)
+  var posraw327 = _hunttick_copy_v327(node_dict327["position"])
+  grec327["pos_in"] = _hunttick_copy_v327(posraw327)
+  if typeof(posraw327) != TYPE_DICTIONARY:
+   return _hunttick_fail_v327(failed327, pres327)
+  var pos_dict327: Dictionary = posraw327
+  var posxpres327: bool = pos_dict327.has("x")
+  grec327["posx_present"] = posxpres327
+  if not posxpres327:
+   return _hunttick_fail_v327(failed327, pres327)
+  var posxraw327 = _hunttick_copy_v327(pos_dict327["x"])
+  if not _hunttick_is_num_v327(posxraw327):
+   return _hunttick_fail_v327(failed327, pres327)
+  grec327["posx_in"] = _hunttick_copy_v327(posxraw327)
+  if not plready327:
+   plpres327 = rd327.has("pl_in")
+   pres327["pl_present"] = plpres327
+   out327["pl_present"] = plpres327
+   acts327.append("pl_present")
+   if not plpres327:
+    out327["pl_present"] = false
+    return _hunttick_fail_v327(failed327, pres327)
+   if typeof(rd327["pl_in"]) != TYPE_DICTIONARY:
+    return _hunttick_fail_v327(failed327, pres327)
+   plraw327 = _hunttick_copy_v327(rd327["pl_in"])
+   out327["pl_in"] = _hunttick_copy_v327(plraw327)
+   acts327.append("pl_in")
+   plready327 = true
+  var pldict327: Dictionary = plraw327
+  if not plxready327:
+   var plxpres327: bool = pldict327.has("x")
+   pres327["plx_present"] = plxpres327
+   out327["plx_present"] = plxpres327
+   acts327.append("plx_present")
+   if not plxpres327:
+    return _hunttick_fail_v327(failed327, pres327)
+   plxraw327 = _hunttick_copy_v327(pldict327["x"])
+   if not _hunttick_is_num_v327(plxraw327):
+    return _hunttick_fail_v327(failed327, pres327)
+   out327["plx_in"] = _hunttick_copy_v327(plxraw327)
+   acts327.append("plx_in")
+   plxready327 = true
+  grec327["plx_present"] = true
+  grec327["plx_in"] = _hunttick_copy_v327(plxraw327)
+  var dx327: float = float(posxraw327) - float(plxraw327)
+  if not is_finite(dx327):
+   return _hunttick_fail_v327(failed327, pres327)
+  grec327["dx_out"] = dx327
+  var poszpres327: bool = pos_dict327.has("z")
+  grec327["posz_present"] = poszpres327
+  if not poszpres327:
+   return _hunttick_fail_v327(failed327, pres327)
+  var poszraw327 = _hunttick_copy_v327(pos_dict327["z"])
+  if not _hunttick_is_num_v327(poszraw327):
+   return _hunttick_fail_v327(failed327, pres327)
+  grec327["posz_in"] = _hunttick_copy_v327(poszraw327)
+  if not plzready327:
+   var plzpres327: bool = pldict327.has("z")
+   pres327["plz_present"] = plzpres327
+   out327["plz_present"] = plzpres327
+   acts327.append("plz_present")
+   if not plzpres327:
+    return _hunttick_fail_v327(failed327, pres327)
+   plzraw327 = _hunttick_copy_v327(pldict327["z"])
+   if not _hunttick_is_num_v327(plzraw327):
+    return _hunttick_fail_v327(failed327, pres327)
+   out327["plz_in"] = _hunttick_copy_v327(plzraw327)
+   acts327.append("plz_in")
+   plzready327 = true
+  grec327["plz_present"] = true
+  grec327["plz_in"] = _hunttick_copy_v327(plzraw327)
+  var dz327: float = float(poszraw327) - float(plzraw327)
+  if not is_finite(dz327):
+   return _hunttick_fail_v327(failed327, pres327)
+  grec327["dz_out"] = dz327
+  var dist327: float = _hunttick_dist_v327(float(posxraw327), float(plxraw327), float(poszraw327), float(plzraw327))
+  if not is_finite(dist327):
+   return _hunttick_fail_v327(failed327, pres327)
+  grec327["dist_out"] = dist327
+  if not hideready327:
+   var hidepres327: bool = rd327.has("hide_in")
+   pres327["hide_present"] = hidepres327
+   out327["hide_present"] = hidepres327
+   acts327.append("hide_present")
+   if not hidepres327:
+    out327["hide_present"] = false
+    return _hunttick_fail_v327(failed327, pres327)
+   hideraw327 = _hunttick_copy_v327(rd327["hide_in"])
+   if not _hunttick_is_num_v327(hideraw327):
+    return _hunttick_fail_v327(failed327, pres327)
+   out327["hide_in"] = _hunttick_copy_v327(hideraw327)
+   acts327.append("hide_in")
+   hideready327 = true
+  grec327["hide_out"] = _hunttick_copy_v327(hideraw327)
+  var vis327: bool = float(hideraw327) > dist327
+  grec327["vis_out"] = vis327
+  grec327["visibility_wording"] = "clone and prey node visibility sets wording only; no production node visibility is read or written"
+  var hpres327: bool = gdict327.has("H")
+  grec327["h_present"] = hpres327
+  var hraw327 = null
+  var htruth327: bool = false
+  if hpres327:
+   hraw327 = _hunttick_copy_v327(gdict327["H"])
+   grec327["h_in"] = _hunttick_copy_v327(hraw327)
+   htruth327 = _hp_paint_truthy_v279(hraw327)
+  grec327["h_truthy_out"] = htruth327
+  grec327["start_hfalsy_out"] = not htruth327
+  var startgate327: bool = false
+  if not htruth327:
+   if not hmodready327:
+    hmodpres327 = rd327.has("hmod_in")
+    pres327["hmod_present"] = hmodpres327
+    out327["hmod_present"] = hmodpres327
+    acts327.append("hmod_present")
+    if hmodpres327:
+     hmodraw327 = _hunttick_copy_v327(rd327["hmod_in"])
+     out327["hmod_in"] = _hunttick_copy_v327(hmodraw327)
+     acts327.append("hmod_in")
+     hmodtruth327 = _hp_paint_truthy_v279(hmodraw327)
+    out327["hmod_truthy_out"] = hmodtruth327
+    acts327.append("hmod_truthy_out")
+    hmodready327 = true
+   grec327["hmod_present_out"] = hmodpres327
+   grec327["hmod_truthy_out"] = hmodtruth327
+   if hmodtruth327:
+    var below70327: bool = 70.0 > dist327
+    grec327["below70_out"] = below70327
+    startgate327 = below70327
+  grec327["start_gate_out"] = startgate327
+  var hefftruth327: bool = false
+  var heffraw327 = null
+  if startgate327:
+   grec327["start_wording"] = "prey mixer stopAllAction and wolf mixer stopAllAction wording only; no production mixer is stopped in this plan"
+   var serrpres327: bool = rd327.has("starterr_in")
+   grec327["starterr_present"] = serrpres327
+   var serrtruth327: bool = false
+   if serrpres327:
+    var serrraw327 = _hunttick_copy_v327(rd327["starterr_in"])
+    grec327["starterr_in"] = _hunttick_copy_v327(serrraw327)
+    serrtruth327 = _hp_paint_truthy_v279(serrraw327)
+   grec327["starterr_truthy_out"] = serrtruth327
+   if serrtruth327:
+    grec327["startcatch_wording"] = "start catch wording only: hunt field nulled, bad flag set, guarded warning with the message-or-itself shape, splice wording and loop break wording; the modelled hunts list itself is never mutated"
+    grec327["bad_out"] = 1
+    grec327["splice_wording"] = "hunts splice at the group index wording only; the deletion is recorded as data here and by loop_stop_out instead of modifying the modelled list"
+    grec327["outcome_out"] = "start_catch_break"
+    groups327.append(grec327)
+    loopstop327 = true
+    break
+   grec327["build_wording"] = "wolf hunt object build wording only with the wolf clone, template animations and mixer and the prey node, deer template animations and mixer as wording, the ground-height callback and the event callback wording only and never executed or stored as data, and no hunt object created against production values"
+   grec327["kind_out"] = "deer"
+   grec327["escape_out"] = 0.3
+   grec327["kill_out"] = 6
+   grec327["counter_wording"] = "started-counter increment wording only; no production counter or exported name is read or written"
+   var builtpres327: bool = rd327.has("built_in")
+   grec327["built_present"] = builtpres327
+   var builtraw327 = null
+   var builttruth327: bool = false
+   if builtpres327:
+    builtraw327 = _hunttick_copy_v327(rd327["built_in"])
+    grec327["built_in"] = _hunttick_copy_v327(builtraw327)
+    builttruth327 = _hp_paint_truthy_v279(builtraw327)
+   grec327["built_truthy_out"] = builttruth327
+   hefftruth327 = builttruth327
+   heffraw327 = builtraw327
+  else:
+   hefftruth327 = htruth327
+   heffraw327 = hraw327
+  grec327["heff_truthy_out"] = hefftruth327
+  if hefftruth327:
+   var d240327: bool = 240.0 > dist327
+   grec327["d240_out"] = d240327
+   var upgate327: bool = false
+   if d240327:
+    if not dtready327:
+     dtpres327 = rd327.has("dt_in")
+     pres327["dt_present"] = dtpres327
+     out327["dt_present"] = dtpres327
+     acts327.append("dt_present")
+     if not dtpres327:
+      out327["dt_present"] = false
+      return _hunttick_fail_v327(failed327, pres327)
+     dtraw327 = _hunttick_copy_v327(rd327["dt_in"])
+     if not _hunttick_is_num_v327(dtraw327):
+      return _hunttick_fail_v327(failed327, pres327)
+     out327["dt_in"] = _hunttick_copy_v327(dtraw327)
+     acts327.append("dt_in")
+     dtready327 = true
+    grec327["dt_present_out"] = true
+    grec327["dt_in_used"] = _hunttick_copy_v327(dtraw327)
+    var dtpos327: bool = float(dtraw327) > 0.0
+    grec327["dtpos_out"] = dtpos327
+    upgate327 = dtpos327
+   grec327["update_gate_out"] = upgate327
+   if upgate327:
+    grec327["update_wording"] = "hunt update wording only with the smaller of dt and the literal 0.05 argument; no production hunt object is updated"
+    grec327["update_arg_out"] = min(float(dtraw327), 0.05)
+    var upres327: bool = rd327.has("updater_in")
+    grec327["updater_present"] = upres327
+    var uptruth327: bool = false
+    if upres327:
+     var upraw327 = _hunttick_copy_v327(rd327["updater_in"])
+     grec327["updater_in"] = _hunttick_copy_v327(upraw327)
+     uptruth327 = _hp_paint_truthy_v279(upraw327)
+    grec327["updater_truthy_out"] = uptruth327
+    if uptruth327:
+     var errpres327: bool = gdict327.has("err")
+     grec327["errfield_present"] = errpres327
+     var errtruth327: bool = false
+     if errpres327:
+      var errraw327 = _hunttick_copy_v327(gdict327["err"])
+      grec327["errfield_in"] = _hunttick_copy_v327(errraw327)
+      errtruth327 = _hp_paint_truthy_v279(errraw327)
+     grec327["errfield_truthy_out"] = errtruth327
+     grec327["errset_out"] = not errtruth327
+     if not errtruth327:
+      grec327["updatecatch_wording"] = "update catch wording only: error flag set once and guarded warning with the message-or-itself shape; no production group is written and no warning text is copied as output"
+   var ahuntpres327: bool = prey_dict327.has("hunt")
+   grec327["ahunt_present"] = ahuntpres327
+   var ahunttruth327: bool = false
+   if ahuntpres327:
+    var ahuntraw327 = _hunttick_copy_v327(prey_dict327["hunt"])
+    grec327["ahunt_in"] = _hunttick_copy_v327(ahuntraw327)
+    ahunttruth327 = _hp_paint_truthy_v279(ahuntraw327)
+   grec327["ahunt_truthy_out"] = ahunttruth327
+   grec327["copyback_gate_out"] = ahunttruth327
+   if ahunttruth327:
+    grec327["copyback_wording"] = "prey node position copy-back onto the prey record wording only; no production prey record is written"
+    grec327["copyback_x_out"] = _hunttick_copy_v327(posxraw327)
+    grec327["copyback_z_out"] = _hunttick_copy_v327(poszraw327)
+   if typeof(heffraw327) != TYPE_DICTIONARY:
+    return _hunttick_fail_v327(failed327, pres327)
+   var heffdict327: Dictionary = heffraw327
+   var donepres327: bool = heffdict327.has("done")
+   grec327["done_present"] = donepres327
+   var donetruth327: bool = false
+   if donepres327:
+    var donneraw327 = _hunttick_copy_v327(heffdict327["done"])
+    grec327["done_in"] = _hunttick_copy_v327(donneraw327)
+    donetruth327 = _hp_paint_truthy_v279(donneraw327)
+   grec327["done_truthy_out"] = donetruth327
+   var relgate327: bool = false
+   if donetruth327:
+    var outcpres327: bool = heffdict327.has("outcome")
+    grec327["reloutcome_present"] = outcpres327
+    var outceq327: bool = false
+    if outcpres327:
+     var outcraw327 = _hunttick_copy_v327(heffdict327["outcome"])
+     grec327["reloutcome_in"] = _hunttick_copy_v327(outcraw327)
+     outceq327 = outcraw327 == "escaped"
+    grec327["outcome_eq_out"] = outceq327
+    if outceq327:
+     var relpres327: bool = gdict327.has("rel")
+     grec327["rel_present"] = relpres327
+     var reltruth327: bool = false
+     if relpres327:
+      var relraw327 = _hunttick_copy_v327(gdict327["rel"])
+      grec327["rel_in"] = _hunttick_copy_v327(relraw327)
+      reltruth327 = _hp_paint_truthy_v279(relraw327)
+     grec327["rel_truthy_out"] = reltruth327
+     relgate327 = not reltruth327
+   grec327["release_gate_out"] = relgate327
+   if relgate327:
+    grec327["release_wording"] = "release steps wording only: release flag set, prey hunt flag cleared, prey node scene add, current clip nulled, Idle play and group flee flag set; no production group, prey record, scene or play call is touched"
+    grec327["release_state_out"] = "idle"
+    grec327["release_t_out"] = 2
+    grec327["playname_out"] = "Idle"
+    grec327["playfade_out"] = 0.3
+   grec327["outcome_out"] = "recorded"
+  else:
+   var elsegate327: bool = false
+   if vis327:
+    if not dtready327:
+     dtpres327 = rd327.has("dt_in")
+     pres327["dt_present"] = dtpres327
+     out327["dt_present"] = dtpres327
+     acts327.append("dt_present")
+     if not dtpres327:
+      out327["dt_present"] = false
+      return _hunttick_fail_v327(failed327, pres327)
+     dtraw327 = _hunttick_copy_v327(rd327["dt_in"])
+     if not _hunttick_is_num_v327(dtraw327):
+      return _hunttick_fail_v327(failed327, pres327)
+     out327["dt_in"] = _hunttick_copy_v327(dtraw327)
+     acts327.append("dt_in")
+     dtready327 = true
+    grec327["dt_present_out"] = true
+    grec327["dt_in_used"] = _hunttick_copy_v327(dtraw327)
+    var elsedtpos327: bool = float(dtraw327) > 0.0
+    grec327["else_dtpos_out"] = elsedtpos327
+    elsegate327 = elsedtpos327
+   grec327["else_gate_out"] = elsegate327
+   if elsegate327:
+    grec327["mixerupdate_wording"] = "both mixer update steps wording only with the literal dt argument; no production mixer is updated"
+    grec327["mixerupdate_arg_out"] = _hunttick_copy_v327(dtraw327)
+   grec327["outcome_out"] = "recorded"
+  groups327.append(grec327)
+ out327["groups_out"] = groups327
+ acts327.append("groups_out")
+ out327["loop_stop_out"] = loopstop327
+ acts327.append("loop_stop_out")
+ out327["return_wording"] = "recorded implicit return wording only; no production value is returned and no group, prey, hunt or mixer record is written by this plan"
+ acts327.append("return_wording")
+ out327["actions"] = acts327
+ return out327
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
