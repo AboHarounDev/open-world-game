@@ -69647,6 +69647,92 @@ func _wmui_plan_v419(rec419) -> Dictionary:
  out419["bad_field_out"] = null
  out419["actions"] = acts419
  return out419
+func _open_copy_v420(v420):
+ if typeof(v420) == TYPE_DICTIONARY:
+  return (v420 as Dictionary).duplicate(true)
+ if typeof(v420) == TYPE_ARRAY:
+  return (v420 as Array).duplicate(true)
+ return v420
+func _open_plan_v420(rec420) -> Dictionary:
+# open function alone at part-002:2356-2362 as one caller-record no-substitute plan, batch 420, slice 312.
+# Prior bounds: the wmUI function alone at :2317-2355 (batch 419, slice 311), the zoomAt function alone at :2315-2316 (batch 418, slice 310), the wmTick function alone at :2309-2314 (batch 417, slice 309), the wmDraw function alone at :2296-2308 (batch 416, slice 308), the scaleBar function alone at :2287-2295 (batch 415, slice 307), the compass function alone at :2271-2286 (batch 414, slice 306), the wmRender function alone at :2262-2270 (batch 413, slice 305), the wmLayout function alone at :2253-2261 (batch 412, slice 304), the clampView function alone at :2249-2252 (batch 411, slice 303), the fitView function alone at :2248 (batch 410, slice 302), the WV declaration alone at :2247 (batch 409, slice 301), the mmDraw function alone at :2231-2244 (batch 408, slice 300), the horseMark helper alone at :2230 (batch 407, slice 299), the playerArrow helper alone at :2222-2229 (batch 406, slice 298), the ownedHorse helper alone at :2221 (batch 405, slice 297), the mmOverlay helper alone at :2211-2220 (batch 404, slice 296), the mmEnsure helper alone at :2201-2210 (batch 403, slice 295), the mmGen generator alone at :2189-2200 (batch 402, slice 294), the MB declaration alone at :2188 (batch 401, slice 293), the view helper alone at :2182-2185 (batch 400, slice 292), the drawWorld helper alone at :2171-2181 (batch 399, slice 291), the kash helper alone at :2168 (batch 398, slice 290), the NJ declaration alone at :2167 (batch 397, slice 289), the placeLabels helper alone at :2147-2166 (batch 396, slice 288), the drawVillages helper alone at :2136-2145 (batch 395, slice 287), the vilIcon helper alone at :2130-2135 (batch 394, slice 286), the drawCity helper alone at :2086-2129 (batch 393, slice 285), the lmIcon helper alone at :2074-2085 (batch 392, slice 284), the badge helper alone at :2073 (batch 391, slice 283), the horseHead helper alone at :2066-2072 (batch 390, slice 282), the domeIcon helper alone at :2061-2065 (batch 389, slice 281), the cityIcon helper alone at :2055-2060 (batch 388, slice 280), the circ helper alone at :2054 (batch 387, slice 279), the landmarks helper alone at :2042-2053 (batch 386, slice 278), the stables helper alone at :2039-2041 (batch 385, slice 277), the CP declaration alone at :2038 (batch 384, slice 276), the cityData helper alone at :2032-2037 (batch 383, slice 275), the treesIndexed helper alone at :1968-1972 (batch 376, slice 268) and every earlier bound preserved. The blank line at :2245 and the world map comment at :2246 remain prior bound notes only, with the WV declaration at :2247 in batch 409, the fitView function at :2248 in batch 410, the clampView function at :2249-2252 in batch 411, the wmLayout function at :2253-2261 in batch 412, the wmRender function at :2262-2270 in batch 413, the compass function at :2271-2286 in batch 414, the scaleBar function at :2287-2295 in batch 415, the wmDraw function at :2296-2308 in batch 416, the wmTick function at :2309-2314 in batch 417, the zoomAt function at :2315-2316 in batch 418 and the wmUI function at :2317-2355 in batch 419 already recorded between those notes and this function. Following bound: the close function from :2363 onward, never executed here.
+# Executor decision on grouping, settled before writing: the open function at :2356-2362 stays alone as proposed, because it is one complete function declaration spanning :2356-2362 with no declaration line bound immediately before it apart from the already recorded wmUI function at :2317-2355 in batch 419, with the blank line at :2245 and the world map comment at :2246 remaining prior bound notes only, on the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 398, 399, 400, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 417, 418 and 419 and the declarations-alone precedents of batches 360, 366, 368, 382, 397, 401 and 409; grouping with the close function at :2363-2368 is declined with this reason recorded before writing as the sole documented alternative, because close is the next declaration after the open function closes apart from close itself, but close is the separate map-closing function consuming the map-open guard, the open-flag clearing, the last-view record store, the pointer-map and pinch clearing, the container class removal and attribute, the history-flag read and clearing and the guarded history-back step, rather than the two open guards, the open-flag assignment, the container class and attribute assignments, the pointer-lock exit, the guarded history-state push and the layout call that open holds, with the following bound remaining the close function from :2363 on the adopted alone scope (the work function from :2371 on the grouped scope, with the blank line at :2369 and the background-executor comment at :2370 remaining bound notes on the grouped scope).
+# Executor decision on binding substitutes, settled before writing: no substitute is taken for open, close, work, wmUI, zoomAt, wmTick, wmDraw, scaleBar, compass, wmRender, wmLayout, clampView, fitView, WV, mmDraw, horseMark, playerArrow, ownedHorse, mmOverlay, mmEnsure, mmGen, MB, MMP, MMP_ZOOM, PL, M, Math, Object, now, document, SEA_FILL, GOLD_L, FONT, HALO, window, V19, view, Map, CFG, cl, WM, devicePixelRatio, innerWidth, innerHeight, INV, history, drawWorld, treesExact, treesIndexed or any exported name, and no caller substitute is taken at all because open takes no parameters and reads no caller data apart from the production map-open and inventory-open flags, which stay wording only, so the only record check is the dictionary-record branch itself and every dictionary record including an empty one records the same literal data, following the batch 416 wmDraw precedent for the no-substitute scope, the batch 419 wmUI precedent for the no-parameter map function scope and the batch 401, batch 405, batch 408, batch 409, batch 411, batch 412 and batch 413 no-substitute precedents for every name; any such production name and any local name without a caller suffix (e, fromPop, on) and any unapproved caller-shaped name (open_in, wm_in, inv_in, hist_in, map_in, container_in, class_in, attr_in, doc_in, history_in, layout_in, state_in, url_in, wmap_in, exit_in) in the caller record is therefore unconsulted garbage, proven by discarded values in the tests. No receiver closure is settled in this slice and the sole documented deviation is none at any consultation point, because no substitute is taken for WM, INV, document, the container element, history or the layout function: the two open guards, the open-flag assignment, the container class and attribute assignments, the pointer-lock exit, the history-state push and the history-flag assignments and the layout call all stay wording only and are never modelled on a caller receiver, and nothing is dereferenced or called on caller data in the literal body.
+# Computation modelling, settled before writing: the open declaration at :2356, the two open guards at :2357, the open-flag assignment at :2358 with the container class and attribute assignments at the same line with their container identifier, class, attribute name and attribute value recorded as data only, the pointer-lock exit at :2359, the guarded history-state push at :2360 with its history state, its history URL and the history-flag assignments recorded as data only, the layout call at :2361, the function close at :2362, the blank line and world map comment bound notes at :2245-2246 and the following bound stay wording only in literal order; no guard is evaluated, no flag is read or set, no class or attribute is assigned, no pointer lock is exited, no history state is pushed, no history flag is stored and no layout call runs against production or caller values, and no flag, container, class, attribute, history record, layout or choice value is computed or invented outside the recorded data. The following-bound wording records only that the close function from :2363 onward stays unexecuted in this slice.
+# Failed-template decision: with no consulted substitute and no documented receiver closure in this function-alone scope, there is no fail-closed consultation point, so the failed template is kept only as the base copied for the no-record branch, with no presence scalars to preserve, bad_field_out staying null on the recorded path, empty actions on the no-record return, and the sole failure-shaped return is the no_record branch for a non-dictionary caller record, following the batch 416 wmDraw pattern, the batch 419 wmUI pattern, the batch 411 clampView pattern, the batch 412 wmLayout pattern, the batch 413 wmRender pattern, the batch 401, batch 405, batch 408 and batch 409 no-substitute patterns, the batch 400 no-closure base pattern and the batch 348 and 349 failed-template shapes. No production read or write on open, close, work, wmUI, zoomAt, wmTick, wmDraw, scaleBar, compass, wmRender, wmLayout, clampView, fitView, WV, mmDraw, horseMark, playerArrow, ownedHorse, mmOverlay, mmEnsure, mmGen, MB, MMP, MMP_ZOOM, PL, M, Math, Object, now, document, SEA_FILL, GOLD_L, FONT, HALO, window, V19, view, Map, CFG, cl, WM, devicePixelRatio, innerWidth, innerHeight, INV, history, drawWorld, treesExact, treesIndexed or any exported name beyond recorded literal data occurs, and nothing from the close function at :2363 onward is included apart from the bound notes at :2245-2246. The sole documented deviation is none at any consultation point, because no caller data is consulted at all beyond the dictionary-record check.
+ var failed420: Dictionary = {}
+ failed420["branch"] = "open_failed"
+ failed420["ok"] = true
+ failed420["result"] = false
+ failed420["decl_wording"] = null
+ failed420["guard_wording"] = null
+ failed420["flag_wording"] = null
+ failed420["container_wording"] = null
+ failed420["datum_container_id_out"] = null
+ failed420["datum_class_out"] = null
+ failed420["datum_attribute_name_out"] = null
+ failed420["datum_attribute_value_out"] = null
+ failed420["exitlock_wording"] = null
+ failed420["history_wording"] = null
+ failed420["datum_history_state_out"] = null
+ failed420["datum_history_url_out"] = null
+ failed420["datum_hist_true_out"] = null
+ failed420["datum_hist_false_out"] = null
+ failed420["layout_wording"] = null
+ failed420["end_wording"] = null
+ failed420["boundnotes_wording"] = null
+ failed420["next_wording"] = null
+ failed420["bad_field_out"] = null
+ failed420["actions"] = []
+ if typeof(rec420) != TYPE_DICTIONARY:
+  var nr420: Dictionary = failed420.duplicate(true)
+  nr420["ok"] = false
+  nr420["branch"] = "no_record"
+  return nr420
+ var out420: Dictionary = failed420.duplicate(true)
+ out420["branch"] = "open_recorded"
+ out420["result"] = true
+ out420["ok"] = true
+ var acts420: Array = []
+ out420["decl_wording"] = "open function declaration wording only at part-002:2356-2362; the open binding is never executed against production values and no binding substitute is taken for it"
+ acts420.append("decl_wording")
+ out420["guard_wording"] = "two open guards wording only at the literal guard point at :2357; the production map-open guard and inventory-open guard stay wording only with no guard evaluated and no flag read against production values"
+ acts420.append("guard_wording")
+ out420["flag_wording"] = "open-flag assignment wording only at the literal assignment point at :2358; the production open-flag assignment stays wording only with no flag set against production values"
+ acts420.append("flag_wording")
+ out420["container_wording"] = "container class and attribute wording only at the literal assignment point at :2358; the production container class addition and attribute assignment stay wording only with no class or attribute set against production values apart from the recorded container identifier, class, attribute name and attribute value datums"
+ acts420.append("container_wording")
+ out420["datum_container_id_out"] = "wmap"
+ acts420.append("datum_container_id_out")
+ out420["datum_class_out"] = "on"
+ acts420.append("datum_class_out")
+ out420["datum_attribute_name_out"] = "aria-hidden"
+ acts420.append("datum_attribute_name_out")
+ out420["datum_attribute_value_out"] = "false"
+ acts420.append("datum_attribute_value_out")
+ out420["exitlock_wording"] = "pointer-lock exit wording only at the literal exit point at :2359; the production optional pointer-lock exit call stays wording only with no exit attempted against production values"
+ acts420.append("exitlock_wording")
+ out420["history_wording"] = "guarded history-state push wording only at the literal push point at :2360; the production guarded history push and the history-flag assignments in the try and catch arms stay wording only with no state pushed and no history flag stored against production values apart from the recorded history state, history URL and history-flag datums"
+ acts420.append("history_wording")
+ out420["datum_history_state_out"] = _open_copy_v420({"ow": "map"})
+ acts420.append("datum_history_state_out")
+ out420["datum_history_url_out"] = ""
+ acts420.append("datum_history_url_out")
+ out420["datum_hist_true_out"] = true
+ acts420.append("datum_hist_true_out")
+ out420["datum_hist_false_out"] = false
+ acts420.append("datum_hist_false_out")
+ out420["layout_wording"] = "layout call wording only at the literal call point at :2361; the production layout call stays wording only with no layout run against production values"
+ acts420.append("layout_wording")
+ out420["end_wording"] = "function end wording only at the literal function close point at :2362; the open function end stays wording only and nothing from the close function at :2363 onward is included apart from the bound notes at :2245-2246"
+ acts420.append("end_wording")
+ out420["boundnotes_wording"] = "bound notes wording only at the blank line at :2245 and the world map comment at :2246; both stay prior bound notes only with no declaration executed before open apart from the already recorded WV declaration in batch 409, fitView function in batch 410, clampView function in batch 411, wmLayout function in batch 412, wmRender function in batch 413, compass function in batch 414, scaleBar function in batch 415, wmDraw function in batch 416, wmTick function in batch 417, zoomAt function in batch 418 and wmUI function in batch 419 and no map step recorded in this slice apart from the open wording itself"
+ acts420.append("boundnotes_wording")
+ out420["next_wording"] = "following bound wording only; the close function from part-002:2363 onward stays unexecuted in this slice and no close, work or map interface step is built or recorded"
+ acts420.append("next_wording")
+ out420["bad_field_out"] = null
+ out420["actions"] = acts420
+ return out420
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
