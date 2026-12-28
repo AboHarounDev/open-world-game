@@ -61803,6 +61803,203 @@ func _treeexact_plan_v375(rec375) -> Dictionary:
  out375["actions"] = acts375
  return out375
 
+func _treesindexed_copy_v376(v376):
+ if typeof(v376) == TYPE_DICTIONARY:
+  return (v376 as Dictionary).duplicate(true)
+ if typeof(v376) == TYPE_ARRAY:
+  return (v376 as Array).duplicate(true)
+ return v376
+func _treesindexed_fail_v376(failed376: Dictionary, pres376: Dictionary) -> Dictionary:
+ var out376f: Dictionary = failed376.duplicate(true)
+ var keys376: Array = ["m_present", "td_present"]
+ for k376 in keys376:
+  if pres376.has(k376):
+   out376f[k376] = pres376[k376]
+ out376f["actions"] = []
+ return out376f
+func _treesindexed_plan_v376(rec376) -> Dictionary:
+ # treesIndexed helper alone at part-002:1968-1972 as one caller-record connected plan, batch 376, slice 268.
+ # Prior bounds: the treesExact helper alone at :1960-1967 (batch 375, slice 267), the forestBuild helper alone at :1948-1958 (batch 374, slice 266), the tdNat helper alone at :1938-1947 (batch 373, slice 265), the tdNatCells helper alone at :1929-1937 (batch 372, slice 264), the tdOld helper alone at :1923-1927 (batch 371, slice 263), the tdAdd helper alone at :1917-1922 (batch 370, slice 262), the tdInit helper alone at :1912-1916 (batch 369, slice 261), the GC and BK declarations alone at :1911 (batch 368, slice 260), the old tree helper alone at :1895-1910 (batch 367, slice 259), the trees section opening alone at :1891-1894 (batch 366, slice 258), the terrain drawing helper alone at :1877-1889 (batch 365, slice 257), the world blit helper alone at :1871-1876 (batch 364, slice 256), tileRun alone at :1866-1869 (batch 363, slice 255), tilesTrim alone at :1861-1865 (batch 362, slice 254), tileReq alone at :1856-1860 (batch 361, slice 253), the tile size declarations alone at :1855 (batch 360, slice 252), regionLabels alone at :1831-1853 (batch 359, slice 251), L0Finish alone at :1826-1829 (batch 358, slice 250), and every earlier bound preserved. The comment at :1973, the comment at :1959, the nature comment at :1928, the world canvas section comment at :1870 and the detailed tiles comment at :1854 remain boundary notes only. Following bound: the sprites helper from :1974 onward, never executed here.
+ # Executor decision on grouping, settled before writing: the treesIndexed helper at :1968-1972 stays alone as proposed, because it is one complete function declaration with no declaration line bound immediately before it apart from the already recorded treesExact helper at :1960-1967, on the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372, 373, 374 and 375 and the declarations-alone precedents of batches 360, 366 and 368; grouping with the sprites helper at :1974-1979 is declined with this reason recorded before writing as the documented alternative, because sprites builds the tree sprite canvases reading its own sprite cache record and creating document canvases rather than the density bucket record and region argument that treesIndexed reads, with the following bound remaining the sprites comment at :1973 and the sprites helper from :1974 on the adopted alone scope (the treeIcon helper from :1980 on the grouped scope).
+ # Executor decision on binding substitutes, settled before writing: no substitute is taken for treesIndexed, sprites, treeIcon, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, NKIND, CROWN, CFG, window, V19, document, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name, and every production step stays wording only in literal order except the recorded caller substitutes m_in, p_in, bucket_in and tree_in and the chain and leaf fields consulted only at the literal points below; any such production name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349 and batch 331 precedents. Every modelling step is on recorded copies only and never modifies the caller record.
+ # Argument modelling, settled before writing: the density chain is consulted once per link on a dictionary receiver only at the literal density record read point, m_in first at the M record read point, then the TD link inside it, each with presence and deep copy only, those two receiver closures being documented deviations in this slice, because the density datum hangs off that chain. The bucket index leaf is consulted inside the density datum at the literal bucket lookup point with presence and deep copy only and no shape rule. The region substitute p_in is consulted at the literal bucket loop point with its z0, z1, x0 and x1 leaves inside it at their literal loop bound points in literal order, each with presence and deep copy only and no shape, numeric or bounds rule and no dictionary receiver check, so a non-dictionary region substitute records its leaves absent without failure. The bucket substitute bucket_in is consulted at the literal bucket lookup result point and the tree substitute tree_in at the literal bucket scan point, each with presence and deep copy only and no shape rule. The literal comma separator datum is recorded as data only at the literal bucket key point.
+ # Computation modelling, settled before writing: the density record read, the out list creation, the absent record early return, the bucket loops with their BK cell size floor bounds wording, the bucket lookup with its comma joined key wording, the bucket scan, the pushed tree, the return step and the closing step stay wording only in literal order with the literal comma separator recorded as data only at its literal point and the BK name taken as wording only with no datum for it; no floor bound is computed, no density record is read against production values, no absent record return runs, no bucket lookup or scan runs, no tree is pushed and no list is returned against caller substitutes or production values, apart from the wording inside the treesIndexed helper itself. The following-bound wording records only that the sprites helper from :1974 onward stays unexecuted in this slice.
+ # Failed-template decision: the failed template keeps only the presence scalars registered to the consultation point with empty actions, reachable solely on the two documented receiver closures above (an absent or non-dictionary m_in at the density record read point with bad_field_out recorded as m_in, or an absent or non-dictionary TD datum inside it with bad_field_out recorded as td_in), following the batch 369 chain pattern and the batch 372 chain pattern and the batch 348 and batch 349 failed-template shapes; the sole other failure-shaped return is the no_record branch for a non-dictionary caller record. No production read or write on treesIndexed, sprites, treeIcon, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, NKIND, CROWN, CFG, window, V19, document, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name beyond recorded caller data occurs, and nothing from the sprites comment at :1973 onward is included. The sole documented deviations are the two receiver closures above, at points where no caller value is consulted beyond presence and deep copy.
+ var failed376: Dictionary = {}
+ failed376["branch"] = "treesindexed_failed"
+ failed376["ok"] = true
+ failed376["result"] = false
+ failed376["decl_wording"] = null
+ failed376["densread_wording"] = null
+ failed376["m_present"] = null
+ failed376["m_in"] = null
+ failed376["td_present"] = null
+ failed376["td_in"] = null
+ failed376["out_wording"] = null
+ failed376["earlyret_wording"] = null
+ failed376["bucketloop_wording"] = null
+ failed376["p_present"] = null
+ failed376["p_in"] = null
+ failed376["pz0_present"] = null
+ failed376["pz0_in"] = null
+ failed376["pz1_present"] = null
+ failed376["pz1_in"] = null
+ failed376["px0_present"] = null
+ failed376["px0_in"] = null
+ failed376["px1_present"] = null
+ failed376["px1_in"] = null
+ failed376["bucketlookup_wording"] = null
+ failed376["bk_present"] = null
+ failed376["bk_in"] = null
+ failed376["datum_sep_out"] = null
+ failed376["bucket_present"] = null
+ failed376["bucket_in"] = null
+ failed376["bucketscan_wording"] = null
+ failed376["tree_present"] = null
+ failed376["tree_in"] = null
+ failed376["push_wording"] = null
+ failed376["return_wording"] = null
+ failed376["close_wording"] = null
+ failed376["next_wording"] = null
+ failed376["bad_field_out"] = null
+ failed376["actions"] = []
+ if typeof(rec376) != TYPE_DICTIONARY:
+  var nr376: Dictionary = failed376.duplicate(true)
+  nr376["ok"] = false
+  nr376["branch"] = "no_record"
+  return nr376
+ var rd376: Dictionary = rec376 as Dictionary
+ var pres376: Dictionary = {}
+ var out376: Dictionary = failed376.duplicate(true)
+ out376["branch"] = "treesindexed_recorded"
+ out376["result"] = true
+ out376["ok"] = true
+ var acts376: Array = []
+ out376["decl_wording"] = "treesIndexed helper declaration wording only at part-002:1968-1972; the treesIndexed binding is never executed against production values and no binding substitute is taken for it"
+ acts376.append("decl_wording")
+ out376["densread_wording"] = "density record read wording only at the literal density record read step; no production density record is read, no production M or TD datum is consulted and the chain links are re-recorded as caller data only through the recorded substitutes"
+ acts376.append("densread_wording")
+ var m_pres376: bool = rd376.has("m_in")
+ pres376["m_present"] = m_pres376
+ out376["m_present"] = m_pres376
+ acts376.append("m_present")
+ if not m_pres376:
+  var ffm376: Dictionary = _treesindexed_fail_v376(failed376, pres376)
+  ffm376["bad_field_out"] = "m_in"
+  return ffm376
+ if typeof(rd376["m_in"]) != TYPE_DICTIONARY:
+  var ffm376b: Dictionary = _treesindexed_fail_v376(failed376, pres376)
+  ffm376b["bad_field_out"] = "m_in"
+  return ffm376b
+ var m376: Dictionary = rd376["m_in"] as Dictionary
+ out376["m_in"] = _treesindexed_copy_v376(m376)
+ acts376.append("m_in")
+ var td_pres376: bool = m376.has("TD")
+ pres376["td_present"] = td_pres376
+ out376["td_present"] = td_pres376
+ acts376.append("td_present")
+ if not td_pres376:
+  var fftd376: Dictionary = _treesindexed_fail_v376(failed376, pres376)
+  fftd376["bad_field_out"] = "td_in"
+  return fftd376
+ if typeof(m376["TD"]) != TYPE_DICTIONARY:
+  var fftd376b: Dictionary = _treesindexed_fail_v376(failed376, pres376)
+  fftd376b["bad_field_out"] = "td_in"
+  return fftd376b
+ var td376: Dictionary = m376["TD"] as Dictionary
+ out376["td_in"] = _treesindexed_copy_v376(td376)
+ acts376.append("td_in")
+ out376["out_wording"] = "out list creation wording only at the literal out list step; no production list is created and no tree record is accumulated here"
+ acts376.append("out_wording")
+ out376["earlyret_wording"] = "absent record early return wording only at the literal early return step; no density datum is tested for absence and no empty list is returned"
+ acts376.append("earlyret_wording")
+ out376["bucketloop_wording"] = "bucket loop wording only at the literal bucket loop step; no floor bound is computed, no bucket loop runs and the BK cell size stays wording only there"
+ acts376.append("bucketloop_wording")
+ var p_pres376: bool = rd376.has("p_in")
+ var p_val376 = null
+ if p_pres376:
+  p_val376 = _treesindexed_copy_v376(rd376["p_in"])
+ out376["p_present"] = p_pres376
+ acts376.append("p_present")
+ out376["p_in"] = p_val376
+ acts376.append("p_in")
+ var pdict376: Dictionary = {}
+ if typeof(p_val376) == TYPE_DICTIONARY:
+  pdict376 = p_val376 as Dictionary
+ var pz0_pres376: bool = pdict376.has("z0")
+ var pz0_val376 = null
+ if pz0_pres376:
+  pz0_val376 = _treesindexed_copy_v376(pdict376["z0"])
+ out376["pz0_present"] = pz0_pres376
+ acts376.append("pz0_present")
+ out376["pz0_in"] = pz0_val376
+ acts376.append("pz0_in")
+ var pz1_pres376: bool = pdict376.has("z1")
+ var pz1_val376 = null
+ if pz1_pres376:
+  pz1_val376 = _treesindexed_copy_v376(pdict376["z1"])
+ out376["pz1_present"] = pz1_pres376
+ acts376.append("pz1_present")
+ out376["pz1_in"] = pz1_val376
+ acts376.append("pz1_in")
+ var px0_pres376: bool = pdict376.has("x0")
+ var px0_val376 = null
+ if px0_pres376:
+  px0_val376 = _treesindexed_copy_v376(pdict376["x0"])
+ out376["px0_present"] = px0_pres376
+ acts376.append("px0_present")
+ out376["px0_in"] = px0_val376
+ acts376.append("px0_in")
+ var px1_pres376: bool = pdict376.has("x1")
+ var px1_val376 = null
+ if px1_pres376:
+  px1_val376 = _treesindexed_copy_v376(pdict376["x1"])
+ out376["px1_present"] = px1_pres376
+ acts376.append("px1_present")
+ out376["px1_in"] = px1_val376
+ acts376.append("px1_in")
+ out376["bucketlookup_wording"] = "bucket lookup wording only at the literal bucket lookup step; no production bucket index is consulted and no bucket key result is derived"
+ acts376.append("bucketlookup_wording")
+ var bk_pres376: bool = td376.has("bk")
+ var bk_val376 = null
+ if bk_pres376:
+  bk_val376 = _treesindexed_copy_v376(td376["bk"])
+ out376["bk_present"] = bk_pres376
+ acts376.append("bk_present")
+ out376["bk_in"] = bk_val376
+ acts376.append("bk_in")
+ out376["datum_sep_out"] = ","
+ acts376.append("datum_sep_out")
+ var bucket_pres376: bool = rd376.has("bucket_in")
+ var bucket_val376 = null
+ if bucket_pres376:
+  bucket_val376 = _treesindexed_copy_v376(rd376["bucket_in"])
+ out376["bucket_present"] = bucket_pres376
+ acts376.append("bucket_present")
+ out376["bucket_in"] = bucket_val376
+ acts376.append("bucket_in")
+ out376["bucketscan_wording"] = "bucket scan wording only at the literal guarded bucket scan step; no found bucket list is tested and no scan loop runs"
+ acts376.append("bucketscan_wording")
+ var tree_pres376: bool = rd376.has("tree_in")
+ var tree_val376 = null
+ if tree_pres376:
+  tree_val376 = _treesindexed_copy_v376(rd376["tree_in"])
+ out376["tree_present"] = tree_pres376
+ acts376.append("tree_present")
+ out376["tree_in"] = tree_val376
+ acts376.append("tree_in")
+ out376["push_wording"] = "pushed tree wording only at the literal pushed tree step; no tree record is pushed and the tree datum is recorded as data only there"
+ acts376.append("push_wording")
+ out376["return_wording"] = "return wording only at the literal return step; no out list is returned and no accumulated tree record leaves this plan"
+ acts376.append("return_wording")
+ out376["close_wording"] = "closing wording only at the literal helper closing brace; no production tree list is returned or recorded"
+ acts376.append("close_wording")
+ out376["next_wording"] = "following bound wording only; the sprites comment at part-002:1973 stays a boundary note and the sprites helper from part-002:1974 onward stays unexecuted in this slice and no sprite cache read, canvas creation, treeIcon step or sprite accumulation is built or recorded"
+ acts376.append("next_wording")
+ out376["bad_field_out"] = null
+ out376["actions"] = acts376
+ return out376
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
