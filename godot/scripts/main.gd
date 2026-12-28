@@ -68436,6 +68436,105 @@ func _wv_plan_v409(rec409) -> Dictionary:
  out409["bad_field_out"] = null
  out409["actions"] = acts409
  return out409
+func _fitview_copy_v410(v410):
+ if typeof(v410) == TYPE_DICTIONARY:
+  return (v410 as Dictionary).duplicate(true)
+ if typeof(v410) == TYPE_ARRAY:
+  return (v410 as Array).duplicate(true)
+ return v410
+func _fitview_plan_v410(rec410) -> Dictionary:
+# fitView function alone at part-002:2248 as one caller-record connected plan, batch 410, slice 302.
+# Prior bounds: the WV declaration alone at :2247 (batch 409, slice 301), the mmDraw function alone at :2231-2244 (batch 408, slice 300), the horseMark helper alone at :2230 (batch 407, slice 299), the playerArrow helper alone at :2222-2229 (batch 406, slice 298), the ownedHorse helper alone at :2221 (batch 405, slice 297), the mmOverlay helper alone at :2211-2220 (batch 404, slice 296), the mmEnsure helper alone at :2201-2210 (batch 403, slice 295), the mmGen generator alone at :2189-2200 (batch 402, slice 294), the MB declaration alone at :2188 (batch 401, slice 293), the view helper alone at :2182-2185 (batch 400, slice 292), the drawWorld helper alone at :2171-2181 (batch 399, slice 291), the kash helper alone at :2168 (batch 398, slice 290), the NJ declaration alone at :2167 (batch 397, slice 289), the placeLabels helper alone at :2147-2166 (batch 396, slice 288), the drawVillages helper alone at :2136-2145 (batch 395, slice 287), the vilIcon helper alone at :2130-2135 (batch 394, slice 286), the drawCity helper alone at :2086-2129 (batch 393, slice 285), the lmIcon helper alone at :2074-2085 (batch 392, slice 284), the badge helper alone at :2073 (batch 391, slice 283), the horseHead helper alone at :2066-2072 (batch 390, slice 282), the domeIcon helper alone at :2061-2065 (batch 389, slice 281), the cityIcon helper alone at :2055-2060 (batch 388, slice 280), the circ helper alone at :2054 (batch 387, slice 279), the landmarks helper alone at :2042-2053 (batch 386, slice 278), the stables helper alone at :2039-2041 (batch 385, slice 277), the CP declaration alone at :2038 (batch 384, slice 276), the cityData helper alone at :2032-2037 (batch 383, slice 275), the RINGS0 and THRU0 declarations alone at :2031 (batch 382, slice 274), the drawRoads helper alone at :2023-2029 (batch 381, slice 273), the poly helper alone at :2018-2022 (batch 380, slice 272), the drawTrees helper alone at :2006-2015 (batch 379, slice 271), the treeIcon helper alone at :1980-2005 (batch 378, slice 270), the sprites helper alone at :1974-1979 (batch 377, slice 269), the treesIndexed helper alone at :1968-1972 (batch 376, slice 268) and every earlier bound preserved. The blank line at :2245 and the world map comment at :2246 remain prior bound notes only. Following bound: the clampView function from :2249 onward, never executed here.
+# Executor decision on grouping, settled before writing: the fitView function at :2248 stays alone as proposed, because it is one complete function declaration on the single line at :2248 with no declaration line bound immediately before it apart from the already recorded WV declaration at :2247 in batch 409 and the blank line at :2245 and the world map comment at :2246 remaining prior bound notes only, on the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 398, 399, 400, 402, 403, 404, 405, 406, 407, 408 and 409 and the declarations-alone precedents of batches 360, 366, 368, 382, 397 and 401; grouping with the clampView function at :2249-2252 is declined with this reason recorded before writing as the sole documented alternative, because clampView is the next declaration after the fitView function closes apart from clampView itself, but clampView is the separate view-clamping function consuming the WV scale, initial scale and maximum scale fields, the tight bounds lookup, the fallback bounds record, the clamp derivations with the 0.85 low factor literal, the dirty flag and the last-time assignment rather than the width and height arguments, the tight lookup and fallback record, the minimum derivation with the 0.96 fit factor literal and the centre and scale assignments that fitView holds, with the following bound remaining the clampView function from :2249 on the adopted alone scope (the wmLayout function from :2253 on the grouped scope).
+# Executor decision on binding substitutes, settled before writing: no substitute is taken for fitView, clampView, wmLayout, WV, wmUI, wmRender, wmDraw, mmDraw, horseMark, playerArrow, ownedHorse, mmOverlay, mmEnsure, mmGen, MB, MMP, MMP_ZOOM, PL, M, Math, Object, now, document, TAU, FONT, GOLD_L, NAVY, window, V19, view, Map, CFG, cl, devicePixelRatio, innerWidth, innerHeight, drawWorld, terrNew, terrRun, toCanvas, treesExact, treesIndexed, kash, NJ, placeLabels, drawVillages, vilIcon, drawCity, lmIcon, domeIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, LIB, Float32Array, CITY, CITYV, NKIND, CROWN, WORLD, D2R, GOLD, INK, BROWN, HALO, SEA_FILL, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, lerp, sst, bump or any exported name, and every production step stays wording only in literal order except the recorded caller substitutes w_in and h_in consulted only at the literal points below; any such production name and any local name without a caller suffix (W, H, t, x0, x1, z0, z1, s0, cx, cz, s) in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, following the batch 400 view precedent, the batch 402 mmGen precedent, the batch 349, batch 331, batch 360, batch 366, batch 368, batch 382 and batch 397 precedents and the batch 401 and batch 405 no-substitute precedents for every non-argument name. No receiver closure is settled in this slice and the sole documented deviation is none at any consultation point, because no substitute is taken for M, WV, CFG or Math: the tight bounds lookup, the fallback record, the minimum call and the centre and scale assignments all stay wording only and are never modelled on a caller receiver, and the two argument substitutes are never dereferenced or called in the literal body.
+# Argument modelling, settled before writing: w_in is consulted first at the literal first Math.min argument point on the single line at :2248 and h_in is consulted next at the literal second Math.min argument point at :2248, each by presence and deep copy only with no shape, numeric or finiteness rule and with no receiver closure, because the literal body only reads the width and height values arithmetically in the two division derivations and never dereferences a property on them or calls a method on them, following the batch 400 view precedent and the batch 402 mmGen precedent; every repeated width or height mention stays wording only apart from the substitutes consulted at those first points, an absent substitute records presence false with a null datum and is not a failure, and every modelling step is on recorded data only and never modifies the caller record.
+# Computation modelling, settled before writing: the fitView declaration with its parameter names recorded as data only, the tight bounds lookup wording only at its literal point, the fallback bounds record wording only at its literal point with its four field names recorded as a fresh copy in literal order, the initial-scale assignment wording only at its literal point with the minimum derivation staying wording only, the width and height substitutes consulted at their literal division points, the 0.96 fit factor recorded as data only at its literal point, the centre assignments wording only at their literal points with the divisor literal 2 recorded as data only at each centre point, the scale assignment wording only at its literal point, the function end wording only and the following bound stay wording only in literal order; no bounds lookup runs, no fallback record is created, no minimum is derived, no centre or scale is assigned and no width, height, bound, minimum, centre or scale value is computed or invented outside the recorded data. The following-bound wording records only that the clampView function from :2249 onward stays unexecuted in this slice.
+# Failed-template decision: with the caller substitutes above taken by presence and deep copy only and no documented receiver closure settled, there is no fail-closed consultation point in this scope, so the failed template is kept only as the base copied for the no-record branch, with its presence scalars staying null there, bad_field_out staying null on the recorded path, empty actions on the no-record return, and the sole failure-shaped return is the no_record branch for a non-dictionary caller record, following the batch 400 no-closure base pattern, the batch 401 and batch 405 no-substitute patterns and the batch 348 and batch 349 failed-template shapes. No bounds lookup, fallback record creation, minimum derivation or centre or scale assignment against production or caller values occurs, and no production read or write on fitView, clampView, wmLayout, WV, wmUI, wmRender, wmDraw, mmDraw, horseMark, playerArrow, ownedHorse, mmOverlay, mmEnsure, mmGen, MB, MMP, MMP_ZOOM, PL, M, Math, Object, now, document, TAU, FONT, GOLD_L, NAVY, window, V19, view, Map, CFG, cl, devicePixelRatio, innerWidth, innerHeight, drawWorld, terrNew, terrRun, toCanvas, treesExact, treesIndexed, kash, NJ, placeLabels, drawVillages, vilIcon, drawCity, lmIcon, domeIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, LIB, Float32Array, CITY, CITYV, NKIND, CROWN, WORLD, D2R, GOLD, INK, BROWN, HALO, SEA_FILL, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, lerp, sst, bump or any exported name beyond recorded literal data and the two recorded argument substitutes occurs, and nothing from the clampView function at :2249 onward is included apart from the bound notes at :2245-2246. The sole documented deviation is none at any consultation point.
+ var failed410: Dictionary = {}
+ failed410["branch"] = "fitview_failed"
+ failed410["ok"] = true
+ failed410["result"] = false
+ failed410["decl_wording"] = null
+ failed410["datum_param_names_out"] = null
+ failed410["tightlookup_wording"] = null
+ failed410["fallback_wording"] = null
+ failed410["datum_fallback_keys_out"] = null
+ failed410["s0assign_wording"] = null
+ failed410["w_present"] = null
+ failed410["w_in"] = null
+ failed410["h_present"] = null
+ failed410["h_in"] = null
+ failed410["datum_fit_factor_out"] = null
+ failed410["cxassign_wording"] = null
+ failed410["datum_cx_div_out"] = null
+ failed410["czassign_wording"] = null
+ failed410["datum_cz_div_out"] = null
+ failed410["sassign_wording"] = null
+ failed410["end_wording"] = null
+ failed410["boundnotes_wording"] = null
+ failed410["next_wording"] = null
+ failed410["bad_field_out"] = null
+ failed410["actions"] = []
+ if typeof(rec410) != TYPE_DICTIONARY:
+  var nr410: Dictionary = failed410.duplicate(true)
+  nr410["ok"] = false
+  nr410["branch"] = "no_record"
+  return nr410
+ var rd410: Dictionary = rec410 as Dictionary
+ var out410: Dictionary = failed410.duplicate(true)
+ out410["branch"] = "fitview_recorded"
+ out410["result"] = true
+ out410["ok"] = true
+ var acts410: Array = []
+ out410["decl_wording"] = "fitView declaration wording only at part-002:2248; the fitView binding is never executed against production values and no binding substitute is taken for it"
+ acts410.append("decl_wording")
+ out410["datum_param_names_out"] = _fitview_copy_v410(["W", "H"])
+ acts410.append("datum_param_names_out")
+ out410["tightlookup_wording"] = "tight bounds lookup wording only at the literal tight lookup point on the single line at :2248; the production land record lookup and the local bounds name stay wording only with no bounds looked up against production values"
+ acts410.append("tightlookup_wording")
+ out410["fallback_wording"] = "fallback bounds record wording only at the literal fallback record point on the single line at :2248; the production half-width and half-height names stay wording only with no fallback record created against production values"
+ acts410.append("fallback_wording")
+ out410["datum_fallback_keys_out"] = _fitview_copy_v410(["x0", "x1", "z0", "z1"])
+ acts410.append("datum_fallback_keys_out")
+ out410["s0assign_wording"] = "initial scale assignment wording only at the literal initial scale point on the single line at :2248; the production state assignment and the production minimum call stay wording only with no minimum derived and no scale assigned against production values apart from the recorded argument substitutes at their literal points"
+ acts410.append("s0assign_wording")
+ var wpres410: bool = rd410.has("w_in")
+ var wval410 = null
+ if wpres410:
+  wval410 = _fitview_copy_v410(rd410["w_in"])
+ out410["w_present"] = wpres410
+ acts410.append("w_present")
+ out410["w_in"] = wval410
+ acts410.append("w_in")
+ var hpres410: bool = rd410.has("h_in")
+ var hval410 = null
+ if hpres410:
+  hval410 = _fitview_copy_v410(rd410["h_in"])
+ out410["h_present"] = hpres410
+ acts410.append("h_present")
+ out410["h_in"] = hval410
+ acts410.append("h_in")
+ out410["datum_fit_factor_out"] = 0.96
+ acts410.append("datum_fit_factor_out")
+ out410["cxassign_wording"] = "centre x assignment wording only at the literal centre x point on the single line at :2248; the production state assignment and the repeated bounds mentions stay wording only with no centre assigned against production values"
+ acts410.append("cxassign_wording")
+ out410["datum_cx_div_out"] = 2
+ acts410.append("datum_cx_div_out")
+ out410["czassign_wording"] = "centre z assignment wording only at the literal centre z point on the single line at :2248; the production state assignment and the repeated bounds mentions stay wording only with no centre assigned against production values"
+ acts410.append("czassign_wording")
+ out410["datum_cz_div_out"] = 2
+ acts410.append("datum_cz_div_out")
+ out410["sassign_wording"] = "scale assignment wording only at the literal scale point on the single line at :2248; the production state assignment and the repeated initial scale mention stay wording only with no scale assigned against production values"
+ acts410.append("sassign_wording")
+ out410["end_wording"] = "function end wording only at the literal function close point on the single line at :2248; the fitView function end stays wording only and nothing from the clampView function at :2249 onward is included apart from the bound notes at :2245-2246"
+ acts410.append("end_wording")
+ out410["boundnotes_wording"] = "bound notes wording only at the blank line at :2245 and the world map comment at :2246; both stay prior bound notes only with no declaration executed before fitView apart from the already recorded WV declaration in batch 409 and no world map step recorded in this slice apart from the fitView wording itself"
+ acts410.append("boundnotes_wording")
+ out410["next_wording"] = "following bound wording only; the clampView function from part-002:2249 onward stays unexecuted in this slice and no clamp, layout or render step is built or recorded"
+ acts410.append("next_wording")
+ out410["bad_field_out"] = null
+ out410["actions"] = acts410
+ return out410
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
