@@ -62345,6 +62345,343 @@ func _treeicon_plan_v378(rec378) -> Dictionary:
  out378["actions"] = acts378
  return out378
 
+func _drawtrees_copy_v379(v379):
+ if typeof(v379) == TYPE_DICTIONARY:
+  return (v379 as Dictionary).duplicate(true)
+ if typeof(v379) == TYPE_ARRAY:
+  return (v379 as Array).duplicate(true)
+ return v379
+func _drawtrees_fail_v379(failed379: Dictionary, pres379: Dictionary) -> Dictionary:
+ var out379f: Dictionary = failed379.duplicate(true)
+ var keys379: Array = ["list_present", "p_present"]
+ for k379 in keys379:
+  if pres379.has(k379):
+   out379f[k379] = pres379[k379]
+ out379f["actions"] = []
+ return out379f
+func _drawtrees_plan_v379(rec379) -> Dictionary:
+# drawTrees helper alone at part-002:2006-2015 as one caller-record connected plan, batch 379, slice 271.
+# Prior bounds: the treeIcon helper alone at :1980-2005 (batch 378, slice 270), the sprites helper alone at :1974-1979 (batch 377, slice 269), the treesIndexed helper alone at :1968-1972 (batch 376, slice 268), the treesExact helper alone at :1960-1967 (batch 375, slice 267), the forestBuild helper alone at :1948-1958 (batch 374, slice 266), the tdNat helper alone at :1938-1947 (batch 373, slice 265), the tdNatCells helper alone at :1929-1937 (batch 372, slice 264), the tdOld helper alone at :1923-1927 (batch 371, slice 263), the tdAdd helper alone at :1917-1922 (batch 370, slice 262), the tdInit helper alone at :1912-1916 (batch 369, slice 261), the GC and BK declarations alone at :1911 (batch 368, slice 260), the old tree helper alone at :1895-1910 (batch 367, slice 259), the trees section opening alone at :1891-1894 (batch 366, slice 258), the terrain drawing helper alone at :1877-1889 (batch 365, slice 257), the world blit helper alone at :1871-1876 (batch 364, slice 256), tileRun alone at :1866-1869 (batch 363, slice 255), and every earlier bound preserved. The tree symbols comment at :1973 remains a boundary note only. Following bound: the drawn layers comment at :2017 and the poly helper from :2018 onward, never executed here.
+# Executor decision on grouping, settled before writing: the drawTrees helper at :2006-2015 stays alone as proposed, because it is one complete function declaration with no declaration line bound immediately before it apart from the already recorded treeIcon helper at :1980-2005, on the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372, 373, 374, 375, 376, 377 and 378 and the declarations-alone precedents of batches 360, 366 and 368; grouping with the poly helper at :2018-2022 is declined with this reason recorded before writing as the sole documented alternative, because drawTrees and poly are consecutive drawing helpers with only the blank line at :2016 and the drawn layers comment at :2017 between them apart from poly itself, but poly is the generic drawn layers polygon path builder consuming the context, projection, points and flat arguments rather than the tree list, sprite records and projection fields drawTrees uses, and drawTrees has its own visibility filter, sort and nearest sprite selection, with the following bound remaining the drawn layers comment at :2017 and the poly helper from :2018 on the adopted alone scope (the drawRoads helper from :2023 on the grouped scope).
+# Executor decision on binding substitutes, settled before writing: no substitute is taken for drawTrees, poly, drawRoads, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, NKIND, CROWN, CFG, window, V19, document, TAU, D2R, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name, and every production step stays wording only in literal order except the recorded caller substitutes list_in, p_in, tree_in, spr_in, set_in, b_in, q_in, g_in and the chain fields consulted only at the literal points below; any such production name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349 and batch 331 precedents. Every modelling step is on recorded copies only and never modifies the caller record.
+# Argument modelling, settled before writing: the list substitute list_in is consulted first at the literal list length receiver point at :2007, with presence and deep copy only on an array receiver, that list receiver closure being one documented deviation in this slice, because the length read and the loop iteration hang off that receiver. The projection substitute p_in is consulted at the literal sprites call point at :2007 where the dpr field is read, on a dictionary receiver only, that projection receiver closure being the second documented deviation, because the sprites call, the pad, the projection calls and the bounds hang off that chain. Its chain fields dpr, X, Y, W, H and s are consulted at their literal points with presence and deep copy only and no shape rule. The tree substitute tree_in is consulted at the literal per tree loop record point at :2008 with presence and deep copy only, and its chain fields x, z, c and s only when tree_in is a dictionary, each with presence and deep copy only; an absent or non-dictionary tree record records those chain presences false without failure. The sprites record substitute spr_in, the sprite set substitute set_in, the first sprite record substitute b_in and the loop record substitute q_in are consulted at their literal points at :2011 and :2012 with presence and deep copy only, and the chain fields r, cv and o inside b_in and the chain field r inside q_in with presence and deep copy only. The context substitute g_in is consulted at the literal draw image point at :2013 with presence and deep copy only and no closure, because no field inside the context is consulted by drawTrees. No list length check, sprites call, projection, visibility skip, sort, clamp, nearest selection or draw image is executed by this plan; all stay wording only below in literal order.
+# Computation modelling, settled before writing: the empty list return, the sprites call, the pad derivation, the visibility loop with its projections, bounds skip and visible push, the visible sort, the per visible tree loop, the want computation, the sprite set and first record reads, the nearest selection loop and the draw image step stay wording only in literal order with every literal constant recorded as data only at its literal point (the twelve pad factor, the want factors 1.15, 3.2 and 11.5 and the scale fallback 1); no list length is tested, no sprites call runs, no tree is projected, no visibility skip runs, no visible list is built, no sort runs, no want value is computed, no category set is read, no nearest sprite is chosen, no canvas is read and no image is drawn against caller substitutes or production values, apart from the wording inside the drawTrees helper itself. The following-bound wording records only that the drawn layers comment at :2017 and the poly helper from :2018 onward stay unexecuted in this slice.
+# Failed-template decision: the failed template keeps only the list_present and p_present presence scalars registered to the consultation points with empty actions, reachable solely on the two documented receiver closures above (an absent or non-array list_in at the list length receiver point at :2007 with bad_field_out recorded as list_in, or an absent or non-dictionary p_in at the sprites call point at :2007 with bad_field_out recorded as p_in), following the batch 369 chain pattern and the batch 348 and batch 349 failed-template shapes; the sole other failure-shaped return is the no_record branch for a non-dictionary caller record. No production read or write on drawTrees, poly, drawRoads, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, NKIND, CROWN, CFG, window, V19, document, TAU, D2R, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name beyond recorded caller data occurs, and nothing from the drawn layers comment at :2017 onward is included. The sole documented deviations are the two receiver closures at :2007, points where no caller value is consulted beyond presence and deep copy apart from the receiver points.
+ var failed379: Dictionary = {}
+ failed379["branch"] = "drawtrees_failed"
+ failed379["ok"] = true
+ failed379["result"] = false
+ failed379["decl_wording"] = null
+ failed379["emptyret_wording"] = null
+ failed379["list_present"] = null
+ failed379["list_in"] = null
+ failed379["spritescall_wording"] = null
+ failed379["p_present"] = null
+ failed379["p_in"] = null
+ failed379["dpr_present"] = null
+ failed379["dpr_in"] = null
+ failed379["pad_wording"] = null
+ failed379["datum_pad_out"] = null
+ failed379["visloop_wording"] = null
+ failed379["tree_present"] = null
+ failed379["tree_in"] = null
+ failed379["tx_present"] = null
+ failed379["tx_in"] = null
+ failed379["px_present"] = null
+ failed379["px_in"] = null
+ failed379["tz_present"] = null
+ failed379["tz_in"] = null
+ failed379["py_present"] = null
+ failed379["py_in"] = null
+ failed379["pw_present"] = null
+ failed379["pw_in"] = null
+ failed379["ph_present"] = null
+ failed379["ph_in"] = null
+ failed379["skippush_wording"] = null
+ failed379["sort_wording"] = null
+ failed379["pervis_wording"] = null
+ failed379["want_wording"] = null
+ failed379["tc_present"] = null
+ failed379["tc_in"] = null
+ failed379["ts_present"] = null
+ failed379["ts_in"] = null
+ failed379["ps_present"] = null
+ failed379["ps_in"] = null
+ failed379["datum_want_out"] = null
+ failed379["datum_fallback_out"] = null
+ failed379["set_wording"] = null
+ failed379["spr_present"] = null
+ failed379["spr_in"] = null
+ failed379["set_present"] = null
+ failed379["set_in"] = null
+ failed379["b_present"] = null
+ failed379["b_in"] = null
+ failed379["nearest_wording"] = null
+ failed379["q_present"] = null
+ failed379["q_in"] = null
+ failed379["qr_present"] = null
+ failed379["qr_in"] = null
+ failed379["br_present"] = null
+ failed379["br_in"] = null
+ failed379["drawimage_wording"] = null
+ failed379["g_present"] = null
+ failed379["g_in"] = null
+ failed379["bcv_present"] = null
+ failed379["bcv_in"] = null
+ failed379["bo_present"] = null
+ failed379["bo_in"] = null
+ failed379["close_wording"] = null
+ failed379["next_wording"] = null
+ failed379["bad_field_out"] = null
+ failed379["actions"] = []
+ if typeof(rec379) != TYPE_DICTIONARY:
+  var nr379: Dictionary = failed379.duplicate(true)
+  nr379["ok"] = false
+  nr379["branch"] = "no_record"
+  return nr379
+ var rd379: Dictionary = rec379 as Dictionary
+ var pres379: Dictionary = {}
+ var out379: Dictionary = failed379.duplicate(true)
+ out379["branch"] = "drawtrees_recorded"
+ out379["result"] = true
+ out379["ok"] = true
+ var acts379: Array = []
+ out379["decl_wording"] = "drawTrees helper declaration wording only at part-002:2006-2015; the drawTrees binding is never executed against production values and no binding substitute is taken for it"
+ acts379.append("decl_wording")
+ out379["emptyret_wording"] = "empty list return wording only at the literal list length step; no production list length is read and no empty return runs apart from the wording inside the drawTrees helper itself"
+ acts379.append("emptyret_wording")
+ var list_pres379: bool = rd379.has("list_in")
+ pres379["list_present"] = list_pres379
+ out379["list_present"] = list_pres379
+ acts379.append("list_present")
+ if not list_pres379:
+  var ffl379: Dictionary = _drawtrees_fail_v379(failed379, pres379)
+  ffl379["bad_field_out"] = "list_in"
+  return ffl379
+ if typeof(rd379["list_in"]) != TYPE_ARRAY:
+  var ffl379b: Dictionary = _drawtrees_fail_v379(failed379, pres379)
+  ffl379b["bad_field_out"] = "list_in"
+  return ffl379b
+ out379["list_in"] = _drawtrees_copy_v379(rd379["list_in"])
+ acts379.append("list_in")
+ out379["spritescall_wording"] = "sprites call wording only at the literal sprites call step; no production sprites call runs and the projection dpr datum is recorded as caller data only at that point"
+ acts379.append("spritescall_wording")
+ var p_pres379: bool = rd379.has("p_in")
+ pres379["p_present"] = p_pres379
+ out379["p_present"] = p_pres379
+ acts379.append("p_present")
+ if not p_pres379:
+  var ffp379: Dictionary = _drawtrees_fail_v379(failed379, pres379)
+  ffp379["bad_field_out"] = "p_in"
+  return ffp379
+ if typeof(rd379["p_in"]) != TYPE_DICTIONARY:
+  var ffp379b: Dictionary = _drawtrees_fail_v379(failed379, pres379)
+  ffp379b["bad_field_out"] = "p_in"
+  return ffp379b
+ var p379: Dictionary = rd379["p_in"] as Dictionary
+ out379["p_in"] = _drawtrees_copy_v379(p379)
+ acts379.append("p_in")
+ var dpr_pres379: bool = p379.has("dpr")
+ var dpr_val379 = null
+ if dpr_pres379:
+  dpr_val379 = _drawtrees_copy_v379(p379["dpr"])
+ out379["dpr_present"] = dpr_pres379
+ acts379.append("dpr_present")
+ out379["dpr_in"] = dpr_val379
+ acts379.append("dpr_in")
+ out379["pad_wording"] = "pad derivation wording only at the literal pad step; no production pad value is computed and the literal twelve pad factor is recorded as data only there"
+ acts379.append("pad_wording")
+ out379["datum_pad_out"] = 12
+ acts379.append("datum_pad_out")
+ out379["visloop_wording"] = "visibility loop wording only at the literal per tree loop step; no production tree list is iterated, no projection runs and no visible list is built"
+ acts379.append("visloop_wording")
+ var tree_pres379: bool = rd379.has("tree_in")
+ var tree_val379 = null
+ if tree_pres379:
+  tree_val379 = _drawtrees_copy_v379(rd379["tree_in"])
+ out379["tree_present"] = tree_pres379
+ acts379.append("tree_present")
+ out379["tree_in"] = tree_val379
+ acts379.append("tree_in")
+ var td379: Dictionary = {}
+ if tree_pres379 and typeof(tree_val379) == TYPE_DICTIONARY:
+  td379 = tree_val379 as Dictionary
+ var tx_pres379: bool = td379.has("x")
+ var tx_val379 = null
+ if tx_pres379:
+  tx_val379 = _drawtrees_copy_v379(td379["x"])
+ out379["tx_present"] = tx_pres379
+ acts379.append("tx_present")
+ out379["tx_in"] = tx_val379
+ acts379.append("tx_in")
+ var px_pres379: bool = p379.has("X")
+ var px_val379 = null
+ if px_pres379:
+  px_val379 = _drawtrees_copy_v379(p379["X"])
+ out379["px_present"] = px_pres379
+ acts379.append("px_present")
+ out379["px_in"] = px_val379
+ acts379.append("px_in")
+ var tz_pres379: bool = td379.has("z")
+ var tz_val379 = null
+ if tz_pres379:
+  tz_val379 = _drawtrees_copy_v379(td379["z"])
+ out379["tz_present"] = tz_pres379
+ acts379.append("tz_present")
+ out379["tz_in"] = tz_val379
+ acts379.append("tz_in")
+ var py_pres379: bool = p379.has("Y")
+ var py_val379 = null
+ if py_pres379:
+  py_val379 = _drawtrees_copy_v379(p379["Y"])
+ out379["py_present"] = py_pres379
+ acts379.append("py_present")
+ out379["py_in"] = py_val379
+ acts379.append("py_in")
+ var pw_pres379: bool = p379.has("W")
+ var pw_val379 = null
+ if pw_pres379:
+  pw_val379 = _drawtrees_copy_v379(p379["W"])
+ out379["pw_present"] = pw_pres379
+ acts379.append("pw_present")
+ out379["pw_in"] = pw_val379
+ acts379.append("pw_in")
+ var ph_pres379: bool = p379.has("H")
+ var ph_val379 = null
+ if ph_pres379:
+  ph_val379 = _drawtrees_copy_v379(p379["H"])
+ out379["ph_present"] = ph_pres379
+ acts379.append("ph_present")
+ out379["ph_in"] = ph_val379
+ acts379.append("ph_in")
+ out379["skippush_wording"] = "bounds skip and visible push wording only at the literal visibility step; no projected point is tested against the padded bounds and no visible record is pushed"
+ acts379.append("skippush_wording")
+ out379["sort_wording"] = "visible sort wording only at the literal sort step; no production visible list is sorted and no record order is computed"
+ acts379.append("sort_wording")
+ out379["pervis_wording"] = "per visible tree loop wording only at the literal loop step; no visible record is destructured and no tree is processed"
+ acts379.append("pervis_wording")
+ out379["want_wording"] = "want radius wording only at the literal want computation step; no crown size, tree scale fallback, projection scale or clamp bound is computed on production values"
+ acts379.append("want_wording")
+ var tc_pres379: bool = td379.has("c")
+ var tc_val379 = null
+ if tc_pres379:
+  tc_val379 = _drawtrees_copy_v379(td379["c"])
+ out379["tc_present"] = tc_pres379
+ acts379.append("tc_present")
+ out379["tc_in"] = tc_val379
+ acts379.append("tc_in")
+ var ts_pres379: bool = td379.has("s")
+ var ts_val379 = null
+ if ts_pres379:
+  ts_val379 = _drawtrees_copy_v379(td379["s"])
+ out379["ts_present"] = ts_pres379
+ acts379.append("ts_present")
+ out379["ts_in"] = ts_val379
+ acts379.append("ts_in")
+ var ps_pres379: bool = p379.has("s")
+ var ps_val379 = null
+ if ps_pres379:
+  ps_val379 = _drawtrees_copy_v379(p379["s"])
+ out379["ps_present"] = ps_pres379
+ acts379.append("ps_present")
+ out379["ps_in"] = ps_val379
+ acts379.append("ps_in")
+ out379["datum_want_out"] = [1.15, 3.2, 11.5]
+ acts379.append("datum_want_out")
+ out379["datum_fallback_out"] = 1
+ acts379.append("datum_fallback_out")
+ out379["set_wording"] = "sprite set wording only at the literal sprite set and first record steps; no category set is read and no first sprite record is taken"
+ acts379.append("set_wording")
+ var spr_pres379: bool = rd379.has("spr_in")
+ var spr_val379 = null
+ if spr_pres379:
+  spr_val379 = _drawtrees_copy_v379(rd379["spr_in"])
+ out379["spr_present"] = spr_pres379
+ acts379.append("spr_present")
+ out379["spr_in"] = spr_val379
+ acts379.append("spr_in")
+ var setv_pres379: bool = rd379.has("set_in")
+ var setv_val379 = null
+ if setv_pres379:
+  setv_val379 = _drawtrees_copy_v379(rd379["set_in"])
+ out379["set_present"] = setv_pres379
+ acts379.append("set_present")
+ out379["set_in"] = setv_val379
+ acts379.append("set_in")
+ var b_pres379: bool = rd379.has("b_in")
+ var b_val379 = null
+ if b_pres379:
+  b_val379 = _drawtrees_copy_v379(rd379["b_in"])
+ out379["b_present"] = b_pres379
+ acts379.append("b_present")
+ out379["b_in"] = b_val379
+ acts379.append("b_in")
+ var bd379: Dictionary = {}
+ if b_pres379 and typeof(b_val379) == TYPE_DICTIONARY:
+  bd379 = b_val379 as Dictionary
+ out379["nearest_wording"] = "nearest sprite wording only at the literal nearest selection loop step; no radius difference is compared and no nearest sprite record is chosen"
+ acts379.append("nearest_wording")
+ var q_pres379: bool = rd379.has("q_in")
+ var q_val379 = null
+ if q_pres379:
+  q_val379 = _drawtrees_copy_v379(rd379["q_in"])
+ out379["q_present"] = q_pres379
+ acts379.append("q_present")
+ out379["q_in"] = q_val379
+ acts379.append("q_in")
+ var qd379: Dictionary = {}
+ if q_pres379 and typeof(q_val379) == TYPE_DICTIONARY:
+  qd379 = q_val379 as Dictionary
+ var qr_pres379: bool = qd379.has("r")
+ var qr_val379 = null
+ if qr_pres379:
+  qr_val379 = _drawtrees_copy_v379(qd379["r"])
+ out379["qr_present"] = qr_pres379
+ acts379.append("qr_present")
+ out379["qr_in"] = qr_val379
+ acts379.append("qr_in")
+ var br_pres379: bool = bd379.has("r")
+ var br_val379 = null
+ if br_pres379:
+  br_val379 = _drawtrees_copy_v379(bd379["r"])
+ out379["br_present"] = br_pres379
+ acts379.append("br_present")
+ out379["br_in"] = br_val379
+ acts379.append("br_in")
+ out379["drawimage_wording"] = "draw image wording only at the literal draw image step; no canvas is read and no sprite image is drawn at any position"
+ acts379.append("drawimage_wording")
+ var g_pres379: bool = rd379.has("g_in")
+ var g_val379 = null
+ if g_pres379:
+  g_val379 = _drawtrees_copy_v379(rd379["g_in"])
+ out379["g_present"] = g_pres379
+ acts379.append("g_present")
+ out379["g_in"] = g_val379
+ acts379.append("g_in")
+ var bcv_pres379: bool = bd379.has("cv")
+ var bcv_val379 = null
+ if bcv_pres379:
+  bcv_val379 = _drawtrees_copy_v379(bd379["cv"])
+ out379["bcv_present"] = bcv_pres379
+ acts379.append("bcv_present")
+ out379["bcv_in"] = bcv_val379
+ acts379.append("bcv_in")
+ var bo_pres379: bool = bd379.has("o")
+ var bo_val379 = null
+ if bo_pres379:
+  bo_val379 = _drawtrees_copy_v379(bd379["o"])
+ out379["bo_present"] = bo_pres379
+ acts379.append("bo_present")
+ out379["bo_in"] = bo_val379
+ acts379.append("bo_in")
+ out379["close_wording"] = "closing wording only at the literal helper closing brace; no production tree drawing is returned or recorded"
+ acts379.append("close_wording")
+ out379["next_wording"] = "following bound wording only; the drawn layers comment at part-002:2017 and the poly helper from part-002:2018 onward stay unexecuted in this slice and no polygon path, road drawing or layer drawing is built or recorded"
+ acts379.append("next_wording")
+ out379["bad_field_out"] = null
+ out379["actions"] = acts379
+ return out379
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
