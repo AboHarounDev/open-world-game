@@ -64516,6 +64516,297 @@ func _domeicon_plan_v389(rec389) -> Dictionary:
  out389["actions"] = acts389
  return out389
 
+func _horsehead_copy_v390(v390):
+ if typeof(v390) == TYPE_DICTIONARY:
+  return (v390 as Dictionary).duplicate(true)
+ if typeof(v390) == TYPE_ARRAY:
+  return (v390 as Array).duplicate(true)
+ return v390
+func _horsehead_fail_v390(failed390: Dictionary, pres390: Dictionary) -> Dictionary:
+ var out390f: Dictionary = failed390.duplicate(true)
+ var keys390: Array = ["g_present"]
+ for k390 in keys390:
+  if pres390.has(k390):
+   out390f[k390] = pres390[k390]
+ out390f["actions"] = []
+ return out390f
+func _horsehead_plan_v390(rec390) -> Dictionary:
+# horseHead helper alone at part-002:2066-2072 as one caller-record connected plan, batch 390, slice 282.
+# Prior bounds: the domeIcon helper alone at :2061-2065 (batch 389, slice 281), the cityIcon helper alone at :2055-2060 (batch 388, slice 280), the circ helper alone at :2054 (batch 387, slice 279), the landmarks helper alone at :2042-2053 (batch 386, slice 278), the stables helper alone at :2039-2041 (batch 385, slice 277), the CP declaration alone at :2038 (batch 384, slice 276), the cityData helper alone at :2032-2037 (batch 383, slice 275), the RINGS0 and THRU0 declarations alone at :2031 (batch 382, slice 274), the drawRoads helper alone at :2023-2029 (batch 381, slice 273), the poly helper alone at :2018-2022 (batch 380, slice 272), the drawTrees helper alone at :2006-2015 (batch 379, slice 271), the treeIcon helper alone at :1980-2005 (batch 378, slice 270), the sprites helper alone at :1974-1979 (batch 377, slice 269), the treesIndexed helper alone at :1968-1972 (batch 376, slice 268), and every earlier bound preserved. Following bound: the badge helper from :2073 onward, never executed here.
+# Executor decision on grouping, settled before writing: the horseHead helper at :2066-2072 stays alone as proposed, because it is one complete function declaration spanning :2066-2072 with no declaration line bound immediately before it apart from the already recorded domeIcon helper at :2061-2065 in batch 389, on the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 383, 384, 385, 386, 387, 388 and 389 and the declarations-alone precedents of batches 360, 366, 368 and 382; grouping with the badge helper at :2073 is declined with this reason recorded before writing as the sole documented alternative, because badge is the next complete function declaration after the horseHead helper closes apart from badge itself, but badge is the separate badge drawing helper consuming a context, a position, a radius, a pixel ratio, a ring colour and a background colour with its arc, fill and stroke steps rather than the context, position, size, fill colour and stroke colour arguments the horseHead helper consumes, with the following bound remaining the badge helper from :2073 on the adopted alone scope (the lmIcon helper from :2074 on the grouped scope).
+# Executor decision on binding substitutes, settled before writing: no substitute is taken for domeIcon, horseHead, badge, lmIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, GOLD, GOLD_L, NAVY, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name, and every production step stays wording only in literal order except the recorded caller substitutes g_in, x_in, y_in, k_in, fill_in and stroke_in consulted only at the literal points below; the production TAU name at the eye arc point stays wording only with no datum recorded for it, and any such production name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349 and batch 331 precedents. Every modelling step is on recorded copies only and never modifies the caller record.
+# Argument modelling, settled before writing: the context substitute g_in is consulted first at the literal context save point at :2067 on a dictionary receiver only, that receiver closure being a documented deviation in this slice, because the save, translate, scale and drawing calls dereference the context receiver unguardedly; the repeated context receiver at every later call stays wording only. The position substitutes x_in and y_in are consulted at the literal translate point at :2067, the size substitute k_in is consulted at the literal scale point at :2067, the fill substitute fill_in is consulted at the literal fill colour setting point at :2070 and the stroke substitute stroke_in is consulted at the literal stroke colour setting point at :2070, each with presence and deep copy only; the repeated size mention in the second scale component and the repeated stroke mention at the eye fill colour setting point stay wording only. A missing x, y, k, fill or stroke record records presence false with a null datum and is not a failure, and no branch is chosen.
+# Computation modelling, settled before writing: the horseHead declaration, the context save, the translate with its position substitutes consulted only, the scale with its size substitute consulted only, the path begin, the move-to and the three later line-to points and the four quadratic curves with their outline point literals recorded as data only, the path close, the fill colour setting with its fill substitute consulted only, the fill, the line width with its literal recorded as data only, the stroke colour setting with its stroke substitute consulted only, the line join with its literal recorded as data only, the stroke, the eye fill colour setting, the eye path begin, the eye arc with its centre, radius and start literals recorded as data only, the eye fill, the context restore, the helper end and the following bound stay wording only in literal order; no context state is saved, no translate or scale runs, no path is begun, no outline point is drawn, no path is closed, no context field is set, no fill or stroke runs, no line width or line join is fixed, no arc is drawn, no context state is restored and no horse-head point is computed against caller substitutes or production values, apart from the wording inside the horseHead helper itself. The following-bound wording records only that the badge helper from :2073 onward stays unexecuted in this slice.
+# Failed-template decision: the failed template keeps only the g_present presence scalar registered to its consultation point with empty actions, reachable solely on the one documented receiver closure above (an absent or non-dictionary g_in at the literal context save point at :2067 with bad_field_out recorded as g_in), following the batch 369 chain pattern and the batch 348 and batch 349 failed-template shapes; the sole other failure-shaped return is the no_record branch for a non-dictionary caller record. No production read or write on domeIcon, horseHead, badge, lmIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, GOLD, GOLD_L, NAVY, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name beyond recorded caller data occurs, and nothing from the badge helper at :2073 onward is included. The documented deviation is the one receiver closure at :2067, a point where no caller value is consulted beyond presence and deep copy apart from the receiver point.
+ var failed390: Dictionary = {}
+ failed390["branch"] = "horsehead_failed"
+ failed390["ok"] = true
+ failed390["result"] = false
+ failed390["decl_wording"] = null
+ failed390["save_wording"] = null
+ failed390["g_present"] = null
+ failed390["g_in"] = null
+ failed390["translate_wording"] = null
+ failed390["x_present"] = null
+ failed390["x_in"] = null
+ failed390["y_present"] = null
+ failed390["y_in"] = null
+ failed390["scale_wording"] = null
+ failed390["k_present"] = null
+ failed390["k_in"] = null
+ failed390["beginpath_wording"] = null
+ failed390["moveto_wording"] = null
+ failed390["datum_move_x_out"] = null
+ failed390["datum_move_y_out"] = null
+ failed390["lineto1_wording"] = null
+ failed390["datum_line1_x_out"] = null
+ failed390["datum_line1_y_out"] = null
+ failed390["quad1_wording"] = null
+ failed390["datum_quad1_ctrl_x_out"] = null
+ failed390["datum_quad1_ctrl_y_out"] = null
+ failed390["datum_quad1_end_x_out"] = null
+ failed390["datum_quad1_end_y_out"] = null
+ failed390["lineto2_wording"] = null
+ failed390["datum_line2_x_out"] = null
+ failed390["datum_line2_y_out"] = null
+ failed390["lineto3_wording"] = null
+ failed390["datum_line3_x_out"] = null
+ failed390["datum_line3_y_out"] = null
+ failed390["quad2_wording"] = null
+ failed390["datum_quad2_ctrl_x_out"] = null
+ failed390["datum_quad2_ctrl_y_out"] = null
+ failed390["datum_quad2_end_x_out"] = null
+ failed390["datum_quad2_end_y_out"] = null
+ failed390["quad3_wording"] = null
+ failed390["datum_quad3_ctrl_x_out"] = null
+ failed390["datum_quad3_ctrl_y_out"] = null
+ failed390["datum_quad3_end_x_out"] = null
+ failed390["datum_quad3_end_y_out"] = null
+ failed390["lineto4_wording"] = null
+ failed390["datum_line4_x_out"] = null
+ failed390["datum_line4_y_out"] = null
+ failed390["quad4_wording"] = null
+ failed390["datum_quad4_ctrl_x_out"] = null
+ failed390["datum_quad4_ctrl_y_out"] = null
+ failed390["datum_quad4_end_x_out"] = null
+ failed390["datum_quad4_end_y_out"] = null
+ failed390["closepath_wording"] = null
+ failed390["fillstyle_wording"] = null
+ failed390["fill_present"] = null
+ failed390["fill_in"] = null
+ failed390["fill_wording"] = null
+ failed390["linewidth_wording"] = null
+ failed390["datum_linewidth_out"] = null
+ failed390["strokestyle_wording"] = null
+ failed390["stroke_present"] = null
+ failed390["stroke_in"] = null
+ failed390["linejoin_wording"] = null
+ failed390["datum_linejoin_out"] = null
+ failed390["stroke_wording"] = null
+ failed390["eye_fillstyle_wording"] = null
+ failed390["eye_beginpath_wording"] = null
+ failed390["arc_wording"] = null
+ failed390["datum_eye_cx_out"] = null
+ failed390["datum_eye_cy_out"] = null
+ failed390["datum_eye_radius_out"] = null
+ failed390["datum_arc_start_out"] = null
+ failed390["eye_fill_wording"] = null
+ failed390["restore_wording"] = null
+ failed390["end_wording"] = null
+ failed390["next_wording"] = null
+ failed390["bad_field_out"] = null
+ failed390["actions"] = []
+ if typeof(rec390) != TYPE_DICTIONARY:
+  var nr390: Dictionary = failed390.duplicate(true)
+  nr390["ok"] = false
+  nr390["branch"] = "no_record"
+  return nr390
+ var rd390: Dictionary = rec390 as Dictionary
+ var pres390: Dictionary = {}
+ var out390: Dictionary = failed390.duplicate(true)
+ out390["branch"] = "horsehead_recorded"
+ out390["result"] = true
+ out390["ok"] = true
+ var acts390: Array = []
+ out390["decl_wording"] = "horseHead helper declaration wording only at part-002:2066; the horseHead binding is never executed against production values and no binding substitute is taken for it"
+ acts390.append("decl_wording")
+ out390["save_wording"] = "context save wording only at the literal context save point at :2067; no context state is saved against production values and the repeated context receiver stays wording only"
+ acts390.append("save_wording")
+ var gpres390: bool = rd390.has("g_in")
+ pres390["g_present"] = gpres390
+ out390["g_present"] = gpres390
+ acts390.append("g_present")
+ if not gpres390:
+  var fmg390: Dictionary = _horsehead_fail_v390(failed390, pres390)
+  fmg390["bad_field_out"] = "g_in"
+  return fmg390
+ if typeof(rd390["g_in"]) != TYPE_DICTIONARY:
+  var fmg390b: Dictionary = _horsehead_fail_v390(failed390, pres390)
+  fmg390b["bad_field_out"] = "g_in"
+  return fmg390b
+ var gdict390: Dictionary = rd390["g_in"] as Dictionary
+ out390["g_in"] = _horsehead_copy_v390(gdict390)
+ acts390.append("g_in")
+ out390["translate_wording"] = "translate wording only at the literal translate point at :2067; no translate runs against production values and no position point is computed"
+ acts390.append("translate_wording")
+ var xpres390: bool = rd390.has("x_in")
+ var xval390 = null
+ if xpres390:
+  xval390 = _horsehead_copy_v390(rd390["x_in"])
+ out390["x_present"] = xpres390
+ acts390.append("x_present")
+ out390["x_in"] = xval390
+ acts390.append("x_in")
+ var ypres390: bool = rd390.has("y_in")
+ var yval390 = null
+ if ypres390:
+  yval390 = _horsehead_copy_v390(rd390["y_in"])
+ out390["y_present"] = ypres390
+ acts390.append("y_present")
+ out390["y_in"] = yval390
+ acts390.append("y_in")
+ out390["scale_wording"] = "scale wording only at the literal scale point at :2067; no scale runs against production values and the repeated size mention stays wording only"
+ acts390.append("scale_wording")
+ var kpres390: bool = rd390.has("k_in")
+ var kval390 = null
+ if kpres390:
+  kval390 = _horsehead_copy_v390(rd390["k_in"])
+ out390["k_present"] = kpres390
+ acts390.append("k_present")
+ out390["k_in"] = kval390
+ acts390.append("k_in")
+ out390["beginpath_wording"] = "path begin wording only at the literal path begin point at :2068; no outline path is begun on production values"
+ acts390.append("beginpath_wording")
+ out390["moveto_wording"] = "move-to wording only at the literal move-to point at :2068; the outline start point stays wording only and no path point is computed"
+ acts390.append("moveto_wording")
+ out390["datum_move_x_out"] = -0.5
+ acts390.append("datum_move_x_out")
+ out390["datum_move_y_out"] = 0.95
+ acts390.append("datum_move_y_out")
+ out390["lineto1_wording"] = "first line-to wording only at the literal first line-to point at :2068; the outline point stays wording only and no path point is computed"
+ acts390.append("lineto1_wording")
+ out390["datum_line1_x_out"] = -0.42
+ acts390.append("datum_line1_x_out")
+ out390["datum_line1_y_out"] = 0.18
+ acts390.append("datum_line1_y_out")
+ out390["quad1_wording"] = "first quadratic curve wording only at the literal first quadratic curve point at :2068; the control and end points stay wording only and no curve is drawn"
+ acts390.append("quad1_wording")
+ out390["datum_quad1_ctrl_x_out"] = -0.6
+ acts390.append("datum_quad1_ctrl_x_out")
+ out390["datum_quad1_ctrl_y_out"] = -0.36
+ acts390.append("datum_quad1_ctrl_y_out")
+ out390["datum_quad1_end_x_out"] = -0.2
+ acts390.append("datum_quad1_end_x_out")
+ out390["datum_quad1_end_y_out"] = -0.7
+ acts390.append("datum_quad1_end_y_out")
+ out390["lineto2_wording"] = "second line-to wording only at the literal second line-to point at :2068; the outline point stays wording only and no path point is computed"
+ acts390.append("lineto2_wording")
+ out390["datum_line2_x_out"] = -0.14
+ acts390.append("datum_line2_x_out")
+ out390["datum_line2_y_out"] = -1.0
+ acts390.append("datum_line2_y_out")
+ out390["lineto3_wording"] = "third line-to wording only at the literal third line-to point at :2068; the outline point stays wording only and no path point is computed"
+ acts390.append("lineto3_wording")
+ out390["datum_line3_x_out"] = 0.04
+ acts390.append("datum_line3_x_out")
+ out390["datum_line3_y_out"] = -0.74
+ acts390.append("datum_line3_y_out")
+ out390["quad2_wording"] = "second quadratic curve wording only at the literal second quadratic curve point at :2069; the control and end points stay wording only and no curve is drawn"
+ acts390.append("quad2_wording")
+ out390["datum_quad2_ctrl_x_out"] = 0.46
+ acts390.append("datum_quad2_ctrl_x_out")
+ out390["datum_quad2_ctrl_y_out"] = -0.62
+ acts390.append("datum_quad2_ctrl_y_out")
+ out390["datum_quad2_end_x_out"] = 0.82
+ acts390.append("datum_quad2_end_x_out")
+ out390["datum_quad2_end_y_out"] = 0.04
+ acts390.append("datum_quad2_end_y_out")
+ out390["quad3_wording"] = "third quadratic curve wording only at the literal third quadratic curve point at :2069; the control and end points stay wording only and no curve is drawn"
+ acts390.append("quad3_wording")
+ out390["datum_quad3_ctrl_x_out"] = 0.96
+ acts390.append("datum_quad3_ctrl_x_out")
+ out390["datum_quad3_ctrl_y_out"] = 0.33
+ acts390.append("datum_quad3_ctrl_y_out")
+ out390["datum_quad3_end_x_out"] = 0.72
+ acts390.append("datum_quad3_end_x_out")
+ out390["datum_quad3_end_y_out"] = 0.4
+ acts390.append("datum_quad3_end_y_out")
+ out390["lineto4_wording"] = "fourth line-to wording only at the literal fourth line-to point at :2069; the outline point stays wording only and no path point is computed"
+ acts390.append("lineto4_wording")
+ out390["datum_line4_x_out"] = 0.3
+ acts390.append("datum_line4_x_out")
+ out390["datum_line4_y_out"] = 0.24
+ acts390.append("datum_line4_y_out")
+ out390["quad4_wording"] = "fourth quadratic curve wording only at the literal fourth quadratic curve point at :2069; the control and end points stay wording only and no curve is drawn"
+ acts390.append("quad4_wording")
+ out390["datum_quad4_ctrl_x_out"] = 0.12
+ acts390.append("datum_quad4_ctrl_x_out")
+ out390["datum_quad4_ctrl_y_out"] = 0.52
+ acts390.append("datum_quad4_ctrl_y_out")
+ out390["datum_quad4_end_x_out"] = 0.16
+ acts390.append("datum_quad4_end_x_out")
+ out390["datum_quad4_end_y_out"] = 0.95
+ acts390.append("datum_quad4_end_y_out")
+ out390["closepath_wording"] = "path close wording only at the literal path close point at :2069; no path is closed on production values"
+ acts390.append("closepath_wording")
+ out390["fillstyle_wording"] = "fill colour setting wording only at the literal fill colour setting point at :2070; no context field is set against production values"
+ acts390.append("fillstyle_wording")
+ var fillpres390: bool = rd390.has("fill_in")
+ var fillval390 = null
+ if fillpres390:
+  fillval390 = _horsehead_copy_v390(rd390["fill_in"])
+ out390["fill_present"] = fillpres390
+ acts390.append("fill_present")
+ out390["fill_in"] = fillval390
+ acts390.append("fill_in")
+ out390["fill_wording"] = "fill wording only at the literal fill point at :2070; no fill runs against production values"
+ acts390.append("fill_wording")
+ out390["linewidth_wording"] = "line width setting wording only at the literal line width setting point at :2070; no line width is fixed against production values"
+ acts390.append("linewidth_wording")
+ out390["datum_linewidth_out"] = 0.12
+ acts390.append("datum_linewidth_out")
+ out390["strokestyle_wording"] = "stroke colour setting wording only at the literal stroke colour setting point at :2070; no context field is set against production values"
+ acts390.append("strokestyle_wording")
+ var strokepres390: bool = rd390.has("stroke_in")
+ var strokeval390 = null
+ if strokepres390:
+  strokeval390 = _horsehead_copy_v390(rd390["stroke_in"])
+ out390["stroke_present"] = strokepres390
+ acts390.append("stroke_present")
+ out390["stroke_in"] = strokeval390
+ acts390.append("stroke_in")
+ out390["linejoin_wording"] = "line join setting wording only at the literal line join setting point at :2070; no line join is fixed against production values"
+ acts390.append("linejoin_wording")
+ out390["datum_linejoin_out"] = "round"
+ acts390.append("datum_linejoin_out")
+ out390["stroke_wording"] = "stroke wording only at the literal stroke point at :2070; no stroke runs against production values"
+ acts390.append("stroke_wording")
+ out390["eye_fillstyle_wording"] = "eye fill colour setting wording only at the literal eye fill colour setting point at :2071; the repeated stroke colour mention stays wording only and no context field is set against production values"
+ acts390.append("eye_fillstyle_wording")
+ out390["eye_beginpath_wording"] = "eye path begin wording only at the literal eye path begin point at :2071; no eye path is begun on production values"
+ acts390.append("eye_beginpath_wording")
+ out390["arc_wording"] = "eye arc wording only at the literal eye arc point at :2071; the production TAU name stays wording only with no datum recorded for it, no arc is drawn and no eye point is computed"
+ acts390.append("arc_wording")
+ out390["datum_eye_cx_out"] = 0.18
+ acts390.append("datum_eye_cx_out")
+ out390["datum_eye_cy_out"] = -0.38
+ acts390.append("datum_eye_cy_out")
+ out390["datum_eye_radius_out"] = 0.08
+ acts390.append("datum_eye_radius_out")
+ out390["datum_arc_start_out"] = 0
+ acts390.append("datum_arc_start_out")
+ out390["eye_fill_wording"] = "eye fill wording only at the literal eye fill point at :2071; no eye fill runs against production values"
+ acts390.append("eye_fill_wording")
+ out390["restore_wording"] = "context restore wording only at the literal context restore point at :2071; no context state is restored against production values"
+ acts390.append("restore_wording")
+ out390["end_wording"] = "helper end wording only at the literal helper close point at :2072; the horseHead helper has no return statement and no helper return value is produced against production values"
+ acts390.append("end_wording")
+ out390["next_wording"] = "following bound wording only; the badge helper at part-002:2073 and lmIcon from :2074 onward stay unexecuted in this slice and no badge helper, lmIcon helper or badge drawing step is built or recorded"
+ acts390.append("next_wording")
+ out390["bad_field_out"] = null
+ out390["actions"] = acts390
+ return out390
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
