@@ -66527,6 +66527,305 @@ func _drawvillages_plan_v395(rec395) -> Dictionary:
  out395["actions"] = acts395
  return out395
 
+func _placelabels_copy_v396(v396):
+ if typeof(v396) == TYPE_DICTIONARY:
+  return (v396 as Dictionary).duplicate(true)
+ if typeof(v396) == TYPE_ARRAY:
+  return (v396 as Array).duplicate(true)
+ return v396
+
+func _placelabels_fail_v396(failed396: Dictionary, pres396: Dictionary) -> Dictionary:
+ var out396f: Dictionary = failed396.duplicate(true)
+ var keys396: Array = ["p_present", "g_present"]
+ for k396 in keys396:
+  if pres396.has(k396):
+   out396f[k396] = pres396[k396]
+ out396f["actions"] = []
+ return out396f
+
+func _placelabels_plan_v396(rec396) -> Dictionary:
+# placeLabels helper alone at part-002:2147-2166 as one caller-record connected plan, batch 396, slice 288.
+# Prior bounds: the drawVillages helper alone at :2136-2145 (batch 395, slice 287), the vilIcon helper alone at :2130-2135 (batch 394, slice 286), the drawCity helper alone at :2086-2129 (batch 393, slice 285), the lmIcon helper alone at :2074-2085 (batch 392, slice 284), the badge helper alone at :2073 (batch 391, slice 283), the horseHead helper alone at :2066-2072 (batch 390, slice 282), the domeIcon helper alone at :2061-2065 (batch 389, slice 281), the cityIcon helper alone at :2055-2060 (batch 388, slice 280), the circ helper alone at :2054 (batch 387, slice 279), the landmarks helper alone at :2042-2053 (batch 386, slice 278), the stables helper alone at :2039-2041 (batch 385, slice 277), the CP declaration alone at :2038 (batch 384, slice 276), the cityData helper alone at :2032-2037 (batch 383, slice 275), the RINGS0 and THRU0 declarations alone at :2031 (batch 382, slice 274), the drawRoads helper alone at :2023-2029 (batch 381, slice 273), the poly helper alone at :2018-2022 (batch 380, slice 272), the drawTrees helper alone at :2006-2015 (batch 379, slice 271), the treeIcon helper alone at :1980-2005 (batch 378, slice 270), the sprites helper alone at :1974-1979 (batch 377, slice 269), the treesIndexed helper alone at :1968-1972 (batch 376, slice 268) and every earlier bound preserved. Following bound: the NJ declaration at :2167 and the kash helper from :2168 onward, never executed here.
+# Executor decision on grouping, settled before writing: the placeLabels helper at :2147-2166 stays alone as proposed, because it is one complete function declaration spanning :2147-2166 with no declaration line bound immediately before it apart from the already recorded drawVillages helper at :2136-2145 in batch 395 and the names comment at :2146 remaining a prior-bound note only, on the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394 and 395 and the declarations-alone precedents of batches 360, 366, 368 and 382; grouping with the NJ declaration at :2167 and the kash helper at :2168 is declined with this reason recorded before writing as the sole documented alternative, because kash is the next complete function declaration after the placeLabels helper closes apart from kash itself, but kash is the separate Arabic letter shaping helper consuming one text argument with its word split, joining point scan and slice joins rather than the context, projection and labels arguments with their priority sort, candidate loop, overlap checks and label drawing the placeLabels helper consumes, with the following bound remaining the NJ declaration at :2167 and the kash helper from :2168 on the adopted alone scope (the world panel comment at :2170 and the drawWorld helper from :2171 on the grouped scope).
+# Executor decision on binding substitutes, settled before writing: no substitute is taken for placeLabels, kash, drawWorld, NJ, drawVillages, vilIcon, drawCity, lmIcon, badge, horseHead, domeIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, GOLD, GOLD_L, NAVY, INK, BROWN, FONT, HALO, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name, and every production step stays wording only in literal order except the recorded caller substitutes g_in, p_in and labels_in and the chain fields placed, dpr, lab, X, Y, clipLab, W and H inside p_in consulted only at the literal points below; the production Math, FONT, HALO and INK names at their points stay wording only with no datum recorded for any of them and no call run, and any such production name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349 and batch 331 precedents. Every modelling step is on recorded copies only and never modifies the caller record.
+# Argument modelling, settled before writing: the projection substitute p_in is consulted first at the literal placed read point at :2148 on a dictionary receiver only, that receiver closure being a documented deviation in this slice, because the placed read at :2148, the device pixel ratio read at :2148 and every later projection dereference hang off that receiver unguardedly; inside it the placed field is consulted at the literal placed read point at :2148 with presence and deep copy only and no further closure because that placed mention is guarded, the dpr field at the literal device pixel ratio point at :2148, the lab field at the literal font size point at :2152 with presence and deep copy only because that lab mention is guarded by the fallback, the X field at the literal first projection point and the Y field at the literal second projection point, both at :2153, and the clipLab field at the literal clip guard point at :2158 with presence and deep copy only because that clipLab mention is guarded, and the W field at the literal clip guard point and the H field at its second guard point, both at :2158, each with presence and deep copy only and no shape or numeric rule, and every repeated projection mention stays wording only. The labels substitute labels_in is consulted at the literal priority sort point at :2149 with presence and deep copy only and no closure, settled with this note recorded before writing: the labels argument is dereferenced unguardedly at the sort point at :2149 and at the label loop point at :2151 in the literal source, but labels_in is taken in this slice as a deep copied list substitute rather than a dictionary receiver, so no receiver closure is settled for it, on the labels_in deep copy precedents of batches 393 and 395, and the repeated labels mention at the label loop point stays wording only. The context substitute g_in is consulted at the literal text alignment setting point at :2150 on a dictionary receiver only, that receiver closure being the second documented deviation, because that text setting and every later context field setting, measure call and drawing call dereference the context receiver unguardedly; the repeated context mentions stay wording only. A missing placed, dpr, lab, X, Y, clipLab, W, H or labels record records presence false with a null datum and is not a failure, and no branch is chosen: the priority sort, the at zero table branch, the clip guard, the hit guard and the region branch are modelled as wording only in literal order and none is selected against caller substitutes or production values.
+# Computation modelling, settled before writing: the placeLabels declaration, the placed read with its guarded fallback wording only, the device pixel ratio read, the priority sort, the text alignment, baseline and direction settings with their three literals recorded as data only, the label loop, the font size derivation, the lab consult, the font weight fallback literal recorded as data only, the font face setting, the measure with its box height factor literal recorded as data only, the two projections, the label dy fallback literal recorded as data only, the candidate table selection with its two tables recorded as data only, the candidate loop, the candidate position derivation with its two factor literals recorded as data only, the candidate rectangle derivation with its pad literal recorded as data only, the clip guard with its margin literal recorded as data only and its clipLab, W and H consults, the overlap loop, the hit guard and placed push, the region label drawing with its alpha, line width factor, stroke colour and alpha reset literals recorded as data only, the ordinary label drawing with its line join and line width factor literals recorded as data only, the break, the candidate loop close, the label loop close, the helper end and the following bound stay wording only in literal order; no placed value is read, no sort runs, no context field is set, no font is derived, no text is measured, no projection runs, no candidate position or rectangle is computed, no clip or overlap comparison runs, no placed record is pushed, no label is drawn and no break or loop runs against caller substitutes or production values, apart from the wording inside the placeLabels helper itself. The following bound wording records only that the NJ declaration at :2167 and the kash helper from :2168 onward stay unexecuted in this slice.
+# Failed-template decision: the failed template keeps only the p_present and g_present presence scalars registered to their consultation points with empty actions, reachable solely on the two documented receiver closures above (an absent or non-dictionary p_in at the literal placed read point at :2148 with bad_field_out recorded as p_in, and an absent or non-dictionary g_in at the literal text alignment setting point at :2150 with bad_field_out recorded as g_in), following the batch 369 chain pattern, the batch 372 and batch 374 multi-presence chain patterns and the batch 348 and batch 349 failed-template shapes, with the labels unguarded dereference settled above and no labels closure taken, so an absent labels record is not a failure path; the sole other failure-shaped return is the no_record branch for a non-dictionary caller record. No production read or write on placeLabels, kash, drawWorld, NJ, drawVillages, vilIcon, drawCity, lmIcon, badge, horseHead, domeIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, GOLD, GOLD_L, NAVY, INK, BROWN, FONT, HALO, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name beyond recorded caller data occurs, and nothing from the NJ declaration at :2167 onward is included. The documented deviations are the two receiver closures at :2148 and :2150, points where no caller value is consulted beyond presence and deep copy apart from the receiver point.
+ var failed396: Dictionary = {}
+ failed396["branch"] = "placelabels_failed"
+ failed396["ok"] = true
+ failed396["result"] = false
+ failed396["decl_wording"] = null
+ failed396["placedread_wording"] = null
+ failed396["p_present"] = null
+ failed396["p_in"] = null
+ failed396["pplaced_present"] = null
+ failed396["pplaced_in"] = null
+ failed396["dprread_wording"] = null
+ failed396["dpr_present"] = null
+ failed396["dpr_in"] = null
+ failed396["sort_wording"] = null
+ failed396["labels_present"] = null
+ failed396["labels_in"] = null
+ failed396["textset_wording"] = null
+ failed396["g_present"] = null
+ failed396["g_in"] = null
+ failed396["datum_textalign_out"] = null
+ failed396["datum_textbaseline_out"] = null
+ failed396["datum_textdirection_out"] = null
+ failed396["labelloop_wording"] = null
+ failed396["fontsize_wording"] = null
+ failed396["plab_present"] = null
+ failed396["plab_in"] = null
+ failed396["datum_fontw_fallback_out"] = null
+ failed396["fontface_wording"] = null
+ failed396["measure_wording"] = null
+ failed396["datum_box_hfactor_out"] = null
+ failed396["projx_wording"] = null
+ failed396["px_present"] = null
+ failed396["px_in"] = null
+ failed396["projy_wording"] = null
+ failed396["py_present"] = null
+ failed396["py_in"] = null
+ failed396["datum_label_dy_fallback_out"] = null
+ failed396["candstable_wording"] = null
+ failed396["datum_at0_table_out"] = null
+ failed396["datum_cands_table_out"] = null
+ failed396["candloop_wording"] = null
+ failed396["candpos_wording"] = null
+ failed396["datum_cand_xwfactor_out"] = null
+ failed396["datum_cand_xoffset_out"] = null
+ failed396["rectderiv_wording"] = null
+ failed396["datum_rect_pad_out"] = null
+ failed396["clipguard_wording"] = null
+ failed396["datum_clip_margin_out"] = null
+ failed396["pcliplab_present"] = null
+ failed396["pcliplab_in"] = null
+ failed396["pw_present"] = null
+ failed396["pw_in"] = null
+ failed396["ph_present"] = null
+ failed396["ph_in"] = null
+ failed396["overlaploop_wording"] = null
+ failed396["hitguard_wording"] = null
+ failed396["regiondraw_wording"] = null
+ failed396["datum_region_alpha_out"] = null
+ failed396["datum_region_linewidth_factor_out"] = null
+ failed396["datum_region_stroke_out"] = null
+ failed396["datum_region_alpha_reset_out"] = null
+ failed396["normaldraw_wording"] = null
+ failed396["datum_normal_linejoin_out"] = null
+ failed396["datum_normal_linewidth_factor_out"] = null
+ failed396["break_wording"] = null
+ failed396["candclose_wording"] = null
+ failed396["loopclose_wording"] = null
+ failed396["end_wording"] = null
+ failed396["next_wording"] = null
+ failed396["bad_field_out"] = null
+ failed396["actions"] = []
+ if typeof(rec396) != TYPE_DICTIONARY:
+  var nr396: Dictionary = failed396.duplicate(true)
+  nr396["ok"] = false
+  nr396["branch"] = "no_record"
+  return nr396
+ var rd396: Dictionary = rec396 as Dictionary
+ var pres396: Dictionary = {}
+ var out396: Dictionary = failed396.duplicate(true)
+ out396["branch"] = "placelabels_recorded"
+ out396["result"] = true
+ out396["ok"] = true
+ var acts396: Array = []
+ out396["decl_wording"] = "placeLabels helper declaration wording only at part-002:2147; the placeLabels binding is never executed against production values and no binding substitute is taken for it"
+ acts396.append("decl_wording")
+ out396["placedread_wording"] = "placed read wording only at the literal placed read point at :2148; the guarded repeated projection receiver stays wording only at this point, no placed value is read and no placed list is created against production values"
+ acts396.append("placedread_wording")
+ var ppres396: bool = rd396.has("p_in")
+ pres396["p_present"] = ppres396
+ out396["p_present"] = ppres396
+ acts396.append("p_present")
+ if not ppres396:
+  var fmp396: Dictionary = _placelabels_fail_v396(failed396, pres396)
+  fmp396["bad_field_out"] = "p_in"
+  return fmp396
+ if typeof(rd396["p_in"]) != TYPE_DICTIONARY:
+  var fmp396b: Dictionary = _placelabels_fail_v396(failed396, pres396)
+  fmp396b["bad_field_out"] = "p_in"
+  return fmp396b
+ var pdict396: Dictionary = rd396["p_in"] as Dictionary
+ out396["p_in"] = _placelabels_copy_v396(pdict396)
+ acts396.append("p_in")
+ var pplacedpres396: bool = pdict396.has("placed")
+ var pplacedval396 = null
+ if pplacedpres396:
+  pplacedval396 = _placelabels_copy_v396(pdict396["placed"])
+ out396["pplaced_present"] = pplacedpres396
+ acts396.append("pplaced_present")
+ out396["pplaced_in"] = pplacedval396
+ acts396.append("pplaced_in")
+ out396["dprread_wording"] = "device pixel ratio read wording only at the literal device pixel ratio read point at :2148; the repeated dpr mention at every later point stays wording only from the dpr substitute consulted at this point, no device pixel ratio value is computed against production values"
+ acts396.append("dprread_wording")
+ var dprpres396: bool = pdict396.has("dpr")
+ var dprval396 = null
+ if dprpres396:
+  dprval396 = _placelabels_copy_v396(pdict396["dpr"])
+ out396["dpr_present"] = dprpres396
+ acts396.append("dpr_present")
+ out396["dpr_in"] = dprval396
+ acts396.append("dpr_in")
+ out396["sort_wording"] = "priority sort wording only at the literal priority sort point at :2149; the labels argument is dereferenced unguardedly at this sort point and at the label loop point at :2151 in the literal source, the a and b comparator mentions stay wording only, no sort runs against production values apart from the labels_in substitute consulted at this point"
+ acts396.append("sort_wording")
+ var labelspres396: bool = rd396.has("labels_in")
+ var labelsval396 = null
+ if labelspres396:
+  labelsval396 = _placelabels_copy_v396(rd396["labels_in"])
+ out396["labels_present"] = labelspres396
+ acts396.append("labels_present")
+ out396["labels_in"] = labelsval396
+ acts396.append("labels_in")
+ out396["textset_wording"] = "text alignment and direction setting wording only at the literal text setting point at :2150; no context field is set against production values apart from the g_in substitute consulted at this point"
+ acts396.append("textset_wording")
+ var gpres396: bool = rd396.has("g_in")
+ pres396["g_present"] = gpres396
+ out396["g_present"] = gpres396
+ acts396.append("g_present")
+ if not gpres396:
+  var fmg396: Dictionary = _placelabels_fail_v396(failed396, pres396)
+  fmg396["bad_field_out"] = "g_in"
+  return fmg396
+ if typeof(rd396["g_in"]) != TYPE_DICTIONARY:
+  var fmg396b: Dictionary = _placelabels_fail_v396(failed396, pres396)
+  fmg396b["bad_field_out"] = "g_in"
+  return fmg396b
+ var gdict396: Dictionary = rd396["g_in"] as Dictionary
+ out396["g_in"] = _placelabels_copy_v396(gdict396)
+ acts396.append("g_in")
+ out396["datum_textalign_out"] = "center"
+ acts396.append("datum_textalign_out")
+ out396["datum_textbaseline_out"] = "middle"
+ acts396.append("datum_textbaseline_out")
+ out396["datum_textdirection_out"] = "rtl"
+ acts396.append("datum_textdirection_out")
+ out396["labelloop_wording"] = "label loop wording only at the literal label loop point at :2151; the L entry stays wording only, no loop runs and no label entry is chosen against production values"
+ acts396.append("labelloop_wording")
+ out396["fontsize_wording"] = "font size derivation wording only at the literal font size point at :2152; the Math production name and the L.size mention stay wording only with no datum recorded for Math, no rounding runs and no font size is computed against production values"
+ acts396.append("fontsize_wording")
+ var plabpres396: bool = pdict396.has("lab")
+ var plabval396 = null
+ if plabpres396:
+  plabval396 = _placelabels_copy_v396(pdict396["lab"])
+ out396["plab_present"] = plabpres396
+ acts396.append("plab_present")
+ out396["plab_in"] = plabval396
+ acts396.append("plab_in")
+ out396["datum_fontw_fallback_out"] = 600
+ acts396.append("datum_fontw_fallback_out")
+ out396["fontface_wording"] = "font face setting wording only at the literal font face setting point at :2152; the FONT production name, the fs mention and the L.w mention stay wording only with no datum recorded for FONT, the L.w fallback is recorded as data only at this point, and no font is set against production values"
+ acts396.append("fontface_wording")
+ out396["measure_wording"] = "measure wording only at the literal measure point at :2153; the g.measureText production call mention and the L.t mention stay wording only with no call run, no text is measured and no box width is computed against production values"
+ acts396.append("measure_wording")
+ out396["datum_box_hfactor_out"] = 1.15
+ acts396.append("datum_box_hfactor_out")
+ out396["projx_wording"] = "first projection wording only at the literal first projection point at :2153; the L.x mention stays wording only, no projection call runs against production values and no projected label x coordinate is computed"
+ acts396.append("projx_wording")
+ var pxpres396: bool = pdict396.has("X")
+ var pxval396 = null
+ if pxpres396:
+  pxval396 = _placelabels_copy_v396(pdict396["X"])
+ out396["px_present"] = pxpres396
+ acts396.append("px_present")
+ out396["px_in"] = pxval396
+ acts396.append("px_in")
+ out396["projy_wording"] = "second projection wording only at the literal second projection point at :2153; the L.z mention stays wording only, no projection call runs against production values and no projected label y coordinate is computed"
+ acts396.append("projy_wording")
+ var pypres396: bool = pdict396.has("Y")
+ var pyval396 = null
+ if pypres396:
+  pyval396 = _placelabels_copy_v396(pdict396["Y"])
+ out396["py_present"] = pypres396
+ acts396.append("py_present")
+ out396["py_in"] = pyval396
+ acts396.append("py_in")
+ out396["datum_label_dy_fallback_out"] = 0
+ acts396.append("datum_label_dy_fallback_out")
+ out396["candstable_wording"] = "candidate table selection wording only at the literal candidate table point at :2154; the L.at mention stays wording only, no candidate table branch is chosen and no candidate entry is selected against production values apart from the two tables recorded as data only at this point"
+ acts396.append("candstable_wording")
+ out396["datum_at0_table_out"] = [[0, 0]]
+ acts396.append("datum_at0_table_out")
+ out396["datum_cands_table_out"] = [[0, 0], [0, -1.6], [0, 1.6], [1, 0], [-1, 0], [0, -3], [0, 3]]
+ acts396.append("datum_cands_table_out")
+ out396["candloop_wording"] = "candidate loop wording only at the literal candidate loop point at :2155; the ux and uy destructure mentions stay wording only, no candidate loop runs and no candidate entry is chosen against production values"
+ acts396.append("candloop_wording")
+ out396["candpos_wording"] = "candidate position derivation wording only at the literal candidate position point at :2156; the bx, w and h mentions stay wording only, no candidate position is computed against production values apart from the two factors recorded as data only at this point"
+ acts396.append("candpos_wording")
+ out396["datum_cand_xwfactor_out"] = 0.55
+ acts396.append("datum_cand_xwfactor_out")
+ out396["datum_cand_xoffset_out"] = 6
+ acts396.append("datum_cand_xoffset_out")
+ out396["rectderiv_wording"] = "candidate rectangle derivation wording only at the literal candidate rectangle point at :2157; the x, y, w and h mentions stay wording only, no rectangle is built and no rectangle field is computed against production values apart from the pad datum recorded as data only at this point"
+ acts396.append("rectderiv_wording")
+ out396["datum_rect_pad_out"] = 2
+ acts396.append("datum_rect_pad_out")
+ out396["clipguard_wording"] = "clip guard wording only at the literal clip guard point at :2158; the guarded clipLab mention, the r field mentions and the W and H guard mentions stay wording only at this point apart from the substitutes consulted here, no clip comparison runs, no guard branch is chosen and no candidate is skipped against production values"
+ acts396.append("clipguard_wording")
+ out396["datum_clip_margin_out"] = 2
+ acts396.append("datum_clip_margin_out")
+ var pcliplabpres396: bool = pdict396.has("clipLab")
+ var pcliplabval396 = null
+ if pcliplabpres396:
+  pcliplabval396 = _placelabels_copy_v396(pdict396["clipLab"])
+ out396["pcliplab_present"] = pcliplabpres396
+ acts396.append("pcliplab_present")
+ out396["pcliplab_in"] = pcliplabval396
+ acts396.append("pcliplab_in")
+ var pwpres396: bool = pdict396.has("W")
+ var pwval396 = null
+ if pwpres396:
+  pwval396 = _placelabels_copy_v396(pdict396["W"])
+ out396["pw_present"] = pwpres396
+ acts396.append("pw_present")
+ out396["pw_in"] = pwval396
+ acts396.append("pw_in")
+ var phpres396: bool = pdict396.has("H")
+ var phval396 = null
+ if phpres396:
+  phval396 = _placelabels_copy_v396(pdict396["H"])
+ out396["ph_present"] = phpres396
+ acts396.append("ph_present")
+ out396["ph_in"] = phval396
+ acts396.append("ph_in")
+ out396["overlaploop_wording"] = "overlap loop wording only at the literal overlap loop point at :2159; the q entry and the r and q field mentions stay wording only, the placed list mention stays wording only from the placed substitute consulted at :2148, no overlap comparison runs, no hit flag is set and no overlap loop runs against production values"
+ acts396.append("overlaploop_wording")
+ out396["hitguard_wording"] = "hit guard and placed push wording only at the literal hit guard point at :2160; the repeated placed mention stays wording only from the placed substitute consulted at :2148, no hit branch is chosen, no placed record is pushed and no placed record is built against production values"
+ acts396.append("hitguard_wording")
+ out396["regiondraw_wording"] = "region label drawing wording only at the literal region label point at :2161; the L.region branch mention, the repeated context receiver, the L.col mention and the L.t mention stay wording only apart from the datums recorded as data only at this point, no context field is set, no stroke or fill text call runs and no region label is drawn against production values"
+ acts396.append("regiondraw_wording")
+ out396["datum_region_alpha_out"] = 0.62
+ acts396.append("datum_region_alpha_out")
+ out396["datum_region_linewidth_factor_out"] = 2.4
+ acts396.append("datum_region_linewidth_factor_out")
+ out396["datum_region_stroke_out"] = "rgba(246,236,210,.55)"
+ acts396.append("datum_region_stroke_out")
+ out396["datum_region_alpha_reset_out"] = 1
+ acts396.append("datum_region_alpha_reset_out")
+ out396["normaldraw_wording"] = "ordinary label drawing wording only at the literal ordinary label point at :2162; the HALO and INK production names, the L.halo and L.col mentions and the L.t mention stay wording only with no datum recorded for HALO or INK, no context field is set, no stroke or fill text call runs and no ordinary label is drawn against production values"
+ acts396.append("normaldraw_wording")
+ out396["datum_normal_linejoin_out"] = "round"
+ acts396.append("datum_normal_linejoin_out")
+ out396["datum_normal_linewidth_factor_out"] = 3.2
+ acts396.append("datum_normal_linewidth_factor_out")
+ out396["break_wording"] = "break wording only at the literal break point at :2163; no candidate loop break is chosen and no candidate loop exits against production values"
+ acts396.append("break_wording")
+ out396["candclose_wording"] = "candidate loop close wording only at the literal candidate loop close point at :2164; no candidate loop iteration runs against production values"
+ acts396.append("candclose_wording")
+ out396["loopclose_wording"] = "label loop close wording only at the literal label loop close point at :2165; no label loop iteration runs against production values"
+ acts396.append("loopclose_wording")
+ out396["end_wording"] = "helper end wording only at the literal helper close point at :2166; the placeLabels helper has no return statement and no helper return value is produced against production values"
+ acts396.append("end_wording")
+ out396["next_wording"] = "following bound wording only; the NJ declaration at :2167 and the kash helper from :2168 onward stay unexecuted in this slice and no NJ declaration, kash helper, world panel comment or drawWorld helper step is built or recorded"
+ acts396.append("next_wording")
+ out396["bad_field_out"] = null
+ out396["actions"] = acts396
+ return out396
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
