@@ -69304,6 +69304,97 @@ func _wmdraw_plan_v416(rec416) -> Dictionary:
  out416["bad_field_out"] = null
  out416["actions"] = acts416
  return out416
+func _wmtick_copy_v417(v417):
+ if typeof(v417) == TYPE_DICTIONARY:
+  return (v417 as Dictionary).duplicate(true)
+ if typeof(v417) == TYPE_ARRAY:
+  return (v417 as Array).duplicate(true)
+ return v417
+func _wmtick_plan_v417(rec417) -> Dictionary:
+# wmTick function alone at part-002:2309-2314 as one caller-record connected plan, batch 417, slice 309.
+# Prior bounds: the wmDraw function alone at :2296-2308 (batch 416, slice 308), the scaleBar function alone at :2287-2295 (batch 415, slice 307), the compass function alone at :2271-2286 (batch 414, slice 306), the wmRender function alone at :2262-2270 (batch 413, slice 305), the wmLayout function alone at :2253-2261 (batch 412, slice 304), the clampView function alone at :2249-2252 (batch 411, slice 303), the fitView function alone at :2248 (batch 410, slice 302), the WV declaration alone at :2247 (batch 409, slice 301), the mmDraw function alone at :2231-2244 (batch 408, slice 300), the horseMark helper alone at :2230 (batch 407, slice 299), the playerArrow helper alone at :2222-2229 (batch 406, slice 298), the ownedHorse helper alone at :2221 (batch 405, slice 297), the mmOverlay helper alone at :2211-2220 (batch 404, slice 296), the mmEnsure helper alone at :2201-2210 (batch 403, slice 295), the mmGen generator alone at :2189-2200 (batch 402, slice 294), the MB declaration alone at :2188 (batch 401, slice 293), the view helper alone at :2182-2185 (batch 400, slice 292), the drawWorld helper alone at :2171-2181 (batch 399, slice 291), the kash helper alone at :2168 (batch 398, slice 290), the NJ declaration alone at :2167 (batch 397, slice 289), the placeLabels helper alone at :2147-2166 (batch 396, slice 288), the drawVillages helper alone at :2136-2145 (batch 395, slice 287), the vilIcon helper alone at :2130-2135 (batch 394, slice 286), the drawCity helper alone at :2086-2129 (batch 393, slice 285), the lmIcon helper alone at :2074-2085 (batch 392, slice 284), the badge helper alone at :2073 (batch 391, slice 283), the horseHead helper alone at :2066-2072 (batch 390, slice 282), the domeIcon helper alone at :2061-2065 (batch 389, slice 281), the cityIcon helper alone at :2055-2060 (batch 388, slice 280), the circ helper alone at :2054 (batch 387, slice 279), the landmarks helper alone at :2042-2053 (batch 386, slice 278), the stables helper alone at :2039-2041 (batch 385, slice 277), the CP declaration alone at :2038 (batch 384, slice 276), the cityData helper alone at :2032-2037 (batch 383, slice 275), the treesIndexed helper alone at :1968-1972 (batch 376, slice 268) and every earlier bound preserved. The blank line at :2245 and the world map comment at :2246 remain prior bound notes only, with the WV declaration at :2247 in batch 409, the fitView function at :2248 in batch 410, the clampView function at :2249-2252 in batch 411, the wmLayout function at :2253-2261 in batch 412, the wmRender function at :2262-2270 in batch 413, the compass function at :2271-2286 in batch 414, the scaleBar function at :2287-2295 in batch 415 and the wmDraw function at :2296-2308 in batch 416 already recorded between those notes and this function. Following bound: the zoomAt function from :2315 onward, never executed here.
+# Executor decision on grouping, settled before writing: the wmTick function at :2309-2314 stays alone as proposed, because it is one complete function declaration spanning :2309-2314 with no declaration line bound immediately before it apart from the already recorded wmDraw function at :2296-2308 in batch 416, with the blank line at :2245 and the world map comment at :2246 remaining prior bound notes only, on the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 398, 399, 400, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415 and 416 and the declarations-alone precedents of batches 360, 366, 368, 382, 397, 401 and 409; grouping with the zoomAt function at :2315-2316 is declined with this reason recorded before writing as the sole documented alternative, because zoomAt is the next declaration after the wmTick function closes apart from zoomAt itself, but zoomAt is the separate zoom function consuming the current scale clamp against its minimum and maximum, the inner size derivations, the focus point derivations, the centre and scale assignments and the clamp call, rather than the open guard, the settle derivation, the stale re-render condition and the render call, the clock advance and the redraw condition that wmTick holds, with the following bound remaining the zoomAt function from :2315 on the adopted alone scope (the wmUI function from :2317 on the grouped scope).
+# Executor decision on binding substitutes, settled before writing: no substitute is taken for wmTick, zoomAt, wmUI, wmDraw, scaleBar, compass, wmRender, wmLayout, clampView, fitView, WV, mmDraw, horseMark, playerArrow, ownedHorse, mmOverlay, mmEnsure, mmGen, MB, MMP, MMP_ZOOM, PL, M, Math, Object, now, document, SEA_FILL, GOLD_L, FONT, HALO, window, V19, view, Map, CFG, cl, WM, devicePixelRatio, innerWidth, innerHeight, drawWorld, treesExact, treesIndexed or any exported name, and every production step stays wording only in literal order except the single recorded caller substitute dt_in consulted only at the literal clock advance point below; any such production name and any local name without a caller suffix (dt, t, settled, R) and any unapproved caller-shaped name (wm_in, wv_in, m_in, now_in, open_in, ptr_in, r_in) in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, following the batch 410 fitView precedent, the batch 414 compass precedent, the batch 349, batch 331, batch 360, batch 366, batch 368, batch 382 and batch 397 precedents and the batch 401, batch 405, batch 408, batch 409, batch 411, batch 412, batch 413 and batch 416 no-substitute precedents for every non-argument name. The only caller substitute taken is dt_in for the dt argument, consulted by presence and deep copy only at the WM.t plus dt point at :2313, because the literal body only reads the dt value arithmetically in that clock advance and never dereferences a property on it or calls a method on it, following the batch 410 fitView precedent and the batch 414 compass precedent; an absent dt_in records presence false with a null datum and is not a failure, and every modelling step is on recorded data only and never modifies the caller record. No receiver closure is settled in this slice and the sole documented deviation is none at any consultation point, because no substitute is taken for WM, WV, M, the pointer map, the view record or now: the open guard, the time and settle derivations, the stale condition, the render call and store, the clock advance composites and the redraw condition and draw call all stay wording only and are never modelled on a caller receiver, and the dt substitute is never dereferenced or called in the literal body.
+# Computation modelling, settled before writing: the wmTick declaration at :2309 with its parameter name dt recorded as data only, the open guard wording only at :2310, the time, settle and view record derivations wording only at :2311 with the settle threshold 140 and the pointer size literal 0 recorded as data only, the stale re-render condition and the render call and the render-time store wording only at :2312 with the render-time fallback 0 and the stale threshold 400 recorded as data only, the clock advance wording only at :2313 with dt_in consulted at its literal point by presence and deep copy only, the redraw condition and draw call wording only at :2313 with the redraw threshold 0.25 and the clock reset 0 recorded as data only, the function close at :2314, the blank line and world map comment bound notes at :2245-2246 and the following bound stay wording only in literal order; no guard is evaluated, no time, settle state or record is derived, no comparison is run, no render or store happens, no clock is advanced or reset and no draw call runs, and no open flag, current time, settle state, pointer map, view record, render version, clock, dirty flag or choice value is computed or invented outside the recorded data. The following-bound wording records only that the zoomAt function from :2315 onward stays unexecuted in this slice.
+# Failed-template decision: with the single caller substitute above taken by presence and deep copy only and no documented receiver closure settled, there is no fail-closed consultation point in this scope, so the failed template is kept only as the base copied for the no-record branch, with its presence scalar staying null there, bad_field_out staying null on the recorded path, empty actions on the no-record return, and the sole failure-shaped return is the no_record branch for a non-dictionary caller record, following the batch 410 fitView pattern, the batch 414 compass pattern, the batch 400 no-closure base pattern, the batch 401, batch 405, batch 408, batch 409, batch 411, batch 412, batch 413 and batch 416 no-substitute patterns and the batch 348 and batch 349 failed-template shapes. No production read or write on wmTick, zoomAt, wmUI, wmDraw, scaleBar, compass, wmRender, wmLayout, clampView, fitView, WV, mmDraw, horseMark, playerArrow, ownedHorse, mmOverlay, mmEnsure, mmGen, MB, MMP, MMP_ZOOM, PL, M, Math, Object, now, document, SEA_FILL, GOLD_L, FONT, HALO, window, V19, view, Map, CFG, cl, WM, devicePixelRatio, innerWidth, innerHeight, drawWorld, treesExact, treesIndexed or any exported name beyond recorded literal data and the single recorded dt substitute occurs, and nothing from the zoomAt function at :2315 onward is included apart from the bound notes at :2245-2246. The sole documented deviation is none at any consultation point, because the dt value is consulted by presence and deep copy only and is never dereferenced or called.
+ var failed417: Dictionary = {}
+ failed417["branch"] = "wmtick_failed"
+ failed417["ok"] = true
+ failed417["result"] = false
+ failed417["decl_wording"] = null
+ failed417["datum_param_names_out"] = null
+ failed417["guard_wording"] = null
+ failed417["deriv_wording"] = null
+ failed417["datum_settle_threshold_out"] = null
+ failed417["datum_ptr_size_out"] = null
+ failed417["stale_wording"] = null
+ failed417["datum_rt_fallback_out"] = null
+ failed417["datum_stale_threshold_out"] = null
+ failed417["clockadvance_wording"] = null
+ failed417["dt_present"] = null
+ failed417["dt_in"] = null
+ failed417["redraw_wording"] = null
+ failed417["datum_redraw_threshold_out"] = null
+ failed417["datum_clock_reset_out"] = null
+ failed417["end_wording"] = null
+ failed417["boundnotes_wording"] = null
+ failed417["next_wording"] = null
+ failed417["bad_field_out"] = null
+ failed417["actions"] = []
+ if typeof(rec417) != TYPE_DICTIONARY:
+  var nr417: Dictionary = failed417.duplicate(true)
+  nr417["ok"] = false
+  nr417["branch"] = "no_record"
+  return nr417
+ var rd417: Dictionary = rec417 as Dictionary
+ var out417: Dictionary = failed417.duplicate(true)
+ out417["branch"] = "wmtick_recorded"
+ out417["result"] = true
+ out417["ok"] = true
+ var acts417: Array = []
+ out417["decl_wording"] = "wmTick function declaration wording only at part-002:2309-2314; the wmTick binding is never executed against production values and no binding substitute is taken for it"
+ acts417.append("decl_wording")
+ out417["datum_param_names_out"] = _wmtick_copy_v417(["dt"])
+ acts417.append("datum_param_names_out")
+ out417["guard_wording"] = "open guard wording only at the literal guard point at :2310; the production open flag guard stays wording only with no guard evaluated against production values"
+ acts417.append("guard_wording")
+ out417["deriv_wording"] = "time settle and view record derivations wording only at the literal derivation point at :2311; the production current time call, the settle derivation with its last gesture time and pointer map reads, and the view record read stay wording only with no time derived, no settle state computed and no record read against production values apart from the recorded settle threshold and pointer size datums"
+ acts417.append("deriv_wording")
+ out417["datum_settle_threshold_out"] = 140
+ acts417.append("datum_settle_threshold_out")
+ out417["datum_ptr_size_out"] = 0
+ acts417.append("datum_ptr_size_out")
+ out417["stale_wording"] = "stale render condition and render call wording only at the literal stale point at :2312; the production settle guard, the record centre and scale comparisons, the render version comparison with its gated elapsed check, the render call and the render time store stay wording only with no comparison run, no render called and no store applied against production values apart from the recorded fallback and stale threshold datums"
+ acts417.append("stale_wording")
+ out417["datum_rt_fallback_out"] = 0
+ acts417.append("datum_rt_fallback_out")
+ out417["datum_stale_threshold_out"] = 400
+ acts417.append("datum_stale_threshold_out")
+ out417["clockadvance_wording"] = "clock advance wording only at the literal clock advance point at :2313; the production map clock advance stays wording only with no clock advanced against production values apart from the recorded dt substitute at its literal point"
+ acts417.append("clockadvance_wording")
+ var dtpres417: bool = rd417.has("dt_in")
+ var dtval417 = null
+ if dtpres417:
+  dtval417 = _wmtick_copy_v417(rd417["dt_in"])
+ out417["dt_present"] = dtpres417
+ acts417.append("dt_present")
+ out417["dt_in"] = dtval417
+ acts417.append("dt_in")
+ out417["redraw_wording"] = "redraw condition and draw call wording only at the literal redraw point at :2313; the production dirty flag read, the clock threshold comparison, the clock reset and the draw call stay wording only with no condition evaluated, no clock reset and no draw run against production values apart from the recorded redraw threshold and reset datums"
+ acts417.append("redraw_wording")
+ out417["datum_redraw_threshold_out"] = 0.25
+ acts417.append("datum_redraw_threshold_out")
+ out417["datum_clock_reset_out"] = 0
+ acts417.append("datum_clock_reset_out")
+ out417["end_wording"] = "function end wording only at the literal function close point at :2314; the wmTick function end stays wording only and nothing from the zoomAt function at :2315 onward is included apart from the bound notes at :2245-2246"
+ acts417.append("end_wording")
+ out417["boundnotes_wording"] = "bound notes wording only at the blank line at :2245 and the world map comment at :2246; both stay prior bound notes only with no declaration executed before wmTick apart from the already recorded WV declaration in batch 409, fitView function in batch 410, clampView function in batch 411, wmLayout function in batch 412, wmRender function in batch 413, compass function in batch 414, scaleBar function in batch 415 and wmDraw function in batch 416 and no world map step recorded in this slice apart from the wmTick wording itself"
+ acts417.append("boundnotes_wording")
+ out417["next_wording"] = "following bound wording only; the zoomAt function from part-002:2315 onward stays unexecuted in this slice and no zoomAt, wmUI or map zoom step is built or recorded"
+ acts417.append("next_wording")
+ out417["bad_field_out"] = null
+ out417["actions"] = acts417
+ return out417
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
