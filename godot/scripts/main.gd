@@ -67876,6 +67876,238 @@ func _ownedhorse_plan_v405(rec405) -> Dictionary:
  out405["bad_field_out"] = null
  out405["actions"] = acts405
  return out405
+func _playerarrow_copy_v406(v406):
+ if typeof(v406) == TYPE_DICTIONARY:
+  return (v406 as Dictionary).duplicate(true)
+ if typeof(v406) == TYPE_ARRAY:
+  return (v406 as Array).duplicate(true)
+ return v406
+func _playerarrow_fail_v406(failed406: Dictionary, pres406: Dictionary) -> Dictionary:
+ var out406f: Dictionary = failed406.duplicate(true)
+ var keys406: Array = ["g_present"]
+ for k406 in keys406:
+  if pres406.has(k406):
+   out406f[k406] = pres406[k406]
+ out406f["actions"] = []
+ return out406f
+func _playerarrow_plan_v406(rec406) -> Dictionary:
+# playerArrow helper alone at part-002:2222-2229 as one caller-record connected plan, batch 406, slice 298.
+# Prior bounds: the ownedHorse helper alone at :2221 (batch 405, slice 297), the mmOverlay helper alone at :2211-2220 (batch 404, slice 296), the mmEnsure helper alone at :2201-2210 (batch 403, slice 295), the mmGen generator alone at :2189-2200 (batch 402, slice 294), the MB declaration alone at :2188 (batch 401, slice 293), the view helper alone at :2182-2185 (batch 400, slice 292), the drawWorld helper alone at :2171-2181 (batch 399, slice 291), the kash helper alone at :2168 (batch 398, slice 290), the NJ declaration alone at :2167 (batch 397, slice 289), the placeLabels helper alone at :2147-2166 (batch 396, slice 288), the drawVillages helper alone at :2136-2145 (batch 395, slice 287), the vilIcon helper alone at :2130-2135 (batch 394, slice 286), the drawCity helper alone at :2086-2129 (batch 393, slice 285), the lmIcon helper alone at :2074-2085 (batch 392, slice 284), the badge helper alone at :2073 (batch 391, slice 283), the horseHead helper alone at :2066-2072 (batch 390, slice 282), the domeIcon helper alone at :2061-2065 (batch 389, slice 281), the cityIcon helper alone at :2055-2060 (batch 388, slice 280), the circ helper alone at :2054 (batch 387, slice 279), the landmarks helper alone at :2042-2053 (batch 386, slice 278), the stables helper alone at :2039-2041 (batch 385, slice 277), the CP declaration alone at :2038 (batch 384, slice 276), the cityData helper alone at :2032-2037 (batch 383, slice 275), the RINGS0 and THRU0 declarations alone at :2031 (batch 382, slice 274), the drawRoads helper alone at :2023-2029 (batch 381, slice 273), the poly helper alone at :2018-2022 (batch 380, slice 272), the drawTrees helper alone at :2006-2015 (batch 379, slice 271), the treeIcon helper alone at :1980-2005 (batch 378, slice 270), the sprites helper alone at :1974-1979 (batch 377, slice 269), the treesIndexed helper alone at :1968-1972 (batch 376, slice 268) and every earlier bound preserved. Following bound: the horseMark helper from :2230 onward, never executed here.
+# Executor decision on grouping, settled before writing: the playerArrow helper at :2222-2229 stays alone as proposed, because it is one complete function declaration spanning :2222-2229 with no declaration line bound immediately before it apart from the already recorded ownedHorse helper at :2221 in batch 405, on the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 398, 399, 400, 402, 403, 404 and 405 and the declarations-alone precedents of batches 360, 366, 368, 382, 397 and 401; grouping with the horseMark helper at :2230 is declined with this reason recorded before writing as the sole documented alternative, because horseMark is the next declaration after the playerArrow helper closes apart from horseMark itself, but horseMark is the separate horse mark drawing helper consuming the drawing context, the point, the scale and device ratio arguments, the badge and horseHead helpers and their colours rather than the player facing, the full circle constant and the gold and navy arrow drawing steps that the playerArrow helper consumes, with the following bound remaining the horseMark helper from :2230 on the adopted alone scope (the mmDraw function from :2231 on the grouped scope).
+# Executor decision on binding substitutes, settled before writing: no substitute is taken for playerArrow, horseMark, mmDraw, ownedHorse, mmOverlay, mmEnsure, mmGen, MB, MMP, MMP_ZOOM, PL, M, Math, Object, now, document, TAU, FONT, GOLD_L, NAVY, window, V19, view, badge, horseHead, drawWorld, terrNew, terrRun, toCanvas, treesExact, treesIndexed, kash, NJ, placeLabels, drawVillages, vilIcon, drawCity, lmIcon, domeIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, LIB, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, D2R, GOLD, INK, BROWN, HALO, SEA_FILL, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, lerp, sst, bump or any exported name, and every production step stays wording only in literal order except the recorded caller substitutes g_in, x_in, y_in, k_in and dpr_in consulted only at the literal points below; the production PL facing field, the Math atan2, cos and sin calls, the TAU name, the GOLD_L and NAVY names and the full circle arc stay wording only with no call run and no production value read, and any such production name and any parameter or local name without the caller suffix (g, x, y, k, dpr, ang, face) in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349, batch 331, batch 360, batch 366, batch 368, batch 382 and batch 397 precedents and the batch 391 badge and batch 390 horseHead precedents for a context receiver with presence-only leaf substitutes. Every modelling step is on recorded copies only and never modifies the caller record.
+# Argument modelling, settled before writing: the context substitute g_in is consulted first at the literal path begin point at :2224 on a dictionary receiver only, that receiver closure being a documented deviation in this slice, because the beginPath, arc, fill, save, translate, rotate, moveTo, lineTo, closePath, stroke and restore calls dereference the context receiver unguardedly; the repeated context receiver at every later call stays wording only. The position substitutes x_in and y_in are consulted at the literal arc centre points at :2224, the scale substitute k_in is consulted at the literal circle radius point at :2224 and the device ratio substitute dpr_in is consulted at the same radius expression immediately after k_in at :2224, each with presence and deep copy only and no shape, numeric or finiteness rule and no receiver closure, because the literal body only reads those values as coordinates and numeric factors and never dereferences them as receivers and never calls them; the repeated x and y mentions at the translate point at :2225 and the repeated k and dpr mentions at the arrow and highlight points at :2226-2228 stay wording only apart from the first consultation point of each substitute. A missing x, y, k or dpr record records presence false with a null datum and is not a failure, and no branch is chosen.
+# Computation modelling, settled before writing: the playerArrow declaration with its parameter names recorded as data only, the angle derivation at :2223, the path begin, arc and circle fill at :2224 with the radius factor literal, the arc start literal and the circle fill literal recorded as data only, the transform at :2225 with the line join literal recorded as data only, the arrow path at :2226 with the tip and three line point literals recorded as data only, the arrow fill and stroke at :2227 with the line width factor literal recorded as data only, the inner highlight and restore at :2228 with the tip, line and fill literals recorded as data only, the helper close at :2229 and the following bound stay wording only in literal order; no angle is derived, no path is begun, no arc is drawn, no circle is filled, no transform is set up, no arrow path is built, no fill or stroke runs, no highlight is drawn and no context is restored against caller substitutes or production values, apart from the wording inside the playerArrow helper itself. The following-bound wording records only that the horseMark helper from :2230 onward stays unexecuted in this slice.
+# Failed-template decision: the failed template keeps only the g_present presence scalar registered to its consultation point with empty actions, reachable solely on the one documented receiver closure above (an absent or non-dictionary g_in at the literal path begin point at :2224 with bad_field_out recorded as g_in), following the batch 391 badge and batch 390 horseHead chain patterns and the batch 348 and batch 349 failed-template shapes; the sole other failure-shaped return is the no_record branch for a non-dictionary caller record. No production read or write on playerArrow, horseMark, mmDraw, ownedHorse, mmOverlay, mmEnsure, mmGen, MB, MMP, MMP_ZOOM, PL, M, Math, Object, now, document, TAU, FONT, GOLD_L, NAVY, window, V19, view, badge, horseHead, drawWorld, terrNew, terrRun, toCanvas, treesExact, treesIndexed, kash, NJ, placeLabels, drawVillages, vilIcon, drawCity, lmIcon, domeIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, LIB, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, D2R, GOLD, INK, BROWN, HALO, SEA_FILL, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, lerp, sst, bump or any exported name beyond recorded caller data occurs, and nothing from the horseMark helper at :2230 onward is included. The documented deviation is the one receiver closure at :2224, a point where no caller value is consulted beyond presence and deep copy apart from the receiver point.
+ var failed406: Dictionary = {}
+ failed406["branch"] = "playerarrow_failed"
+ failed406["ok"] = true
+ failed406["result"] = false
+ failed406["decl_wording"] = null
+ failed406["datum_param_names_out"] = null
+ failed406["angle_wording"] = null
+ failed406["beginpath_wording"] = null
+ failed406["g_present"] = null
+ failed406["g_in"] = null
+ failed406["arc_wording"] = null
+ failed406["x_present"] = null
+ failed406["x_in"] = null
+ failed406["y_present"] = null
+ failed406["y_in"] = null
+ failed406["k_present"] = null
+ failed406["k_in"] = null
+ failed406["datum_circle_radius_factor_out"] = null
+ failed406["dpr_present"] = null
+ failed406["dpr_in"] = null
+ failed406["datum_arc_start_out"] = null
+ failed406["circlefill_wording"] = null
+ failed406["datum_circle_fill_out"] = null
+ failed406["transform_wording"] = null
+ failed406["datum_linejoin_out"] = null
+ failed406["arrowbegin_wording"] = null
+ failed406["moveto_wording"] = null
+ failed406["datum_tip_x_out"] = null
+ failed406["datum_tip_y_out"] = null
+ failed406["line1_wording"] = null
+ failed406["datum_line1_x_out"] = null
+ failed406["datum_line1_y_out"] = null
+ failed406["line2_wording"] = null
+ failed406["datum_line2_x_out"] = null
+ failed406["datum_line2_y_out"] = null
+ failed406["line3_wording"] = null
+ failed406["datum_line3_x_out"] = null
+ failed406["datum_line3_y_out"] = null
+ failed406["closepath_wording"] = null
+ failed406["arrowstyle_wording"] = null
+ failed406["datum_arrow_linewidth_factor_out"] = null
+ failed406["arrowstroke_wording"] = null
+ failed406["highlightbegin_wording"] = null
+ failed406["highlightmove_wording"] = null
+ failed406["datum_high_tip_x_out"] = null
+ failed406["datum_high_tip_y_out"] = null
+ failed406["highlightline1_wording"] = null
+ failed406["datum_high_line1_x_out"] = null
+ failed406["datum_high_line1_y_out"] = null
+ failed406["highlightline2_wording"] = null
+ failed406["datum_high_line2_x_out"] = null
+ failed406["datum_high_line2_y_out"] = null
+ failed406["highlightclose_wording"] = null
+ failed406["highlightfill_wording"] = null
+ failed406["datum_highlight_fill_out"] = null
+ failed406["restore_wording"] = null
+ failed406["end_wording"] = null
+ failed406["next_wording"] = null
+ failed406["bad_field_out"] = null
+ failed406["actions"] = []
+ if typeof(rec406) != TYPE_DICTIONARY:
+  var nr406: Dictionary = failed406.duplicate(true)
+  nr406["ok"] = false
+  nr406["branch"] = "no_record"
+  return nr406
+ var rd406: Dictionary = rec406 as Dictionary
+ var pres406: Dictionary = {}
+ var out406: Dictionary = failed406.duplicate(true)
+ out406["branch"] = "playerarrow_recorded"
+ out406["result"] = true
+ out406["ok"] = true
+ var acts406: Array = []
+ out406["decl_wording"] = "playerArrow helper declaration wording only at part-002:2222-2229; the playerArrow helper binding is never executed against production values and no binding substitute is taken for it"
+ acts406.append("decl_wording")
+ out406["datum_param_names_out"] = ["g", "x", "y", "k", "dpr"]
+ acts406.append("datum_param_names_out")
+ out406["angle_wording"] = "player angle derivation wording only at the literal angle derivation point at :2223; the production Math atan2, cos and sin calls and the production PL facing field stay wording only with no angle derived against production values"
+ acts406.append("angle_wording")
+ out406["beginpath_wording"] = "path begin wording only at the literal path begin point at :2224; no path is begun against production values and the g_in context receiver closure at this point is the sole documented deviation in this slice"
+ acts406.append("beginpath_wording")
+ var gpres406: bool = rd406.has("g_in")
+ pres406["g_present"] = gpres406
+ out406["g_present"] = gpres406
+ acts406.append("g_present")
+ if not gpres406:
+  var fmg406: Dictionary = _playerarrow_fail_v406(failed406, pres406)
+  fmg406["bad_field_out"] = "g_in"
+  return fmg406
+ if typeof(rd406["g_in"]) != TYPE_DICTIONARY:
+  var fmg406b: Dictionary = _playerarrow_fail_v406(failed406, pres406)
+  fmg406b["bad_field_out"] = "g_in"
+  return fmg406b
+ var gdict406: Dictionary = rd406["g_in"] as Dictionary
+ out406["g_in"] = _playerarrow_copy_v406(gdict406)
+ acts406.append("g_in")
+ out406["arc_wording"] = "arc wording only at the literal arc point at :2224; the production TAU name stays wording only with no datum recorded for it, no arc is drawn and no centre or radius is computed against caller substitutes or production values apart from the consulted x_in, y_in and k_in substitutes"
+ acts406.append("arc_wording")
+ var xpres406: bool = rd406.has("x_in")
+ var xval406 = null
+ if xpres406:
+  xval406 = _playerarrow_copy_v406(rd406["x_in"])
+ out406["x_present"] = xpres406
+ acts406.append("x_present")
+ out406["x_in"] = xval406
+ acts406.append("x_in")
+ var ypres406: bool = rd406.has("y_in")
+ var yval406 = null
+ if ypres406:
+  yval406 = _playerarrow_copy_v406(rd406["y_in"])
+ out406["y_present"] = ypres406
+ acts406.append("y_present")
+ out406["y_in"] = yval406
+ acts406.append("y_in")
+ var kpres406: bool = rd406.has("k_in")
+ var kval406 = null
+ if kpres406:
+  kval406 = _playerarrow_copy_v406(rd406["k_in"])
+ out406["k_present"] = kpres406
+ acts406.append("k_present")
+ out406["k_in"] = kval406
+ acts406.append("k_in")
+ out406["datum_circle_radius_factor_out"] = 11
+ acts406.append("datum_circle_radius_factor_out")
+ var dprpres406: bool = rd406.has("dpr_in")
+ var dprval406 = null
+ if dprpres406:
+  dprval406 = _playerarrow_copy_v406(rd406["dpr_in"])
+ out406["dpr_present"] = dprpres406
+ acts406.append("dpr_present")
+ out406["dpr_in"] = dprval406
+ acts406.append("dpr_in")
+ out406["datum_arc_start_out"] = 0
+ acts406.append("datum_arc_start_out")
+ out406["circlefill_wording"] = "circle fill wording only at the literal circle fill point at :2224; the production context fill style assignment and fill call stay wording only with no style assigned and no fill run against production values apart from the recorded circle fill datum and the already consulted dpr_in substitute"
+ acts406.append("circlefill_wording")
+ out406["datum_circle_fill_out"] = "rgba(255,248,226,.28)"
+ acts406.append("datum_circle_fill_out")
+ out406["transform_wording"] = "transform wording only at the literal transform point at :2225; the production context save, translate and rotate calls and the derived angle name stay wording only apart from the already consulted x_in and y_in substitutes, with no state saved, no translate or rotate run and no angle applied against production values"
+ acts406.append("transform_wording")
+ out406["datum_linejoin_out"] = "round"
+ acts406.append("datum_linejoin_out")
+ out406["arrowbegin_wording"] = "arrow path begin wording only at the literal arrow path begin point at :2226; no path is begun against production values and the repeated context receiver stays wording only"
+ acts406.append("arrowbegin_wording")
+ out406["moveto_wording"] = "arrow tip move-to wording only at the literal tip move-to point at :2226; the tip point stays wording only apart from the already consulted k_in and dpr_in substitutes, with no path point computed against production values"
+ acts406.append("moveto_wording")
+ out406["datum_tip_x_out"] = 12
+ acts406.append("datum_tip_x_out")
+ out406["datum_tip_y_out"] = 0
+ acts406.append("datum_tip_y_out")
+ out406["line1_wording"] = "first line-to wording only at the literal first line-to point at :2226; the first arrow point stays wording only apart from the already consulted k_in and dpr_in substitutes, with no path point computed against production values"
+ acts406.append("line1_wording")
+ out406["datum_line1_x_out"] = -7
+ acts406.append("datum_line1_x_out")
+ out406["datum_line1_y_out"] = 7.5
+ acts406.append("datum_line1_y_out")
+ out406["line2_wording"] = "second line-to wording only at the literal second line-to point at :2226; the second arrow point stays wording only apart from the already consulted k_in and dpr_in substitutes, with no path point computed against production values"
+ acts406.append("line2_wording")
+ out406["datum_line2_x_out"] = -3
+ acts406.append("datum_line2_x_out")
+ out406["datum_line2_y_out"] = 0
+ acts406.append("datum_line2_y_out")
+ out406["line3_wording"] = "third line-to wording only at the literal third line-to point at :2226; the third arrow point stays wording only apart from the already consulted k_in and dpr_in substitutes, with no path point computed against production values"
+ acts406.append("line3_wording")
+ out406["datum_line3_x_out"] = -7
+ acts406.append("datum_line3_x_out")
+ out406["datum_line3_y_out"] = -7.5
+ acts406.append("datum_line3_y_out")
+ out406["closepath_wording"] = "arrow close-path wording only at the literal arrow close-path point at :2226; no path is closed against production values and the repeated context receiver stays wording only"
+ acts406.append("closepath_wording")
+ out406["arrowstyle_wording"] = "arrow fill and stroke style wording only at the literal arrow style point at :2227; the production GOLD_L fill style and NAVY stroke style stay wording only with no datum recorded for them and no context field assigned against production values"
+ acts406.append("arrowstyle_wording")
+ out406["datum_arrow_linewidth_factor_out"] = 2
+ acts406.append("datum_arrow_linewidth_factor_out")
+ out406["arrowstroke_wording"] = "arrow line width, fill and stroke wording only at the literal arrow stroke point at :2227; the production context line width, fill and stroke calls stay wording only apart from the recorded line width factor datum and the already consulted dpr_in substitute, with no width fixed and no fill or stroke run against production values"
+ acts406.append("arrowstroke_wording")
+ out406["highlightbegin_wording"] = "highlight path begin wording only at the literal highlight path begin point at :2228; no path is begun against production values and the repeated context receiver stays wording only"
+ acts406.append("highlightbegin_wording")
+ out406["highlightmove_wording"] = "highlight tip move-to wording only at the literal highlight tip move-to point at :2228; the tip point stays wording only apart from the already consulted k_in and dpr_in substitutes, with no path point computed against production values"
+ acts406.append("highlightmove_wording")
+ out406["datum_high_tip_x_out"] = 9
+ acts406.append("datum_high_tip_x_out")
+ out406["datum_high_tip_y_out"] = 0
+ acts406.append("datum_high_tip_y_out")
+ out406["highlightline1_wording"] = "highlight first line-to wording only at the literal highlight first line-to point at :2228; the first highlight point stays wording only apart from the already consulted k_in and dpr_in substitutes, with no path point computed against production values"
+ acts406.append("highlightline1_wording")
+ out406["datum_high_line1_x_out"] = -3
+ acts406.append("datum_high_line1_x_out")
+ out406["datum_high_line1_y_out"] = 0
+ acts406.append("datum_high_line1_y_out")
+ out406["highlightline2_wording"] = "highlight second line-to wording only at the literal highlight second line-to point at :2228; the second highlight point stays wording only apart from the already consulted k_in and dpr_in substitutes, with no path point computed against production values"
+ acts406.append("highlightline2_wording")
+ out406["datum_high_line2_x_out"] = -5
+ acts406.append("datum_high_line2_x_out")
+ out406["datum_high_line2_y_out"] = -5
+ acts406.append("datum_high_line2_y_out")
+ out406["highlightclose_wording"] = "highlight close-path wording only at the literal highlight close-path point at :2228; no path is closed against production values and the repeated context receiver stays wording only"
+ acts406.append("highlightclose_wording")
+ out406["highlightfill_wording"] = "highlight fill wording only at the literal highlight fill point at :2228; the production context fill style assignment and fill call stay wording only apart from the recorded highlight fill datum, with no style assigned and no fill run against production values"
+ acts406.append("highlightfill_wording")
+ out406["datum_highlight_fill_out"] = "rgba(255,255,255,.55)"
+ acts406.append("datum_highlight_fill_out")
+ out406["restore_wording"] = "highlight restore wording only at the literal restore point at :2228; the production context restore call stays wording only with no context state restored against production values"
+ acts406.append("restore_wording")
+ out406["end_wording"] = "helper end wording only at the literal helper close point at :2229; the playerArrow helper end stays wording only and nothing from the horseMark helper at :2230 onward is included"
+ acts406.append("end_wording")
+ out406["next_wording"] = "following bound wording only; the horseMark helper from part-002:2230 onward stays unexecuted in this slice and no horse mark, minimap draw or tile generation step is built or recorded"
+ acts406.append("next_wording")
+ out406["bad_field_out"] = null
+ out406["actions"] = acts406
+ return out406
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
