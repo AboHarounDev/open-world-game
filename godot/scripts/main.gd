@@ -62201,6 +62201,150 @@ func _sprites_plan_v377(rec377) -> Dictionary:
  out377["actions"] = acts377
  return out377
 
+func _treeicon_copy_v378(v378):
+ if typeof(v378) == TYPE_DICTIONARY:
+  return (v378 as Dictionary).duplicate(true)
+ if typeof(v378) == TYPE_ARRAY:
+  return (v378 as Array).duplicate(true)
+ return v378
+func _treeicon_fail_v378(failed378: Dictionary, pres378: Dictionary) -> Dictionary:
+ var out378f: Dictionary = failed378.duplicate(true)
+ var keys378: Array = ["g_present"]
+ for k378 in keys378:
+  if pres378.has(k378):
+   out378f[k378] = pres378[k378]
+ out378f["actions"] = []
+ return out378f
+func _treeicon_plan_v378(rec378) -> Dictionary:
+ # treeIcon helper alone at part-002:1980-2005 as one caller-record connected plan, batch 378, slice 270.
+ # Prior bounds: the sprites helper alone at :1974-1979 (batch 377, slice 269), the treesIndexed helper alone at :1968-1972 (batch 376, slice 268), the treesExact helper alone at :1960-1967 (batch 375, slice 267), the forestBuild helper alone at :1948-1958 (batch 374, slice 266), the tdNat helper alone at :1938-1947 (batch 373, slice 265), the tdNatCells helper alone at :1929-1937 (batch 372, slice 264), the tdOld helper alone at :1923-1927 (batch 371, slice 263), the tdAdd helper alone at :1917-1922 (batch 370, slice 262), the tdInit helper alone at :1912-1916 (batch 369, slice 261), the GC and BK declarations alone at :1911 (batch 368, slice 260), the old tree helper alone at :1895-1910 (batch 367, slice 259), the trees section opening alone at :1891-1894 (batch 366, slice 258), the terrain drawing helper alone at :1877-1889 (batch 365, slice 257), the world blit helper alone at :1871-1876 (batch 364, slice 256), tileRun alone at :1866-1869 (batch 363, slice 255), and every earlier bound preserved. The tree symbols comment at :1973 remains a boundary note only. Following bound: the drawTrees helper from :2006 onward, never executed here.
+ # Executor decision on grouping, settled before writing: the treeIcon helper at :1980-2005 stays alone as proposed, because it is one complete function declaration with no declaration line bound immediately before it apart from the already recorded sprites helper at :1974-1979, on the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372, 373, 374, 375, 376 and 377 and the declarations-alone precedents of batches 360, 366 and 368; grouping with the drawTrees helper at :2006-2015 is declined with this reason recorded before writing as the sole documented alternative, because treeIcon and drawTrees are the two consecutive tree drawing steps with no declaration line between them apart from drawTrees itself but drawTrees consumes the sprite records built through sprites and the caller visible tree list rather than the context, category and radius arguments treeIcon draws with in its five per category branches, with the following bound remaining the drawTrees helper from :2006 on the adopted alone scope (the drawn layers comment at :2017 and the poly helper from :2018 on the grouped scope).
+ # Executor decision on binding substitutes, settled before writing: no substitute is taken for treeIcon, drawTrees, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, NKIND, CROWN, CFG, window, V19, document, TAU, D2R, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name, and every production step stays wording only in literal order except the recorded caller substitutes g_in, c_in and r_in consulted only at the literal points below; any such production name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349 and batch 331 precedents. Every modelling step is on recorded copies only and never modifies the caller record.
+ # Argument modelling, settled before writing: the context substitute g_in is consulted first at the literal context field set point at :1981, with presence and deep copy only on a dictionary receiver, that receiver closure being the sole documented deviation in this slice, because the join and cap fields are set on that receiver. The category substitute c_in is consulted at the literal category branch choice point at :1982 and the radius substitute r_in at the literal first radius use point at :1983, each with presence and deep copy only and no shape, numeric or bounds rule, and an absent c_in or r_in records its presence false with a null datum without failure. No branch is selected by this plan; all five branches stay wording only below in literal order.
+ # Computation modelling, settled before writing: the line join and cap field sets, the five category branches with their shadow ellipses, radial and linear gradients and colour stops, canopy and leaf path builds, trunk and branch strokes stay wording only in literal order with every literal round constant, shadow colour, gradient stop, stroke colour and branch angle recorded as data only at its literal point; no context field is set, no gradient is created, no ellipse is drawn, no path is built, no stroke is drawn and no branch is executed against caller substitutes or production values, apart from the wording inside the treeIcon helper itself. The following-bound wording records only that the drawTrees helper from :2006 onward stays unexecuted in this slice.
+ # Failed-template decision: the failed template keeps only the g_present presence scalar registered to the consultation point with empty actions, reachable solely on the documented g receiver closure above (an absent or non-dictionary g_in at the context field set point at :1981 with bad_field_out recorded as g_in), following the batch 369 chain pattern and the batch 348 and batch 349 failed-template shapes; the sole other failure-shaped return is the no_record branch for a non-dictionary caller record. No production read or write on treeIcon, drawTrees, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, NKIND, CROWN, CFG, window, V19, document, TAU, D2R, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name beyond recorded caller data occurs, and nothing from the drawTrees helper at :2006 onward is included. The sole documented deviation is the g receiver closure at :1981, a point where no caller value is consulted beyond presence and deep copy apart from the receiver point.
+ var failed378: Dictionary = {}
+ failed378["branch"] = "treeicon_failed"
+ failed378["ok"] = true
+ failed378["result"] = false
+ failed378["decl_wording"] = null
+ failed378["joinsetup_wording"] = null
+ failed378["g_present"] = null
+ failed378["g_in"] = null
+ failed378["datum_round_out"] = null
+ failed378["c_present"] = null
+ failed378["c_in"] = null
+ failed378["r_present"] = null
+ failed378["r_in"] = null
+ failed378["b0_wording"] = null
+ failed378["datum_b0_shadow_out"] = null
+ failed378["datum_b0_stops_out"] = null
+ failed378["datum_b0_stroke_out"] = null
+ failed378["b1_wording"] = null
+ failed378["datum_b1_stops_out"] = null
+ failed378["datum_b1_stroke_out"] = null
+ failed378["b2_wording"] = null
+ failed378["datum_b2_stops_out"] = null
+ failed378["datum_b2_stroke_out"] = null
+ failed378["b3_wording"] = null
+ failed378["datum_b3_trunk_out"] = null
+ failed378["datum_b3_branchcol_out"] = null
+ failed378["datum_b3_angles_out"] = null
+ failed378["b4_wording"] = null
+ failed378["datum_b4_stroke_out"] = null
+ failed378["close_wording"] = null
+ failed378["next_wording"] = null
+ failed378["bad_field_out"] = null
+ failed378["actions"] = []
+ if typeof(rec378) != TYPE_DICTIONARY:
+  var nr378: Dictionary = failed378.duplicate(true)
+  nr378["ok"] = false
+  nr378["branch"] = "no_record"
+  return nr378
+ var rd378: Dictionary = rec378 as Dictionary
+ var pres378: Dictionary = {}
+ var out378: Dictionary = failed378.duplicate(true)
+ out378["branch"] = "treeicon_recorded"
+ out378["result"] = true
+ out378["ok"] = true
+ var acts378: Array = []
+ out378["decl_wording"] = "treeIcon helper declaration wording only at part-002:1980-2005; the treeIcon binding is never executed against production values and no binding substitute is taken for it"
+ acts378.append("decl_wording")
+ out378["joinsetup_wording"] = "line join and cap setup wording only at the literal context field set step; no production context field is set and the literal round values are recorded as data only there"
+ acts378.append("joinsetup_wording")
+ var g_pres378: bool = rd378.has("g_in")
+ pres378["g_present"] = g_pres378
+ out378["g_present"] = g_pres378
+ acts378.append("g_present")
+ if not g_pres378:
+  var ffg378: Dictionary = _treeicon_fail_v378(failed378, pres378)
+  ffg378["bad_field_out"] = "g_in"
+  return ffg378
+ if typeof(rd378["g_in"]) != TYPE_DICTIONARY:
+  var ffg378b: Dictionary = _treeicon_fail_v378(failed378, pres378)
+  ffg378b["bad_field_out"] = "g_in"
+  return ffg378b
+ var g378: Dictionary = rd378["g_in"] as Dictionary
+ out378["g_in"] = _treeicon_copy_v378(g378)
+ acts378.append("g_in")
+ out378["datum_round_out"] = "round"
+ acts378.append("datum_round_out")
+ var c_pres378: bool = rd378.has("c_in")
+ var c_val378 = null
+ if c_pres378:
+  c_val378 = _treeicon_copy_v378(rd378["c_in"])
+ out378["c_present"] = c_pres378
+ acts378.append("c_present")
+ out378["c_in"] = c_val378
+ acts378.append("c_in")
+ var r_pres378: bool = rd378.has("r_in")
+ var r_val378 = null
+ if r_pres378:
+  r_val378 = _treeicon_copy_v378(rd378["r_in"])
+ out378["r_present"] = r_pres378
+ acts378.append("r_present")
+ out378["r_in"] = r_val378
+ acts378.append("r_in")
+ out378["b0_wording"] = "category zero branch wording only at the literal branch step; its shadow ellipse, radial gradient with three colour stops, seven point canopy polygon and stroke stay wording only in literal order and no ellipse, gradient, path or stroke runs"
+ acts378.append("b0_wording")
+ out378["datum_b0_shadow_out"] = "rgba(46,34,14,.28)"
+ acts378.append("datum_b0_shadow_out")
+ out378["datum_b0_stops_out"] = [[0.0, "#b7c27c"], [0.55, "#7e9550"], [1.0, "#55693a"]]
+ acts378.append("datum_b0_stops_out")
+ out378["datum_b0_stroke_out"] = "rgba(42,52,24,.85)"
+ acts378.append("datum_b0_stroke_out")
+ out378["b1_wording"] = "category one branch wording only at the literal branch step; its shadow ellipse, linear gradient with two colour stops, rounded leaf path and stroke stay wording only in literal order and no ellipse, gradient, path or stroke runs"
+ acts378.append("b1_wording")
+ out378["datum_b1_stops_out"] = [[0.0, "#7f9a62"], [1.0, "#3f5a3c"]]
+ acts378.append("datum_b1_stops_out")
+ out378["datum_b1_stroke_out"] = "rgba(30,44,28,.9)"
+ acts378.append("datum_b1_stroke_out")
+ out378["b2_wording"] = "category two branch wording only at the literal branch step; its shadow ellipse, linear gradient with two colour stops, rounded canopy path and stroke stay wording only in literal order and no ellipse, gradient, path or stroke runs"
+ acts378.append("b2_wording")
+ out378["datum_b2_stops_out"] = [[0.0, "#5f8459"], [1.0, "#2c4a35"]]
+ acts378.append("datum_b2_stops_out")
+ out378["datum_b2_stroke_out"] = "rgba(22,38,26,.9)"
+ acts378.append("datum_b2_stroke_out")
+ out378["b3_wording"] = "category three branch wording only at the literal branch step; its trunk stroke, branch stroke colour and seven branch strokes stay wording only in literal order and no trunk, branch or stroke runs"
+ acts378.append("b3_wording")
+ out378["datum_b3_trunk_out"] = "#7a5a34"
+ acts378.append("datum_b3_trunk_out")
+ out378["datum_b3_branchcol_out"] = "#6f8f3e"
+ acts378.append("datum_b3_branchcol_out")
+ out378["datum_b3_angles_out"] = [-168, -128, -92, -54, -14, 22, 158]
+ acts378.append("datum_b3_angles_out")
+ out378["b4_wording"] = "remaining category branch wording only at the literal branch step; its trunk and branch strokes stay wording only in literal order and no trunk, branch or stroke runs"
+ acts378.append("b4_wording")
+ out378["datum_b4_stroke_out"] = "rgba(96,72,44,.9)"
+ acts378.append("datum_b4_stroke_out")
+ out378["close_wording"] = "closing wording only at the literal helper closing brace; no production icon drawing is returned or recorded"
+ acts378.append("close_wording")
+ out378["next_wording"] = "following bound wording only; the drawTrees helper from part-002:2006 onward stays unexecuted in this slice and no tree list filtering, sprite selection or sprite drawing is built or recorded"
+ acts378.append("next_wording")
+ out378["bad_field_out"] = null
+ out378["actions"] = acts378
+ return out378
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
