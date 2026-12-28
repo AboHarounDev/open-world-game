@@ -64957,6 +64957,374 @@ func _badge_plan_v391(rec391) -> Dictionary:
  out391["actions"] = acts391
  return out391
 
+func _lmicon_copy_v392(v392):
+ if typeof(v392) == TYPE_DICTIONARY:
+  return (v392 as Dictionary).duplicate(true)
+ if typeof(v392) == TYPE_ARRAY:
+  return (v392 as Array).duplicate(true)
+ return v392
+func _lmicon_fail_v392(failed392: Dictionary, pres392: Dictionary) -> Dictionary:
+ var out392f: Dictionary = failed392.duplicate(true)
+ var keys392: Array = ["g_present"]
+ for k392 in keys392:
+  if pres392.has(k392):
+   out392f[k392] = pres392[k392]
+ out392f["actions"] = []
+ return out392f
+func _lmicon_plan_v392(rec392) -> Dictionary:
+# lmIcon helper alone at part-002:2074-2085 as one caller-record connected plan, batch 392, slice 284.
+# Prior bounds: the badge helper alone at :2073 (batch 391, slice 283), the horseHead helper alone at :2066-2072 (batch 390, slice 282), the domeIcon helper alone at :2061-2065 (batch 389, slice 281), the cityIcon helper alone at :2055-2060 (batch 388, slice 280), the circ helper alone at :2054 (batch 387, slice 279), the landmarks helper alone at :2042-2053 (batch 386, slice 278), the stables helper alone at :2039-2041 (batch 385, slice 277), the CP declaration alone at :2038 (batch 384, slice 276), the cityData helper alone at :2032-2037 (batch 383, slice 275), the RINGS0 and THRU0 declarations alone at :2031 (batch 382, slice 274), the drawRoads helper alone at :2023-2029 (batch 381, slice 273), the poly helper alone at :2018-2022 (batch 380, slice 272), the drawTrees helper alone at :2006-2015 (batch 379, slice 271), the treeIcon helper alone at :1980-2005 (batch 378, slice 270), the sprites helper alone at :1974-1979 (batch 377, slice 269), the treesIndexed helper alone at :1968-1972 (batch 376, slice 268) and every earlier bound preserved. Following bound: the drawCity helper from :2086 onward, never executed here.
+# Executor decision on grouping, settled before writing: the lmIcon helper at :2074-2085 stays alone as proposed, because it is one complete function declaration spanning :2074-2085 with no declaration line bound immediately before it apart from the already recorded badge helper at :2073 in batch 391, on the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 383, 384, 385, 386, 387, 388, 389, 390 and 391 and the declarations-alone precedents of batches 360, 366, 368 and 382; grouping with the drawCity helper from :2086 is declined with this reason recorded before writing as the sole documented alternative, because drawCity is the next complete function declaration after the lmIcon helper closes apart from drawCity itself, but drawCity is the separate city drawing helper consuming a context, a projection and labels with its city record reads, visibility guard, circles and rectangles rather than the context, kind, position and unit size arguments the lmIcon helper consumes, with the following bound remaining the drawCity helper from :2086 on the adopted alone scope (the vilIcon helper from :2130 on the grouped scope).
+# Executor decision on binding substitutes, settled before writing: no substitute is taken for lmIcon, drawCity, badge, horseHead, domeIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, GOLD, GOLD_L, NAVY, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name, and every production step stays wording only in literal order except the recorded caller substitutes g_in, k_in, x_in, y_in and u_in consulted only at the literal points below; the production TAU name at the mosque arc point, the production GOLD_L name at the mosque and palace fill colour points and at the stable badge call point, the production Math names at the line width points and at the inn door arc start, and the domeIcon, badge and horseHead production helper names at their call points stay wording only with no datum recorded for any of them and no call run, and any such production name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349 and batch 331 precedents. Every modelling step is on recorded copies only and never modifies the caller record.
+# Argument modelling, settled before writing: the context substitute g_in is consulted first at the literal line join setting point at :2075 on a dictionary receiver only, that receiver closure being a documented deviation in this slice, because the line join setting and every later drawing call dereference the context receiver unguardedly; the repeated context receiver at every later call stays wording only. The kind substitute k_in is consulted at the literal first kind comparison point at :2076, and the position and size substitutes x_in, y_in and u_in are consulted at the literal mosque domeIcon call point at :2076 in declaration order, each with presence and deep copy only; every repeated kind, position, size and context mention at later branch, call and drawing points stays wording only. A missing k, x, y or u record records presence false with a null datum and is not a failure, and no branch is chosen: the mosque, palace, fort or barracks, inn and stable branches and the barracks pennant sub-branch are modelled as wording only in literal order and none is selected against caller substitutes or production values.
+# Computation modelling, settled before writing: the lmIcon declaration, the line join setting with its literal recorded as data only, the five kind branches with the mosque domeIcon call, the mosque and palace fill colour settings, the stroke colour settings with their literals recorded as data only, the line width settings at the mosque, palace, fort or barracks and inn points with their floor and factor literals recorded as data only, the path begins, rectangles, arcs, moves, lines, path closes, fills and strokes of every branch, the mosque arc start literal recorded as data only, the palace two value loop with its values literal recorded as data only, the fort or barracks ternary fill colour literals recorded as data only with no choice made, the fort four step loop with its start and count literals recorded as data only, the barracks pennant sub-branch with its fill literal recorded as data only, the inn body, roof and door fill literals recorded as data only, the inn door arc end literal recorded as data only, the stable badge and horseHead calls with their scale, pixel ratio, offset and colour literals recorded as data only, the helper end and the following bound stay wording only in literal order; no line join is set, no domeIcon, badge or horseHead call runs, no context field is set, no path is begun, no rectangle, arc, move or line is drawn, no path is closed, no fill or stroke runs, no line width is fixed, no maximum is computed, no loop runs and no drawing point is computed against caller substitutes or production values, apart from the wording inside the lmIcon helper itself. The following-bound wording records only that the drawCity helper from :2086 onward stays unexecuted in this slice.
+# Failed-template decision: the failed template keeps only the g_present presence scalar registered to its consultation point with empty actions, reachable solely on the one documented receiver closure above (an absent or non-dictionary g_in at the literal line join setting point at :2075 with bad_field_out recorded as g_in), following the batch 369 chain pattern and the batch 348 and batch 349 failed-template shapes; the sole other failure-shaped return is the no_record branch for a non-dictionary caller record. No production read or write on lmIcon, drawCity, badge, horseHead, domeIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, GOLD, GOLD_L, NAVY, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name beyond recorded caller data occurs, and nothing from the drawCity helper at :2086 onward is included. The documented deviation is the one receiver closure at :2075, a point where no caller value is consulted beyond presence and deep copy apart from the receiver point.
+ var failed392: Dictionary = {}
+ failed392["branch"] = "lmicon_failed"
+ failed392["ok"] = true
+ failed392["result"] = false
+ failed392["decl_wording"] = null
+ failed392["linejoin_wording"] = null
+ failed392["g_present"] = null
+ failed392["g_in"] = null
+ failed392["datum_linejoin_out"] = null
+ failed392["mosque_wording"] = null
+ failed392["k_present"] = null
+ failed392["k_in"] = null
+ failed392["mosque_dome_wording"] = null
+ failed392["x_present"] = null
+ failed392["x_in"] = null
+ failed392["y_present"] = null
+ failed392["y_in"] = null
+ failed392["u_present"] = null
+ failed392["u_in"] = null
+ failed392["mosque_fillstyle_wording"] = null
+ failed392["mosque_strokestyle_wording"] = null
+ failed392["datum_mosque_stroke_out"] = null
+ failed392["mosque_linewidth_wording"] = null
+ failed392["datum_mosque_lw_floor_out"] = null
+ failed392["datum_mosque_lw_factor_out"] = null
+ failed392["mosque_beginpath_wording"] = null
+ failed392["mosque_rect_wording"] = null
+ failed392["mosque_fillstroke_wording"] = null
+ failed392["mosque_arc_wording"] = null
+ failed392["datum_mosque_arc_start_out"] = null
+ failed392["mosque_arc_fillstroke_wording"] = null
+ failed392["palace_wording"] = null
+ failed392["palace_fillstyle_wording"] = null
+ failed392["palace_strokestyle_wording"] = null
+ failed392["datum_palace_stroke_out"] = null
+ failed392["palace_linewidth_wording"] = null
+ failed392["datum_palace_lw_floor_out"] = null
+ failed392["datum_palace_lw_factor_out"] = null
+ failed392["palace_beginpath_wording"] = null
+ failed392["palace_rect_wording"] = null
+ failed392["palace_fillstroke_wording"] = null
+ failed392["palace_loop_wording"] = null
+ failed392["datum_palace_loop_values_out"] = null
+ failed392["palace_loop_rect_wording"] = null
+ failed392["palace_loop_fillstroke_wording"] = null
+ failed392["palace_dome_wording"] = null
+ failed392["fortbarracks_wording"] = null
+ failed392["fortbarracks_fillstyle_wording"] = null
+ failed392["datum_fort_fill_out"] = null
+ failed392["datum_barracks_fill_out"] = null
+ failed392["fortbarracks_strokestyle_wording"] = null
+ failed392["datum_fortbarracks_stroke_out"] = null
+ failed392["fortbarracks_linewidth_wording"] = null
+ failed392["datum_fortbarracks_lw_floor_out"] = null
+ failed392["datum_fortbarracks_lw_factor_out"] = null
+ failed392["fortbarracks_beginpath_wording"] = null
+ failed392["fortbarracks_move_wording"] = null
+ failed392["fortbarracks_loop_wording"] = null
+ failed392["datum_fort_loop_start_out"] = null
+ failed392["datum_fort_loop_count_out"] = null
+ failed392["fortbarracks_lineclose_wording"] = null
+ failed392["fortbarracks_fillstroke_wording"] = null
+ failed392["barracks_pennant_wording"] = null
+ failed392["barracks_pennant_fillstyle_wording"] = null
+ failed392["datum_barracks_pennant_fill_out"] = null
+ failed392["barracks_pennant_beginpath_wording"] = null
+ failed392["barracks_pennant_move_wording"] = null
+ failed392["barracks_pennant_lines_wording"] = null
+ failed392["barracks_pennant_fill_wording"] = null
+ failed392["inn_wording"] = null
+ failed392["inn_fillstyle_wording"] = null
+ failed392["datum_inn_body_fill_out"] = null
+ failed392["inn_strokestyle_wording"] = null
+ failed392["datum_inn_stroke_out"] = null
+ failed392["inn_linewidth_wording"] = null
+ failed392["datum_inn_lw_floor_out"] = null
+ failed392["datum_inn_lw_factor_out"] = null
+ failed392["inn_beginpath_wording"] = null
+ failed392["inn_rect_wording"] = null
+ failed392["inn_fillstroke_wording"] = null
+ failed392["inn_roof_fillstyle_wording"] = null
+ failed392["datum_inn_roof_fill_out"] = null
+ failed392["inn_roof_beginpath_wording"] = null
+ failed392["inn_roof_move_wording"] = null
+ failed392["inn_roof_fillstroke_wording"] = null
+ failed392["inn_door_fillstyle_wording"] = null
+ failed392["datum_inn_door_fill_out"] = null
+ failed392["inn_door_beginpath_wording"] = null
+ failed392["inn_door_move_wording"] = null
+ failed392["datum_inn_door_arc_end_out"] = null
+ failed392["inn_door_fill_wording"] = null
+ failed392["stable_wording"] = null
+ failed392["stable_badge_wording"] = null
+ failed392["datum_stable_badge_scale_out"] = null
+ failed392["datum_stable_badge_dpr_out"] = null
+ failed392["datum_stable_badge_bg_out"] = null
+ failed392["stable_horsehead_wording"] = null
+ failed392["datum_stable_horse_y_offset_out"] = null
+ failed392["datum_stable_horse_scale_out"] = null
+ failed392["datum_stable_horse_fill_out"] = null
+ failed392["datum_stable_horse_stroke_out"] = null
+ failed392["end_wording"] = null
+ failed392["next_wording"] = null
+ failed392["bad_field_out"] = null
+ failed392["actions"] = []
+ if typeof(rec392) != TYPE_DICTIONARY:
+  var nr392: Dictionary = failed392.duplicate(true)
+  nr392["ok"] = false
+  nr392["branch"] = "no_record"
+  return nr392
+ var rd392: Dictionary = rec392 as Dictionary
+ var pres392: Dictionary = {}
+ var out392: Dictionary = failed392.duplicate(true)
+ out392["branch"] = "lmicon_recorded"
+ out392["result"] = true
+ out392["ok"] = true
+ var acts392: Array = []
+ out392["decl_wording"] = "lmIcon helper declaration wording only at part-002:2074; the lmIcon binding is never executed against production values and no binding substitute is taken for it"
+ acts392.append("decl_wording")
+ out392["linejoin_wording"] = "line join setting wording only at the literal line join setting point at :2075; no line join is set against production values and the repeated context receiver stays wording only"
+ acts392.append("linejoin_wording")
+ var gpres392: bool = rd392.has("g_in")
+ pres392["g_present"] = gpres392
+ out392["g_present"] = gpres392
+ acts392.append("g_present")
+ if not gpres392:
+  var fmg392: Dictionary = _lmicon_fail_v392(failed392, pres392)
+  fmg392["bad_field_out"] = "g_in"
+  return fmg392
+ if typeof(rd392["g_in"]) != TYPE_DICTIONARY:
+  var fmg392b: Dictionary = _lmicon_fail_v392(failed392, pres392)
+  fmg392b["bad_field_out"] = "g_in"
+  return fmg392b
+ var gdict392: Dictionary = rd392["g_in"] as Dictionary
+ out392["g_in"] = _lmicon_copy_v392(gdict392)
+ acts392.append("g_in")
+ out392["datum_linejoin_out"] = "round"
+ acts392.append("datum_linejoin_out")
+ out392["mosque_wording"] = "mosque branch wording only at the literal first kind comparison point at :2076; no kind branch is chosen against caller substitutes or production values and every branch stays wording only in literal order"
+ acts392.append("mosque_wording")
+ var kpres392: bool = rd392.has("k_in")
+ var kval392 = null
+ if kpres392:
+  kval392 = _lmicon_copy_v392(rd392["k_in"])
+ out392["k_present"] = kpres392
+ acts392.append("k_present")
+ out392["k_in"] = kval392
+ acts392.append("k_in")
+ out392["mosque_dome_wording"] = "mosque domeIcon call wording only at the literal mosque domeIcon call point at :2076; the domeIcon production helper name stays wording only with no call run and no dome argument computed"
+ acts392.append("mosque_dome_wording")
+ var xpres392: bool = rd392.has("x_in")
+ var xval392 = null
+ if xpres392:
+  xval392 = _lmicon_copy_v392(rd392["x_in"])
+ out392["x_present"] = xpres392
+ acts392.append("x_present")
+ out392["x_in"] = xval392
+ acts392.append("x_in")
+ var ypres392: bool = rd392.has("y_in")
+ var yval392 = null
+ if ypres392:
+  yval392 = _lmicon_copy_v392(rd392["y_in"])
+ out392["y_present"] = ypres392
+ acts392.append("y_present")
+ out392["y_in"] = yval392
+ acts392.append("y_in")
+ var upres392: bool = rd392.has("u_in")
+ var uval392 = null
+ if upres392:
+  uval392 = _lmicon_copy_v392(rd392["u_in"])
+ out392["u_present"] = upres392
+ acts392.append("u_present")
+ out392["u_in"] = uval392
+ acts392.append("u_in")
+ out392["mosque_fillstyle_wording"] = "mosque fill colour setting wording only at the literal fill colour setting point at :2076; the GOLD_L production name stays wording only with no datum recorded for it and no context field is set"
+ acts392.append("mosque_fillstyle_wording")
+ out392["mosque_strokestyle_wording"] = "mosque stroke colour setting wording only at the literal stroke colour setting point at :2076; no context field is set against production values"
+ acts392.append("mosque_strokestyle_wording")
+ out392["datum_mosque_stroke_out"] = "#4a3214"
+ acts392.append("datum_mosque_stroke_out")
+ out392["mosque_linewidth_wording"] = "mosque line width setting wording only at the literal line width setting point at :2076; the Math production name and the repeated size mention stay wording only, no line width is fixed and no maximum is computed"
+ acts392.append("mosque_linewidth_wording")
+ out392["datum_mosque_lw_floor_out"] = 1
+ acts392.append("datum_mosque_lw_floor_out")
+ out392["datum_mosque_lw_factor_out"] = 0.1
+ acts392.append("datum_mosque_lw_factor_out")
+ out392["mosque_beginpath_wording"] = "mosque path begin wording only at the literal path begin point at :2076; no path is begun against production values"
+ acts392.append("mosque_beginpath_wording")
+ out392["mosque_rect_wording"] = "mosque rectangle wording only at the literal rectangle point at :2076; no rectangle is drawn and no rectangle corner is computed against production values"
+ acts392.append("mosque_rect_wording")
+ out392["mosque_fillstroke_wording"] = "mosque fill and stroke wording only at the literal fill and stroke point at :2076; no fill or stroke runs against production values"
+ acts392.append("mosque_fillstroke_wording")
+ out392["mosque_arc_wording"] = "mosque arc path wording only at the literal arc path begin and arc points at :2077; the TAU production name stays wording only with no datum recorded for it, no path is begun, no arc is drawn and no arc centre or radius is computed"
+ acts392.append("mosque_arc_wording")
+ out392["datum_mosque_arc_start_out"] = 0
+ acts392.append("datum_mosque_arc_start_out")
+ out392["mosque_arc_fillstroke_wording"] = "mosque arc fill and stroke wording only at the literal arc fill and stroke point at :2077; no fill or stroke runs against production values"
+ acts392.append("mosque_arc_fillstroke_wording")
+ out392["palace_wording"] = "palace branch wording only at the literal kind comparison point at :2078; no kind branch is chosen and the repeated kind mention stays wording only"
+ acts392.append("palace_wording")
+ out392["palace_fillstyle_wording"] = "palace fill colour setting wording only at the literal fill colour setting point at :2078; the GOLD_L production name stays wording only with no datum recorded for it and no context field is set"
+ acts392.append("palace_fillstyle_wording")
+ out392["palace_strokestyle_wording"] = "palace stroke colour setting wording only at the literal stroke colour setting point at :2078; no context field is set against production values"
+ acts392.append("palace_strokestyle_wording")
+ out392["datum_palace_stroke_out"] = "#4a3214"
+ acts392.append("datum_palace_stroke_out")
+ out392["palace_linewidth_wording"] = "palace line width setting wording only at the literal line width setting point at :2078; the Math production name and the repeated size mention stay wording only, no line width is fixed and no maximum is computed"
+ acts392.append("palace_linewidth_wording")
+ out392["datum_palace_lw_floor_out"] = 1
+ acts392.append("datum_palace_lw_floor_out")
+ out392["datum_palace_lw_factor_out"] = 0.1
+ acts392.append("datum_palace_lw_factor_out")
+ out392["palace_beginpath_wording"] = "palace path begin wording only at the literal path begin point at :2078; no path is begun against production values"
+ acts392.append("palace_beginpath_wording")
+ out392["palace_rect_wording"] = "palace rectangle wording only at the literal rectangle point at :2078; no rectangle is drawn and no rectangle corner is computed against production values"
+ acts392.append("palace_rect_wording")
+ out392["palace_fillstroke_wording"] = "palace fill and stroke wording only at the literal fill and stroke point at :2078; no fill or stroke runs against production values"
+ acts392.append("palace_fillstroke_wording")
+ out392["palace_loop_wording"] = "palace loop wording only at the literal two value loop point at :2078; no loop runs against production values and no loop value is chosen"
+ acts392.append("palace_loop_wording")
+ out392["datum_palace_loop_values_out"] = [-1, 1]
+ acts392.append("datum_palace_loop_values_out")
+ out392["palace_loop_rect_wording"] = "palace loop path and rectangle wording only at the literal loop path begin and rectangle points at :2078; no path is begun, no rectangle is drawn and no loop rectangle corner is computed"
+ acts392.append("palace_loop_rect_wording")
+ out392["palace_loop_fillstroke_wording"] = "palace loop fill and stroke wording only at the literal loop fill and stroke point at :2078; no fill or stroke runs against production values"
+ acts392.append("palace_loop_fillstroke_wording")
+ out392["palace_dome_wording"] = "palace domeIcon call wording only at the literal palace domeIcon call point at :2078; the domeIcon production helper name stays wording only with no call run and no dome argument computed"
+ acts392.append("palace_dome_wording")
+ out392["fortbarracks_wording"] = "fort or barracks branch wording only at the literal kind comparison points at :2079; no kind branch is chosen and the repeated kind mentions stay wording only"
+ acts392.append("fortbarracks_wording")
+ out392["fortbarracks_fillstyle_wording"] = "fort or barracks fill colour setting wording only at the literal ternary fill colour setting point at :2079; both colour literals are recorded as data only at their point, no fill colour choice is made and no context field is set"
+ acts392.append("fortbarracks_fillstyle_wording")
+ out392["datum_fort_fill_out"] = "#cdb58a"
+ acts392.append("datum_fort_fill_out")
+ out392["datum_barracks_fill_out"] = "#d9c39a"
+ acts392.append("datum_barracks_fill_out")
+ out392["fortbarracks_strokestyle_wording"] = "fort or barracks stroke colour setting wording only at the literal stroke colour setting point at :2079; no context field is set against production values"
+ acts392.append("fortbarracks_strokestyle_wording")
+ out392["datum_fortbarracks_stroke_out"] = "#4a3214"
+ acts392.append("datum_fortbarracks_stroke_out")
+ out392["fortbarracks_linewidth_wording"] = "fort or barracks line width setting wording only at the literal line width setting point at :2079; the Math production name and the repeated size mention stay wording only, no line width is fixed and no maximum is computed"
+ acts392.append("fortbarracks_linewidth_wording")
+ out392["datum_fortbarracks_lw_floor_out"] = 1
+ acts392.append("datum_fortbarracks_lw_floor_out")
+ out392["datum_fortbarracks_lw_factor_out"] = 0.1
+ acts392.append("datum_fortbarracks_lw_factor_out")
+ out392["fortbarracks_beginpath_wording"] = "fort or barracks path begin wording only at the literal path begin point at :2079; no path is begun against production values"
+ acts392.append("fortbarracks_beginpath_wording")
+ out392["fortbarracks_move_wording"] = "fort or barracks move and line wording only at the literal move and line points at :2080; no path point is drawn and no wall point is computed"
+ acts392.append("fortbarracks_move_wording")
+ out392["fortbarracks_loop_wording"] = "fort or barracks four step loop wording only at the literal loop point at :2080; no loop runs against production values, no loop index is computed and the loop line steps stay wording only inside the loop wording"
+ acts392.append("fortbarracks_loop_wording")
+ out392["datum_fort_loop_start_out"] = 0
+ acts392.append("datum_fort_loop_start_out")
+ out392["datum_fort_loop_count_out"] = 4
+ acts392.append("datum_fort_loop_count_out")
+ out392["fortbarracks_lineclose_wording"] = "fort or barracks closing line and path close wording only at the literal closing line and path close points at :2081; no line is drawn and no path is closed"
+ acts392.append("fortbarracks_lineclose_wording")
+ out392["fortbarracks_fillstroke_wording"] = "fort or barracks fill and stroke wording only at the literal fill and stroke point at :2081; no fill or stroke runs against production values"
+ acts392.append("fortbarracks_fillstroke_wording")
+ out392["barracks_pennant_wording"] = "barracks pennant sub-branch wording only at the literal pennant kind comparison point at :2081; no kind branch is chosen and the repeated kind mention stays wording only"
+ acts392.append("barracks_pennant_wording")
+ out392["barracks_pennant_fillstyle_wording"] = "barracks pennant fill colour setting wording only at the literal fill colour setting point at :2081; no context field is set against production values"
+ acts392.append("barracks_pennant_fillstyle_wording")
+ out392["datum_barracks_pennant_fill_out"] = "#8b2a22"
+ acts392.append("datum_barracks_pennant_fill_out")
+ out392["barracks_pennant_beginpath_wording"] = "barracks pennant path begin wording only at the literal path begin point at :2081; no path is begun against production values"
+ acts392.append("barracks_pennant_beginpath_wording")
+ out392["barracks_pennant_move_wording"] = "barracks pennant move wording only at the literal move point at :2081; no path point is drawn and no pennant point is computed"
+ acts392.append("barracks_pennant_move_wording")
+ out392["barracks_pennant_lines_wording"] = "barracks pennant line wording only at the literal line points at :2081; no line is drawn and no pennant point is computed"
+ acts392.append("barracks_pennant_lines_wording")
+ out392["barracks_pennant_fill_wording"] = "barracks pennant fill wording only at the literal fill point at :2081; no fill runs against production values"
+ acts392.append("barracks_pennant_fill_wording")
+ out392["inn_wording"] = "inn branch wording only at the literal kind comparison point at :2082; no kind branch is chosen and the repeated kind mention stays wording only"
+ acts392.append("inn_wording")
+ out392["inn_fillstyle_wording"] = "inn fill colour setting wording only at the literal fill colour setting point at :2082; no context field is set against production values"
+ acts392.append("inn_fillstyle_wording")
+ out392["datum_inn_body_fill_out"] = "#efe2c4"
+ acts392.append("datum_inn_body_fill_out")
+ out392["inn_strokestyle_wording"] = "inn stroke colour setting wording only at the literal stroke colour setting point at :2082; no context field is set against production values"
+ acts392.append("inn_strokestyle_wording")
+ out392["datum_inn_stroke_out"] = "#4a3214"
+ acts392.append("datum_inn_stroke_out")
+ out392["inn_linewidth_wording"] = "inn line width setting wording only at the literal line width setting point at :2082; the Math production name and the repeated size mention stay wording only, no line width is fixed and no maximum is computed"
+ acts392.append("inn_linewidth_wording")
+ out392["datum_inn_lw_floor_out"] = 1
+ acts392.append("datum_inn_lw_floor_out")
+ out392["datum_inn_lw_factor_out"] = 0.1
+ acts392.append("datum_inn_lw_factor_out")
+ out392["inn_beginpath_wording"] = "inn path begin wording only at the literal path begin point at :2082; no path is begun against production values"
+ acts392.append("inn_beginpath_wording")
+ out392["inn_rect_wording"] = "inn rectangle wording only at the literal rectangle point at :2082; no rectangle is drawn and no rectangle corner is computed"
+ acts392.append("inn_rect_wording")
+ out392["inn_fillstroke_wording"] = "inn fill and stroke wording only at the literal fill and stroke point at :2082; no fill or stroke runs against production values"
+ acts392.append("inn_fillstroke_wording")
+ out392["inn_roof_fillstyle_wording"] = "inn roof fill colour setting wording only at the literal roof fill colour setting point at :2082; no context field is set against production values"
+ acts392.append("inn_roof_fillstyle_wording")
+ out392["datum_inn_roof_fill_out"] = "#b05a3a"
+ acts392.append("datum_inn_roof_fill_out")
+ out392["inn_roof_beginpath_wording"] = "inn roof path begin wording only at the literal roof path begin point at :2082; no path is begun against production values"
+ acts392.append("inn_roof_beginpath_wording")
+ out392["inn_roof_move_wording"] = "inn roof move, line and path close wording only at the literal roof move, line and path close points at :2082; no path point is drawn, no path is closed and no roof point is computed"
+ acts392.append("inn_roof_move_wording")
+ out392["inn_roof_fillstroke_wording"] = "inn roof fill and stroke wording only at the literal roof fill and stroke point at :2082; no fill or stroke runs against production values"
+ acts392.append("inn_roof_fillstroke_wording")
+ out392["inn_door_fillstyle_wording"] = "inn door fill colour setting wording only at the literal door fill colour setting point at :2083; no context field is set against production values"
+ acts392.append("inn_door_fillstyle_wording")
+ out392["datum_inn_door_fill_out"] = "#4a3214"
+ acts392.append("datum_inn_door_fill_out")
+ out392["inn_door_beginpath_wording"] = "inn door path begin wording only at the literal door path begin point at :2083; no path is begun against production values"
+ acts392.append("inn_door_beginpath_wording")
+ out392["inn_door_move_wording"] = "inn door move, line, arc and line wording only at the literal door move, line, arc and line points at :2083; the Math production name at the arc start stays wording only with no datum recorded for it, no path point is drawn and no arc is drawn"
+ acts392.append("inn_door_move_wording")
+ out392["datum_inn_door_arc_end_out"] = 0
+ acts392.append("datum_inn_door_arc_end_out")
+ out392["inn_door_fill_wording"] = "inn door fill wording only at the literal door fill point at :2083; no fill runs against production values"
+ acts392.append("inn_door_fill_wording")
+ out392["stable_wording"] = "stable branch wording only at the literal kind comparison point at :2084; no kind branch is chosen and the repeated kind mention stays wording only"
+ acts392.append("stable_wording")
+ out392["stable_badge_wording"] = "stable badge call wording only at the literal stable badge call point at :2084; the badge production helper name and the GOLD_L production name stay wording only with no call run and no badge argument computed"
+ acts392.append("stable_badge_wording")
+ out392["datum_stable_badge_scale_out"] = 0.95
+ acts392.append("datum_stable_badge_scale_out")
+ out392["datum_stable_badge_dpr_out"] = 1
+ acts392.append("datum_stable_badge_dpr_out")
+ out392["datum_stable_badge_bg_out"] = "#5a3a1c"
+ acts392.append("datum_stable_badge_bg_out")
+ out392["stable_horsehead_wording"] = "stable horseHead call wording only at the literal stable horseHead call point at :2084; the horseHead production helper name stays wording only with no call run and no horseHead argument computed"
+ acts392.append("stable_horsehead_wording")
+ out392["datum_stable_horse_y_offset_out"] = 0.05
+ acts392.append("datum_stable_horse_y_offset_out")
+ out392["datum_stable_horse_scale_out"] = 0.62
+ acts392.append("datum_stable_horse_scale_out")
+ out392["datum_stable_horse_fill_out"] = "#f3dfa8"
+ acts392.append("datum_stable_horse_fill_out")
+ out392["datum_stable_horse_stroke_out"] = "#2a1a0a"
+ acts392.append("datum_stable_horse_stroke_out")
+ out392["end_wording"] = "helper end wording only at the literal helper close point at :2085; the lmIcon helper has no return statement and no helper return value is produced against production values"
+ acts392.append("end_wording")
+ out392["next_wording"] = "following bound wording only; the drawCity helper at part-002:2086 onward stays unexecuted in this slice and no drawCity helper, city drawing step or landmark drawing step is built or recorded"
+ acts392.append("next_wording")
+ out392["bad_field_out"] = null
+ out392["actions"] = acts392
+ return out392
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
