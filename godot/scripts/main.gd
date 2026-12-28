@@ -63081,6 +63081,54 @@ func _drawroads_plan_v381(rec381) -> Dictionary:
  out381["actions"] = acts381
  return out381
 
+func _rings0thru0_copy_v382(v382):
+ if typeof(v382) == TYPE_DICTIONARY:
+  return (v382 as Dictionary).duplicate(true)
+ if typeof(v382) == TYPE_ARRAY:
+  return (v382 as Array).duplicate(true)
+ return v382
+func _rings0thru0_plan_v382(rec382) -> Dictionary:
+# RINGS0 and THRU0 declarations alone at part-002:2031 as one caller-record data plan, batch 382, slice 274.
+# Prior bounds: the drawRoads helper alone at :2023-2029 (batch 381, slice 273), the poly helper alone at :2018-2022 (batch 380, slice 272), the drawTrees helper alone at :2006-2015 (batch 379, slice 271), the treeIcon helper alone at :1980-2005 (batch 378, slice 270), the sprites helper alone at :1974-1979 (batch 377, slice 269), the treesIndexed helper alone at :1968-1972 (batch 376, slice 268), the treesExact helper alone at :1960-1967 (batch 375, slice 267), the forestBuild helper alone at :1948-1958 (batch 374, slice 266), the tdNat helper alone at :1938-1947 (batch 373, slice 265), the tdNatCells helper alone at :1929-1937 (batch 372, slice 264), the tdOld helper alone at :1923-1927 (batch 371, slice 263), the tdAdd helper alone at :1917-1922 (batch 370, slice 262), the tdInit helper alone at :1912-1916 (batch 369, slice 261), the GC and BK declarations alone at :1911 (batch 368, slice 260), the old tree helper alone at :1895-1910 (batch 367, slice 259), the trees section opening alone at :1891-1894 (batch 366, slice 258), the terrain drawing helper alone at :1877-1889 (batch 365, slice 257), the world blit helper alone at :1871-1876 (batch 364, slice 256), tileRun alone at :1866-1869 (batch 363, slice 255), and every earlier bound preserved. The city data comment at :2030 remains a boundary note only. Following bound: the cityData helper from :2032 onward, never executed here.
+# Executor decision on grouping, settled before writing: the RINGS0 and THRU0 declarations at :2031 stay alone as proposed, because they are two complete declarations on one literal line with no declaration line bound immediately before them apart from the city data comment at :2030 remaining a boundary note and the already recorded drawRoads helper at :2023-2029, on the declarations-alone precedents of batches 360, 366 and 368 and the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380 and 381; grouping with the cityData helper at :2032-2037 is declined with this reason recorded before writing as the sole documented alternative, because cityData is the next complete function declaration after the RINGS0 and THRU0 declarations close apart from cityData itself, but cityData is the separate city data builder consuming the city record and the live city version record with its strips, units and wells steps rather than the literal ring and through street tables the declarations at :2031 record, with the following bound remaining cityData from :2032 on the adopted alone scope (the CP declaration at :2038 on the grouped scope).
+# Executor decision on binding substitutes, settled before writing: no substitute is taken for RINGS0, THRU0, cityData, CP, drawRoads, poly, drawTrees, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name, and every production step stays wording only in literal order; any such name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349, batch 331, batch 360, batch 366 and batch 368 precedents. No caller substitute is taken at all, because the declarations line reads no caller data: the only record check is the dictionary-record branch itself, every dictionary record including an empty one records the same literal data, and every modelling step is on recorded literal data only and never modifies the caller record.
+# Declaration and computation modelling, settled before writing: the RINGS0 and THRU0 declarations stay wording only at their literal point, with the four literal ring pairs datum for RINGS0 and the eight literal through street rows datum for THRU0 recorded as data only at their literal points and the two declaration names recorded as a fresh copy in literal order; no city data build, live version read, strips or units mapping, wells step, city record return or branch choice is computed or executed against caller substitutes or production values, and no ring pair, through street row, city record or branch choice is invented outside the recorded literal data. The following-bound wording records only that the cityData helper from :2032 onward stays unexecuted in this slice.
+# Failed-template decision: with no consulted substitute and no documented receiver closure in this declarations-alone scope, there is no fail-closed consultation point, so the failed template is kept only as the base copied for the no-record branch, with no presence scalars to preserve, bad_field_out staying null on the recorded path, empty actions on any failed return through that base, and the sole other failure-shaped return is the no_record branch for a non-dictionary caller record, following the batch 360 no-substitute pattern, the batch 368 declarations-alone pattern and the batch 348 and batch 349 failed-template shapes. No city data build or city record computation against production values occurs, and no production read or write on RINGS0, THRU0, cityData, CP, drawRoads, poly, drawTrees, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name beyond recorded literal data occurs. The sole documented deviation is none at any consultation point, because no caller value is consulted at all beyond the dictionary-record branch itself.
+ var failed382: Dictionary = {}
+ failed382["branch"] = "rings0thru0_failed"
+ failed382["ok"] = true
+ failed382["result"] = false
+ failed382["declaration_wording"] = null
+ failed382["rings0_out"] = null
+ failed382["thru0_out"] = null
+ failed382["declaration_names_out"] = null
+ failed382["next_wording"] = null
+ failed382["bad_field_out"] = null
+ failed382["actions"] = []
+ if typeof(rec382) != TYPE_DICTIONARY:
+  var nr382: Dictionary = failed382.duplicate(true)
+  nr382["ok"] = false
+  nr382["branch"] = "no_record"
+  return nr382
+ var out382: Dictionary = failed382.duplicate(true)
+ out382["branch"] = "rings0thru0_recorded"
+ out382["result"] = true
+ out382["ok"] = true
+ var acts382: Array = []
+ out382["declaration_wording"] = "RINGS0 and THRU0 declarations wording only at part-002:2031; RINGS0 and THRU0 are never bound against production values and the literal ring pairs and through street rows are recorded as data only"
+ acts382.append("declaration_wording")
+ out382["rings0_out"] = _rings0thru0_copy_v382([[72, 7], [96, 4.4], [118, 4.4], [143, 4.4]])
+ acts382.append("rings0_out")
+ out382["thru0_out"] = _rings0thru0_copy_v382([[0, 62, 160, 5], [180, 62, 160, 5], [270, 62, 160, 7], [90, 143, 160, 5], [225, 72, 143, 4.4], [315, 72, 143, 4.4], [45, 118, 143, 4.4], [135, 118, 143, 4.4]])
+ acts382.append("thru0_out")
+ out382["declaration_names_out"] = _rings0thru0_copy_v382(["RINGS0", "THRU0"])
+ acts382.append("declaration_names_out")
+ out382["next_wording"] = "following bound wording only; the cityData helper from part-002:2032 onward stays unexecuted in this slice and no city data build, live version read, strips or units mapping, wells step or city record return is built or recorded"
+ acts382.append("next_wording")
+ out382["bad_field_out"] = null
+ out382["actions"] = acts382
+ return out382
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
