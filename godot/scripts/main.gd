@@ -66826,6 +66826,51 @@ func _placelabels_plan_v396(rec396) -> Dictionary:
  out396["actions"] = acts396
  return out396
 
+func _nj_copy_v397(v397):
+ if typeof(v397) == TYPE_DICTIONARY:
+  return (v397 as Dictionary).duplicate(true)
+ if typeof(v397) == TYPE_ARRAY:
+  return (v397 as Array).duplicate(true)
+ return v397
+func _nj_plan_v397(rec397) -> Dictionary:
+# NJ declaration alone at part-002:2167 as one caller-record data plan, batch 397, slice 289.
+# Prior bounds: the placeLabels helper alone at :2147-2166 (batch 396, slice 288), the drawVillages helper alone at :2136-2145 (batch 395, slice 287), the vilIcon helper alone at :2130-2135 (batch 394, slice 286), the drawCity helper alone at :2086-2129 (batch 393, slice 285), the lmIcon helper alone at :2074-2085 (batch 392, slice 284), the badge helper alone at :2073 (batch 391, slice 283), the horseHead helper alone at :2066-2072 (batch 390, slice 282), the domeIcon helper alone at :2061-2065 (batch 389, slice 281), the cityIcon helper alone at :2055-2060 (batch 388, slice 280), the circ helper alone at :2054 (batch 387, slice 279), the landmarks helper alone at :2042-2053 (batch 386, slice 278), the stables helper alone at :2039-2041 (batch 385, slice 277), the CP declaration alone at :2038 (batch 384, slice 276), the cityData helper alone at :2032-2037 (batch 383, slice 275), the RINGS0 and THRU0 declarations alone at :2031 (batch 382, slice 274), the drawRoads helper alone at :2023-2029 (batch 381, slice 273), the poly helper alone at :2018-2022 (batch 380, slice 272), the drawTrees helper alone at :2006-2015 (batch 379, slice 271), the treeIcon helper alone at :1980-2005 (batch 378, slice 270), the sprites helper alone at :1974-1979 (batch 377, slice 269), the treesIndexed helper alone at :1968-1972 (batch 376, slice 268) and every earlier bound preserved. Following bound: the kash helper from :2168 onward, never executed here.
+# Executor decision on grouping, settled before writing: the NJ declaration at :2167 stays alone as proposed, because it is one complete const declaration spanning :2167 alone with no declaration line bound immediately before it apart from the already recorded placeLabels helper at :2147-2166 in batch 396, on the declarations-alone precedents of batches 360, 366, 368 and 382 and the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395 and 396; grouping with the kash helper at :2168 is declined with this reason recorded before writing as the sole documented alternative, because kash is the next complete function declaration after the NJ declaration line apart from kash itself, but kash is the separate Arabic letter shaping helper consuming one text argument with its word split, short word guard, joining point scan and slice joins rather than the single literal string datum the NJ declaration itself holds, with the following bound remaining the kash helper from :2168 on the adopted alone scope (the world panel comment at :2170 and the drawWorld helper from :2171 on the grouped scope).
+# Executor decision on binding substitutes, settled before writing: no substitute is taken for NJ, kash, drawWorld, placeLabels, drawVillages, vilIcon, drawCity, lmIcon, badge, horseHead, domeIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, GOLD, GOLD_L, NAVY, INK, BROWN, FONT, HALO, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name, and every production step stays wording only in literal order; any such name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349, batch 331, batch 360, batch 366, batch 368 and batch 382 precedents. No caller substitute is taken at all, because the declaration line reads no caller data: the only record check is the dictionary-record branch itself, every dictionary record including an empty one records the same literal data, and every modelling step is on recorded literal data only and never modifies the caller record.
+# Declaration and computation modelling, settled before writing: the NJ declaration stays wording only at its literal point, with the single literal string datum for NJ recorded as data only at its literal point and the declaration name recorded as a fresh copy in literal order; no string read, letter shaping, word split, short word guard, joining point scan, slice join or loop execution is computed or executed against caller substitutes or production values, and no string, shaped word, segment or branch choice is invented outside the recorded literal data. The following-bound wording records only that the kash helper from :2168 onward stays unexecuted in this slice.
+# Failed-template decision: with no consulted substitute and no documented receiver closure in this declaration-alone scope, there is no fail-closed consultation point, so the failed template is kept only as the base copied for the no-record branch, with no presence scalars to preserve, bad_field_out staying null on the recorded path, empty actions on any failed return through that base, and the sole other failure-shaped return is the no_record branch for a non-dictionary caller record, following the batch 360 no-substitute pattern, the batch 368 and batch 382 declarations-alone patterns and the batch 348 and batch 349 failed-template shapes. No string read, letter shaping, word split, short word guard, joining point scan, slice join or loop execution against production values occurs, and no production read or write on NJ, kash, drawWorld, placeLabels, drawVillages, vilIcon, drawCity, lmIcon, badge, horseHead, domeIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, GOLD, GOLD_L, NAVY, INK, BROWN, FONT, HALO, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name beyond recorded literal data occurs. The sole documented deviation is none at any consultation point, because no caller value is consulted at all beyond the dictionary-record branch itself.
+ var failed397: Dictionary = {}
+ failed397["branch"] = "nj_failed"
+ failed397["ok"] = true
+ failed397["result"] = false
+ failed397["declaration_wording"] = null
+ failed397["nj_out"] = null
+ failed397["declaration_names_out"] = null
+ failed397["next_wording"] = null
+ failed397["bad_field_out"] = null
+ failed397["actions"] = []
+ if typeof(rec397) != TYPE_DICTIONARY:
+  var nr397: Dictionary = failed397.duplicate(true)
+  nr397["ok"] = false
+  nr397["branch"] = "no_record"
+  return nr397
+ var out397: Dictionary = failed397.duplicate(true)
+ out397["branch"] = "nj_recorded"
+ out397["result"] = true
+ out397["ok"] = true
+ var acts397: Array = []
+ out397["declaration_wording"] = "NJ declaration wording only at part-002:2167; NJ is never bound against production values and the single literal string is recorded as data only"
+ acts397.append("declaration_wording")
+ out397["nj_out"] = _nj_copy_v397("ءآأؤإاةدذرزوى")
+ acts397.append("nj_out")
+ out397["declaration_names_out"] = _nj_copy_v397(["NJ"])
+ acts397.append("declaration_names_out")
+ out397["next_wording"] = "following bound wording only; the kash helper from part-002:2168 onward stays unexecuted in this slice and no letter shaping, word split, short word guard, joining point scan, slice join or loop is run or recorded"
+ acts397.append("next_wording")
+ out397["bad_field_out"] = null
+ out397["actions"] = acts397
+ return out397
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
