@@ -63396,6 +63396,137 @@ func _citydata_plan_v383(rec383) -> Dictionary:
  out383["actions"] = acts383
  return out383
 
+func _cp_copy_v384(v384):
+ if typeof(v384) == TYPE_DICTIONARY:
+  return (v384 as Dictionary).duplicate(true)
+ if typeof(v384) == TYPE_ARRAY:
+  return (v384 as Array).duplicate(true)
+ return v384
+func _cp_fail_v384(failed384: Dictionary, pres384: Dictionary) -> Dictionary:
+ var out384f: Dictionary = failed384.duplicate(true)
+ var keys384: Array = ["city_present"]
+ for k384 in keys384:
+  if pres384.has(k384):
+   out384f[k384] = pres384[k384]
+ out384f["actions"] = []
+ return out384f
+func _cp_plan_v384(rec384) -> Dictionary:
+# CP declaration alone at part-002:2038 as one caller-record connected plan, batch 384, slice 276.
+# Prior bounds: the cityData helper alone at :2032-2037 (batch 383, slice 275), the RINGS0 and THRU0 declarations alone at :2031 (batch 382, slice 274), the drawRoads helper alone at :2023-2029 (batch 381, slice 273), the poly helper alone at :2018-2022 (batch 380, slice 272), the drawTrees helper alone at :2006-2015 (batch 379, slice 271), the treeIcon helper alone at :1980-2005 (batch 378, slice 270), the sprites helper alone at :1974-1979 (batch 377, slice 269), the treesIndexed helper alone at :1968-1972 (batch 376, slice 268), the treesExact helper alone at :1960-1967 (batch 375, slice 267), the forestBuild helper alone at :1948-1958 (batch 374, slice 266), the tdNat helper alone at :1938-1947 (batch 373, slice 265), the tdNatCells helper alone at :1929-1937 (batch 372, slice 264), the tdOld helper alone at :1923-1927 (batch 371, slice 263), the tdAdd helper alone at :1917-1922 (batch 370, slice 262), the tdInit helper alone at :1912-1916 (batch 369, slice 261), the GC and BK declarations alone at :1911 (batch 368, slice 260), the old tree helper alone at :1895-1910 (batch 367, slice 259), the trees section opening alone at :1891-1894 (batch 366, slice 258), the terrain drawing helper alone at :1877-1889 (batch 365, slice 257), the world blit helper alone at :1871-1876 (batch 364, slice 256), tileRun alone at :1866-1869 (batch 363, slice 255), and every earlier bound preserved. Following bound: the stables helper from :2039 onward, never executed here.
+# Executor decision on grouping, settled before writing: the CP declaration at :2038 stays alone as proposed, because it is one complete declaration on one literal line with no declaration line bound immediately before it apart from the already recorded cityData helper at :2032-2037 in batch 383, on the declarations-alone precedents of batches 360, 366, 368 and 382 and the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381 and 383; grouping with the stables helper at :2039-2041 is declined with this reason recorded before writing as the sole documented alternative, because stables is the next complete function declaration after the CP declaration closes apart from stables itself, but stables is the separate stable positions and owned horse selection step consuming the city position and the V19 horse list with its find and distance comparison steps rather than the city position, radius and degree arguments and the cosine and sine steps the CP declaration consumes, with the following bound remaining the stables helper from :2039 on the adopted alone scope (the landmarks helper from :2042 on the grouped scope).
+# Executor decision on binding substitutes, settled before writing: no substitute is taken for CP, stables, landmarks, circ, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name, and every production step stays wording only in literal order except the recorded caller substitutes city_in, r_in and deg_in and the chain fields x and z inside city_in consulted only at the literal points below; any such production name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349 and batch 331 precedents. Every modelling step is on recorded copies only and never modifies the caller record.
+# Argument modelling, settled before writing: the city position substitute city_in is consulted first at the literal city position read point at :2038 on a dictionary receiver only, that single receiver closure being the documented deviation in this slice, because the city position field reads in both components dereference the city receiver unguardedly; inside it the x field is consulted at the literal first component point and the z field at the literal second component point, each with presence and deep copy only and no further closure. The radius substitute r_in is consulted at the literal radius factor point in the first component with presence and deep copy only, the repeated radius mention in the second component staying wording only. The degree substitute deg_in is consulted at the literal degree conversion point in the first component with presence and deep copy only, the repeated degree mention in the second conversion staying wording only. A missing x, z, r or deg record records presence false with a null datum and is not a failure, and no branch is chosen.
+# Computation modelling, settled before writing: the first polar component, the degree conversion, the cosine step, the second polar component, the sine step and the point pair return stay wording only in literal order; the declaration line contains no numeric literal, so no datum field is recorded at any point in this slice; no city position is read, no radius multiplication runs, no degree conversion is executed, no cosine or sine call runs, no component addition or subtraction is computed, no point pair is constructed or returned and no branch is chosen against caller substitutes or production values, apart from the wording inside the CP declaration itself. The following-bound wording records only that the stables helper from :2039 onward stays unexecuted in this slice.
+# Failed-template decision: the failed template keeps only the city_present presence scalar registered to the consultation point with empty actions, reachable solely on the single documented receiver closure above (an absent or non-dictionary city_in at the literal city position read point at :2038 with bad_field_out recorded as city_in), following the batch 369 chain pattern and the batch 348 and batch 349 failed-template shapes; the sole other failure-shaped return is the no_record branch for a non-dictionary caller record. No production read or write on CP, stables, landmarks, circ, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name beyond recorded caller data occurs, and nothing from the stables helper at :2039 onward is included. The sole documented deviation is the single receiver closure at :2038, a point where no caller value is consulted beyond presence and deep copy apart from the receiver point.
+ var failed384: Dictionary = {}
+ failed384["branch"] = "cp_failed"
+ failed384["ok"] = true
+ failed384["result"] = false
+ failed384["decl_wording"] = null
+ failed384["firstcomp_wording"] = null
+ failed384["city_present"] = null
+ failed384["city_in"] = null
+ failed384["cx_present"] = null
+ failed384["cx_in"] = null
+ failed384["r_present"] = null
+ failed384["r_in"] = null
+ failed384["degconv_wording"] = null
+ failed384["deg_present"] = null
+ failed384["deg_in"] = null
+ failed384["cos_wording"] = null
+ failed384["secondcomp_wording"] = null
+ failed384["cz_present"] = null
+ failed384["cz_in"] = null
+ failed384["sin_wording"] = null
+ failed384["pairret_wording"] = null
+ failed384["next_wording"] = null
+ failed384["bad_field_out"] = null
+ failed384["actions"] = []
+ if typeof(rec384) != TYPE_DICTIONARY:
+  var nr384: Dictionary = failed384.duplicate(true)
+  nr384["ok"] = false
+  nr384["branch"] = "no_record"
+  return nr384
+ var rd384: Dictionary = rec384 as Dictionary
+ var pres384: Dictionary = {}
+ var out384: Dictionary = failed384.duplicate(true)
+ out384["branch"] = "cp_recorded"
+ out384["result"] = true
+ out384["ok"] = true
+ var acts384: Array = []
+ out384["decl_wording"] = "CP declaration wording only at part-002:2038; the CP binding is never executed against production values and no binding substitute is taken for it"
+ acts384.append("decl_wording")
+ out384["firstcomp_wording"] = "first polar component wording only at the literal first component point; the city position first field, the radius factor and the cosine step stay wording only and no polar point is computed"
+ acts384.append("firstcomp_wording")
+ var citypres384: bool = rd384.has("city_in")
+ pres384["city_present"] = citypres384
+ out384["city_present"] = citypres384
+ acts384.append("city_present")
+ if not citypres384:
+  var fm384: Dictionary = _cp_fail_v384(failed384, pres384)
+  fm384["bad_field_out"] = "city_in"
+  return fm384
+ if typeof(rd384["city_in"]) != TYPE_DICTIONARY:
+  var fm384b: Dictionary = _cp_fail_v384(failed384, pres384)
+  fm384b["bad_field_out"] = "city_in"
+  return fm384b
+ var city384: Dictionary = rd384["city_in"] as Dictionary
+ out384["city_in"] = _cp_copy_v384(city384)
+ acts384.append("city_in")
+ var cxpres384: bool = false
+ var cxval384 = null
+ if typeof(city384) == TYPE_DICTIONARY:
+  var city384d: Dictionary = city384 as Dictionary
+  cxpres384 = city384d.has("x")
+  if cxpres384:
+   cxval384 = _cp_copy_v384(city384d["x"])
+ out384["cx_present"] = cxpres384
+ acts384.append("cx_present")
+ out384["cx_in"] = cxval384
+ acts384.append("cx_in")
+ var rpres384: bool = rd384.has("r_in")
+ var rval384 = null
+ if rpres384:
+  rval384 = _cp_copy_v384(rd384["r_in"])
+ out384["r_present"] = rpres384
+ acts384.append("r_present")
+ out384["r_in"] = rval384
+ acts384.append("r_in")
+ out384["degconv_wording"] = "degree conversion wording only at the literal degree conversion point in the first component; no degree conversion is executed and no converted degree is computed"
+ acts384.append("degconv_wording")
+ var degpres384: bool = rd384.has("deg_in")
+ var degval384 = null
+ if degpres384:
+  degval384 = _cp_copy_v384(rd384["deg_in"])
+ out384["deg_present"] = degpres384
+ acts384.append("deg_present")
+ out384["deg_in"] = degval384
+ acts384.append("deg_in")
+ out384["cos_wording"] = "cosine step wording only at the literal cosine step in the first component; no cosine call runs and no polar component is computed"
+ acts384.append("cos_wording")
+ out384["secondcomp_wording"] = "second polar component wording only at the literal second component point; the city position second field, the repeated radius factor and the repeated degree conversion stay wording only and no polar point is computed"
+ acts384.append("secondcomp_wording")
+ var czpres384: bool = false
+ var czval384 = null
+ if typeof(city384) == TYPE_DICTIONARY:
+  var city384e: Dictionary = city384 as Dictionary
+  czpres384 = city384e.has("z")
+  if czpres384:
+   czval384 = _cp_copy_v384(city384e["z"])
+ out384["cz_present"] = czpres384
+ acts384.append("cz_present")
+ out384["cz_in"] = czval384
+ acts384.append("cz_in")
+ out384["sin_wording"] = "sine step wording only at the literal sine step in the second component; no sine call runs and no polar component is computed"
+ acts384.append("sin_wording")
+ out384["pairret_wording"] = "point pair return wording only at the literal pair return point; no point pair is returned against production values"
+ acts384.append("pairret_wording")
+ out384["next_wording"] = "following bound wording only; the stables helper at part-002:2039-2041 and landmarks from :2042 onward stay unexecuted in this slice and no stables helper, landmarks helper, circ helper or city step is built or recorded"
+ acts384.append("next_wording")
+ out384["bad_field_out"] = null
+ out384["actions"] = acts384
+ return out384
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
