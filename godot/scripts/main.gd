@@ -66219,6 +66219,314 @@ func _vilicon_plan_v394(rec394) -> Dictionary:
  out394["actions"] = acts394
  return out394
 
+func _drawvillages_copy_v395(v395):
+ if typeof(v395) == TYPE_DICTIONARY:
+  return (v395 as Dictionary).duplicate(true)
+ if typeof(v395) == TYPE_ARRAY:
+  return (v395 as Array).duplicate(true)
+ return v395
+func _drawvillages_fail_v395(failed395: Dictionary, pres395: Dictionary) -> Dictionary:
+ var out395f: Dictionary = failed395.duplicate(true)
+ var keys395: Array = ["p_present", "g_present"]
+ for k395 in keys395:
+  if pres395.has(k395):
+   out395f[k395] = pres395[k395]
+ out395f["actions"] = []
+ return out395f
+func _drawvillages_plan_v395(rec395) -> Dictionary:
+# drawVillages helper alone at part-002:2136-2145 as one caller-record connected plan, batch 395, slice 287.
+# Prior bounds: the vilIcon helper alone at :2130-2135 (batch 394, slice 286), the drawCity helper alone at :2086-2129 (batch 393, slice 285), the lmIcon helper alone at :2074-2085 (batch 392, slice 284), the badge helper alone at :2073 (batch 391, slice 283), the horseHead helper alone at :2066-2072 (batch 390, slice 282), the domeIcon helper alone at :2061-2065 (batch 389, slice 281), the cityIcon helper alone at :2055-2060 (batch 388, slice 280), the circ helper alone at :2054 (batch 387, slice 279), the landmarks helper alone at :2042-2053 (batch 386, slice 278), the stables helper alone at :2039-2041 (batch 385, slice 277), the CP declaration alone at :2038 (batch 384, slice 276), the cityData helper alone at :2032-2037 (batch 383, slice 275), the RINGS0 and THRU0 declarations alone at :2031 (batch 382, slice 274), the drawRoads helper alone at :2023-2029 (batch 381, slice 273), the poly helper alone at :2018-2022 (batch 380, slice 272), the drawTrees helper alone at :2006-2015 (batch 379, slice 271), the treeIcon helper alone at :1980-2005 (batch 378, slice 270), the sprites helper alone at :1974-1979 (batch 377, slice 269), the treesIndexed helper alone at :1968-1972 (batch 376, slice 268) and every earlier bound preserved. Following bound: the names comment at :2146 and the placeLabels helper from :2147 onward, never executed here.
+# Executor decision on grouping, settled before writing: the drawVillages helper at :2136-2145 stays alone as proposed, because it is one complete function declaration spanning :2136-2145 with no declaration line bound immediately before it apart from the already recorded vilIcon helper at :2130-2135 in batch 394, on the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393 and 394 and the declarations-alone precedents of batches 360, 366, 368 and 382; grouping with the names comment at :2146 and the placeLabels helper at :2147-2166 is declined with this reason recorded before writing as the sole documented alternative, because placeLabels is the next complete function declaration after the drawVillages helper closes apart from placeLabels itself, but placeLabels is the separate label placement helper consuming a context, a projection and labels with its priority sort, candidate loop, overlap checks and label drawing rather than the villages list, visibility guard, village circles, icon calls and village label pushes the drawVillages helper consumes, with the following bound remaining the names comment at :2146 and the placeLabels helper from :2147 on the adopted alone scope (the NJ declaration at :2167 and the kash helper from :2168 on the grouped scope).
+# Executor decision on binding substitutes, settled before writing: no substitute is taken for drawVillages, placeLabels, kash, NJ, vilIcon, drawCity, lmIcon, badge, horseHead, domeIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, GOLD, GOLD_L, NAVY, INK, BROWN, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name, and every production step stays wording only in literal order except the recorded caller substitutes p_in, g_in and labels_in and the chain fields dpr, X, Y, s, W, H and placed inside p_in consulted only at the literal points below; the production TAU, Math, cl, vilIcon and INK names at their points stay wording only with no datum recorded for any of them and no call run, and any such production name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349 and batch 331 precedents. Every modelling step is on recorded copies only and never modifies the caller record.
+# Argument modelling, settled before writing: the projection substitute p_in is consulted first at the literal device pixel ratio read point at :2137 on a dictionary receiver only, that receiver closure being a documented deviation in this slice, because the device pixel ratio read at :2137 and every later projection dereference hang off that receiver unguardedly; inside it the dpr field is consulted at the literal device pixel ratio point at :2137, the X field at the literal first projection point and the Y field at the literal second projection point and the s field at the literal radius derivation point, all at :2139, the W field at the literal visibility guard point and the H field at its second guard point, both at :2140, and the placed field at the literal placed push point at :2142 with presence and deep copy only and no further closure because that placed mention is guarded, each with presence and deep copy only and no shape or numeric rule, and every repeated projection mention stays wording only. The context substitute g_in is consulted at the literal village circle path begin point at :2141 on a dictionary receiver only, that receiver closure being the second documented deviation, because that path begin and every later context field setting and drawing call dereference the context receiver unguardedly; the repeated context mentions at the vilIcon call point and at every later call stay wording only. The labels substitute labels_in is consulted at the literal guarded village label point at :2143 with presence and deep copy only and no closure, because every labels mention in the helper is guarded, and the repeated labels mention stays wording only. No representative village substitute is taken, because the VILLAGES production list entries stay wording only in this slice on the drawCity no-city-substitute precedent, and the v.city, v.x, v.z, v.R and v.name mentions stay wording only with no village read. A missing dpr, X, Y, s, W, H, placed or labels record records presence false with a null datum and is not a failure, and no branch is chosen: the city skip, the visibility guard, the village circle block and the labels guard are modelled as wording only in literal order and none is selected against caller substitutes or production values.
+# Computation modelling, settled before writing: the drawVillages declaration, the device pixel ratio read, the villages loop, the city skip, the two projections, the radius derivation with its fallback literal recorded as data only, the visibility guard with its four offset literals recorded as data only, the village circle block with its threshold literal, path begin, arc with its start literal, fill colour setting with its literal, fill, dash setting with its two literals, stroke colour setting with its literal, line width setting with its floor and factor literals, stroke and dash reset with its empty literal, the icon size derivation with its three literals, the vilIcon call, the placed push with its three factor literals, the village label push with its dy, size, pri and w literals, the loop close, the helper end and the following bound stay wording only in literal order; no village is read, no projection runs, no visibility comparison runs, no context field is set, no path is begun, no circle is drawn, no dash is set, no line width is fixed, no maximum or clamp computation runs, no vilIcon call runs, no label is pushed and no loop runs against caller substitutes or production values, apart from the wording inside the drawVillages helper itself. The following-bound wording records only that the names comment at :2146 and the placeLabels helper from :2147 onward stay unexecuted in this slice.
+# Failed-template decision: the failed template keeps only the p_present and g_present presence scalars registered to their consultation points with empty actions, reachable solely on the two documented receiver closures above (an absent or non-dictionary p_in at the literal device pixel ratio read point at :2137 with bad_field_out recorded as p_in, and an absent or non-dictionary g_in at the literal village circle path begin point at :2141 with bad_field_out recorded as g_in), following the batch 369 chain pattern, the batch 372 and batch 374 multi-presence chain patterns and the batch 348 and batch 349 failed-template shapes; the sole other failure-shaped return is the no_record branch for a non-dictionary caller record. No production read or write on drawVillages, placeLabels, kash, NJ, vilIcon, drawCity, lmIcon, badge, horseHead, domeIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, GOLD, GOLD_L, NAVY, INK, BROWN, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name beyond recorded caller data occurs, and nothing from the names comment at :2146 onward is included. The documented deviations are the two receiver closures at :2137 and :2141, points where no caller value is consulted beyond presence and deep copy apart from the receiver point.
+ var failed395: Dictionary = {}
+ failed395["branch"] = "drawvillages_failed"
+ failed395["ok"] = true
+ failed395["result"] = false
+ failed395["decl_wording"] = null
+ failed395["dprread_wording"] = null
+ failed395["p_present"] = null
+ failed395["p_in"] = null
+ failed395["dpr_present"] = null
+ failed395["dpr_in"] = null
+ failed395["loop_wording"] = null
+ failed395["cityskip_wording"] = null
+ failed395["projx_wording"] = null
+ failed395["px_present"] = null
+ failed395["px_in"] = null
+ failed395["projy_wording"] = null
+ failed395["py_present"] = null
+ failed395["py_in"] = null
+ failed395["radius_wording"] = null
+ failed395["datum_radius_fallback_out"] = null
+ failed395["ps_present"] = null
+ failed395["ps_in"] = null
+ failed395["guard_wording"] = null
+ failed395["pw_present"] = null
+ failed395["pw_in"] = null
+ failed395["ph_present"] = null
+ failed395["ph_in"] = null
+ failed395["datum_guard_xneg_out"] = null
+ failed395["datum_guard_yneg_out"] = null
+ failed395["datum_guard_xpos_out"] = null
+ failed395["datum_guard_ypos_out"] = null
+ failed395["circleblock_wording"] = null
+ failed395["datum_circle_threshold_out"] = null
+ failed395["beginpath_wording"] = null
+ failed395["g_present"] = null
+ failed395["g_in"] = null
+ failed395["datum_arc_start_out"] = null
+ failed395["arc_wording"] = null
+ failed395["circlefillstyle_wording"] = null
+ failed395["datum_circle_fill_out"] = null
+ failed395["circlefill_wording"] = null
+ failed395["dash_wording"] = null
+ failed395["datum_dash1_out"] = null
+ failed395["datum_dash2_out"] = null
+ failed395["strokestyle_wording"] = null
+ failed395["datum_circle_stroke_out"] = null
+ failed395["linewidth_wording"] = null
+ failed395["datum_linewidth_floor_out"] = null
+ failed395["datum_linewidth_factor_out"] = null
+ failed395["circlestroke_wording"] = null
+ failed395["dashreset_wording"] = null
+ failed395["datum_dash_reset_out"] = null
+ failed395["iconsize_wording"] = null
+ failed395["datum_icon_rfactor_out"] = null
+ failed395["datum_icon_floor_factor_out"] = null
+ failed395["datum_icon_ceil_factor_out"] = null
+ failed395["viliconcall_wording"] = null
+ failed395["placedpush_wording"] = null
+ failed395["pplaced_present"] = null
+ failed395["pplaced_in"] = null
+ failed395["datum_placed_x0factor_out"] = null
+ failed395["datum_placed_y0factor_out"] = null
+ failed395["datum_placed_x1factor_out"] = null
+ failed395["labels_present"] = null
+ failed395["labels_in"] = null
+ failed395["labelpush_wording"] = null
+ failed395["datum_label_dy_kfactor_out"] = null
+ failed395["datum_label_dy_offset_out"] = null
+ failed395["datum_label_size_out"] = null
+ failed395["datum_label_pri_out"] = null
+ failed395["datum_label_w_out"] = null
+ failed395["loopclose_wording"] = null
+ failed395["end_wording"] = null
+ failed395["next_wording"] = null
+ failed395["bad_field_out"] = null
+ failed395["actions"] = []
+ if typeof(rec395) != TYPE_DICTIONARY:
+  var nr395: Dictionary = failed395.duplicate(true)
+  nr395["ok"] = false
+  nr395["branch"] = "no_record"
+  return nr395
+ var rd395: Dictionary = rec395 as Dictionary
+ var pres395: Dictionary = {}
+ var out395: Dictionary = failed395.duplicate(true)
+ out395["branch"] = "drawvillages_recorded"
+ out395["result"] = true
+ out395["ok"] = true
+ var acts395: Array = []
+ out395["decl_wording"] = "drawVillages helper declaration wording only at part-002:2136; the drawVillages binding is never executed against production values and no binding substitute is taken for it"
+ acts395.append("decl_wording")
+ out395["dprread_wording"] = "device pixel ratio read wording only at the literal device pixel ratio read point at :2137; the projection receiver stays wording only at this point, no device pixel ratio value is read against production values"
+ acts395.append("dprread_wording")
+ var ppres395: bool = rd395.has("p_in")
+ pres395["p_present"] = ppres395
+ out395["p_present"] = ppres395
+ acts395.append("p_present")
+ if not ppres395:
+  var fmp395: Dictionary = _drawvillages_fail_v395(failed395, pres395)
+  fmp395["bad_field_out"] = "p_in"
+  return fmp395
+ if typeof(rd395["p_in"]) != TYPE_DICTIONARY:
+  var fmp395b: Dictionary = _drawvillages_fail_v395(failed395, pres395)
+  fmp395b["bad_field_out"] = "p_in"
+  return fmp395b
+ var pdict395: Dictionary = rd395["p_in"] as Dictionary
+ out395["p_in"] = _drawvillages_copy_v395(pdict395)
+ acts395.append("p_in")
+ var dprpres395: bool = pdict395.has("dpr")
+ var dprval395 = null
+ if dprpres395:
+  dprval395 = _drawvillages_copy_v395(pdict395["dpr"])
+ out395["dpr_present"] = dprpres395
+ acts395.append("dpr_present")
+ out395["dpr_in"] = dprval395
+ acts395.append("dpr_in")
+ out395["loop_wording"] = "villages loop wording only at the literal villages loop point at :2138; the VILLAGES production list name stays wording only with no datum recorded for it, the v entry stays wording only, no loop runs and no village entry is chosen against production values"
+ acts395.append("loop_wording")
+ out395["cityskip_wording"] = "city skip wording only at the literal city skip point at :2139; no village city field is read and no skip branch is chosen against production values"
+ acts395.append("cityskip_wording")
+ out395["projx_wording"] = "first projection wording only at the literal first projection point at :2139; the v.x mention stays wording only, no projection call runs against production values and no projected village coordinate is computed"
+ acts395.append("projx_wording")
+ var pxpres395: bool = pdict395.has("X")
+ var pxval395 = null
+ if pxpres395:
+  pxval395 = _drawvillages_copy_v395(pdict395["X"])
+ out395["px_present"] = pxpres395
+ acts395.append("px_present")
+ out395["px_in"] = pxval395
+ acts395.append("px_in")
+ out395["projy_wording"] = "second projection wording only at the literal second projection point at :2139; the v.z mention stays wording only, no projection call runs against production values and no projected village coordinate is computed"
+ acts395.append("projy_wording")
+ var pypres395: bool = pdict395.has("Y")
+ var pyval395 = null
+ if pypres395:
+  pyval395 = _drawvillages_copy_v395(pdict395["Y"])
+ out395["py_present"] = pypres395
+ acts395.append("py_present")
+ out395["py_in"] = pyval395
+ acts395.append("py_in")
+ out395["radius_wording"] = "radius derivation wording only at the literal radius derivation point at :2139; the v.R mention stays wording only, no radius fallback is chosen against production values and no projected radius is computed"
+ acts395.append("radius_wording")
+ out395["datum_radius_fallback_out"] = 64
+ acts395.append("datum_radius_fallback_out")
+ var pspres395: bool = pdict395.has("s")
+ var psval395 = null
+ if pspres395:
+  psval395 = _drawvillages_copy_v395(pdict395["s"])
+ out395["ps_present"] = pspres395
+ acts395.append("ps_present")
+ out395["ps_in"] = psval395
+ acts395.append("ps_in")
+ out395["guard_wording"] = "visibility guard wording only at the literal visibility guard point at :2140; no visibility comparison runs, no guard branch is chosen and no skip runs against production values"
+ acts395.append("guard_wording")
+ var pwpres395: bool = pdict395.has("W")
+ var pwval395 = null
+ if pwpres395:
+  pwval395 = _drawvillages_copy_v395(pdict395["W"])
+ out395["pw_present"] = pwpres395
+ acts395.append("pw_present")
+ out395["pw_in"] = pwval395
+ acts395.append("pw_in")
+ var phpres395: bool = pdict395.has("H")
+ var phval395 = null
+ if phpres395:
+  phval395 = _drawvillages_copy_v395(pdict395["H"])
+ out395["ph_present"] = phpres395
+ acts395.append("ph_present")
+ out395["ph_in"] = phval395
+ acts395.append("ph_in")
+ out395["datum_guard_xneg_out"] = 80
+ acts395.append("datum_guard_xneg_out")
+ out395["datum_guard_yneg_out"] = 40
+ acts395.append("datum_guard_yneg_out")
+ out395["datum_guard_xpos_out"] = 80
+ acts395.append("datum_guard_xpos_out")
+ out395["datum_guard_ypos_out"] = 40
+ acts395.append("datum_guard_ypos_out")
+ out395["circleblock_wording"] = "village circle block wording only at the literal village circle threshold point at :2141; no threshold comparison runs and no circle branch is chosen against production values"
+ acts395.append("circleblock_wording")
+ out395["datum_circle_threshold_out"] = 9
+ acts395.append("datum_circle_threshold_out")
+ out395["beginpath_wording"] = "village circle path begin wording only at the literal village circle path begin point at :2141; no path is begun against production values apart from the g_in substitute consulted at this point"
+ acts395.append("beginpath_wording")
+ var gpres395: bool = rd395.has("g_in")
+ pres395["g_present"] = gpres395
+ out395["g_present"] = gpres395
+ acts395.append("g_present")
+ if not gpres395:
+  var fmg395: Dictionary = _drawvillages_fail_v395(failed395, pres395)
+  fmg395["bad_field_out"] = "g_in"
+  return fmg395
+ if typeof(rd395["g_in"]) != TYPE_DICTIONARY:
+  var fmg395b: Dictionary = _drawvillages_fail_v395(failed395, pres395)
+  fmg395b["bad_field_out"] = "g_in"
+  return fmg395b
+ var gdict395: Dictionary = rd395["g_in"] as Dictionary
+ out395["g_in"] = _drawvillages_copy_v395(gdict395)
+ acts395.append("g_in")
+ out395["datum_arc_start_out"] = 0
+ acts395.append("datum_arc_start_out")
+ out395["arc_wording"] = "village circle arc wording only at the literal village circle arc point at :2141; the TAU production name stays wording only with no datum recorded for it, no arc is drawn and no circle argument is computed against production values"
+ acts395.append("arc_wording")
+ out395["circlefillstyle_wording"] = "village circle fill colour setting wording only at the literal village circle fill colour setting point at :2141; no context field is set against production values"
+ acts395.append("circlefillstyle_wording")
+ out395["datum_circle_fill_out"] = "rgba(236,222,186,.8)"
+ acts395.append("datum_circle_fill_out")
+ out395["circlefill_wording"] = "village circle fill wording only at the literal village circle fill point at :2141; no fill runs against production values"
+ acts395.append("circlefill_wording")
+ out395["dash_wording"] = "village circle dash setting wording only at the literal village circle dash setting point at :2141; the repeated dpr mention stays wording only from the dpr substitute consulted at :2137, no dash pattern is set against production values"
+ acts395.append("dash_wording")
+ out395["datum_dash1_out"] = 3
+ acts395.append("datum_dash1_out")
+ out395["datum_dash2_out"] = 2.5
+ acts395.append("datum_dash2_out")
+ out395["strokestyle_wording"] = "village circle stroke colour setting wording only at the literal village circle stroke colour setting point at :2141; no context field is set against production values"
+ acts395.append("strokestyle_wording")
+ out395["datum_circle_stroke_out"] = "rgba(110,78,40,.8)"
+ acts395.append("datum_circle_stroke_out")
+ out395["linewidth_wording"] = "village circle line width setting wording only at the literal village circle line width point at :2141; the Math production name stays wording only with no datum recorded for it, no line width is fixed and no maximum is computed against production values"
+ acts395.append("linewidth_wording")
+ out395["datum_linewidth_floor_out"] = 1
+ acts395.append("datum_linewidth_floor_out")
+ out395["datum_linewidth_factor_out"] = 1.1
+ acts395.append("datum_linewidth_factor_out")
+ out395["circlestroke_wording"] = "village circle stroke wording only at the literal village circle stroke point at :2141; no stroke runs against production values"
+ acts395.append("circlestroke_wording")
+ out395["dashreset_wording"] = "village circle dash reset wording only at the literal village circle dash reset point at :2141; no dash pattern is reset against production values"
+ acts395.append("dashreset_wording")
+ out395["datum_dash_reset_out"] = []
+ acts395.append("datum_dash_reset_out")
+ out395["iconsize_wording"] = "village icon size derivation wording only at the literal village icon size point at :2142; the cl production name stays wording only with no datum recorded for it, the repeated dpr mention stays wording only, no clamp computation runs and no icon size is computed against production values"
+ acts395.append("iconsize_wording")
+ out395["datum_icon_rfactor_out"] = 0.32
+ acts395.append("datum_icon_rfactor_out")
+ out395["datum_icon_floor_factor_out"] = 3.6
+ acts395.append("datum_icon_floor_factor_out")
+ out395["datum_icon_ceil_factor_out"] = 9
+ acts395.append("datum_icon_ceil_factor_out")
+ out395["viliconcall_wording"] = "vilIcon call wording only at the literal vilIcon call point at :2142; the vilIcon production helper name and the repeated context receiver stay wording only with no call run and no icon argument computed against production values"
+ acts395.append("viliconcall_wording")
+ out395["placedpush_wording"] = "placed push wording only at the literal placed push point at :2142; the guarded repeated projection receiver stays wording only at this point, no placed record is pushed and no placed field is computed against production values"
+ acts395.append("placedpush_wording")
+ var pplacedpres395: bool = pdict395.has("placed")
+ var pplacedval395 = null
+ if pplacedpres395:
+  pplacedval395 = _drawvillages_copy_v395(pdict395["placed"])
+ out395["pplaced_present"] = pplacedpres395
+ acts395.append("pplaced_present")
+ out395["pplaced_in"] = pplacedval395
+ acts395.append("pplaced_in")
+ out395["datum_placed_x0factor_out"] = 1.6
+ acts395.append("datum_placed_x0factor_out")
+ out395["datum_placed_y0factor_out"] = 1.4
+ acts395.append("datum_placed_y0factor_out")
+ out395["datum_placed_x1factor_out"] = 1.6
+ acts395.append("datum_placed_x1factor_out")
+ var labelspres395: bool = rd395.has("labels_in")
+ var labelsval395 = null
+ if labelspres395:
+  labelsval395 = _drawvillages_copy_v395(rd395["labels_in"])
+ out395["labels_present"] = labelspres395
+ acts395.append("labels_present")
+ out395["labels_in"] = labelsval395
+ acts395.append("labels_in")
+ out395["labelpush_wording"] = "village label push wording only at the literal village label push point at :2143; the v.name, v.x and v.z mentions, the Math production name at the dy derivation point and the INK production name at the label colour point stay wording only with no datum recorded for any of them, no label is pushed and no label field is computed against production values"
+ acts395.append("labelpush_wording")
+ out395["datum_label_dy_kfactor_out"] = 1.4
+ acts395.append("datum_label_dy_kfactor_out")
+ out395["datum_label_dy_offset_out"] = 9
+ acts395.append("datum_label_dy_offset_out")
+ out395["datum_label_size_out"] = 10.5
+ acts395.append("datum_label_size_out")
+ out395["datum_label_pri_out"] = 1
+ acts395.append("datum_label_pri_out")
+ out395["datum_label_w_out"] = 700
+ acts395.append("datum_label_w_out")
+ out395["loopclose_wording"] = "villages loop close wording only at the literal loop close point at :2144; no loop iteration runs against production values"
+ acts395.append("loopclose_wording")
+ out395["end_wording"] = "helper end wording only at the literal helper close point at :2145; the drawVillages helper has no return statement and no helper return value is produced against production values"
+ acts395.append("end_wording")
+ out395["next_wording"] = "following bound wording only; the names comment at :2146 and the placeLabels helper from :2147 onward stay unexecuted in this slice and no names comment wording, placeLabels helper, NJ declaration or kash helper step is built or recorded"
+ acts395.append("next_wording")
+ out395["bad_field_out"] = null
+ out395["actions"] = acts395
+ return out395
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
