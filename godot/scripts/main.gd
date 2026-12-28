@@ -62682,6 +62682,199 @@ func _drawtrees_plan_v379(rec379) -> Dictionary:
  out379["actions"] = acts379
  return out379
 
+func _poly_copy_v380(v380):
+ if typeof(v380) == TYPE_DICTIONARY:
+  return (v380 as Dictionary).duplicate(true)
+ if typeof(v380) == TYPE_ARRAY:
+  return (v380 as Array).duplicate(true)
+ return v380
+func _poly_fail_v380(failed380: Dictionary, pres380: Dictionary) -> Dictionary:
+ var out380f: Dictionary = failed380.duplicate(true)
+ var keys380: Array = ["pts_present", "p_present"]
+ for k380 in keys380:
+  if pres380.has(k380):
+   out380f[k380] = pres380[k380]
+ out380f["actions"] = []
+ return out380f
+func _poly_plan_v380(rec380) -> Dictionary:
+# poly helper alone at part-002:2018-2022 as one caller-record connected plan, batch 380, slice 272.
+# Prior bounds: the drawTrees helper alone at :2006-2015 (batch 379, slice 271), the treeIcon helper alone at :1980-2005 (batch 378, slice 270), the sprites helper alone at :1974-1979 (batch 377, slice 269), the treesIndexed helper alone at :1968-1972 (batch 376, slice 268), the treesExact helper alone at :1960-1967 (batch 375, slice 267), the forestBuild helper alone at :1948-1958 (batch 374, slice 266), the tdNat helper alone at :1938-1947 (batch 373, slice 265), the tdNatCells helper alone at :1929-1937 (batch 372, slice 264), the tdOld helper alone at :1923-1927 (batch 371, slice 263), the tdAdd helper alone at :1917-1922 (batch 370, slice 262), the tdInit helper alone at :1912-1916 (batch 369, slice 261), the GC and BK declarations alone at :1911 (batch 368, slice 260), the old tree helper alone at :1895-1910 (batch 367, slice 259), the trees section opening alone at :1891-1894 (batch 366, slice 258), the terrain drawing helper alone at :1877-1889 (batch 365, slice 257), the world blit helper alone at :1871-1876 (batch 364, slice 256), tileRun alone at :1866-1869 (batch 363, slice 255), and every earlier bound preserved. The drawn layers comment at :2017 remains a boundary note only. Following bound: the drawRoads helper from :2023 onward, never executed here.
+# Executor decision on grouping, settled before writing: the poly helper at :2018-2022 stays alone as proposed, because it is one complete function declaration with no declaration line bound immediately before it apart from the drawn layers comment at :2017 remaining a boundary note and the already recorded drawTrees helper at :2006-2015, on the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378 and 379 and the declarations-alone precedents of batches 360, 366 and 368; grouping with the drawRoads helper at :2023-2029 is declined with this reason recorded before writing as the sole documented alternative, because poly and drawRoads are consecutive drawing helpers with no declaration line, blank line or comment between them apart from drawRoads itself, but drawRoads is the road drawing loop consuming the context and projection arguments and the world roads data with its casing widths, centre widths and dash strokes rather than the points and flat arguments poly the generic polygon path builder consumes, with the following bound remaining the drawRoads helper from :2023 on the adopted alone scope (the city data comment at :2030 and the RINGS0 and THRU0 declarations at :2031 with cityData from :2032 on the grouped scope).
+# Executor decision on binding substitutes, settled before writing: no substitute is taken for poly, drawRoads, drawTrees, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name, and every production step stays wording only in literal order except the recorded caller substitutes g_in, flat_in, pts_in, fp0_in, fp1_in, p_in, np0_in and np1_in and the chain fields X and Y consulted only at the literal points below; any such production name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349 and batch 331 precedents. Every modelling step is on recorded copies only and never modifies the caller record.
+# Argument modelling, settled before writing: the context substitute g_in is consulted at the literal begin path point at :2019 with presence and deep copy only and no closure, because no datum field inside the context is consulted by poly and the path method steps stay wording only. The flat substitute flat_in is consulted at the literal flat branch point at :2020 with presence and deep copy only and no shape rule and no closure, because no branch is selected in this plan. The points substitute pts_in is consulted at the literal points length receiver point at :2020 on an array receiver only, that points receiver closure being one documented deviation in this slice, because the length read and both loop walks hang off that receiver. The flat pair substitutes fp0_in and fp1_in are consulted at their literal flat entry points at :2020 with presence and deep copy only. The projection substitute p_in is consulted at the literal first projection call point at :2020 on a dictionary receiver only, that projection receiver closure being the second documented deviation, because the X and Y fields hang off that chain; its chain fields X and Y are consulted at their literal points with presence and deep copy only and no shape rule. The nested entry substitutes np0_in and np1_in are consulted at their literal nested entry points at :2021 with presence and deep copy only. No begin path, points length walk, flat or nested projection, move, line or flat branch selection is executed by this plan; all stay wording only below in literal order.
+# Computation modelling, settled before writing: the begin path step, the flat branch with its two entry walk, pair projections, move or line choice and step of two, and the nested branch with its point record walk, entry projections and move or line choice stay wording only in literal order with every literal constant recorded as data only at its literal point (the flat next offset 1, the flat step 2, the nested first index 0 and the nested second index 1); no path is begun, no points length is walked, no flat or nested point is projected, no move or line step runs and no branch is chosen against caller substitutes or production values, apart from the wording inside the poly helper itself. The following-bound wording records only that the drawRoads helper from :2023 onward stays unexecuted in this slice.
+# Failed-template decision: the failed template keeps only the pts_present and p_present presence scalars registered to the consultation points with empty actions, reachable solely on the two documented receiver closures above (an absent or non-array pts_in at the points length receiver point at :2020 with bad_field_out recorded as pts_in, or an absent or non-dictionary p_in at the first projection call point at :2020 with bad_field_out recorded as p_in), following the batch 369 chain pattern and the batch 348 and batch 349 failed-template shapes; the sole other failure-shaped return is the no_record branch for a non-dictionary caller record. No production read or write on poly, drawRoads, drawTrees, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name beyond recorded caller data occurs, and nothing from the drawRoads helper at :2023 onward is included. The sole documented deviations are the two receiver closures at :2020, points where no caller value is consulted beyond presence and deep copy apart from the receiver points.
+ var failed380: Dictionary = {}
+ failed380["branch"] = "poly_failed"
+ failed380["ok"] = true
+ failed380["result"] = false
+ failed380["decl_wording"] = null
+ failed380["beginpath_wording"] = null
+ failed380["g_present"] = null
+ failed380["g_in"] = null
+ failed380["flatbranch_wording"] = null
+ failed380["flat_present"] = null
+ failed380["flat_in"] = null
+ failed380["pts_present"] = null
+ failed380["pts_in"] = null
+ failed380["fp0_present"] = null
+ failed380["fp0_in"] = null
+ failed380["p_present"] = null
+ failed380["p_in"] = null
+ failed380["px_present"] = null
+ failed380["px_in"] = null
+ failed380["fp1_present"] = null
+ failed380["fp1_in"] = null
+ failed380["datum_offset_out"] = null
+ failed380["py_present"] = null
+ failed380["py_in"] = null
+ failed380["flatproject_wording"] = null
+ failed380["datum_step_out"] = null
+ failed380["nestedbranch_wording"] = null
+ failed380["np0_present"] = null
+ failed380["np0_in"] = null
+ failed380["datum_index0_out"] = null
+ failed380["np1_present"] = null
+ failed380["np1_in"] = null
+ failed380["datum_index1_out"] = null
+ failed380["nestedproject_wording"] = null
+ failed380["close_wording"] = null
+ failed380["next_wording"] = null
+ failed380["bad_field_out"] = null
+ failed380["actions"] = []
+ if typeof(rec380) != TYPE_DICTIONARY:
+  var nr380: Dictionary = failed380.duplicate(true)
+  nr380["ok"] = false
+  nr380["branch"] = "no_record"
+  return nr380
+ var rd380: Dictionary = rec380 as Dictionary
+ var pres380: Dictionary = {}
+ var out380: Dictionary = failed380.duplicate(true)
+ out380["branch"] = "poly_recorded"
+ out380["result"] = true
+ out380["ok"] = true
+ var acts380: Array = []
+ out380["decl_wording"] = "poly helper declaration wording only at part-002:2018-2022; the poly binding is never executed against production values and no binding substitute is taken for it"
+ acts380.append("decl_wording")
+ out380["beginpath_wording"] = "begin path wording only at the literal begin path step at :2019; no production path is begun and the context datum is recorded as caller data only at that point"
+ acts380.append("beginpath_wording")
+ var g_pres380: bool = rd380.has("g_in")
+ var g_val380 = null
+ if g_pres380:
+  g_val380 = _poly_copy_v380(rd380["g_in"])
+ out380["g_present"] = g_pres380
+ acts380.append("g_present")
+ out380["g_in"] = g_val380
+ acts380.append("g_in")
+ out380["flatbranch_wording"] = "flat branch wording only at the literal flat branch step at :2020; no branch is selected and no flat points walk runs apart from the wording inside the poly helper itself"
+ acts380.append("flatbranch_wording")
+ var flat_pres380: bool = rd380.has("flat_in")
+ var flat_val380 = null
+ if flat_pres380:
+  flat_val380 = _poly_copy_v380(rd380["flat_in"])
+ out380["flat_present"] = flat_pres380
+ acts380.append("flat_present")
+ out380["flat_in"] = flat_val380
+ acts380.append("flat_in")
+ var pts_pres380: bool = rd380.has("pts_in")
+ pres380["pts_present"] = pts_pres380
+ out380["pts_present"] = pts_pres380
+ acts380.append("pts_present")
+ if not pts_pres380:
+  var ffts380: Dictionary = _poly_fail_v380(failed380, pres380)
+  ffts380["bad_field_out"] = "pts_in"
+  return ffts380
+ if typeof(rd380["pts_in"]) != TYPE_ARRAY:
+  var ffts380b: Dictionary = _poly_fail_v380(failed380, pres380)
+  ffts380b["bad_field_out"] = "pts_in"
+  return ffts380b
+ out380["pts_in"] = _poly_copy_v380(rd380["pts_in"])
+ acts380.append("pts_in")
+ var fp0_pres380: bool = rd380.has("fp0_in")
+ var fp0_val380 = null
+ if fp0_pres380:
+  fp0_val380 = _poly_copy_v380(rd380["fp0_in"])
+ out380["fp0_present"] = fp0_pres380
+ acts380.append("fp0_present")
+ out380["fp0_in"] = fp0_val380
+ acts380.append("fp0_in")
+ var p_pres380: bool = rd380.has("p_in")
+ pres380["p_present"] = p_pres380
+ out380["p_present"] = p_pres380
+ acts380.append("p_present")
+ if not p_pres380:
+  var ffp380: Dictionary = _poly_fail_v380(failed380, pres380)
+  ffp380["bad_field_out"] = "p_in"
+  return ffp380
+ if typeof(rd380["p_in"]) != TYPE_DICTIONARY:
+  var ffp380b: Dictionary = _poly_fail_v380(failed380, pres380)
+  ffp380b["bad_field_out"] = "p_in"
+  return ffp380b
+ var p380: Dictionary = rd380["p_in"] as Dictionary
+ out380["p_in"] = _poly_copy_v380(p380)
+ acts380.append("p_in")
+ var px_pres380: bool = p380.has("X")
+ var px_val380 = null
+ if px_pres380:
+  px_val380 = _poly_copy_v380(p380["X"])
+ out380["px_present"] = px_pres380
+ acts380.append("px_present")
+ out380["px_in"] = px_val380
+ acts380.append("px_in")
+ var fp1_pres380: bool = rd380.has("fp1_in")
+ var fp1_val380 = null
+ if fp1_pres380:
+  fp1_val380 = _poly_copy_v380(rd380["fp1_in"])
+ out380["fp1_present"] = fp1_pres380
+ acts380.append("fp1_present")
+ out380["fp1_in"] = fp1_val380
+ acts380.append("fp1_in")
+ out380["datum_offset_out"] = 1
+ acts380.append("datum_offset_out")
+ var py_pres380: bool = p380.has("Y")
+ var py_val380 = null
+ if py_pres380:
+  py_val380 = _poly_copy_v380(p380["Y"])
+ out380["py_present"] = py_pres380
+ acts380.append("py_present")
+ out380["py_in"] = py_val380
+ acts380.append("py_in")
+ out380["flatproject_wording"] = "flat projection wording only at the literal flat projection step at :2020; no point pair is projected and no move or line step runs at any position"
+ acts380.append("flatproject_wording")
+ out380["datum_step_out"] = 2
+ acts380.append("datum_step_out")
+ out380["nestedbranch_wording"] = "nested branch wording only at the literal nested branch step at :2021; no branch is selected and no nested points walk runs apart from the wording inside the poly helper itself"
+ acts380.append("nestedbranch_wording")
+ var np0_pres380: bool = rd380.has("np0_in")
+ var np0_val380 = null
+ if np0_pres380:
+  np0_val380 = _poly_copy_v380(rd380["np0_in"])
+ out380["np0_present"] = np0_pres380
+ acts380.append("np0_present")
+ out380["np0_in"] = np0_val380
+ acts380.append("np0_in")
+ out380["datum_index0_out"] = 0
+ acts380.append("datum_index0_out")
+ var np1_pres380: bool = rd380.has("np1_in")
+ var np1_val380 = null
+ if np1_pres380:
+  np1_val380 = _poly_copy_v380(rd380["np1_in"])
+ out380["np1_present"] = np1_pres380
+ acts380.append("np1_present")
+ out380["np1_in"] = np1_val380
+ acts380.append("np1_in")
+ out380["datum_index1_out"] = 1
+ acts380.append("datum_index1_out")
+ out380["nestedproject_wording"] = "nested projection wording only at the literal nested projection step at :2021; no point record is projected and no move or line step runs at any position"
+ acts380.append("nestedproject_wording")
+ out380["close_wording"] = "closing wording only at the literal helper closing brace; no production polygon path is returned or recorded"
+ acts380.append("close_wording")
+ out380["next_wording"] = "following bound wording only; the drawRoads helper from part-002:2023 onward stays unexecuted in this slice and no road drawing or layer path is built or recorded"
+ acts380.append("next_wording")
+ out380["bad_field_out"] = null
+ out380["actions"] = acts380
+ return out380
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
