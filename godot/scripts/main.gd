@@ -65325,6 +65325,707 @@ func _lmicon_plan_v392(rec392) -> Dictionary:
  out392["actions"] = acts392
  return out392
 
+func _drawcity_copy_v393(v393):
+ if typeof(v393) == TYPE_DICTIONARY:
+  return (v393 as Dictionary).duplicate(true)
+ if typeof(v393) == TYPE_ARRAY:
+  return (v393 as Array).duplicate(true)
+ return v393
+func _drawcity_fail_v393(failed393: Dictionary, pres393: Dictionary) -> Dictionary:
+ var out393f: Dictionary = failed393.duplicate(true)
+ var keys393: Array = ["p_present", "g_present"]
+ for k393 in keys393:
+  if pres393.has(k393):
+   out393f[k393] = pres393[k393]
+ out393f["actions"] = []
+ return out393f
+func _drawcity_plan_v393(rec393) -> Dictionary:
+# drawCity helper alone at part-002:2086-2129 as one caller-record connected plan, batch 393, slice 285.
+# Prior bounds: the lmIcon helper alone at :2074-2085 (batch 392, slice 284), the badge helper alone at :2073 (batch 391, slice 283), the horseHead helper alone at :2066-2072 (batch 390, slice 282), the domeIcon helper alone at :2061-2065 (batch 389, slice 281), the cityIcon helper alone at :2055-2060 (batch 388, slice 280), the circ helper alone at :2054 (batch 387, slice 279), the landmarks helper alone at :2042-2053 (batch 386, slice 278), the stables helper alone at :2039-2041 (batch 385, slice 277), the CP declaration alone at :2038 (batch 384, slice 276), the cityData helper alone at :2032-2037 (batch 383, slice 275), the RINGS0 and THRU0 declarations alone at :2031 (batch 382, slice 274), the drawRoads helper alone at :2023-2029 (batch 381, slice 273), the poly helper alone at :2018-2022 (batch 380, slice 272), the drawTrees helper alone at :2006-2015 (batch 379, slice 271), the treeIcon helper alone at :1980-2005 (batch 378, slice 270), the sprites helper alone at :1974-1979 (batch 377, slice 269), the treesIndexed helper alone at :1968-1972 (batch 376, slice 268) and every earlier bound preserved. Following bound: the vilIcon helper from :2130 onward, never executed here.
+# Executor decision on grouping, settled before writing: the drawCity helper at :2086-2129 stays alone as proposed, because it is one complete function declaration spanning :2086-2129 with no declaration line bound immediately before it apart from the already recorded lmIcon helper at :2074-2085 in batch 392, on the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 383, 384, 385, 386, 387, 388, 389, 390, 391 and 392 and the declarations-alone precedents of batches 360, 366, 368 and 382; grouping with the vilIcon helper at :2130-2135 is declined with this reason recorded before writing as the sole documented alternative, because vilIcon is the next complete function declaration after the drawCity helper closes apart from vilIcon itself, but vilIcon is the separate village icon helper consuming a context, a position and a size with its houses offset loop rather than the context, projection and labels arguments the drawCity helper consumes, with the following bound remaining the vilIcon helper from :2130 on the adopted alone scope (the drawVillages helper from :2136 on the grouped scope).
+# Executor decision on binding substitutes, settled before writing: no substitute is taken for drawCity, vilIcon, drawVillages, lmIcon, badge, horseHead, domeIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, GOLD, GOLD_L, NAVY, BROWN, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name, and every production step stays wording only in literal order except the recorded caller substitutes p_in, g_in and labels_in and the chain fields s, X, Y, dpr, W, H and placed inside p_in consulted only at the literal points below; the production CITY, CITY_WR, CITYV, WORLD, GOLD, GOLD_L, BROWN, D2R, TAU, Math, cl, cityData, cityIcon, circ, CP, poly, lmIcon, landmarks, RINGS0 and THRU0 names at their points stay wording only with no datum recorded for any of them and no call run, and any such production name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349 and batch 331 precedents. Every modelling step is on recorded copies only and never modifies the caller record.
+# Argument modelling, settled before writing: the projection substitute p_in is consulted first at the literal projected radius point at :2087 on a dictionary receiver only, that receiver closure being a documented deviation in this slice, because the projection scale, projection calls and device pixel ratio at :2087 and every later projection dereference hang off that receiver unguardedly; inside it the s field is consulted at the literal projection scale point, the X field at the literal first projection point, the Y field at the literal second projection point and the dpr field at the literal device pixel ratio point, all at :2087, the W field at the literal visibility guard point and the H field at its second guard point, both at :2088, and the placed field at the literal placed push point at :2125, each with presence and deep copy only and no further closure, and every repeated projection mention stays wording only. The labels substitute labels_in is consulted at the literal small city guarded label point at :2089 with presence and deep copy only and no closure, because every labels mention in the helper is guarded, and the repeated labels mentions stay wording only. The context substitute g_in is consulted at the literal first ground fill colour setting point at :2091 on a dictionary receiver only, that receiver closure being the second documented deviation, because that fill colour setting and every later context field setting and drawing call dereference the context receiver unguardedly; the repeated context mentions at the cityIcon and circ call points and at every later call stay wording only. A missing s, X, Y, dpr, W, H, placed or labels record records presence false with a null datum and is not a failure, and no branch is chosen: the visibility guard, the small city branch and its return, the detail block, the strips branch and its fallback loops, the units block, the tower gate skip, the gate and landmark label branches, the small landmark skip and the final label are modelled as wording only in literal order and none is selected against caller substitutes or production values.
+# Computation modelling, settled before writing: the drawCity declaration, the city position and radius reads, the projected radius derivation, the visibility guard, the small city branch with its icon call, label push and return, the city data and hill reads, the three ground circles with their fill colour settings and fills, the ground rectangle settings and fill and stroke, the detail block with its colour list and nested loops and cell rectangles, the line join and line cap settings, the strips read and branch with both strips loops, the fallback rings and through streets loops, the units block with its style settings and units loop, the hill outer circle, the wall comment, the wall circle and highlight strokes, the towers loop with its gate skip and tower steps, the gate names map, the gates loop with its transform, style, outer and inner shapes and label pushes, the landmarks comment, the landmark size derivation, the landmarks loop with its market or plaza branch, small landmark skip, icon calls, placed pushes and label pushes, the final city label, the helper end and the following bound stay wording only in literal order with every literal entry recorded as data only at its literal point; no city position or radius is read, no projection runs, no visibility comparison runs, no cityIcon, circ, CP, poly, lmIcon, landmarks or cityData call runs, no label is pushed, no path is begun, no circle, rectangle, arc, line or curve is drawn, no fill or stroke runs, no loop runs, no maximum, clamp, cosine or sine computation runs and no drawing point is computed against caller substitutes or production values, apart from the wording inside the drawCity helper itself. The following-bound wording records only that the vilIcon helper from :2130 onward stays unexecuted in this slice.
+# Failed-template decision: the failed template keeps only the p_present and g_present presence scalars registered to their consultation points with empty actions, reachable solely on the two documented receiver closures above (an absent or non-dictionary p_in at the literal projected radius point at :2087 with bad_field_out recorded as p_in, and an absent or non-dictionary g_in at the literal first ground fill colour setting point at :2091 with bad_field_out recorded as g_in), following the batch 369 chain pattern, the batch 372 and batch 374 chain patterns and the batch 348 and batch 349 failed-template shapes; the sole other failure-shaped return is the no_record branch for a non-dictionary caller record. No production read or write on drawCity, vilIcon, drawVillages, lmIcon, badge, horseHead, domeIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, GOLD, GOLD_L, NAVY, BROWN, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name beyond recorded caller data occurs, and nothing from the vilIcon helper at :2130 onward is included. The documented deviations are the two receiver closures at :2087 and :2091, points where no caller value is consulted beyond presence and deep copy apart from the receiver point.
+ var failed393: Dictionary = {}
+ failed393["branch"] = "drawcity_failed"
+ failed393["ok"] = true
+ failed393["result"] = false
+ failed393["decl_wording"] = null
+ failed393["cityreads_wording"] = null
+ failed393["pr_wording"] = null
+ failed393["p_present"] = null
+ failed393["p_in"] = null
+ failed393["ps_present"] = null
+ failed393["ps_in"] = null
+ failed393["projx_wording"] = null
+ failed393["px_present"] = null
+ failed393["px_in"] = null
+ failed393["projy_wording"] = null
+ failed393["py_present"] = null
+ failed393["py_in"] = null
+ failed393["dprread_wording"] = null
+ failed393["dpr_present"] = null
+ failed393["dpr_in"] = null
+ failed393["guard_wording"] = null
+ failed393["pw_present"] = null
+ failed393["pw_in"] = null
+ failed393["ph_present"] = null
+ failed393["ph_in"] = null
+ failed393["small_wording"] = null
+ failed393["datum_small_threshold_out"] = null
+ failed393["datum_small_ir_floor_out"] = null
+ failed393["cityicon_wording"] = null
+ failed393["labels_present"] = null
+ failed393["labels_in"] = null
+ failed393["smalllabel_wording"] = null
+ failed393["datum_small_label_name_out"] = null
+ failed393["datum_small_label_dy_out"] = null
+ failed393["datum_small_label_size_out"] = null
+ failed393["datum_small_label_pri_out"] = null
+ failed393["datum_small_label_col_out"] = null
+ failed393["datum_small_label_w_out"] = null
+ failed393["smallreturn_wording"] = null
+ failed393["citydata_wording"] = null
+ failed393["circ1_wording"] = null
+ failed393["datum_circ1_offset_out"] = null
+ failed393["gfill1_wording"] = null
+ failed393["g_present"] = null
+ failed393["g_in"] = null
+ failed393["datum_circ1_fill_out"] = null
+ failed393["circ1fill_wording"] = null
+ failed393["circ2_wording"] = null
+ failed393["datum_circ2_radius_out"] = null
+ failed393["circ2fillstyle_wording"] = null
+ failed393["datum_circ2_fill_out"] = null
+ failed393["circ2fill_wording"] = null
+ failed393["hillcirc_wording"] = null
+ failed393["datum_hill_fallback_out"] = null
+ failed393["hillfillstyle_wording"] = null
+ failed393["datum_hill_fill_out"] = null
+ failed393["hillfill_wording"] = null
+ failed393["groundrect_wording"] = null
+ failed393["datum_ground_fill_out"] = null
+ failed393["datum_ground_stroke_out"] = null
+ failed393["datum_ground_lw_floor_out"] = null
+ failed393["datum_ground_lw_factor_out"] = null
+ failed393["datum_ground_rect_dx_out"] = null
+ failed393["datum_ground_rect_dy_out"] = null
+ failed393["datum_ground_rect_w_out"] = null
+ failed393["datum_ground_rect_h_out"] = null
+ failed393["groundfillstroke_wording"] = null
+ failed393["detailblock_wording"] = null
+ failed393["datum_detail_threshold_out"] = null
+ failed393["datum_detail_cols_out"] = null
+ failed393["datum_detail_n0_out"] = null
+ failed393["detailloop_wording"] = null
+ failed393["datum_detail_rz_start_out"] = null
+ failed393["datum_detail_rz_end_out"] = null
+ failed393["datum_detail_rz_step_out"] = null
+ failed393["datum_detail_rx_start_out"] = null
+ failed393["datum_detail_rx_end_out"] = null
+ failed393["datum_detail_rx_step_out"] = null
+ failed393["detailcell_wording"] = null
+ failed393["datum_detail_cell_w_out"] = null
+ failed393["datum_detail_cell_h_out"] = null
+ failed393["datum_detail_col_factor_out"] = null
+ failed393["datum_detail_col_mod_out"] = null
+ failed393["linejoin_wording"] = null
+ failed393["datum_linejoin_out"] = null
+ failed393["linecap_wording"] = null
+ failed393["datum_linecap_out"] = null
+ failed393["stripsread_wording"] = null
+ failed393["stripsbranch_wording"] = null
+ failed393["strips1_wording"] = null
+ failed393["datum_strips1_stroke_out"] = null
+ failed393["datum_strips1_lw_add_out"] = null
+ failed393["datum_strips1_lw_floor_factor_out"] = null
+ failed393["strips2_wording"] = null
+ failed393["datum_strips2_stroke_out"] = null
+ failed393["datum_strips2_lw_floor_out"] = null
+ failed393["fallbackrings_wording"] = null
+ failed393["datum_fb_ring_stroke_out"] = null
+ failed393["datum_fb_ring_lw_add_out"] = null
+ failed393["datum_fb_ring_lw_floor_factor_out"] = null
+ failed393["datum_fb_ring_stroke2_out"] = null
+ failed393["datum_fb_ring_lw2_floor_out"] = null
+ failed393["fbthru_wording"] = null
+ failed393["datum_fb_thru_stroke_out"] = null
+ failed393["datum_fb_thru_lw_floor_out"] = null
+ failed393["unitsblock_wording"] = null
+ failed393["datum_units_threshold_out"] = null
+ failed393["unitsstyle_wording"] = null
+ failed393["datum_units_fill_out"] = null
+ failed393["datum_units_stroke_out"] = null
+ failed393["datum_units_lw_floor_out"] = null
+ failed393["datum_units_lw_factor_out"] = null
+ failed393["unitsloop_wording"] = null
+ failed393["datum_units_stroke_threshold_out"] = null
+ failed393["hillouter_wording"] = null
+ failed393["datum_hillouter_radius_out"] = null
+ failed393["datum_hillouter_lw_factor1_out"] = null
+ failed393["datum_hillouter_lw_factor2_out"] = null
+ failed393["wallcomment_wording"] = null
+ failed393["wallcirc_wording"] = null
+ failed393["datum_wall_stroke_out"] = null
+ failed393["datum_wall_lw_factor1_out"] = null
+ failed393["datum_wall_lw_factor2_out"] = null
+ failed393["wallstroke2_wording"] = null
+ failed393["datum_wall2_stroke_out"] = null
+ failed393["datum_wall2_lw_factor1_out"] = null
+ failed393["datum_wall2_lw_factor2_out"] = null
+ failed393["towersloop_wording"] = null
+ failed393["datum_tower_count_out"] = null
+ failed393["datum_tower_start_out"] = null
+ failed393["datum_tower_offset_out"] = null
+ failed393["datum_tower_angle_step_out"] = null
+ failed393["datum_tower_skip_angles_out"] = null
+ failed393["datum_tower_skip_out"] = null
+ failed393["towerstep_wording"] = null
+ failed393["datum_tower_fill_out"] = null
+ failed393["datum_tower_arc_start_out"] = null
+ failed393["datum_tower_radius_factor1_out"] = null
+ failed393["datum_tower_radius_factor2_out"] = null
+ failed393["gnmap_wording"] = null
+ failed393["datum_gn_angles_out"] = null
+ failed393["datum_gn_east_out"] = null
+ failed393["datum_gn_north_out"] = null
+ failed393["datum_gn_west_out"] = null
+ failed393["datum_gn_south_out"] = null
+ failed393["gatesloop_wording"] = null
+ failed393["datum_gates_angles_out"] = null
+ failed393["datum_gate_u_factor1_out"] = null
+ failed393["datum_gate_u_factor2_out"] = null
+ failed393["gatesave_wording"] = null
+ failed393["datum_gate_stroke_out"] = null
+ failed393["datum_gate_lw_floor_out"] = null
+ failed393["datum_gate_lw_factor_out"] = null
+ failed393["gateouter_wording"] = null
+ failed393["datum_gate_outer_side_out"] = null
+ failed393["datum_gate_outer_move_y_out"] = null
+ failed393["datum_gate_outer_line_y_out"] = null
+ failed393["datum_gate_outer_top_y_out"] = null
+ failed393["datum_gate_outer_base_y_out"] = null
+ failed393["gateinner_wording"] = null
+ failed393["datum_gate_inner_fill_out"] = null
+ failed393["datum_gate_inner_x_out"] = null
+ failed393["datum_gate_inner_curve_y_out"] = null
+ failed393["datum_gate_inner_end_x_out"] = null
+ failed393["gatelabel_wording"] = null
+ failed393["datum_gate_label_threshold_out"] = null
+ failed393["datum_gate_label_offset_out"] = null
+ failed393["datum_gate_label_size_out"] = null
+ failed393["datum_gate_label_pri_out"] = null
+ failed393["lmcomment_wording"] = null
+ failed393["lmsize_wording"] = null
+ failed393["datum_lm_u_factor_out"] = null
+ failed393["datum_lm_u_min_factor_out"] = null
+ failed393["datum_lm_u_max_factor_out"] = null
+ failed393["lmloop_wording"] = null
+ failed393["market_wording"] = null
+ failed393["datum_market_threshold_out"] = null
+ failed393["datum_market_size_big_out"] = null
+ failed393["datum_market_size_small_out"] = null
+ failed393["datum_market_pri_out"] = null
+ failed393["datum_market_at_out"] = null
+ failed393["smallskip_wording"] = null
+ failed393["datum_smallskip_threshold_out"] = null
+ failed393["lmcall_wording"] = null
+ failed393["datum_lm_palace_factor_out"] = null
+ failed393["datum_lm_placed_y_factor_out"] = null
+ failed393["pplaced_present"] = null
+ failed393["pplaced_in"] = null
+ failed393["lmlabel_wording"] = null
+ failed393["datum_lm_label_threshold_out"] = null
+ failed393["datum_lm_label_main_threshold_out"] = null
+ failed393["datum_lm_label_dy_factor_out"] = null
+ failed393["datum_lm_label_size_big_out"] = null
+ failed393["datum_lm_label_size_small_out"] = null
+ failed393["datum_lm_label_pri_big_out"] = null
+ failed393["datum_lm_label_pri_small_out"] = null
+ failed393["finallabel_wording"] = null
+ failed393["datum_final_label_name_out"] = null
+ failed393["datum_final_label_dy_out"] = null
+ failed393["datum_final_label_size_out"] = null
+ failed393["datum_final_label_pri_out"] = null
+ failed393["datum_final_label_col_out"] = null
+ failed393["datum_final_label_w_out"] = null
+ failed393["end_wording"] = null
+ failed393["next_wording"] = null
+ failed393["bad_field_out"] = null
+ failed393["actions"] = []
+ if typeof(rec393) != TYPE_DICTIONARY:
+  var nr393: Dictionary = failed393.duplicate(true)
+  nr393["ok"] = false
+  nr393["branch"] = "no_record"
+  return nr393
+ var rd393: Dictionary = rec393 as Dictionary
+ var pres393: Dictionary = {}
+ var out393: Dictionary = failed393.duplicate(true)
+ out393["branch"] = "drawcity_recorded"
+ out393["result"] = true
+ out393["ok"] = true
+ var acts393: Array = []
+ out393["decl_wording"] = "drawCity helper declaration wording only at part-002:2086; the drawCity binding is never executed against production values and no binding substitute is taken for it"
+ acts393.append("decl_wording")
+ out393["cityreads_wording"] = "city position and radius read wording only at the literal city position and radius read point at :2087; the CITY and CITY_WR production names stay wording only with no datum recorded for them, no city position or radius is read and no centre or radius value is produced"
+ acts393.append("cityreads_wording")
+ out393["pr_wording"] = "projected radius derivation wording only at the literal projected radius point at :2087; the repeated projection receiver stays wording only at this point, no radius multiplication runs and no projected radius is computed"
+ acts393.append("pr_wording")
+ var ppres393: bool = rd393.has("p_in")
+ pres393["p_present"] = ppres393
+ out393["p_present"] = ppres393
+ acts393.append("p_present")
+ if not ppres393:
+  var fmp393: Dictionary = _drawcity_fail_v393(failed393, pres393)
+  fmp393["bad_field_out"] = "p_in"
+  return fmp393
+ if typeof(rd393["p_in"]) != TYPE_DICTIONARY:
+  var fmp393b: Dictionary = _drawcity_fail_v393(failed393, pres393)
+  fmp393b["bad_field_out"] = "p_in"
+  return fmp393b
+ var pdict393: Dictionary = rd393["p_in"] as Dictionary
+ out393["p_in"] = _drawcity_copy_v393(pdict393)
+ acts393.append("p_in")
+ var pspres393: bool = pdict393.has("s")
+ var psval393 = null
+ if pspres393:
+  psval393 = _drawcity_copy_v393(pdict393["s"])
+ out393["ps_present"] = pspres393
+ acts393.append("ps_present")
+ out393["ps_in"] = psval393
+ acts393.append("ps_in")
+ out393["projx_wording"] = "first projection wording only at the literal first projection point at :2087; no projection call runs against production values and no projected centre coordinate is computed"
+ acts393.append("projx_wording")
+ var pxpres393: bool = pdict393.has("X")
+ var pxval393 = null
+ if pxpres393:
+  pxval393 = _drawcity_copy_v393(pdict393["X"])
+ out393["px_present"] = pxpres393
+ acts393.append("px_present")
+ out393["px_in"] = pxval393
+ acts393.append("px_in")
+ out393["projy_wording"] = "second projection wording only at the literal second projection point at :2087; no projection call runs against production values and no projected centre coordinate is computed"
+ acts393.append("projy_wording")
+ var pypres393: bool = pdict393.has("Y")
+ var pyval393 = null
+ if pypres393:
+  pyval393 = _drawcity_copy_v393(pdict393["Y"])
+ out393["py_present"] = pypres393
+ acts393.append("py_present")
+ out393["py_in"] = pyval393
+ acts393.append("py_in")
+ out393["dprread_wording"] = "device pixel ratio read wording only at the literal device pixel ratio read point at :2087; no device pixel ratio value is read against production values"
+ acts393.append("dprread_wording")
+ var dprpres393: bool = pdict393.has("dpr")
+ var dprval393 = null
+ if dprpres393:
+  dprval393 = _drawcity_copy_v393(pdict393["dpr"])
+ out393["dpr_present"] = dprpres393
+ acts393.append("dpr_present")
+ out393["dpr_in"] = dprval393
+ acts393.append("dpr_in")
+ out393["guard_wording"] = "visibility guard wording only at the literal visibility guard point at :2088; no visibility comparison runs, no guard branch is chosen and no early return runs against production values"
+ acts393.append("guard_wording")
+ var pwpres393: bool = pdict393.has("W")
+ var pwval393 = null
+ if pwpres393:
+  pwval393 = _drawcity_copy_v393(pdict393["W"])
+ out393["pw_present"] = pwpres393
+ acts393.append("pw_present")
+ out393["pw_in"] = pwval393
+ acts393.append("pw_in")
+ var phpres393: bool = pdict393.has("H")
+ var phval393 = null
+ if phpres393:
+  phval393 = _drawcity_copy_v393(pdict393["H"])
+ out393["ph_present"] = phpres393
+ acts393.append("ph_present")
+ out393["ph_in"] = phval393
+ acts393.append("ph_in")
+ out393["small_wording"] = "small city branch wording only at the literal small city comparison point at :2089; no branch is chosen against caller substitutes or production values and every branch stays wording only in literal order"
+ acts393.append("small_wording")
+ out393["datum_small_threshold_out"] = 18
+ acts393.append("datum_small_threshold_out")
+ out393["datum_small_ir_floor_out"] = 8
+ acts393.append("datum_small_ir_floor_out")
+ out393["cityicon_wording"] = "small city icon call wording only at the literal small city icon call point at :2089; the cityIcon production helper name stays wording only with no call run and no icon argument computed"
+ acts393.append("cityicon_wording")
+ var labelspres393: bool = rd393.has("labels_in")
+ var labelsval393 = null
+ if labelspres393:
+  labelsval393 = _drawcity_copy_v393(rd393["labels_in"])
+ out393["labels_present"] = labelspres393
+ acts393.append("labels_present")
+ out393["labels_in"] = labelsval393
+ acts393.append("labels_in")
+ out393["smalllabel_wording"] = "small city label push wording only at the literal small city label push point at :2089; the CITYV production name stays wording only with no datum recorded for it, no label is pushed and no label field is computed"
+ acts393.append("smalllabel_wording")
+ out393["datum_small_label_name_out"] = "مدينة الياسمين"
+ acts393.append("datum_small_label_name_out")
+ out393["datum_small_label_dy_out"] = -10
+ acts393.append("datum_small_label_dy_out")
+ out393["datum_small_label_size_out"] = 12.5
+ acts393.append("datum_small_label_size_out")
+ out393["datum_small_label_pri_out"] = 0
+ acts393.append("datum_small_label_pri_out")
+ out393["datum_small_label_col_out"] = "#6a3c0c"
+ acts393.append("datum_small_label_col_out")
+ out393["datum_small_label_w_out"] = 700
+ acts393.append("datum_small_label_w_out")
+ out393["smallreturn_wording"] = "small city return wording only at the literal small city return point at :2089; no return runs and no helper return value is produced against production values"
+ acts393.append("smallreturn_wording")
+ out393["citydata_wording"] = "city data and hill read wording only at the literal city data and hill read point at :2090; the cityData and WORLD production names stay wording only with no datum recorded for them, no helper call runs, no hill record is read and no strips or units record is obtained"
+ acts393.append("citydata_wording")
+ out393["circ1_wording"] = "first ground circle wording only at the literal first ground circle call point at :2091; the circ production helper name and the repeated context and projection mentions stay wording only, no call runs and no circle argument is computed"
+ acts393.append("circ1_wording")
+ out393["datum_circ1_offset_out"] = 4
+ acts393.append("datum_circ1_offset_out")
+ out393["gfill1_wording"] = "first ground fill colour setting wording only at the literal first ground fill colour setting point at :2091; no context field is set against production values"
+ acts393.append("gfill1_wording")
+ var gpres393: bool = rd393.has("g_in")
+ pres393["g_present"] = gpres393
+ out393["g_present"] = gpres393
+ acts393.append("g_present")
+ if not gpres393:
+  var fmg393: Dictionary = _drawcity_fail_v393(failed393, pres393)
+  fmg393["bad_field_out"] = "g_in"
+  return fmg393
+ if typeof(rd393["g_in"]) != TYPE_DICTIONARY:
+  var fmg393b: Dictionary = _drawcity_fail_v393(failed393, pres393)
+  fmg393b["bad_field_out"] = "g_in"
+  return fmg393b
+ var gdict393: Dictionary = rd393["g_in"] as Dictionary
+ out393["g_in"] = _drawcity_copy_v393(gdict393)
+ acts393.append("g_in")
+ out393["datum_circ1_fill_out"] = "#e3d1a8"
+ acts393.append("datum_circ1_fill_out")
+ out393["circ1fill_wording"] = "first ground fill wording only at the literal first ground fill point at :2091; no fill runs against production values"
+ acts393.append("circ1fill_wording")
+ out393["circ2_wording"] = "second ground circle wording only at the literal second ground circle call point at :2092; the circ production helper name stays wording only with no call run and no circle argument computed"
+ acts393.append("circ2_wording")
+ out393["datum_circ2_radius_out"] = 64
+ acts393.append("datum_circ2_radius_out")
+ out393["circ2fillstyle_wording"] = "second ground fill colour setting wording only at the literal second ground fill colour setting point at :2092; no context field is set against production values"
+ acts393.append("circ2fillstyle_wording")
+ out393["datum_circ2_fill_out"] = "#efe3c3"
+ acts393.append("datum_circ2_fill_out")
+ out393["circ2fill_wording"] = "second ground fill wording only at the literal second ground fill point at :2092; no fill runs against production values"
+ acts393.append("circ2fill_wording")
+ out393["hillcirc_wording"] = "hill ground circle wording only at the literal hill ground circle call point at :2093; the repeated hill position mentions stay wording only with no datum recorded for them, no call runs, no hill position is read and no fallback radius is chosen"
+ acts393.append("hillcirc_wording")
+ out393["datum_hill_fallback_out"] = 60
+ acts393.append("datum_hill_fallback_out")
+ out393["hillfillstyle_wording"] = "hill ground fill colour setting wording only at the literal hill ground fill colour setting point at :2093; no context field is set against production values"
+ acts393.append("hillfillstyle_wording")
+ out393["datum_hill_fill_out"] = "#d7c193"
+ acts393.append("datum_hill_fill_out")
+ out393["hillfill_wording"] = "hill ground fill wording only at the literal hill ground fill point at :2093; no fill runs against production values"
+ acts393.append("hillfill_wording")
+ out393["groundrect_wording"] = "ground rectangle setting wording only at the literal ground rectangle setting points at :2094; the Math production name stays wording only with no datum recorded for it, no context field is set, no path is begun, no rectangle is drawn and no rectangle corner or size is computed"
+ acts393.append("groundrect_wording")
+ out393["datum_ground_fill_out"] = "#ecd7a6"
+ acts393.append("datum_ground_fill_out")
+ out393["datum_ground_stroke_out"] = "rgba(120,84,40,.7)"
+ acts393.append("datum_ground_stroke_out")
+ out393["datum_ground_lw_floor_out"] = 1
+ acts393.append("datum_ground_lw_floor_out")
+ out393["datum_ground_lw_factor_out"] = 0.8
+ acts393.append("datum_ground_lw_factor_out")
+ out393["datum_ground_rect_dx_out"] = -50
+ acts393.append("datum_ground_rect_dx_out")
+ out393["datum_ground_rect_dy_out"] = -7
+ acts393.append("datum_ground_rect_dy_out")
+ out393["datum_ground_rect_w_out"] = 100
+ acts393.append("datum_ground_rect_w_out")
+ out393["datum_ground_rect_h_out"] = 50
+ acts393.append("datum_ground_rect_h_out")
+ out393["groundfillstroke_wording"] = "ground rectangle fill and stroke wording only at the literal ground rectangle fill and stroke point at :2094; no fill or stroke runs against production values"
+ acts393.append("groundfillstroke_wording")
+ out393["detailblock_wording"] = "detail block wording only at the literal detail block comparison point at :2095; the repeated projection scale mention stays wording only, no block branch is chosen and no detail cell is drawn"
+ acts393.append("detailblock_wording")
+ out393["datum_detail_threshold_out"] = 1.4
+ acts393.append("datum_detail_threshold_out")
+ out393["datum_detail_cols_out"] = ["#b6452f", "#d79a32", "#2f5f73", "#7a8c3a", "#9a5a2c"]
+ acts393.append("datum_detail_cols_out")
+ out393["datum_detail_n0_out"] = 0
+ acts393.append("datum_detail_n0_out")
+ out393["detailloop_wording"] = "detail loops wording only at the literal detail loop points at :2096; no loop runs against production values, no loop index is computed and no cell index is chosen"
+ acts393.append("detailloop_wording")
+ out393["datum_detail_rz_start_out"] = -2
+ acts393.append("datum_detail_rz_start_out")
+ out393["datum_detail_rz_end_out"] = 40
+ acts393.append("datum_detail_rz_end_out")
+ out393["datum_detail_rz_step_out"] = 9
+ acts393.append("datum_detail_rz_step_out")
+ out393["datum_detail_rx_start_out"] = -44
+ acts393.append("datum_detail_rx_start_out")
+ out393["datum_detail_rx_end_out"] = 44
+ acts393.append("datum_detail_rx_end_out")
+ out393["datum_detail_rx_step_out"] = 8
+ acts393.append("datum_detail_rx_step_out")
+ out393["detailcell_wording"] = "detail cell wording only at the literal detail cell fill and rectangle points at :2096; no fill colour is chosen, no cell counter increments, no rectangle is drawn and no cell corner or size is computed"
+ acts393.append("detailcell_wording")
+ out393["datum_detail_cell_w_out"] = 5
+ acts393.append("datum_detail_cell_w_out")
+ out393["datum_detail_cell_h_out"] = 3.2
+ acts393.append("datum_detail_cell_h_out")
+ out393["datum_detail_col_factor_out"] = 7
+ acts393.append("datum_detail_col_factor_out")
+ out393["datum_detail_col_mod_out"] = 5
+ acts393.append("datum_detail_col_mod_out")
+ out393["linejoin_wording"] = "line join setting wording only at the literal line join setting point at :2097; no line join is set against production values"
+ acts393.append("linejoin_wording")
+ out393["datum_linejoin_out"] = "round"
+ acts393.append("datum_linejoin_out")
+ out393["linecap_wording"] = "line cap setting wording only at the literal line cap setting point at :2097; no line cap is set against production values"
+ acts393.append("linecap_wording")
+ out393["datum_linecap_out"] = "round"
+ acts393.append("datum_linecap_out")
+ out393["stripsread_wording"] = "strips read wording only at the literal strips read point at :2098; the repeated city data mention stays wording only, no strips record is read and no null fallback is chosen"
+ acts393.append("stripsread_wording")
+ out393["stripsbranch_wording"] = "strips branch wording only at the literal strips branch point at :2099; no branch is chosen against production values and both the strips loops and the fallback loops stay wording only in literal order"
+ acts393.append("stripsbranch_wording")
+ out393["strips1_wording"] = "first strips loop wording only at the literal first strips loop point at :2100; the poly production helper name stays wording only with no call run, no stroke runs and no width is computed"
+ acts393.append("strips1_wording")
+ out393["datum_strips1_stroke_out"] = "rgba(110,80,46,.75)"
+ acts393.append("datum_strips1_stroke_out")
+ out393["datum_strips1_lw_add_out"] = 1.4
+ acts393.append("datum_strips1_lw_add_out")
+ out393["datum_strips1_lw_floor_factor_out"] = 1.6
+ acts393.append("datum_strips1_lw_floor_factor_out")
+ out393["strips2_wording"] = "second strips loop wording only at the literal second strips loop point at :2101; the poly production helper name stays wording only with no call run, no stroke runs and no width is computed"
+ acts393.append("strips2_wording")
+ out393["datum_strips2_stroke_out"] = "#f7eed6"
+ acts393.append("datum_strips2_stroke_out")
+ out393["datum_strips2_lw_floor_out"] = 0.9
+ acts393.append("datum_strips2_lw_floor_out")
+ out393["fallbackrings_wording"] = "fallback rings loop wording only at the literal fallback rings loop point at :2103; the circ and RINGS0 production names stay wording only with no datum recorded for them, no call runs, no loop runs and no stroke runs"
+ acts393.append("fallbackrings_wording")
+ out393["datum_fb_ring_stroke_out"] = "rgba(110,80,46,.75)"
+ acts393.append("datum_fb_ring_stroke_out")
+ out393["datum_fb_ring_lw_add_out"] = 1.4
+ acts393.append("datum_fb_ring_lw_add_out")
+ out393["datum_fb_ring_lw_floor_factor_out"] = 1.6
+ acts393.append("datum_fb_ring_lw_floor_factor_out")
+ out393["datum_fb_ring_stroke2_out"] = "#f7eed6"
+ acts393.append("datum_fb_ring_stroke2_out")
+ out393["datum_fb_ring_lw2_floor_out"] = 0.9
+ acts393.append("datum_fb_ring_lw2_floor_out")
+ out393["fbthru_wording"] = "fallback through streets loop wording only at the literal fallback through streets loop point at :2104; the CP and THRU0 production names stay wording only with no datum recorded for them, no call runs, no path point is drawn and no stroke runs"
+ acts393.append("fbthru_wording")
+ out393["datum_fb_thru_stroke_out"] = "#f7eed6"
+ acts393.append("datum_fb_thru_stroke_out")
+ out393["datum_fb_thru_lw_floor_out"] = 0.9
+ acts393.append("datum_fb_thru_lw_floor_out")
+ out393["unitsblock_wording"] = "units block wording only at the literal units block comparison point at :2106; the repeated city data and projection scale mentions stay wording only, no block branch is chosen and no unit is drawn"
+ acts393.append("unitsblock_wording")
+ out393["datum_units_threshold_out"] = 0.7
+ acts393.append("datum_units_threshold_out")
+ out393["unitsstyle_wording"] = "units style setting wording only at the literal units style setting points at :2106; the Math production name stays wording only with no datum recorded for it, no context field is set and no width is fixed"
+ acts393.append("unitsstyle_wording")
+ out393["datum_units_fill_out"] = "rgba(196,146,104,.95)"
+ acts393.append("datum_units_fill_out")
+ out393["datum_units_stroke_out"] = "rgba(84,52,28,.6)"
+ acts393.append("datum_units_stroke_out")
+ out393["datum_units_lw_floor_out"] = 0.6
+ acts393.append("datum_units_lw_floor_out")
+ out393["datum_units_lw_factor_out"] = 0.6
+ acts393.append("datum_units_lw_factor_out")
+ out393["unitsloop_wording"] = "units loop wording only at the literal units loop point at :2107; the poly production helper name stays wording only with no call run, no path is closed, no fill or conditional stroke runs and no unit record is read"
+ acts393.append("unitsloop_wording")
+ out393["datum_units_stroke_threshold_out"] = 1.2
+ acts393.append("datum_units_stroke_threshold_out")
+ out393["hillouter_wording"] = "hill outer circle wording only at the literal hill outer circle call point at :2108; the circ and GOLD production names stay wording only with no datum recorded for GOLD, no call runs, no stroke runs and no width is computed"
+ acts393.append("hillouter_wording")
+ out393["datum_hillouter_radius_out"] = 36
+ acts393.append("datum_hillouter_radius_out")
+ out393["datum_hillouter_lw_factor1_out"] = 1.4
+ acts393.append("datum_hillouter_lw_factor1_out")
+ out393["datum_hillouter_lw_factor2_out"] = 2
+ acts393.append("datum_hillouter_lw_factor2_out")
+ out393["wallcomment_wording"] = "wall comment wording only at the literal wall comment point at :2109; no drawing step runs at the comment point"
+ acts393.append("wallcomment_wording")
+ out393["wallcirc_wording"] = "wall circle wording only at the literal wall circle call point at :2110; the circ production helper name stays wording only with no call run, no stroke runs and no width is computed"
+ acts393.append("wallcirc_wording")
+ out393["datum_wall_stroke_out"] = "#4b3b29"
+ acts393.append("datum_wall_stroke_out")
+ out393["datum_wall_lw_factor1_out"] = 4.2
+ acts393.append("datum_wall_lw_factor1_out")
+ out393["datum_wall_lw_factor2_out"] = 2.6
+ acts393.append("datum_wall_lw_factor2_out")
+ out393["wallstroke2_wording"] = "wall highlight stroke wording only at the literal wall highlight stroke points at :2111; no stroke runs and no width is computed"
+ acts393.append("wallstroke2_wording")
+ out393["datum_wall2_stroke_out"] = "rgba(230,190,104,.9)"
+ acts393.append("datum_wall2_stroke_out")
+ out393["datum_wall2_lw_factor1_out"] = 1.2
+ acts393.append("datum_wall2_lw_factor1_out")
+ out393["datum_wall2_lw_factor2_out"] = 0.9
+ acts393.append("datum_wall2_lw_factor2_out")
+ out393["towersloop_wording"] = "towers loop wording only at the literal towers loop point at :2112; the CP production name stays wording only with no datum recorded for it, no loop runs, no gate skip comparison runs, no tower point is computed and no tower is skipped or drawn"
+ acts393.append("towersloop_wording")
+ out393["datum_tower_count_out"] = 24
+ acts393.append("datum_tower_count_out")
+ out393["datum_tower_start_out"] = 0
+ acts393.append("datum_tower_start_out")
+ out393["datum_tower_offset_out"] = 0.5
+ acts393.append("datum_tower_offset_out")
+ out393["datum_tower_angle_step_out"] = 15
+ acts393.append("datum_tower_angle_step_out")
+ out393["datum_tower_skip_angles_out"] = [0, 90, 180, 270, 360]
+ acts393.append("datum_tower_skip_angles_out")
+ out393["datum_tower_skip_out"] = 9
+ acts393.append("datum_tower_skip_out")
+ out393["towerstep_wording"] = "tower step wording only at the literal tower fill, path and arc points at :2113; the Math and TAU production names stay wording only with no datum recorded for them, no context field is set, no path is begun, no arc is drawn and no fill runs"
+ acts393.append("towerstep_wording")
+ out393["datum_tower_fill_out"] = "#4b3b29"
+ acts393.append("datum_tower_fill_out")
+ out393["datum_tower_arc_start_out"] = 0
+ acts393.append("datum_tower_arc_start_out")
+ out393["datum_tower_radius_factor1_out"] = 3.2
+ acts393.append("datum_tower_radius_factor1_out")
+ out393["datum_tower_radius_factor2_out"] = 1.8
+ acts393.append("datum_tower_radius_factor2_out")
+ out393["gnmap_wording"] = "gate names map wording only at the literal gate names map point at :2114; no gate names map is built against production values"
+ acts393.append("gnmap_wording")
+ out393["datum_gn_angles_out"] = [0, 90, 180, 270]
+ acts393.append("datum_gn_angles_out")
+ out393["datum_gn_east_out"] = "باب الشرق"
+ acts393.append("datum_gn_east_out")
+ out393["datum_gn_north_out"] = "باب الشمال"
+ acts393.append("datum_gn_north_out")
+ out393["datum_gn_west_out"] = "باب الغرب"
+ acts393.append("datum_gn_west_out")
+ out393["datum_gn_south_out"] = "باب الجنوب"
+ acts393.append("datum_gn_south_out")
+ out393["gatesloop_wording"] = "gates loop wording only at the literal gates loop point at :2115; the CP production name stays wording only with no datum recorded for it, no loop runs, no gate point is computed, no projection runs and no gate size is computed"
+ acts393.append("gatesloop_wording")
+ out393["datum_gates_angles_out"] = [0, 90, 180, 270]
+ acts393.append("datum_gates_angles_out")
+ out393["datum_gate_u_factor1_out"] = 5
+ acts393.append("datum_gate_u_factor1_out")
+ out393["datum_gate_u_factor2_out"] = 7
+ acts393.append("datum_gate_u_factor2_out")
+ out393["gatesave_wording"] = "gate transform and style wording only at the literal gate transform and style points at :2116; the GOLD_L, D2R and Math production names stay wording only with no datum recorded for them, no transform runs, no rotation is computed, no context field is set and no width is fixed"
+ acts393.append("gatesave_wording")
+ out393["datum_gate_stroke_out"] = "#3a2a14"
+ acts393.append("datum_gate_stroke_out")
+ out393["datum_gate_lw_floor_out"] = 1
+ acts393.append("datum_gate_lw_floor_out")
+ out393["datum_gate_lw_factor_out"] = 0.9
+ acts393.append("datum_gate_lw_factor_out")
+ out393["gateouter_wording"] = "gate outer shape wording only at the literal gate outer shape points at :2117; no path is begun, no path point or curve is drawn, no path is closed and no fill or stroke runs"
+ acts393.append("gateouter_wording")
+ out393["datum_gate_outer_side_out"] = -1
+ acts393.append("datum_gate_outer_side_out")
+ out393["datum_gate_outer_move_y_out"] = 0.55
+ acts393.append("datum_gate_outer_move_y_out")
+ out393["datum_gate_outer_line_y_out"] = -0.1
+ acts393.append("datum_gate_outer_line_y_out")
+ out393["datum_gate_outer_top_y_out"] = -1.05
+ acts393.append("datum_gate_outer_top_y_out")
+ out393["datum_gate_outer_base_y_out"] = 0.55
+ acts393.append("datum_gate_outer_base_y_out")
+ out393["gateinner_wording"] = "gate inner shape wording only at the literal gate inner shape points at :2118; no context field is set, no path is begun, no path point or curve is drawn, no path is closed, no fill runs and no restore runs"
+ acts393.append("gateinner_wording")
+ out393["datum_gate_inner_fill_out"] = "#3a2a14"
+ acts393.append("datum_gate_inner_fill_out")
+ out393["datum_gate_inner_x_out"] = -0.42
+ acts393.append("datum_gate_inner_x_out")
+ out393["datum_gate_inner_curve_y_out"] = -0.62
+ acts393.append("datum_gate_inner_curve_y_out")
+ out393["datum_gate_inner_end_x_out"] = 0.42
+ acts393.append("datum_gate_inner_end_x_out")
+ out393["gatelabel_wording"] = "gate label wording only at the literal gate label point at :2119; the BROWN, D2R and Math production names stay wording only with no datum recorded for them, no label branch is chosen, no label is pushed and no label position is computed"
+ acts393.append("gatelabel_wording")
+ out393["datum_gate_label_threshold_out"] = 120
+ acts393.append("datum_gate_label_threshold_out")
+ out393["datum_gate_label_offset_out"] = 22
+ acts393.append("datum_gate_label_offset_out")
+ out393["datum_gate_label_size_out"] = 9
+ acts393.append("datum_gate_label_size_out")
+ out393["datum_gate_label_pri_out"] = 4
+ acts393.append("datum_gate_label_pri_out")
+ out393["lmcomment_wording"] = "landmarks comment wording only at the literal landmarks comment point at :2120; no drawing step runs at the comment point"
+ acts393.append("lmcomment_wording")
+ out393["lmsize_wording"] = "landmark size wording only at the literal landmark size point at :2121; the cl production name stays wording only with no datum recorded for it, no clamp call runs and no landmark size is computed"
+ acts393.append("lmsize_wording")
+ out393["datum_lm_u_factor_out"] = 7
+ acts393.append("datum_lm_u_factor_out")
+ out393["datum_lm_u_min_factor_out"] = 4.5
+ acts393.append("datum_lm_u_min_factor_out")
+ out393["datum_lm_u_max_factor_out"] = 10
+ acts393.append("datum_lm_u_max_factor_out")
+ out393["lmloop_wording"] = "landmarks loop wording only at the literal landmarks loop point at :2122; the landmarks production helper name stays wording only with no call run, no loop runs and no landmark record is read"
+ acts393.append("lmloop_wording")
+ out393["market_wording"] = "market or plaza branch wording only at the literal market or plaza comparison point at :2123; the BROWN production name stays wording only with no datum recorded for it, no branch is chosen, no label is pushed, no continue runs and no landmark field is read"
+ acts393.append("market_wording")
+ out393["datum_market_threshold_out"] = 70
+ acts393.append("datum_market_threshold_out")
+ out393["datum_market_size_big_out"] = 11
+ acts393.append("datum_market_size_big_out")
+ out393["datum_market_size_small_out"] = 9.5
+ acts393.append("datum_market_size_small_out")
+ out393["datum_market_pri_out"] = 2
+ acts393.append("datum_market_pri_out")
+ out393["datum_market_at_out"] = 0
+ acts393.append("datum_market_at_out")
+ out393["smallskip_wording"] = "small landmark skip wording only at the literal small landmark skip comparison point at :2124; no skip comparison runs, no landmark is skipped and no branch is chosen"
+ acts393.append("smallskip_wording")
+ out393["datum_smallskip_threshold_out"] = 55
+ acts393.append("datum_smallskip_threshold_out")
+ out393["lmcall_wording"] = "landmark icon call wording only at the literal landmark icon call point at :2125; the lmIcon production helper name stays wording only with no call run, no landmark size is chosen, no projection runs, no icon argument is computed and no placed record is pushed"
+ acts393.append("lmcall_wording")
+ out393["datum_lm_palace_factor_out"] = 1.25
+ acts393.append("datum_lm_palace_factor_out")
+ out393["datum_lm_placed_y_factor_out"] = 1.2
+ acts393.append("datum_lm_placed_y_factor_out")
+ var pplacedpres393: bool = pdict393.has("placed")
+ var pplacedval393 = null
+ if pplacedpres393:
+  pplacedval393 = _drawcity_copy_v393(pdict393["placed"])
+ out393["pplaced_present"] = pplacedpres393
+ acts393.append("pplaced_present")
+ out393["pplaced_in"] = pplacedval393
+ acts393.append("pplaced_in")
+ out393["lmlabel_wording"] = "landmark label wording only at the literal landmark label point at :2126; the BROWN production name stays wording only with no datum recorded for it, no label branch is chosen, no label is pushed and no label field is computed"
+ acts393.append("lmlabel_wording")
+ out393["datum_lm_label_threshold_out"] = 95
+ acts393.append("datum_lm_label_threshold_out")
+ out393["datum_lm_label_main_threshold_out"] = 55
+ acts393.append("datum_lm_label_main_threshold_out")
+ out393["datum_lm_label_dy_factor_out"] = 1.6
+ acts393.append("datum_lm_label_dy_factor_out")
+ out393["datum_lm_label_size_big_out"] = 11
+ acts393.append("datum_lm_label_size_big_out")
+ out393["datum_lm_label_size_small_out"] = 9.5
+ acts393.append("datum_lm_label_size_small_out")
+ out393["datum_lm_label_pri_big_out"] = 2
+ acts393.append("datum_lm_label_pri_big_out")
+ out393["datum_lm_label_pri_small_out"] = 3
+ acts393.append("datum_lm_label_pri_small_out")
+ out393["finallabel_wording"] = "final city label wording only at the literal final city label point at :2128; the CITYV production name stays wording only with no datum recorded for it, no label is pushed and no label field is computed"
+ acts393.append("finallabel_wording")
+ out393["datum_final_label_name_out"] = "مدينة الياسمين"
+ acts393.append("datum_final_label_name_out")
+ out393["datum_final_label_dy_out"] = -12
+ acts393.append("datum_final_label_dy_out")
+ out393["datum_final_label_size_out"] = 13
+ acts393.append("datum_final_label_size_out")
+ out393["datum_final_label_pri_out"] = 0
+ acts393.append("datum_final_label_pri_out")
+ out393["datum_final_label_col_out"] = "#6a3c0c"
+ acts393.append("datum_final_label_col_out")
+ out393["datum_final_label_w_out"] = 700
+ acts393.append("datum_final_label_w_out")
+ out393["end_wording"] = "helper end wording only at the literal helper close point at :2129; the drawCity helper has no return statement and no helper return value is produced against production values"
+ acts393.append("end_wording")
+ out393["next_wording"] = "following bound wording only; the vilIcon helper at part-002:2130 onward stays unexecuted in this slice and no vilIcon helper, village icon drawing step or drawVillages step is built or recorded"
+ acts393.append("next_wording")
+ out393["bad_field_out"] = null
+ out393["actions"] = acts393
+ return out393
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
