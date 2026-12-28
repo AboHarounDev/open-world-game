@@ -64807,6 +64807,156 @@ func _horsehead_plan_v390(rec390) -> Dictionary:
  out390["actions"] = acts390
  return out390
 
+func _badge_copy_v391(v391):
+ if typeof(v391) == TYPE_DICTIONARY:
+  return (v391 as Dictionary).duplicate(true)
+ if typeof(v391) == TYPE_ARRAY:
+  return (v391 as Array).duplicate(true)
+ return v391
+func _badge_fail_v391(failed391: Dictionary, pres391: Dictionary) -> Dictionary:
+ var out391f: Dictionary = failed391.duplicate(true)
+ var keys391: Array = ["g_present"]
+ for k391 in keys391:
+  if pres391.has(k391):
+   out391f[k391] = pres391[k391]
+ out391f["actions"] = []
+ return out391f
+func _badge_plan_v391(rec391) -> Dictionary:
+# badge helper alone at part-002:2073 as one caller-record connected plan, batch 391, slice 283.
+# Prior bounds: the horseHead helper alone at :2066-2072 (batch 390, slice 282), the domeIcon helper alone at :2061-2065 (batch 389, slice 281), the cityIcon helper alone at :2055-2060 (batch 388, slice 280), the circ helper alone at :2054 (batch 387, slice 279), the landmarks helper alone at :2042-2053 (batch 386, slice 278), the stables helper alone at :2039-2041 (batch 385, slice 277), the CP declaration alone at :2038 (batch 384, slice 276), the cityData helper alone at :2032-2037 (batch 383, slice 275), the RINGS0 and THRU0 declarations alone at :2031 (batch 382, slice 274), the drawRoads helper alone at :2023-2029 (batch 381, slice 273), the poly helper alone at :2018-2022 (batch 380, slice 272), the drawTrees helper alone at :2006-2015 (batch 379, slice 271), the treeIcon helper alone at :1980-2005 (batch 378, slice 270), the sprites helper alone at :1974-1979 (batch 377, slice 269), the treesIndexed helper alone at :1968-1972 (batch 376, slice 268) and every earlier bound preserved. Following bound: the lmIcon helper from :2074 onward, never executed here.
+# Executor decision on grouping, settled before writing: the badge helper at :2073 stays alone as proposed, because it is one complete function declaration on the single literal line at :2073 with no declaration line bound immediately before it apart from the already recorded horseHead helper at :2066-2072 in batch 390, on the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 383, 384, 385, 386, 387, 388, 389 and 390 and the declarations-alone precedents of batches 360, 366, 368 and 382; grouping with the lmIcon helper at :2074-2085 is declined with this reason recorded before writing as the sole documented alternative, because lmIcon is the next complete function declaration after the badge helper closes apart from lmIcon itself, but lmIcon is the separate landmark-icon helper consuming a context, a kind, a position and a unit size with its mosque, palace, fort or barracks, inn and stable branches rather than the context, position, radius, pixel ratio, ring colour and background colour arguments the badge helper consumes, with the following bound remaining the lmIcon helper from :2074 on the adopted alone scope (the drawCity helper from :2086 on the grouped scope).
+# Executor decision on binding substitutes, settled before writing: no substitute is taken for badge, lmIcon, drawCity, horseHead, domeIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, GOLD, GOLD_L, NAVY, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name, and every production step stays wording only in literal order except the recorded caller substitutes g_in, x_in, y_in, r_in, bg_in and ring_in consulted only at the literal points below; the production TAU name at the arc point and the production NAVY and GOLD_L names at the two colour fallback points stay wording only with no datum recorded for them, and any such production name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349 and batch 331 precedents. Every modelling step is on recorded copies only and never modifies the caller record.
+# Argument modelling, settled before writing: the context substitute g_in is consulted first at the literal path begin point at :2073 on a dictionary receiver only, that receiver closure being a documented deviation in this slice, because the path begin, arc, fill and stroke calls dereference the context receiver unguardedly; the repeated context receiver at every later call stays wording only. The position substitutes x_in and y_in are consulted at the literal arc centre points at :2073, the radius substitute r_in is consulted at the literal arc radius point at :2073, the background substitute bg_in is consulted at the literal fill colour setting point at :2073 and the ring substitute ring_in is consulted at the literal stroke colour setting point at :2073, each with presence and deep copy only; the repeated radius mention at the line width multiplication point stays wording only. The pixel ratio argument is never referenced in the body at :2073 so no substitute is consulted for it at any point and it remains wording only in the declaration, on the batch 388 pixel-ratio precedent. A missing x, y, r, bg or ring record records presence false with a null datum and is not a failure, and no branch is chosen.
+# Computation modelling, settled before writing: the badge declaration, the path begin, the arc with its start literal recorded as data only, the fill colour setting with its background substitute consulted only, the fill, the line width setting with its floor and factor literals recorded as data only, the stroke colour setting with its ring substitute consulted only, the stroke, the helper end and the following bound stay wording only in literal order; no path is begun, no arc is drawn, no context field is set, no fill or stroke runs, no line width is fixed and no maximum is computed against caller substitutes or production values, apart from the wording inside the badge helper itself. The following-bound wording records only that the lmIcon helper from :2074 onward stays unexecuted in this slice.
+# Failed-template decision: the failed template keeps only the g_present presence scalar registered to its consultation point with empty actions, reachable solely on the one documented receiver closure above (an absent or non-dictionary g_in at the literal path begin point at :2073 with bad_field_out recorded as g_in), following the batch 369 chain pattern and the batch 348 and batch 349 failed-template shapes; the sole other failure-shaped return is the no_record branch for a non-dictionary caller record. No production read or write on badge, lmIcon, drawCity, horseHead, domeIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, GOLD, GOLD_L, NAVY, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name beyond recorded caller data occurs, and nothing from the lmIcon helper at :2074 onward is included. The documented deviation is the one receiver closure at :2073, a point where no caller value is consulted beyond presence and deep copy apart from the receiver point.
+ var failed391: Dictionary = {}
+ failed391["branch"] = "badge_failed"
+ failed391["ok"] = true
+ failed391["result"] = false
+ failed391["decl_wording"] = null
+ failed391["beginpath_wording"] = null
+ failed391["g_present"] = null
+ failed391["g_in"] = null
+ failed391["arc_wording"] = null
+ failed391["x_present"] = null
+ failed391["x_in"] = null
+ failed391["y_present"] = null
+ failed391["y_in"] = null
+ failed391["r_present"] = null
+ failed391["r_in"] = null
+ failed391["datum_arc_start_out"] = null
+ failed391["fillstyle_wording"] = null
+ failed391["bg_present"] = null
+ failed391["bg_in"] = null
+ failed391["fill_wording"] = null
+ failed391["linewidth_wording"] = null
+ failed391["datum_linewidth_floor_out"] = null
+ failed391["datum_linewidth_factor_out"] = null
+ failed391["strokestyle_wording"] = null
+ failed391["ring_present"] = null
+ failed391["ring_in"] = null
+ failed391["stroke_wording"] = null
+ failed391["end_wording"] = null
+ failed391["next_wording"] = null
+ failed391["bad_field_out"] = null
+ failed391["actions"] = []
+ if typeof(rec391) != TYPE_DICTIONARY:
+  var nr391: Dictionary = failed391.duplicate(true)
+  nr391["ok"] = false
+  nr391["branch"] = "no_record"
+  return nr391
+ var rd391: Dictionary = rec391 as Dictionary
+ var pres391: Dictionary = {}
+ var out391: Dictionary = failed391.duplicate(true)
+ out391["branch"] = "badge_recorded"
+ out391["result"] = true
+ out391["ok"] = true
+ var acts391: Array = []
+ out391["decl_wording"] = "badge helper declaration wording only at part-002:2073; the badge binding is never executed against production values and no binding substitute is taken for it"
+ acts391.append("decl_wording")
+ out391["beginpath_wording"] = "path begin wording only at the literal path begin point at :2073; no path is begun against production values and the repeated context receiver stays wording only"
+ acts391.append("beginpath_wording")
+ var gpres391: bool = rd391.has("g_in")
+ pres391["g_present"] = gpres391
+ out391["g_present"] = gpres391
+ acts391.append("g_present")
+ if not gpres391:
+  var fmg391: Dictionary = _badge_fail_v391(failed391, pres391)
+  fmg391["bad_field_out"] = "g_in"
+  return fmg391
+ if typeof(rd391["g_in"]) != TYPE_DICTIONARY:
+  var fmg391b: Dictionary = _badge_fail_v391(failed391, pres391)
+  fmg391b["bad_field_out"] = "g_in"
+  return fmg391b
+ var gdict391: Dictionary = rd391["g_in"] as Dictionary
+ out391["g_in"] = _badge_copy_v391(gdict391)
+ acts391.append("g_in")
+ out391["arc_wording"] = "arc wording only at the literal arc point at :2073; the production TAU name stays wording only with no datum recorded for it, no arc is drawn, no centre or radius is computed and the repeated context receiver stays wording only"
+ acts391.append("arc_wording")
+ var xpres391: bool = rd391.has("x_in")
+ var xval391 = null
+ if xpres391:
+  xval391 = _badge_copy_v391(rd391["x_in"])
+ out391["x_present"] = xpres391
+ acts391.append("x_present")
+ out391["x_in"] = xval391
+ acts391.append("x_in")
+ var ypres391: bool = rd391.has("y_in")
+ var yval391 = null
+ if ypres391:
+  yval391 = _badge_copy_v391(rd391["y_in"])
+ out391["y_present"] = ypres391
+ acts391.append("y_present")
+ out391["y_in"] = yval391
+ acts391.append("y_in")
+ var rpres391: bool = rd391.has("r_in")
+ var rval391 = null
+ if rpres391:
+  rval391 = _badge_copy_v391(rd391["r_in"])
+ out391["r_present"] = rpres391
+ acts391.append("r_present")
+ out391["r_in"] = rval391
+ acts391.append("r_in")
+ out391["datum_arc_start_out"] = 0
+ acts391.append("datum_arc_start_out")
+ out391["fillstyle_wording"] = "fill colour setting wording only at the literal fill colour setting point at :2073; the production NAVY name in the fallback stays wording only with no datum recorded for it, no context field is set and no background branch is chosen against production values"
+ acts391.append("fillstyle_wording")
+ var bgpres391: bool = rd391.has("bg_in")
+ var bgval391 = null
+ if bgpres391:
+  bgval391 = _badge_copy_v391(rd391["bg_in"])
+ out391["bg_present"] = bgpres391
+ acts391.append("bg_present")
+ out391["bg_in"] = bgval391
+ acts391.append("bg_in")
+ out391["fill_wording"] = "fill wording only at the literal fill point at :2073; no fill runs against production values"
+ acts391.append("fill_wording")
+ out391["linewidth_wording"] = "line width setting wording only at the literal line width setting point at :2073; the repeated radius mention stays wording only, no line width is fixed, no maximum is computed and no radius scaling runs against production values"
+ acts391.append("linewidth_wording")
+ out391["datum_linewidth_floor_out"] = 1.2
+ acts391.append("datum_linewidth_floor_out")
+ out391["datum_linewidth_factor_out"] = 0.18
+ acts391.append("datum_linewidth_factor_out")
+ out391["strokestyle_wording"] = "stroke colour setting wording only at the literal stroke colour setting point at :2073; the production GOLD_L name in the fallback stays wording only with no datum recorded for it, no context field is set and no ring branch is chosen against production values"
+ acts391.append("strokestyle_wording")
+ var ringpres391: bool = rd391.has("ring_in")
+ var ringval391 = null
+ if ringpres391:
+  ringval391 = _badge_copy_v391(rd391["ring_in"])
+ out391["ring_present"] = ringpres391
+ acts391.append("ring_present")
+ out391["ring_in"] = ringval391
+ acts391.append("ring_in")
+ out391["stroke_wording"] = "stroke wording only at the literal stroke point at :2073; no stroke runs against production values"
+ acts391.append("stroke_wording")
+ out391["end_wording"] = "helper end wording only at the literal helper close point at :2073; the badge helper has no return statement and no helper return value is produced against production values"
+ acts391.append("end_wording")
+ out391["next_wording"] = "following bound wording only; the lmIcon helper at part-002:2074 and drawCity from :2086 onward stay unexecuted in this slice and no lmIcon helper, drawCity helper or landmark icon drawing step is built or recorded"
+ acts391.append("next_wording")
+ out391["bad_field_out"] = null
+ out391["actions"] = acts391
+ return out391
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
