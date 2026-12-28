@@ -69492,6 +69492,161 @@ func _zoomat_plan_v418(rec418) -> Dictionary:
  out418["bad_field_out"] = null
  out418["actions"] = acts418
  return out418
+func _wmui_copy_v419(v419):
+ if typeof(v419) == TYPE_DICTIONARY:
+  return (v419 as Dictionary).duplicate(true)
+ if typeof(v419) == TYPE_ARRAY:
+  return (v419 as Array).duplicate(true)
+ return v419
+func _wmui_plan_v419(rec419) -> Dictionary:
+# wmUI function alone at part-002:2317-2355 as one caller-record no-substitute plan, batch 419, slice 311.
+# Prior bounds: the zoomAt function alone at :2315-2316 (batch 418, slice 310), the wmTick function alone at :2309-2314 (batch 417, slice 309), the wmDraw function alone at :2296-2308 (batch 416, slice 308), the scaleBar function alone at :2287-2295 (batch 415, slice 307), the compass function alone at :2271-2286 (batch 414, slice 306), the wmRender function alone at :2262-2270 (batch 413, slice 305), the wmLayout function alone at :2253-2261 (batch 412, slice 304), the clampView function alone at :2249-2252 (batch 411, slice 303), the fitView function alone at :2248 (batch 410, slice 302), the WV declaration alone at :2247 (batch 409, slice 301), the mmDraw function alone at :2231-2244 (batch 408, slice 300), the horseMark helper alone at :2230 (batch 407, slice 299), the playerArrow helper alone at :2222-2229 (batch 406, slice 298), the ownedHorse helper alone at :2221 (batch 405, slice 297), the mmOverlay helper alone at :2211-2220 (batch 404, slice 296), the mmEnsure helper alone at :2201-2210 (batch 403, slice 295), the mmGen generator alone at :2189-2200 (batch 402, slice 294), the MB declaration alone at :2188 (batch 401, slice 293), the view helper alone at :2182-2185 (batch 400, slice 292), the drawWorld helper alone at :2171-2181 (batch 399, slice 291), the kash helper alone at :2168 (batch 398, slice 290), the NJ declaration alone at :2167 (batch 397, slice 289), the placeLabels helper alone at :2147-2166 (batch 396, slice 288), the drawVillages helper alone at :2136-2145 (batch 395, slice 287), the vilIcon helper alone at :2130-2135 (batch 394, slice 286), the drawCity helper alone at :2086-2129 (batch 393, slice 285), the lmIcon helper alone at :2074-2085 (batch 392, slice 284), the badge helper alone at :2073 (batch 391, slice 283), the horseHead helper alone at :2066-2072 (batch 390, slice 282), the domeIcon helper alone at :2061-2065 (batch 389, slice 281), the cityIcon helper alone at :2055-2060 (batch 388, slice 280), the circ helper alone at :2054 (batch 387, slice 279), the landmarks helper alone at :2042-2053 (batch 386, slice 278), the stables helper alone at :2039-2041 (batch 385, slice 277), the CP declaration alone at :2038 (batch 384, slice 276), the cityData helper alone at :2032-2037 (batch 383, slice 275), the treesIndexed helper alone at :1968-1972 (batch 376, slice 268) and every earlier bound preserved. The blank line at :2245 and the world map comment at :2246 remain prior bound notes only, with the WV declaration at :2247 in batch 409, the fitView function at :2248 in batch 410, the clampView function at :2249-2252 in batch 411, the wmLayout function at :2253-2261 in batch 412, the wmRender function at :2262-2270 in batch 413, the compass function at :2271-2286 in batch 414, the scaleBar function at :2287-2295 in batch 415, the wmDraw function at :2296-2308 in batch 416, the wmTick function at :2309-2314 in batch 417 and the zoomAt function at :2315-2316 in batch 418 already recorded between those notes and this function. Following bound: the open function from :2356 onward, never executed here.
+# Executor decision on grouping, settled before writing: the wmUI function at :2317-2355 stays alone as proposed, because it is one complete function declaration spanning :2317-2355 with no declaration line bound immediately before it apart from the already recorded zoomAt function at :2315-2316 in batch 418, with the blank line at :2245 and the world map comment at :2246 remaining prior bound notes only, on the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 398, 399, 400, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 417 and 418 and the declarations-alone precedents of batches 360, 366, 368, 382, 397, 401 and 409; grouping with the open function at :2356-2362 is declined with this reason recorded before writing as the sole documented alternative, because open is the next declaration after the wmUI function closes apart from open itself, but open is the separate map-opening function consuming the two open guards, the open-flag assignment, the container class and attribute assignments, the pointer-lock exit, the guarded history-state push and the layout call, rather than the already-built guard and assignment, the style element creation and its text and its append to the head, the legend construction, the buttons construction, the zoom and my-location button wiring, the canvas position helper and the pointer, pinch, tap, release and wheel handlers that wmUI holds, with the following bound remaining the open function from :2356 on the adopted alone scope (the close function from :2363 on the grouped scope).
+# Executor decision on binding substitutes, settled before writing: no substitute is taken for wmUI, open, close, zoomAt, wmTick, wmDraw, scaleBar, compass, wmRender, wmLayout, clampView, fitView, WV, mmDraw, horseMark, playerArrow, ownedHorse, mmOverlay, mmEnsure, mmGen, MB, MMP, MMP_ZOOM, PL, M, Math, Object, now, document, SEA_FILL, GOLD_L, FONT, HALO, window, V19, view, Map, CFG, cl, WM, devicePixelRatio, innerWidth, innerHeight, INV, history, drawWorld, treesExact, treesIndexed or any exported name, and no caller substitute is taken at all because wmUI takes no parameters and reads no caller data apart from the production already-built flag on WV, which stays wording only, so the only record check is the dictionary-record branch itself and every dictionary record including an empty one records the same literal data, following the batch 416 wmDraw precedent for the no-substitute scope and the batch 401, batch 405, batch 408, batch 409, batch 411, batch 412 and batch 413 no-substitute precedents for every name; any such production name and any local name without a caller suffix (st, ic, f, z, c, pos, up, e, p, o, a, b, d, mx, my, Q, W, H, wx, wz, t) and any unapproved caller-shaped name (ui_in, wv_in, st_in, ic_in, f_in, z_in, c_in, pos_in, up_in, doc_in, head_in, legend_in, buttons_in, canvas_in, ptr_in, pin_in, tap_in, pl_in, event_in, cx_in, s_in) in the caller record is therefore unconsulted garbage, proven by discarded values in the tests. No receiver closure is settled in this slice and the sole documented deviation is none at any consultation point, because no substitute is taken for document, head, WV, PL, the canvas or any map state: the already-built flag read and assignment, the style element and head receivers, the legend and buttons containers, the canvas and position helper, the pointer map, pinch and tap records, the centre and scale assignments and every handler registration all stay wording only and are never modelled on a caller receiver, and nothing is dereferenced or called on caller data in the literal body.
+# Computation modelling, settled before writing: the wmUI declaration at :2317, the already-built guard and assignment at :2318, the style element creation and identifier at :2319 with its identifier recorded as data only, the style text at :2320-2324 with its chunk count recorded as data only, the head append at :2325, the icon helper at :2326, the legend lookup at :2327 with its selector recorded as data only, the legend items at :2328-2335 with their labels recorded as data only, the buttons container creation at :2336 with its identifier and its HTML recorded as data only and its append at :2338, the zoom button wiring at :2339 with the zoom-in factor recorded as data only, the my-location wiring at :2340 with its scale factor recorded as data only, the canvas lookup and position helper at :2341 with the canvas identifier recorded as data only, the pointer-down handler at :2342-2344 with its event name recorded as data only, the pointer-move handler at :2345-2349 with its event name recorded as data only, the release handler definition at :2350-2352 with the tap-move threshold, the tap-time threshold, the double-tap window, the double-tap distance and the double-tap factor recorded as data only, the pointer-up and pointer-cancel registrations at :2353 with their event names recorded as data only, the wheel handler at :2354 with its event name and its exponential factor recorded as data only, the function close at :2355, the blank line and world map comment bound notes at :2245-2246 and the following bound stay wording only in literal order; no guard is evaluated, no flag is read or set, no element is created, no text is set, no append or lookup runs, no container, legend item or button is built, no handlers are assigned, no capture is attempted, no pointer, pinch or tap record is made, no pan, pinch zoom, tap handling, double-tap zoom or wheel handling runs, and no flag, element, style text, legend item, button, canvas, pointer, pinch, tap, centre, scale or choice value is computed or invented outside the recorded data. The following-bound wording records only that the open function from :2356 onward stays unexecuted in this slice.
+# Failed-template decision: with no consulted substitute and no documented receiver closure in this function-alone scope, there is no fail-closed consultation point, so the failed template is kept only as the base copied for the no-record branch, with no presence scalars to preserve, bad_field_out staying null on the recorded path, empty actions on the no-record return, and the sole failure-shaped return is the no_record branch for a non-dictionary caller record, following the batch 416 wmDraw pattern, the batch 411 clampView pattern, the batch 412 wmLayout pattern, the batch 413 wmRender pattern, the batch 401, batch 405, batch 408 and batch 409 no-substitute patterns, the batch 400 no-closure base pattern and the batch 348 and 349 failed-template shapes. No production read or write on wmUI, open, close, zoomAt, wmTick, wmDraw, scaleBar, compass, wmRender, wmLayout, clampView, fitView, WV, mmDraw, horseMark, playerArrow, ownedHorse, mmOverlay, mmEnsure, mmGen, MB, MMP, MMP_ZOOM, PL, M, Math, Object, now, document, SEA_FILL, GOLD_L, FONT, HALO, window, V19, view, Map, CFG, cl, WM, devicePixelRatio, innerWidth, innerHeight, INV, history, drawWorld, treesExact, treesIndexed or any exported name beyond recorded literal data occurs, and nothing from the open function at :2356 onward is included apart from the bound notes at :2245-2246. The sole documented deviation is none at any consultation point, because no caller data is consulted at all beyond the dictionary-record check.
+ var failed419: Dictionary = {}
+ failed419["branch"] = "wmui_failed"
+ failed419["ok"] = true
+ failed419["result"] = false
+ failed419["decl_wording"] = null
+ failed419["guard_wording"] = null
+ failed419["stylecreate_wording"] = null
+ failed419["datum_style_id_out"] = null
+ failed419["styletext_wording"] = null
+ failed419["datum_style_chunk_count_out"] = null
+ failed419["headappend_wording"] = null
+ failed419["icon_wording"] = null
+ failed419["legendlookup_wording"] = null
+ failed419["datum_legend_selector_out"] = null
+ failed419["legenditems_wording"] = null
+ failed419["datum_legend_labels_out"] = null
+ failed419["buttonscreate_wording"] = null
+ failed419["datum_buttons_id_out"] = null
+ failed419["datum_buttons_html_out"] = null
+ failed419["buttonsappend_wording"] = null
+ failed419["zoomwire_wording"] = null
+ failed419["datum_zoom_in_factor_out"] = null
+ failed419["mewire_wording"] = null
+ failed419["datum_me_scale_factor_out"] = null
+ failed419["canvas_wording"] = null
+ failed419["datum_canvas_id_out"] = null
+ failed419["pointerdown_wording"] = null
+ failed419["datum_pointerdown_event_out"] = null
+ failed419["pointermove_wording"] = null
+ failed419["datum_pointermove_event_out"] = null
+ failed419["release_wording"] = null
+ failed419["datum_tap_move_threshold_out"] = null
+ failed419["datum_tap_time_threshold_out"] = null
+ failed419["datum_double_tap_window_out"] = null
+ failed419["datum_double_tap_distance_out"] = null
+ failed419["datum_double_tap_factor_out"] = null
+ failed419["register_wording"] = null
+ failed419["datum_pointerup_event_out"] = null
+ failed419["datum_pointercancel_event_out"] = null
+ failed419["wheel_wording"] = null
+ failed419["datum_wheel_event_out"] = null
+ failed419["datum_wheel_factor_out"] = null
+ failed419["end_wording"] = null
+ failed419["boundnotes_wording"] = null
+ failed419["next_wording"] = null
+ failed419["bad_field_out"] = null
+ failed419["actions"] = []
+ if typeof(rec419) != TYPE_DICTIONARY:
+  var nr419: Dictionary = failed419.duplicate(true)
+  nr419["ok"] = false
+  nr419["branch"] = "no_record"
+  return nr419
+ var out419: Dictionary = failed419.duplicate(true)
+ out419["branch"] = "wmui_recorded"
+ out419["result"] = true
+ out419["ok"] = true
+ var acts419: Array = []
+ out419["decl_wording"] = "wmUI function declaration wording only at part-002:2317-2355; the wmUI binding is never executed against production values and no binding substitute is taken for it"
+ acts419.append("decl_wording")
+ out419["guard_wording"] = "already-built guard wording only at the literal guard point at :2318; the production already-built flag test and the already-built assignment stay wording only with no guard evaluated and no flag read or set against production values"
+ acts419.append("guard_wording")
+ out419["stylecreate_wording"] = "style element creation wording only at the literal creation point at :2319; the production style element creation and its identifier assignment stay wording only with no element created and no identifier set against production values apart from the recorded style identifier datum"
+ acts419.append("stylecreate_wording")
+ out419["datum_style_id_out"] = "map20Css"
+ acts419.append("datum_style_id_out")
+ out419["styletext_wording"] = "style text wording only at the literal text points at :2320-2324; the production style text built from its five literal chunks stays wording only with no style text built and no element text set against production values apart from the recorded chunk count datum"
+ acts419.append("styletext_wording")
+ out419["datum_style_chunk_count_out"] = 5
+ acts419.append("datum_style_chunk_count_out")
+ out419["headappend_wording"] = "head append wording only at the literal append point at :2325; the production head append of the style element stays wording only with no append run against production values"
+ acts419.append("headappend_wording")
+ out419["icon_wording"] = "icon helper wording only at the literal helper point at :2326; the production icon helper definition stays wording only with no helper defined or called against production values"
+ acts419.append("icon_wording")
+ out419["legendlookup_wording"] = "legend lookup wording only at the literal lookup point at :2327; the production legend element lookup stays wording only with no lookup run against production values apart from the recorded legend selector datum"
+ acts419.append("legendlookup_wording")
+ out419["datum_legend_selector_out"] = "#wmap .wf"
+ acts419.append("datum_legend_selector_out")
+ out419["legenditems_wording"] = "legend items wording only at the literal items points at :2328-2335; the production conditional legend HTML assignment from the item array through the icon helper, the item mapping and the join stay wording only with no item built, assigned, mapped or joined against production values apart from the recorded legend labels datum"
+ acts419.append("legenditems_wording")
+ out419["datum_legend_labels_out"] = _wmui_copy_v419(["قرية", "المدينة", "طريق", "أشجار", "إسطبل", "أنت"])
+ acts419.append("datum_legend_labels_out")
+ out419["buttonscreate_wording"] = "buttons container creation wording only at the literal creation point at :2336; the production buttons container creation and its identifier assignment stay wording only with no container created and no identifier set against production values apart from the recorded buttons identifier datum"
+ acts419.append("buttonscreate_wording")
+ out419["datum_buttons_id_out"] = "wZ"
+ acts419.append("datum_buttons_id_out")
+ out419["datum_buttons_html_out"] = "<button id=\"wZi\" aria-label=\"تكبير الخريطة\">تكبير</button><button id=\"wZo\" aria-label=\"تصغير الخريطة\">تصغير</button><button id=\"wMe\" aria-label=\"موقعي على الخريطة\">موقعي</button>"
+ acts419.append("datum_buttons_html_out")
+ out419["buttonsappend_wording"] = "buttons append wording only at the literal append point at :2338; the production map container append of the buttons container stays wording only with no append run against production values apart from the recorded buttons HTML datum at its literal point"
+ acts419.append("buttonsappend_wording")
+ out419["zoomwire_wording"] = "zoom button wiring wording only at the literal wiring point at :2339; the production zoom-in and zoom-out button handler assignments with their zoom calls stay wording only with no handler assigned and no zoom run against production values apart from the recorded zoom-in factor datum"
+ acts419.append("zoomwire_wording")
+ out419["datum_zoom_in_factor_out"] = 1.8
+ acts419.append("datum_zoom_in_factor_out")
+ out419["mewire_wording"] = "my-location button wiring wording only at the literal wiring point at :2340; the production my-location handler assignment with its centre and scale assignments and clamp call stay wording only with no handler assigned, no centre or scale set and no clamp run against production values apart from the recorded my-location scale factor datum"
+ acts419.append("mewire_wording")
+ out419["datum_me_scale_factor_out"] = 4
+ acts419.append("datum_me_scale_factor_out")
+ out419["canvas_wording"] = "canvas lookup and position helper wording only at the literal lookup point at :2341; the production canvas lookup and the position helper definition stay wording only with no canvas looked up and no position derived against production values apart from the recorded canvas identifier datum"
+ acts419.append("canvas_wording")
+ out419["datum_canvas_id_out"] = "wC"
+ acts419.append("datum_canvas_id_out")
+ out419["pointerdown_wording"] = "pointer-down handler wording only at the literal registration points at :2342-2344; the production pointer capture attempt, the pointer position derivation, the pointer record, the two-pointer pinch record and the tap record with its prevent-default stay wording only with no capture attempted, no pointer recorded, no pinch or tap record made and no default prevented against production values apart from the recorded pointer-down event datum"
+ acts419.append("pointerdown_wording")
+ out419["datum_pointerdown_event_out"] = "pointerdown"
+ acts419.append("datum_pointerdown_event_out")
+ out419["pointermove_wording"] = "pointermove handler wording only at the literal registration points at :2345-2349; the production one-pointer pan, the tap movement accumulation and the two-pointer pinch zoom with its clamp call stay wording only with no pointer move recorded, no pan or pinch derivation, no zoom and no clamp run against production values apart from the recorded pointer-move event datum"
+ acts419.append("pointermove_wording")
+ out419["datum_pointermove_event_out"] = "pointermove"
+ acts419.append("datum_pointermove_event_out")
+ out419["release_wording"] = "release handler definition wording only at the literal definition points at :2350-2352; the production pointer deletion, pinch clearing, render-time store, tap test, double-tap zoom call, last-tap record and tap clearing stay wording only with no deletion, clearing, store, tap test, zoom call or record run against production values apart from the recorded tap and double-tap threshold and factor datums"
+ acts419.append("release_wording")
+ out419["datum_tap_move_threshold_out"] = 8
+ acts419.append("datum_tap_move_threshold_out")
+ out419["datum_tap_time_threshold_out"] = 300
+ acts419.append("datum_tap_time_threshold_out")
+ out419["datum_double_tap_window_out"] = 330
+ acts419.append("datum_double_tap_window_out")
+ out419["datum_double_tap_distance_out"] = 30
+ acts419.append("datum_double_tap_distance_out")
+ out419["datum_double_tap_factor_out"] = 2
+ acts419.append("datum_double_tap_factor_out")
+ out419["register_wording"] = "pointer-up and pointer-cancel registration wording only at the literal registration point at :2353; the production release handler registrations stay wording only with no handler registered against production values apart from the recorded pointer-up and pointer-cancel event datums"
+ acts419.append("register_wording")
+ out419["datum_pointerup_event_out"] = "pointerup"
+ acts419.append("datum_pointerup_event_out")
+ out419["datum_pointercancel_event_out"] = "pointercancel"
+ acts419.append("datum_pointercancel_event_out")
+ out419["wheel_wording"] = "wheel handler wording only at the literal registration point at :2354; the production wheel position derivation, the wheel zoom call with its exponential factor derivation and its prevent-default stay wording only with no position derived, no zoom run and no default prevented against production values apart from the recorded wheel event and wheel factor datums"
+ acts419.append("wheel_wording")
+ out419["datum_wheel_event_out"] = "wheel"
+ acts419.append("datum_wheel_event_out")
+ out419["datum_wheel_factor_out"] = 0.0016
+ acts419.append("datum_wheel_factor_out")
+ out419["end_wording"] = "function end wording only at the literal function close point at :2355; the wmUI function end stays wording only and nothing from the open function at :2356 onward is included apart from the bound notes at :2245-2246"
+ acts419.append("end_wording")
+ out419["boundnotes_wording"] = "bound notes wording only at the blank line at :2245 and the world map comment at :2246; both stay prior bound notes only with no declaration executed before wmUI apart from the already recorded WV declaration in batch 409, fitView function in batch 410, clampView function in batch 411, wmLayout function in batch 412, wmRender function in batch 413, compass function in batch 414, scaleBar function in batch 415, wmDraw function in batch 416, wmTick function in batch 417 and zoomAt function in batch 418 and no world map step recorded in this slice apart from the wmUI wording itself"
+ acts419.append("boundnotes_wording")
+ out419["next_wording"] = "following bound wording only; the open function from part-002:2356 onward stays unexecuted in this slice and no open, close or map interface step is built or recorded"
+ acts419.append("next_wording")
+ out419["bad_field_out"] = null
+ out419["actions"] = acts419
+ return out419
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
