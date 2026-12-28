@@ -68793,6 +68793,191 @@ func _wmrender_plan_v413(rec413) -> Dictionary:
  out413["bad_field_out"] = null
  out413["actions"] = acts413
  return out413
+func _compass_copy_v414(v414):
+ if typeof(v414) == TYPE_DICTIONARY:
+  return (v414 as Dictionary).duplicate(true)
+ if typeof(v414) == TYPE_ARRAY:
+  return (v414 as Array).duplicate(true)
+ return v414
+func _compass_plan_v414(rec414) -> Dictionary:
+# compass function alone at part-002:2271-2286 as one caller-record connected plan, batch 414, slice 306.
+# Prior bounds: the wmRender function alone at :2262-2270 (batch 413, slice 305), the wmLayout function alone at :2253-2261 (batch 412, slice 304), the clampView function alone at :2249-2252 (batch 411, slice 303), the fitView function alone at :2248 (batch 410, slice 302), the WV declaration alone at :2247 (batch 409, slice 301), the mmDraw function alone at :2231-2244 (batch 408, slice 300), the horseMark helper alone at :2230 (batch 407, slice 299), the playerArrow helper alone at :2222-2229 (batch 406, slice 298), the ownedHorse helper alone at :2221 (batch 405, slice 297), the mmOverlay helper alone at :2211-2220 (batch 404, slice 296), the mmEnsure helper alone at :2201-2210 (batch 403, slice 295), the mmGen generator alone at :2189-2200 (batch 402, slice 294), the MB declaration alone at :2188 (batch 401, slice 293), the view helper alone at :2182-2185 (batch 400, slice 292), the drawWorld helper alone at :2171-2181 (batch 399, slice 291), the kash helper alone at :2168 (batch 398, slice 290), the NJ declaration alone at :2167 (batch 397, slice 289), the placeLabels helper alone at :2147-2166 (batch 396, slice 288), the drawVillages helper alone at :2136-2145 (batch 395, slice 287), the vilIcon helper alone at :2130-2135 (batch 394, slice 286), the drawCity helper alone at :2086-2129 (batch 393, slice 285), the lmIcon helper alone at :2074-2085 (batch 392, slice 284), the badge helper alone at :2073 (batch 391, slice 283), the horseHead helper alone at :2066-2072 (batch 390, slice 282), the domeIcon helper alone at :2061-2065 (batch 389, slice 281), the cityIcon helper alone at :2055-2060 (batch 388, slice 280), the circ helper alone at :2054 (batch 387, slice 279), the landmarks helper alone at :2042-2053 (batch 386, slice 278), the stables helper alone at :2039-2041 (batch 385, slice 277), the CP declaration alone at :2038 (batch 384, slice 276), the cityData helper alone at :2032-2037 (batch 383, slice 275), the treesIndexed helper alone at :1968-1972 (batch 376, slice 268) and every earlier bound preserved. The blank line at :2245 and the world map comment at :2246 remain prior bound notes only, with the WV declaration at :2247 in batch 409, the fitView function at :2248 in batch 410, the clampView function at :2249-2252 in batch 411, the wmLayout function at :2253-2261 in batch 412 and the wmRender function at :2262-2270 in batch 413 already recorded between those notes and this function. Following bound: the scaleBar function from :2287 onward, never executed here.
+# Executor decision on grouping, settled before writing: the compass function at :2271-2286 stays alone as proposed, because it is one complete function declaration spanning :2271-2286 with no declaration line bound immediately before it apart from the already recorded wmRender function at :2262-2270 in batch 413, with the blank line at :2245 and the world map comment at :2246 remaining prior bound notes only, on the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 398, 399, 400, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412 and 413 and the declarations-alone precedents of batches 360, 366, 368, 382, 397, 401 and 409; grouping with the scaleBar function at :2287-2295 is declined with this reason recorded before writing as the sole documented alternative, because scaleBar is the next declaration after the compass function closes apart from scaleBar itself, but scaleBar is the separate bar function consuming the context, width, height and device ratio parameters, the scale derivation, the nice values, the chosen metre loop, the bar geometry derivations, the bar fill and stroke steps and the label steps, rather than the cached compass guard and return, the device ratio parameter, the radius derivation, the compass canvas creation and sizing, the context and centre derivations, the circle steps, the eight-point star loop, the centre dot, the font and text steps, the north letter steps, the compass stores and the return that compass holds, with the following bound remaining the scaleBar function from :2287 on the adopted alone scope (the wmDraw function from :2296 on the grouped scope).
+# Executor decision on binding substitutes, settled before writing: no substitute is taken for compass, scaleBar, wmDraw, wmRender, wmLayout, clampView, fitView, WV, wmUI, mmDraw, horseMark, playerArrow, ownedHorse, mmOverlay, mmEnsure, mmGen, MB, MMP, MMP_ZOOM, PL, M, Math, Object, now, document, TAU, FONT, GOLD_L, NAVY, HALO, window, V19, view, Map, CFG, cl, WM, devicePixelRatio, innerWidth, innerHeight, drawWorld, treesExact, treesIndexed, terrNew, terrRun, toCanvas, kash, NJ, placeLabels, drawVillages, vilIcon, drawCity, lmIcon, domeIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, LIB, Float32Array, CITY, CITYV, NKIND, CROWN, WORLD, D2R, GOLD, INK, BROWN, SEA_FILL, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, lerp, sst, bump, badge, horseHead or any exported name, and every production step stays wording only in literal order except the recorded caller substitute dpr_in consulted only at the literal point below; any such production name and any local name without a caller suffix (dpr, r, cv, g, c, k, a, L, wdt, ca, sa, px, py) and any unapproved caller-shaped name (wv_in, wm_in, cv_in, r_in, g_in, c_in, k_in, math_in, doc_in, tau_in, font_in, halo_in) in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, following the batch 410 fitView precedent, the batch 400 view precedent, the batch 402 mmGen precedent, the batch 349, batch 331, batch 360, batch 366, batch 368, batch 382 and batch 397 precedents and the batch 401, batch 405, batch 408, batch 409, batch 411, batch 412 and batch 413 no-substitute precedents for every non-argument name. No receiver closure is settled in this slice and the sole documented deviation is none at any consultation point, because no substitute is taken for WV, document, Math, TAU, FONT, GOLD_L, NAVY, HALO, compass or scaleBar: the cached guard, the radius derivation, the canvas creation and sizing, the context and centre derivations, the circle steps, the star loop, the centre dot, the font and text steps, the north letter steps and the compass stores all stay wording only and are never modelled on a caller receiver, and the argument substitute is never dereferenced or called in the literal body.
+# Argument modelling, settled before writing: dpr_in is consulted first at the literal cached device ratio comparison point at :2272, by presence and deep copy only with no shape, numeric or finiteness rule and with no receiver closure, because the literal body only reads the device ratio value in that comparison and in the arithmetic derivations and never dereferences a property on it or calls a method on it, following the batch 410 fitView precedent, the batch 400 view precedent and the batch 402 mmGen precedent; every repeated device ratio mention stays wording only apart from the substitute consulted at that first point, an absent substitute records presence false with a null datum and is not a failure, and every modelling step is on recorded data only and never modifies the caller record.
+# Computation modelling, settled before writing: the compass declaration with its parameter name recorded as data only, the cached guard and return wording only at its literal point with the argument substitute consulted at that comparison point, the radius derivation with its multiplier recorded as data only and the canvas creation and sizing and the context and centre derivations wording only at their literal point with the canvas tag, the context tag, the size literals and the centre divisor recorded as data only, the first circle wording only at its literal point with its fraction, fill, stroke colour and line width multiplier recorded as data only, the second circle wording only at its literal point with its fraction and dash multiplier recorded as data only, the eight-point star loop wording only at its literal points with its count, angle divisors, length factors, width factors, width multiplier, face fills, stroke colour and line width multiplier recorded as data only, the centre dot wording only at its literal point with its radius multiplier and fill recorded as data only, the font and text steps wording only at their literal point with the font size multiplier, text alignment and text baseline recorded as data only, the north letter wording only at its literal point with its letter, fill and offset multiplier recorded as data only, the compass stores and return wording only at their literal point, the function close, the blank line and world map comment bound notes at :2245-2246 and the following bound stay wording only in literal order; no guard is evaluated, no radius is derived, no canvas is created or sized, no context or centre is derived, no path, arc, fill, stroke, loop, dot, font, text or store step runs, and no canvas, context, centre, radius, letter, compass or choice value is computed or invented outside the recorded data. The following-bound wording records only that the scaleBar function from :2287 onward stays unexecuted in this slice.
+# Failed-template decision: with the caller substitute above taken by presence and deep copy only and no documented receiver closure settled, there is no fail-closed consultation point in this scope, so the failed template is kept only as the base copied for the no-record branch, with its presence scalar staying null there, bad_field_out staying null on the recorded path, empty actions on the no-record return, and the sole failure-shaped return is the no_record branch for a non-dictionary caller record, following the batch 410 fitView pattern, the batch 400 no-closure base pattern, the batch 401, batch 405, batch 408, batch 409, batch 411, batch 412 and batch 413 no-substitute patterns and the batch 348 and batch 349 failed-template shapes. No guard evaluation, radius derivation, canvas creation, sizing, context or centre derivation, path, arc, fill, stroke, loop, dot, font, text, north letter or compass store against production or caller values occurs, and no production read or write on compass, scaleBar, wmDraw, wmRender, wmLayout, clampView, fitView, WV, wmUI, mmDraw, horseMark, playerArrow, ownedHorse, mmOverlay, mmEnsure, mmGen, MB, MMP, MMP_ZOOM, PL, M, Math, Object, now, document, TAU, FONT, GOLD_L, NAVY, HALO, window, V19, view, Map, CFG, cl, WM, devicePixelRatio, innerWidth, innerHeight, drawWorld, treesExact, treesIndexed, terrNew, terrRun, toCanvas, kash, NJ, placeLabels, drawVillages, vilIcon, drawCity, lmIcon, domeIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, LIB, Float32Array, CITY, CITYV, NKIND, CROWN, WORLD, D2R, GOLD, INK, BROWN, SEA_FILL, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, lerp, sst, bump, badge, horseHead or any exported name beyond recorded literal data and the recorded argument substitute occurs, and nothing from the scaleBar function at :2287 onward is included apart from the bound notes at :2245-2246. The sole documented deviation is none at any consultation point.
+ var failed414: Dictionary = {}
+ failed414["branch"] = "compass_failed"
+ failed414["ok"] = true
+ failed414["result"] = false
+ failed414["decl_wording"] = null
+ failed414["datum_param_names_out"] = null
+ failed414["guard_wording"] = null
+ failed414["dpr_present"] = null
+ failed414["dpr_in"] = null
+ failed414["radiuscreate_wording"] = null
+ failed414["datum_radius_mult_out"] = null
+ failed414["datum_canvas_tag_out"] = null
+ failed414["datum_ctx_tag_out"] = null
+ failed414["datum_size_radius_mult_out"] = null
+ failed414["datum_size_add_mult_out"] = null
+ failed414["datum_centre_div_out"] = null
+ failed414["circle1_wording"] = null
+ failed414["datum_circle1_frac_out"] = null
+ failed414["datum_circle1_fill_out"] = null
+ failed414["datum_circle1_stroke_out"] = null
+ failed414["datum_circle1_linewidth_mult_out"] = null
+ failed414["circle2_wording"] = null
+ failed414["datum_circle2_frac_out"] = null
+ failed414["datum_dash_mult_out"] = null
+ failed414["starloop_wording"] = null
+ failed414["datum_star_count_out"] = null
+ failed414["datum_star_angle_div_out"] = null
+ failed414["datum_star_base_div_out"] = null
+ failed414["datum_star_small_len_out"] = null
+ failed414["datum_star_large_len_out"] = null
+ failed414["datum_star_small_wdt_out"] = null
+ failed414["datum_star_large_wdt_out"] = null
+ failed414["datum_star_wdt_mult_out"] = null
+ failed414["datum_star_face1_odd_fill_out"] = null
+ failed414["datum_star_face2_odd_fill_out"] = null
+ failed414["datum_star_face2_even_fill_out"] = null
+ failed414["datum_star_stroke_out"] = null
+ failed414["datum_star_linewidth_mult_out"] = null
+ failed414["centredot_wording"] = null
+ failed414["datum_dot_radius_mult_out"] = null
+ failed414["datum_dot_fill_out"] = null
+ failed414["fonttext_wording"] = null
+ failed414["datum_font_size_mult_out"] = null
+ failed414["datum_text_align_out"] = null
+ failed414["datum_text_baseline_out"] = null
+ failed414["northletter_wording"] = null
+ failed414["datum_north_letter_out"] = null
+ failed414["datum_north_fill_out"] = null
+ failed414["datum_north_offset_mult_out"] = null
+ failed414["storesreturn_wording"] = null
+ failed414["end_wording"] = null
+ failed414["boundnotes_wording"] = null
+ failed414["next_wording"] = null
+ failed414["bad_field_out"] = null
+ failed414["actions"] = []
+ if typeof(rec414) != TYPE_DICTIONARY:
+  var nr414: Dictionary = failed414.duplicate(true)
+  nr414["ok"] = false
+  nr414["branch"] = "no_record"
+  return nr414
+ var rd414: Dictionary = rec414 as Dictionary
+ var out414: Dictionary = failed414.duplicate(true)
+ out414["branch"] = "compass_recorded"
+ out414["result"] = true
+ out414["ok"] = true
+ var acts414: Array = []
+ out414["decl_wording"] = "compass declaration wording only at part-002:2271-2286; the compass binding is never executed against production values and no binding substitute is taken for it"
+ acts414.append("decl_wording")
+ out414["datum_param_names_out"] = _compass_copy_v414(["dpr"])
+ acts414.append("datum_param_names_out")
+ out414["guard_wording"] = "cached compass guard wording only at the literal guard point at :2272; the production cached compass check, cached device ratio comparison and cached return stay wording only with no guard evaluated and no cached value returned against production values apart from the recorded argument substitute at its literal comparison point"
+ acts414.append("guard_wording")
+ var dprpres414: bool = rd414.has("dpr_in")
+ var dprval414 = null
+ if dprpres414:
+  dprval414 = _compass_copy_v414(rd414["dpr_in"])
+ out414["dpr_present"] = dprpres414
+ acts414.append("dpr_present")
+ out414["dpr_in"] = dprval414
+ acts414.append("dpr_in")
+ out414["radiuscreate_wording"] = "radius and canvas creation wording only at the literal point at :2273; the production radius derivation, compass canvas creation, canvas sizing, context derivation and centre derivation stay wording only with no radius derived, no canvas created or sized and no context or centre derived against production values apart from the recorded radius, canvas tag, context tag, size and centre datums"
+ acts414.append("radiuscreate_wording")
+ out414["datum_radius_mult_out"] = 30
+ acts414.append("datum_radius_mult_out")
+ out414["datum_canvas_tag_out"] = "canvas"
+ acts414.append("datum_canvas_tag_out")
+ out414["datum_ctx_tag_out"] = "2d"
+ acts414.append("datum_ctx_tag_out")
+ out414["datum_size_radius_mult_out"] = 2
+ acts414.append("datum_size_radius_mult_out")
+ out414["datum_size_add_mult_out"] = 26
+ acts414.append("datum_size_add_mult_out")
+ out414["datum_centre_div_out"] = 2
+ acts414.append("datum_centre_div_out")
+ out414["circle1_wording"] = "first circle wording only at the literal circle point at :2274; the production path, arc, fill, stroke colour, line width and stroke steps stay wording only with no path, arc, fill or stroke run against production values apart from the recorded fraction, fill, stroke colour and line width datums"
+ acts414.append("circle1_wording")
+ out414["datum_circle1_frac_out"] = 0.62
+ acts414.append("datum_circle1_frac_out")
+ out414["datum_circle1_fill_out"] = "rgba(246,236,210,.55)"
+ acts414.append("datum_circle1_fill_out")
+ out414["datum_circle1_stroke_out"] = "rgba(90,60,24,.8)"
+ acts414.append("datum_circle1_stroke_out")
+ out414["datum_circle1_linewidth_mult_out"] = 1.2
+ acts414.append("datum_circle1_linewidth_mult_out")
+ out414["circle2_wording"] = "second circle wording only at the literal circle point at :2275; the production path, arc, dash, stroke and dash reset steps stay wording only with no path, arc, dash or stroke run against production values apart from the recorded fraction and dash datums"
+ acts414.append("circle2_wording")
+ out414["datum_circle2_frac_out"] = 0.5
+ acts414.append("datum_circle2_frac_out")
+ out414["datum_dash_mult_out"] = 2
+ acts414.append("datum_dash_mult_out")
+ out414["starloop_wording"] = "eight-point star loop wording only at the literal loop points at :2276-2280; the production angle, length, width, cosine, sine, perpendicular, path, fill and stroke steps for both faces and the stroke face stay wording only with no loop run and no derivation, path, fill or stroke against production values apart from the recorded count, divisor, factor, width, face fill, stroke colour and line width datums"
+ acts414.append("starloop_wording")
+ out414["datum_star_count_out"] = 8
+ acts414.append("datum_star_count_out")
+ out414["datum_star_angle_div_out"] = 4
+ acts414.append("datum_star_angle_div_out")
+ out414["datum_star_base_div_out"] = 2
+ acts414.append("datum_star_base_div_out")
+ out414["datum_star_small_len_out"] = 0.56
+ acts414.append("datum_star_small_len_out")
+ out414["datum_star_large_len_out"] = 1
+ acts414.append("datum_star_large_len_out")
+ out414["datum_star_small_wdt_out"] = 0.13
+ acts414.append("datum_star_small_wdt_out")
+ out414["datum_star_large_wdt_out"] = 0.2
+ acts414.append("datum_star_large_wdt_out")
+ out414["datum_star_wdt_mult_out"] = 1.2
+ acts414.append("datum_star_wdt_mult_out")
+ out414["datum_star_face1_odd_fill_out"] = "#e9cf8a"
+ acts414.append("datum_star_face1_odd_fill_out")
+ out414["datum_star_face2_odd_fill_out"] = "#8a6524"
+ acts414.append("datum_star_face2_odd_fill_out")
+ out414["datum_star_face2_even_fill_out"] = "#1b2e52"
+ acts414.append("datum_star_face2_even_fill_out")
+ out414["datum_star_stroke_out"] = "#2a1c0c"
+ acts414.append("datum_star_stroke_out")
+ out414["datum_star_linewidth_mult_out"] = 0.9
+ acts414.append("datum_star_linewidth_mult_out")
+ out414["centredot_wording"] = "centre dot wording only at the literal dot point at :2282; the production path, arc, fill steps stay wording only with no path, arc or fill run against production values apart from the recorded radius multiplier and fill datums"
+ acts414.append("centredot_wording")
+ out414["datum_dot_radius_mult_out"] = 2.6
+ acts414.append("datum_dot_radius_mult_out")
+ out414["datum_dot_fill_out"] = "#2a1c0c"
+ acts414.append("datum_dot_fill_out")
+ out414["fonttext_wording"] = "font and text setting wording only at the literal setting point at :2283; the production font, text alignment, text baseline, halo stroke colour and line width steps stay wording only with no font or text setting run against production values apart from the recorded font size multiplier, alignment and baseline datums"
+ acts414.append("fonttext_wording")
+ out414["datum_font_size_mult_out"] = 13
+ acts414.append("datum_font_size_mult_out")
+ out414["datum_text_align_out"] = "center"
+ acts414.append("datum_text_align_out")
+ out414["datum_text_baseline_out"] = "middle"
+ acts414.append("datum_text_baseline_out")
+ out414["northletter_wording"] = "north letter wording only at the literal letter point at :2284; the production halo stroke text, fill colour and filled text steps stay wording only with no text stroked or filled against production values apart from the recorded letter, fill and offset datums"
+ acts414.append("northletter_wording")
+ out414["datum_north_letter_out"] = "ش"
+ acts414.append("datum_north_letter_out")
+ out414["datum_north_fill_out"] = "#7a1e12"
+ acts414.append("datum_north_fill_out")
+ out414["datum_north_offset_mult_out"] = 6
+ acts414.append("datum_north_offset_mult_out")
+ out414["storesreturn_wording"] = "compass stores and return wording only at the literal store point at :2285; the production compass store, cached device ratio store and canvas return stay wording only with no store applied and no canvas returned against production values"
+ acts414.append("storesreturn_wording")
+ out414["end_wording"] = "function end wording only at the literal function close point at :2286; the compass function end stays wording only and nothing from the scaleBar function at :2287 onward is included apart from the bound notes at :2245-2246"
+ acts414.append("end_wording")
+ out414["boundnotes_wording"] = "bound notes wording only at the blank line at :2245 and the world map comment at :2246; both stay prior bound notes only with no declaration executed before compass apart from the already recorded WV declaration in batch 409, fitView function in batch 410, clampView function in batch 411, wmLayout function in batch 412 and wmRender function in batch 413 and no world map step recorded in this slice apart from the compass wording itself"
+ acts414.append("boundnotes_wording")
+ out414["next_wording"] = "following bound wording only; the scaleBar function from part-002:2287 onward stays unexecuted in this slice and no scaleBar step is built or recorded"
+ acts414.append("next_wording")
+ out414["bad_field_out"] = null
+ out414["actions"] = acts414
+ return out414
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
