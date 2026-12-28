@@ -70115,6 +70115,116 @@ func _setrelief_plan_v424(rec424) -> Dictionary:
  out424["bad_field_out"] = null
  out424["actions"] = acts424
  return out424
+func _map20ret_copy_v425(v425):
+ if typeof(v425) == TYPE_DICTIONARY:
+  return (v425 as Dictionary).duplicate(true)
+ if typeof(v425) == TYPE_ARRAY:
+  return (v425 as Array).duplicate(true)
+ return v425
+func _map20ret_plan_v425(rec425) -> Dictionary:
+# MAP20 return object alone at part-002:2391-2392 as one caller-record no-substitute plan, batch 425, slice 317.
+# Prior bounds: the setRelief function alone at :2390 (batch 424, slice 316), the wmTickAll function alone at :2389 (batch 423, slice 315), the mmTick function alone at :2384-2388 (batch 422, slice 314), the close function alone at :2363-2368 (batch 421, slice 313), the open function alone at :2356-2362 (batch 420, slice 312), the wmUI function alone at :2317-2355 (batch 419, slice 311), the zoomAt function alone at :2315-2316 (batch 418, slice 310), the wmTick function alone at :2309-2314 (batch 417, slice 309), the wmDraw function alone at :2296-2308 (batch 416, slice 308), the scaleBar function alone at :2287-2295 (batch 415, slice 307), the compass function alone at :2271-2286 (batch 414, slice 306), the wmRender function alone at :2262-2270 (batch 413, slice 305), the wmLayout function alone at :2253-2261 (batch 412, slice 304), the clampView function alone at :2249-2252 (batch 411, slice 303), the fitView function alone at :2248 (batch 410, slice 302), the WV declaration alone at :2247 (batch 409, slice 301), the mmDraw function alone at :2231-2244 (batch 408, slice 300), the horseMark helper alone at :2230 (batch 407, slice 299), the playerArrow helper alone at :2222-2229 (batch 406, slice 298), the ownedHorse helper alone at :2221 (batch 405, slice 297), the mmOverlay helper alone at :2211-2220 (batch 404, slice 296), the mmEnsure helper alone at :2201-2210 (batch 403, slice 295), the mmGen generator alone at :2189-2200 (batch 402, slice 294), the MB declaration alone at :2188 (batch 401, slice 293), the view helper alone at :2182-2185 (batch 400, slice 292), the drawWorld helper alone at :2171-2181 (batch 399, slice 291), the kash helper alone at :2168 (batch 398, slice 290), the NJ declaration alone at :2167 (batch 397, slice 289), the placeLabels helper alone at :2147-2166 (batch 396, slice 288), the drawVillages helper alone at :2136-2145 (batch 395, slice 287), the vilIcon helper alone at :2130-2135 (batch 394, slice 286), the drawCity helper alone at :2086-2129 (batch 393, slice 285), the lmIcon helper alone at :2074-2085 (batch 392, slice 284), the badge helper alone at :2073 (batch 391, slice 283), the horseHead helper alone at :2066-2072 (batch 390, slice 282), the domeIcon helper alone at :2061-2065 (batch 389, slice 281), the cityIcon helper alone at :2055-2060 (batch 388, slice 280), the circ helper alone at :2054 (batch 387, slice 279), the landmarks helper alone at :2042-2053 (batch 386, slice 278), the stables helper alone at :2039-2041 (batch 385, slice 277), the CP declaration alone at :2038 (batch 384, slice 276), the cityData helper alone at :2032-2037 (batch 383, slice 275), the treesIndexed helper alone at :1968-1972 (batch 376, slice 268) and every earlier bound preserved. The blank line at :2245 and the world map comment at :2246 remain prior bound notes only, with the WV declaration at :2247 in batch 409, the fitView function at :2248 in batch 410, the clampView function at :2249-2252 in batch 411, the wmLayout function at :2253-2261 in batch 412, the wmRender function at :2262-2270 in batch 413, the compass function at :2271-2286 in batch 414, the scaleBar function at :2287-2295 in batch 415, the wmDraw function at :2296-2308 in batch 416, the wmTick function at :2309-2314 in batch 417, the zoomAt function at :2315-2316 in batch 418, the wmUI function at :2317-2355 in batch 419, the open function at :2356-2362 in batch 420, the close function at :2363-2368 in batch 421, the mmTick function at :2384-2388 in batch 422, the wmTickAll function at :2389 in batch 423 and the setRelief function at :2390 in batch 424 already recorded between those notes and this object. Following bound: the wrapper close from :2393 onward, never executed here.
+# Executor decision on grouping, settled before writing: the MAP20 return object at :2391-2392 stays alone as proposed, because it is the complete MAP20 return object spanning :2391-2392 with the setRelief function at :2390 already recorded in batch 424 as the preceding executed bound and the blank line at :2245 and the world map comment at :2246 remaining prior bound notes only, on the declarations-alone precedents of batches 360, 366, 368, 382, 397, 401 and 409 and the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 398, 399, 400, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 417, 418, 419, 420, 421, 422, 423 and 424; grouping with the wrapper close at :2393 is declined with this reason recorded before writing as the sole documented alternative, because the wrapper close is the next line after the MAP20 return object closes apart from that wrapper close itself, but the wrapper close is the immediately-invoked wrapper ending consuming none of the tick, draw, zoom, rebuild, layout, open, close, relief, work, state or view entries that the MAP20 return object holds, with the following bound remaining the wrapper close from :2393 on the adopted alone scope (the replacement comment and assignments from :2394 on the grouped scope).
+# Executor decision on binding substitutes, settled before writing: no substitute is taken for MAP20, setRelief, wmTickAll, mmTick, close, work, open, wmUI, zoomAt, wmTick, wmDraw, scaleBar, compass, wmRender, wmLayout, clampView, fitView, WV, mmDraw, horseMark, playerArrow, ownedHorse, mmOverlay, mmEnsure, mmGen, mmZoom, mmRebuild, MMP, MMP_ZOOM, MB, mapRelief, relief, state, view, LIB, bump, G2V, cityData, warn, PL, M, Math, Object, now, document, SEA_FILL, GOLD_L, FONT, HALO, window, V19, Map, CFG, cl, WM, devicePixelRatio, innerWidth, innerHeight, INV, history, drawWorld, treesExact, treesIndexed or any exported name, and every production step stays wording only in literal order; any such production name and any local name without a caller suffix (d, x, z, r) and any unapproved caller-shaped name (tick_in, draw_in, zoom_in, rebuild_in, layout_in, open_in, close_in, relief_in, work_in, state_in, view_in, height_in, mmzoom_in, mmrebuild_in, wmtick_in, trav_in) in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, following the batch 416 wmDraw precedent, the batch 419 wmUI precedent, the batch 420 open precedent, the batch 411 clampView precedent, the batch 409 WV precedent, the batch 412 wmLayout precedent, the batch 413 wmRender precedent and the batch 408 mmDraw precedent for the no-substitute shape, and the batch 401, batch 405, batch 360, batch 366, batch 368, batch 382 and batch 397 no-substitute precedents for every name. No caller substitute is taken at all, because the MAP20 return object modelling reads no caller data: the only record check is the dictionary-record branch itself, every dictionary record including an empty one records the same literal data, the shorthand entries and the V entry are never bound against production or caller values, the zoom, rebuild, relief and state arrow bodies are never run, and every modelling step is on recorded literal data only and never modifies the caller record. No receiver closure is settled in this slice and the sole documented deviation is none at any consultation point, because no substitute is taken for MMP, MMP_ZOOM, MB, M, WV, mapRelief, cl or any map state: the entry bindings, the clamp derivation, the assignments, the relief delegation and the state derivations all stay wording only and are never modelled on a caller receiver, and no arrow body is invoked in the literal return construction.
+# Computation modelling, settled before writing: the MAP20 return object opening at :2391 with its entry keys recorded as data only, the mmTick and mmDraw shorthand entries at :2391, the mmZoom arrow at :2391 with its zoom low and zoom clock literals recorded as data only, the mmRebuild arrow at :2391 with its rebuild clock literal recorded as data only, the wmLayout, wmDraw, wmTick-bound, open, close and setRelief shorthand entries at :2392, the relief arrow at :2392, the work shorthand entry at :2392, the state arrow at :2392 with its terrain-row, tree and natural fallback literals and its region fallback recorded as data only, the V entry at :2392, the return object close at :2392, the blank line and world map comment bound notes at :2245-2246 and the following bound stay wording only in literal order; no entry is bound, no arrow runs, no clamp is evaluated, no zoom or clock value is assigned, no generator or tile value is cleared, no relief delegation runs, no state derivation is computed and no view reference is bound against production or caller values, and no tick, draw, zoom, rebuild, layout, open, close, relief, work, state or view value is computed or invented outside the recorded data. The following-bound wording records only that the wrapper close from :2393 onward stays unexecuted in this slice.
+# Failed-template decision: with no consulted substitute and no documented receiver closure in this return-object-alone scope, there is no fail-closed consultation point, so the failed template is kept only as the base copied for the no-record branch, with no presence scalars to preserve, bad_field_out staying null on the recorded path, empty actions on the no-record return, and the sole failure-shaped return is the no_record branch for a non-dictionary caller record, following the batch 416 wmDraw pattern, the batch 419 wmUI pattern, the batch 420 open pattern, the batch 411 clampView pattern, the batch 409 WV pattern, the batch 412 wmLayout pattern, the batch 413 wmRender pattern, the batch 401, batch 405 and batch 408 no-substitute patterns, the batch 400 no-closure base pattern and the batch 348 and 349 failed-template shapes. No production read or write on MAP20, setRelief, wmTickAll, mmTick, close, work, open, wmUI, zoomAt, wmTick, wmDraw, scaleBar, compass, wmRender, wmLayout, clampView, fitView, WV, mmDraw, horseMark, playerArrow, ownedHorse, mmOverlay, mmEnsure, mmGen, mmZoom, mmRebuild, MMP, MMP_ZOOM, MB, mapRelief, relief, state, view, LIB, bump, G2V, cityData, warn, PL, M, Math, Object, now, document, SEA_FILL, GOLD_L, FONT, HALO, window, V19, Map, CFG, cl, WM, devicePixelRatio, innerWidth, innerHeight, INV, history, drawWorld, treesExact, treesIndexed or any exported name beyond recorded literal data occurs, and nothing from the wrapper close at :2393 onward is included apart from the bound notes at :2245-2246. The sole documented deviation is none at any consultation point, because no caller value is consulted at all beyond the dictionary-record branch itself.
+ var failed425: Dictionary = {}
+ failed425["branch"] = "map20ret_failed"
+ failed425["ok"] = true
+ failed425["result"] = false
+ failed425["decl_wording"] = null
+ failed425["datum_entry_keys_out"] = null
+ failed425["mmtickentry_wording"] = null
+ failed425["mmdrawentry_wording"] = null
+ failed425["mmzoom_wording"] = null
+ failed425["datum_zoom_low_out"] = null
+ failed425["datum_zoom_t_out"] = null
+ failed425["mmrebuild_wording"] = null
+ failed425["datum_rebuild_t_out"] = null
+ failed425["wmlayoutentry_wording"] = null
+ failed425["wmdrawentry_wording"] = null
+ failed425["wmtickentry_wording"] = null
+ failed425["openentry_wording"] = null
+ failed425["closeentry_wording"] = null
+ failed425["setreliefentry_wording"] = null
+ failed425["reliefentry_wording"] = null
+ failed425["workentry_wording"] = null
+ failed425["stateentry_wording"] = null
+ failed425["datum_l0row_fallback_out"] = null
+ failed425["datum_trees_fallback_out"] = null
+ failed425["datum_nat_fallback_out"] = null
+ failed425["datum_reg_fallback_out"] = null
+ failed425["ventry_wording"] = null
+ failed425["end_wording"] = null
+ failed425["boundnotes_wording"] = null
+ failed425["next_wording"] = null
+ failed425["bad_field_out"] = null
+ failed425["actions"] = []
+ if typeof(rec425) != TYPE_DICTIONARY:
+  var nr425: Dictionary = failed425.duplicate(true)
+  nr425["ok"] = false
+  nr425["branch"] = "no_record"
+  return nr425
+ var out425: Dictionary = failed425.duplicate(true)
+ out425["branch"] = "map20ret_recorded"
+ out425["result"] = true
+ out425["ok"] = true
+ var acts425: Array = []
+ out425["decl_wording"] = "MAP20 return object wording only at part-002:2391-2392; the MAP20 return construction is never executed against production values and no binding substitute is taken for MAP20"
+ acts425.append("decl_wording")
+ out425["datum_entry_keys_out"] = _map20ret_copy_v425(["mmTick", "mmDraw", "mmZoom", "mmRebuild", "wmLayout", "wmDraw", "wmTick", "open", "close", "setRelief", "relief", "work", "state", "V"])
+ acts425.append("datum_entry_keys_out")
+ out425["mmtickentry_wording"] = "minimap tick entry wording only at the literal entry point at :2391; the production mmTick shorthand entry stays wording only with no mmTick reference bound against production values and no minimap tick step run"
+ acts425.append("mmtickentry_wording")
+ out425["mmdrawentry_wording"] = "minimap draw entry wording only at the literal entry point at :2391; the production mmDraw shorthand entry stays wording only with no mmDraw reference bound against production values and no minimap draw step run"
+ acts425.append("mmdrawentry_wording")
+ out425["mmzoom_wording"] = "minimap zoom entry wording only at the literal arrow point at :2391; the production mmZoom arrow with its clamp derivation over the zoom index and its clock assignment stays wording only with no clamp evaluated, no zoom index derived and no clock assigned against production values apart from the recorded zoom low and zoom clock datums"
+ acts425.append("mmzoom_wording")
+ out425["datum_zoom_low_out"] = 0
+ acts425.append("datum_zoom_low_out")
+ out425["datum_zoom_t_out"] = 1
+ acts425.append("datum_zoom_t_out")
+ out425["mmrebuild_wording"] = "minimap rebuild entry wording only at the literal arrow point at :2391; the production mmRebuild arrow with its generator assignment, tile assignment and clock assignment stays wording only with no generator or tile value cleared and no clock assigned against production values apart from the recorded rebuild clock datum"
+ acts425.append("mmrebuild_wording")
+ out425["datum_rebuild_t_out"] = 1
+ acts425.append("datum_rebuild_t_out")
+ out425["wmlayoutentry_wording"] = "world-map layout entry wording only at the literal entry point at :2392; the production wmLayout shorthand entry stays wording only with no wmLayout reference bound against production values and no world-map layout step run"
+ acts425.append("wmlayoutentry_wording")
+ out425["wmdrawentry_wording"] = "world-map draw entry wording only at the literal entry point at :2392; the production wmDraw shorthand entry stays wording only with no wmDraw reference bound against production values and no world-map draw step run"
+ acts425.append("wmdrawentry_wording")
+ out425["wmtickentry_wording"] = "world-map tick entry wording only at the literal entry point at :2392; the production wmTick entry bound to wmTickAll stays wording only with no wmTickAll reference bound against production values under the wmTick key and no world-map tick step run"
+ acts425.append("wmtickentry_wording")
+ out425["openentry_wording"] = "open entry wording only at the literal entry point at :2392; the production open shorthand entry stays wording only with no open reference bound against production values and no world-map open step run"
+ acts425.append("openentry_wording")
+ out425["closeentry_wording"] = "close entry wording only at the literal entry point at :2392; the production close shorthand entry stays wording only with no close reference bound against production values and no world-map close step run"
+ acts425.append("closeentry_wording")
+ out425["setreliefentry_wording"] = "relief setter entry wording only at the literal entry point at :2392; the production setRelief shorthand entry stays wording only with no setRelief reference bound against production values and no relief setter step run"
+ acts425.append("setreliefentry_wording")
+ out425["reliefentry_wording"] = "relief entry wording only at the literal arrow point at :2392; the production relief arrow delegating to mapRelief stays wording only with no relief arrow run and no mapRelief call against production values"
+ acts425.append("reliefentry_wording")
+ out425["workentry_wording"] = "work entry wording only at the literal entry point at :2392; the production work shorthand entry stays wording only with no work reference bound against production values and no work step run"
+ acts425.append("workentry_wording")
+ out425["stateentry_wording"] = "state entry wording only at the literal arrow point at :2392; the production state arrow object with its terrain-ready flag, terrain-row derivation, tile count, wanted length, tree and natural counts, old and natural completion flags, city flag, region names derivation, view record, error record and minimap record stays wording only with no state arrow run and no terrain, tile, wanted, tree, natural, city, region, view, error or minimap value derived against production values apart from the recorded fallback datums"
+ acts425.append("stateentry_wording")
+ out425["datum_l0row_fallback_out"] = -1
+ acts425.append("datum_l0row_fallback_out")
+ out425["datum_trees_fallback_out"] = -1
+ acts425.append("datum_trees_fallback_out")
+ out425["datum_nat_fallback_out"] = -1
+ acts425.append("datum_nat_fallback_out")
+ out425["datum_reg_fallback_out"] = null
+ acts425.append("datum_reg_fallback_out")
+ out425["ventry_wording"] = "view entry wording only at the literal entry point at :2392; the production V entry bound to WV stays wording only with no WV reference bound against production values under the V key"
+ acts425.append("ventry_wording")
+ out425["end_wording"] = "return object end wording only at the literal object close point at :2392; the MAP20 return object end stays wording only and nothing from the wrapper close at :2393 onward is included apart from the bound notes at :2245-2246"
+ acts425.append("end_wording")
+ out425["boundnotes_wording"] = "bound notes wording only at the blank line at :2245 and the world map comment at :2246; both stay prior bound notes only with no declaration executed before the MAP20 return object apart from the already recorded WV declaration in batch 409, fitView function in batch 410, clampView function in batch 411, wmLayout function in batch 412, wmRender function in batch 413, compass function in batch 414, scaleBar function in batch 415, wmDraw function in batch 416, wmTick function in batch 417, zoomAt function in batch 418, wmUI function in batch 419, open function in batch 420, close function in batch 421, mmTick function in batch 422, wmTickAll function in batch 423 and setRelief function in batch 424 and no map step recorded in this slice apart from the MAP20 return object wording itself"
+ acts425.append("boundnotes_wording")
+ out425["next_wording"] = "following bound wording only; the wrapper close from part-002:2393 onward stays unexecuted in this slice and no wrapper close, replacement or window-export step is built or recorded"
+ acts425.append("next_wording")
+ out425["bad_field_out"] = null
+ out425["actions"] = acts425
+ return out425
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
