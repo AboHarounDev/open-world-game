@@ -61504,6 +61504,305 @@ func _forestbuild_plan_v374(rec374) -> Dictionary:
  out374["actions"] = acts374
  return out374
 
+func _treeexact_copy_v375(v375):
+ if typeof(v375) == TYPE_DICTIONARY:
+  return (v375 as Dictionary).duplicate(true)
+ if typeof(v375) == TYPE_ARRAY:
+  return (v375 as Array).duplicate(true)
+ return v375
+func _treeexact_fail_v375(failed375: Dictionary, pres375: Dictionary) -> Dictionary:
+ var out375f: Dictionary = failed375.duplicate(true)
+ var keys375: Array = ["win_present", "v19_present", "ns_present", "nat_present"]
+ for k375 in keys375:
+  if pres375.has(k375):
+   out375f[k375] = pres375[k375]
+ out375f["actions"] = []
+ return out375f
+func _treeexact_plan_v375(rec375) -> Dictionary:
+ # treesExact helper alone at part-002:1960-1967 as one caller-record connected plan, batch 375, slice 267.
+ # Prior bounds: the forestBuild helper alone at :1948-1958 (batch 374, slice 266), the tdNat helper alone at :1938-1947 (batch 373, slice 265), the tdNatCells helper alone at :1929-1937 (batch 372, slice 264), the tdOld helper alone at :1923-1927 (batch 371, slice 263), the tdAdd helper alone at :1917-1922 (batch 370, slice 262), the tdInit helper alone at :1912-1916 (batch 369, slice 261), the GC and BK declarations alone at :1911 (batch 368, slice 260), the old tree helper alone at :1895-1910 (batch 367, slice 259), the trees section opening alone at :1891-1894 (batch 366, slice 258), the terrain drawing helper alone at :1877-1889 (batch 365, slice 257), the world blit helper alone at :1871-1876 (batch 364, slice 256), tileRun alone at :1866-1869 (batch 363, slice 255), tilesTrim alone at :1861-1865 (batch 362, slice 254), tileReq alone at :1856-1860 (batch 361, slice 253), the tile size declarations alone at :1855 (batch 360, slice 252), regionLabels alone at :1831-1853 (batch 359, slice 251), L0Finish alone at :1826-1829 (batch 358, slice 250), and every earlier bound preserved. The comment at :1959, the nature comment at :1928, the world canvas section comment at :1870 and the detailed tiles comment at :1854 remain boundary notes only. Following bound: the treesIndexed helper from :1968 onward, never executed here.
+ # Executor decision on grouping, settled before writing: the treesExact helper at :1960-1967 stays alone as proposed, because it is one complete function declaration with no declaration line bound immediately before it apart from the boundary comment at :1959 and the already recorded forestBuild helper at :1948-1958, on the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372, 373 and 374 and the declarations-alone precedents of batches 360, 366 and 368; grouping with the treesIndexed helper at :1968-1972 is declined with this reason recorded before writing as the documented alternative, because treesIndexed reads its own density bucket record with its absent record return and bucket lookup rather than the old-tree scan and window nature cells that treesExact builds from, with the following bound remaining the treesIndexed helper from :1968 on the adopted alone scope (the sprites helper from :1974 on the grouped scope, the comment at :1973 remaining a boundary note).
+ # Executor decision on binding substitutes, settled before writing: no substitute is taken for treesExact, treesIndexed, sprites, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, NKIND, CROWN, CFG, window, V19, document, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name, and every production step stays wording only in literal order except the recorded caller substitutes z0_in, z1_in, x0_in, x1_in, oldtree_in, win_in, cell_in, t33_in, tree_in, kind_in, tx_in, tz_in and ts_in and the chain and leaf fields consulted only at the literal points below; any such production name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349 and batch 331 precedents. Every modelling step is on recorded copies only and never modifies the caller record.
+ # Argument modelling, settled before writing: the region substitutes z0_in, z1_in, x0_in and x1_in are consulted once each at the literal old-tree scan bounds point in literal loop order, each with presence and deep copy only and no shape, numeric, finiteness or bounds rule, because every computational use of them stays wording only in this plan and no scan bound or region outcome is ever read for execution here; a missing region substitute records presence false with a null datum and is not a failure. The old-tree substitute oldtree_in is consulted at the literal old-tree lookup point. The window nature chain is consulted once per link on a dictionary receiver only at the literal nature chain read point, win_in first at the window read point, then the V19 link inside it, then the NS link inside that, then the nat link inside NS, each with presence and deep copy only, those four receiver closures being documented deviations in this slice, because the nature datum hangs off that chain. The cells leaf is consulted inside the nature datum at the literal guard point with presence and deep copy only and no shape rule. The nature cell substitute cell_in is consulted at the literal cells call point with its t33 leaf field inside it at the literal tree list point and the literal empty list fallback datum recorded as data only there, and the tree substitute tree_in is consulted at the literal tree scan point with its kind leaf at the literal kind lookup point, its x and z leaves at the literal region test point and its s leaf at the literal pushed record point, each with presence and deep copy only and no shape, numeric or bounds rule; the nature cell and tree substitutes carry no dictionary receiver check, so a non-dictionary nature cell or tree substitute records its inner fields absent without failure.
+ # Computation modelling, settled before writing: the out list creation, the old-tree scan loops with their literal cell size datum, the old-tree lookup and conditional push, the window nature chain read, the cells guard, the nature scan loops with their literal cell size datum, the cells call, the tree list scan with its literal empty fallback datum, the kind lookup, the undefined kind skip, the region test, the pushed record, the return step and the closing step stay wording only in literal order with every literal constant recorded as data only at its literal point; no floor bound is computed, no scan loop runs, no old-tree lookup, nature chain read, cells call, kind lookup, region test or push runs and no list is returned against caller substitutes or production values, apart from the wording inside the treesExact helper itself. The following-bound wording records only that the treesIndexed helper from :1968 onward stays unexecuted in this slice.
+ # Failed-template decision: the failed template keeps only the presence scalars registered to the consultation point with empty actions, reachable solely on the four documented receiver closures above (an absent or non-dictionary win_in at the window read point with bad_field_out recorded as win_in, an absent or non-dictionary V19 datum inside it with bad_field_out recorded as v19_in, an absent or non-dictionary NS datum inside that with bad_field_out recorded as ns_in, or an absent or non-dictionary nat datum inside NS with bad_field_out recorded as nat_in), following the batch 369 chain pattern and the batch 372 chain pattern and the batch 348 and batch 349 failed-template shapes; the sole other failure-shaped return is the no_record branch for a non-dictionary caller record. No production read or write on treesExact, treesIndexed, sprites, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, NKIND, CROWN, CFG, window, V19, document, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name beyond recorded caller data occurs, and nothing from the treesIndexed helper at :1968 onward is included. The sole documented deviations are the four receiver closures above, at points where no caller value is consulted beyond presence and deep copy.
+ var failed375: Dictionary = {}
+ failed375["branch"] = "treeexact_failed"
+ failed375["ok"] = true
+ failed375["result"] = false
+ failed375["decl_wording"] = null
+ failed375["out_wording"] = null
+ failed375["oldscan_wording"] = null
+ failed375["datum_cell14_out"] = null
+ failed375["z0_present"] = null
+ failed375["z0_in"] = null
+ failed375["z1_present"] = null
+ failed375["z1_in"] = null
+ failed375["x0_present"] = null
+ failed375["x0_in"] = null
+ failed375["x1_present"] = null
+ failed375["x1_in"] = null
+ failed375["oldtree_wording"] = null
+ failed375["oldtree_present"] = null
+ failed375["oldtree_in"] = null
+ failed375["oldpush_wording"] = null
+ failed375["natchain_wording"] = null
+ failed375["win_present"] = null
+ failed375["win_in"] = null
+ failed375["v19_present"] = null
+ failed375["v19_in"] = null
+ failed375["ns_present"] = null
+ failed375["ns_in"] = null
+ failed375["nat_present"] = null
+ failed375["nat_in"] = null
+ failed375["natscan_wording"] = null
+ failed375["cells_present"] = null
+ failed375["cells_in"] = null
+ failed375["datum_cell64_out"] = null
+ failed375["cell_present"] = null
+ failed375["cell_in"] = null
+ failed375["t33_present"] = null
+ failed375["t33_in"] = null
+ failed375["datum_empty_out"] = null
+ failed375["tree_present"] = null
+ failed375["tree_in"] = null
+ failed375["kind_present"] = null
+ failed375["kind_in"] = null
+ failed375["kindlookup_wording"] = null
+ failed375["kindskip_wording"] = null
+ failed375["tx_present"] = null
+ failed375["tx_in"] = null
+ failed375["tz_present"] = null
+ failed375["tz_in"] = null
+ failed375["regiontest_wording"] = null
+ failed375["ts_present"] = null
+ failed375["ts_in"] = null
+ failed375["push_wording"] = null
+ failed375["return_wording"] = null
+ failed375["close_wording"] = null
+ failed375["next_wording"] = null
+ failed375["bad_field_out"] = null
+ failed375["actions"] = []
+ if typeof(rec375) != TYPE_DICTIONARY:
+  var nr375: Dictionary = failed375.duplicate(true)
+  nr375["ok"] = false
+  nr375["branch"] = "no_record"
+  return nr375
+ var rd375: Dictionary = rec375 as Dictionary
+ var pres375: Dictionary = {}
+ var out375: Dictionary = failed375.duplicate(true)
+ out375["branch"] = "treeexact_recorded"
+ out375["result"] = true
+ out375["ok"] = true
+ var acts375: Array = []
+ out375["decl_wording"] = "treesExact helper declaration wording only at part-002:1960-1967; the comment at part-002:1959 stays a boundary note only and the treesExact binding is never executed against production values and no binding substitute is taken for it"
+ acts375.append("decl_wording")
+ out375["out_wording"] = "out list creation wording only at the literal out list step; no production list is created and no tree record is accumulated here"
+ acts375.append("out_wording")
+ out375["oldscan_wording"] = "old-tree scan wording only at the literal old-tree scan loop step; no floor bound is computed, no scan loop runs and the cell size datum is recorded as data only there"
+ acts375.append("oldscan_wording")
+ out375["datum_cell14_out"] = 14
+ acts375.append("datum_cell14_out")
+ var z0_pres375: bool = rd375.has("z0_in")
+ var z0_val375 = null
+ if z0_pres375:
+  z0_val375 = _treeexact_copy_v375(rd375["z0_in"])
+ out375["z0_present"] = z0_pres375
+ acts375.append("z0_present")
+ out375["z0_in"] = z0_val375
+ acts375.append("z0_in")
+ var z1_pres375: bool = rd375.has("z1_in")
+ var z1_val375 = null
+ if z1_pres375:
+  z1_val375 = _treeexact_copy_v375(rd375["z1_in"])
+ out375["z1_present"] = z1_pres375
+ acts375.append("z1_present")
+ out375["z1_in"] = z1_val375
+ acts375.append("z1_in")
+ var x0_pres375: bool = rd375.has("x0_in")
+ var x0_val375 = null
+ if x0_pres375:
+  x0_val375 = _treeexact_copy_v375(rd375["x0_in"])
+ out375["x0_present"] = x0_pres375
+ acts375.append("x0_present")
+ out375["x0_in"] = x0_val375
+ acts375.append("x0_in")
+ var x1_pres375: bool = rd375.has("x1_in")
+ var x1_val375 = null
+ if x1_pres375:
+  x1_val375 = _treeexact_copy_v375(rd375["x1_in"])
+ out375["x1_present"] = x1_pres375
+ acts375.append("x1_present")
+ out375["x1_in"] = x1_val375
+ acts375.append("x1_in")
+ out375["oldtree_wording"] = "old-tree lookup wording only at the literal old-tree lookup step; no production old-tree lookup runs, no cell index is computed and the found tree datum is recorded as data only there"
+ acts375.append("oldtree_wording")
+ var oldtree_pres375: bool = rd375.has("oldtree_in")
+ var oldtree_val375 = null
+ if oldtree_pres375:
+  oldtree_val375 = _treeexact_copy_v375(rd375["oldtree_in"])
+ out375["oldtree_present"] = oldtree_pres375
+ acts375.append("oldtree_present")
+ out375["oldtree_in"] = oldtree_val375
+ acts375.append("oldtree_in")
+ out375["oldpush_wording"] = "conditional push wording only at the literal conditional push step; no found tree is tested and nothing is pushed or returned"
+ acts375.append("oldpush_wording")
+ out375["natchain_wording"] = "window nature chain wording only at the literal nature chain read step; no production window, V19 or NS record is read, no short circuit outcome is computed and the chain links are re-recorded as caller data only through the recorded substitutes"
+ acts375.append("natchain_wording")
+ var win_pres375: bool = rd375.has("win_in")
+ pres375["win_present"] = win_pres375
+ out375["win_present"] = win_pres375
+ acts375.append("win_present")
+ if not win_pres375:
+  var ffwin375: Dictionary = _treeexact_fail_v375(failed375, pres375)
+  ffwin375["bad_field_out"] = "win_in"
+  return ffwin375
+ if typeof(rd375["win_in"]) != TYPE_DICTIONARY:
+  var ffwin375b: Dictionary = _treeexact_fail_v375(failed375, pres375)
+  ffwin375b["bad_field_out"] = "win_in"
+  return ffwin375b
+ var win375: Dictionary = rd375["win_in"] as Dictionary
+ out375["win_in"] = _treeexact_copy_v375(win375)
+ acts375.append("win_in")
+ var v19_pres375: bool = win375.has("V19")
+ pres375["v19_present"] = v19_pres375
+ out375["v19_present"] = v19_pres375
+ acts375.append("v19_present")
+ if not v19_pres375:
+  var ffv19375: Dictionary = _treeexact_fail_v375(failed375, pres375)
+  ffv19375["bad_field_out"] = "v19_in"
+  return ffv19375
+ if typeof(win375["V19"]) != TYPE_DICTIONARY:
+  var ffv19375b: Dictionary = _treeexact_fail_v375(failed375, pres375)
+  ffv19375b["bad_field_out"] = "v19_in"
+  return ffv19375b
+ var v19375: Dictionary = win375["V19"] as Dictionary
+ out375["v19_in"] = _treeexact_copy_v375(v19375)
+ acts375.append("v19_in")
+ var ns_pres375: bool = v19375.has("NS")
+ pres375["ns_present"] = ns_pres375
+ out375["ns_present"] = ns_pres375
+ acts375.append("ns_present")
+ if not ns_pres375:
+  var ffns375: Dictionary = _treeexact_fail_v375(failed375, pres375)
+  ffns375["bad_field_out"] = "ns_in"
+  return ffns375
+ if typeof(v19375["NS"]) != TYPE_DICTIONARY:
+  var ffns375b: Dictionary = _treeexact_fail_v375(failed375, pres375)
+  ffns375b["bad_field_out"] = "ns_in"
+  return ffns375b
+ var ns375: Dictionary = v19375["NS"] as Dictionary
+ out375["ns_in"] = _treeexact_copy_v375(ns375)
+ acts375.append("ns_in")
+ var nat_pres375: bool = ns375.has("nat")
+ pres375["nat_present"] = nat_pres375
+ out375["nat_present"] = nat_pres375
+ acts375.append("nat_present")
+ if not nat_pres375:
+  var ffnat375: Dictionary = _treeexact_fail_v375(failed375, pres375)
+  ffnat375["bad_field_out"] = "nat_in"
+  return ffnat375
+ if typeof(ns375["nat"]) != TYPE_DICTIONARY:
+  var ffnat375b: Dictionary = _treeexact_fail_v375(failed375, pres375)
+  ffnat375b["bad_field_out"] = "nat_in"
+  return ffnat375b
+ var nat375: Dictionary = ns375["nat"] as Dictionary
+ out375["nat_in"] = _treeexact_copy_v375(nat375)
+ acts375.append("nat_in")
+ out375["natscan_wording"] = "nature scan wording only at the literal guarded nature scan step; no guard outcome is computed, no floor bound is computed and no scan loop runs and the cell size datum is recorded as data only there"
+ acts375.append("natscan_wording")
+ var cells_pres375: bool = nat375.has("cells")
+ var cells_val375 = null
+ if cells_pres375:
+  cells_val375 = _treeexact_copy_v375(nat375["cells"])
+ out375["cells_present"] = cells_pres375
+ acts375.append("cells_present")
+ out375["cells_in"] = cells_val375
+ acts375.append("cells_in")
+ out375["datum_cell64_out"] = 64
+ acts375.append("datum_cell64_out")
+ var cell_pres375: bool = rd375.has("cell_in")
+ var cell_val375 = null
+ if cell_pres375:
+  cell_val375 = _treeexact_copy_v375(rd375["cell_in"])
+ out375["cell_present"] = cell_pres375
+ acts375.append("cell_present")
+ out375["cell_in"] = cell_val375
+ acts375.append("cell_in")
+ var celldict375: Dictionary = {}
+ if typeof(cell_val375) == TYPE_DICTIONARY:
+  celldict375 = cell_val375 as Dictionary
+ var t33_pres375: bool = celldict375.has("t33")
+ var t33_val375 = null
+ if t33_pres375:
+  t33_val375 = _treeexact_copy_v375(celldict375["t33"])
+ out375["t33_present"] = t33_pres375
+ acts375.append("t33_present")
+ out375["t33_in"] = t33_val375
+ acts375.append("t33_in")
+ out375["datum_empty_out"] = []
+ acts375.append("datum_empty_out")
+ var tree_pres375: bool = rd375.has("tree_in")
+ var tree_val375 = null
+ if tree_pres375:
+  tree_val375 = _treeexact_copy_v375(rd375["tree_in"])
+ out375["tree_present"] = tree_pres375
+ acts375.append("tree_present")
+ out375["tree_in"] = tree_val375
+ acts375.append("tree_in")
+ var treedict375: Dictionary = {}
+ if typeof(tree_val375) == TYPE_DICTIONARY:
+  treedict375 = tree_val375 as Dictionary
+ var kind_pres375: bool = treedict375.has("kind")
+ var kind_val375 = null
+ if kind_pres375:
+  kind_val375 = _treeexact_copy_v375(treedict375["kind"])
+ out375["kind_present"] = kind_pres375
+ acts375.append("kind_present")
+ out375["kind_in"] = kind_val375
+ acts375.append("kind_in")
+ out375["kindlookup_wording"] = "kind lookup wording only at the literal kind lookup step; no production kind table is consulted and no kind value is derived"
+ acts375.append("kindlookup_wording")
+ out375["kindskip_wording"] = "undefined kind skip wording only at the literal undefined kind skip step; no kind value is tested and no tree record is skipped"
+ acts375.append("kindskip_wording")
+ var tx_pres375: bool = treedict375.has("x")
+ var tx_val375 = null
+ if tx_pres375:
+  tx_val375 = _treeexact_copy_v375(treedict375["x"])
+ out375["tx_present"] = tx_pres375
+ acts375.append("tx_present")
+ out375["tx_in"] = tx_val375
+ acts375.append("tx_in")
+ var tz_pres375: bool = treedict375.has("z")
+ var tz_val375 = null
+ if tz_pres375:
+  tz_val375 = _treeexact_copy_v375(treedict375["z"])
+ out375["tz_present"] = tz_pres375
+ acts375.append("tz_present")
+ out375["tz_in"] = tz_val375
+ acts375.append("tz_in")
+ out375["regiontest_wording"] = "region test wording only at the literal region test step; no tree coordinate is compared against any region bound and no region outcome is computed"
+ acts375.append("regiontest_wording")
+ var ts_pres375: bool = treedict375.has("s")
+ var ts_val375 = null
+ if ts_pres375:
+  ts_val375 = _treeexact_copy_v375(treedict375["s"])
+ out375["ts_present"] = ts_pres375
+ acts375.append("ts_present")
+ out375["ts_in"] = ts_val375
+ acts375.append("ts_in")
+ out375["push_wording"] = "pushed record wording only at the literal pushed record step; no pushed record is built, no tree record is pushed and the pushed field datums are recorded as data only there"
+ acts375.append("push_wording")
+ out375["return_wording"] = "return wording only at the literal return step; no out list is returned and no accumulated tree record leaves this plan"
+ acts375.append("return_wording")
+ out375["close_wording"] = "closing wording only at the literal helper closing brace; no production tree list is returned or recorded"
+ acts375.append("close_wording")
+ out375["next_wording"] = "following bound wording only; the treesIndexed helper from part-002:1968 onward stays unexecuted in this slice and no density record read, bucket loop, bucket lookup, sprites step or tree accumulation is built or recorded"
+ acts375.append("next_wording")
+ out375["bad_field_out"] = null
+ out375["actions"] = acts375
+ return out375
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
