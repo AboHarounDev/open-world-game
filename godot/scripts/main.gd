@@ -67373,6 +67373,80 @@ func _view_plan_v400(rec400) -> Dictionary:
  out400["bad_field_out"] = null
  out400["actions"] = acts400
  return out400
+func _mb_copy_v401(v401):
+ if typeof(v401) == TYPE_DICTIONARY:
+  return (v401 as Dictionary).duplicate(true)
+ if typeof(v401) == TYPE_ARRAY:
+  return (v401 as Array).duplicate(true)
+ return v401
+func _mb_plan_v401(rec401) -> Dictionary:
+# MB declaration alone at part-002:2188 as one caller-record data plan, batch 401, slice 293.
+# Prior bounds: the view helper alone at :2182-2185 (batch 400, slice 292), the drawWorld helper alone at :2171-2181 (batch 399, slice 291), the kash helper alone at :2168 (batch 398, slice 290), the NJ declaration alone at :2167 (batch 397, slice 289), the placeLabels helper alone at :2147-2166 (batch 396, slice 288), the drawVillages helper alone at :2136-2145 (batch 395, slice 287), the vilIcon helper alone at :2130-2135 (batch 394, slice 286), the drawCity helper alone at :2086-2129 (batch 393, slice 285), the lmIcon helper alone at :2074-2085 (batch 392, slice 284), the badge helper alone at :2073 (batch 391, slice 283), the horseHead helper alone at :2066-2072 (batch 390, slice 282), the domeIcon helper alone at :2061-2065 (batch 389, slice 281), the cityIcon helper alone at :2055-2060 (batch 388, slice 280), the circ helper alone at :2054 (batch 387, slice 279), the landmarks helper alone at :2042-2053 (batch 386, slice 278), the stables helper alone at :2039-2041 (batch 385, slice 277), the CP declaration alone at :2038 (batch 384, slice 276), the cityData helper alone at :2032-2037 (batch 383, slice 275), the RINGS0 and THRU0 declarations alone at :2031 (batch 382, slice 274), the drawRoads helper alone at :2023-2029 (batch 381, slice 273), the poly helper alone at :2018-2022 (batch 380, slice 272), the drawTrees helper alone at :2006-2015 (batch 379, slice 271), the treeIcon helper alone at :1980-2005 (batch 378, slice 270), the sprites helper alone at :1974-1979 (batch 377, slice 269), the treesIndexed helper alone at :1968-1972 (batch 376, slice 268) and every earlier bound preserved. The blank line at :2186 and the minimap comment at :2187 remain prior bound notes only. Following bound: the mmGen generator from :2189 onward, never executed here.
+# Executor decision on grouping, settled before writing: the MB declaration at :2188 stays alone as proposed, because it is one complete declaration line at :2188 with no declaration line bound immediately before it apart from the already recorded view helper at :2182-2185 in batch 400 and the blank line at :2186 and the minimap comment at :2187 remaining prior bound notes only, on the declarations-alone precedents of batches 360, 366, 368, 382 and 397 and the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 398, 399 and 400; grouping with the mmGen generator at :2189-2200 is declined with this reason recorded before writing as the sole documented alternative, because mmGen is the next declaration after the MB declaration closes apart from mmGen itself, but mmGen is the separate minimap tile generator consuming the zoom table, the panel, the terrain job, the tree choice and the world drawing rather than the initial tile-record fields the MB declaration at :2188 holds, with the following bound remaining the mmGen generator from :2189 on the adopted alone scope (the mmEnsure helper from :2201 on the grouped scope).
+# Executor decision on binding substitutes, settled before writing: no substitute is taken for MB, mmGen, mmEnsure, view, drawWorld, kash, NJ, placeLabels, drawVillages, vilIcon, drawCity, lmIcon, badge, horseHead, domeIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, MMP, MMP_ZOOM, PL, LIB, Math, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, GOLD, GOLD_L, NAVY, INK, BROWN, FONT, HALO, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name, and every production step stays wording only in literal order; any such name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349, batch 331, batch 360, batch 366, batch 368, batch 382 and batch 397 precedents. No caller substitute is taken at all, because the declaration line reads no caller data: the only record check is the dictionary-record branch itself, every dictionary record including an empty one records the same literal data, and every modelling step is on recorded literal data only and never modifies the caller record.
+# Declaration and computation modelling, settled before writing: the MB declaration stays wording only at its literal point, with the ten literal initial field values recorded as data only at their literal points in literal order (tile null, bx 0, bz 0, H 0, zi -1, cw 0, ver 0, gen null, ovl null, ovW 0), the ten field names recorded as a fresh copy in literal order and the single declaration name recorded as a fresh copy; no minimap tile record construction, generator step, ensure step or branch choice is computed or executed against caller substitutes or production values, and no tile field, bound, zoom, panel width, version, generator, overlay or choice is invented outside the recorded literal data. The following-bound wording records only that the mmGen generator from :2189 onward stays unexecuted in this slice.
+# Failed-template decision: with no consulted substitute and no documented receiver closure in this declaration-alone scope, there is no fail-closed consultation point, so the failed template is kept only as the base copied for the no-record branch, with no presence scalars to preserve, bad_field_out staying null on the recorded path, empty actions on any failed return through that base, and the sole other failure-shaped return is the no_record branch for a non-dictionary caller record, following the batch 360 no-substitute pattern, the batch 368, batch 382 and batch 397 declarations-alone patterns, the batch 400 no-closure base pattern and the batch 348 and batch 349 failed-template shapes. No minimap tile record construction, generator step or ensure step against production values occurs, and no production read or write on MB, mmGen, mmEnsure, view, drawWorld, kash, NJ, placeLabels, drawVillages, vilIcon, drawCity, lmIcon, badge, horseHead, domeIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, MMP, MMP_ZOOM, PL, LIB, Math, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, GOLD, GOLD_L, NAVY, INK, BROWN, FONT, HALO, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name beyond recorded literal data occurs, and nothing from the mmGen generator at :2189 onward is included. The sole documented deviation is none at any consultation point, because no caller value is consulted at all beyond the dictionary-record branch itself.
+ var failed401: Dictionary = {}
+ failed401["branch"] = "mb_failed"
+ failed401["ok"] = true
+ failed401["result"] = false
+ failed401["declaration_wording"] = null
+ failed401["datum_tile_out"] = null
+ failed401["datum_bx_out"] = null
+ failed401["datum_bz_out"] = null
+ failed401["datum_h_out"] = null
+ failed401["datum_zi_out"] = null
+ failed401["datum_cw_out"] = null
+ failed401["datum_ver_out"] = null
+ failed401["datum_gen_out"] = null
+ failed401["datum_ovl_out"] = null
+ failed401["datum_ovw_out"] = null
+ failed401["datum_field_names_out"] = null
+ failed401["declaration_names_out"] = null
+ failed401["next_wording"] = null
+ failed401["bad_field_out"] = null
+ failed401["actions"] = []
+ if typeof(rec401) != TYPE_DICTIONARY:
+  var nr401: Dictionary = failed401.duplicate(true)
+  nr401["ok"] = false
+  nr401["branch"] = "no_record"
+  return nr401
+ var out401: Dictionary = failed401.duplicate(true)
+ out401["branch"] = "mb_recorded"
+ out401["result"] = true
+ out401["ok"] = true
+ var acts401: Array = []
+ out401["declaration_wording"] = "MB declaration wording only at part-002:2188; MB is never bound against production values and the literal initial field values are recorded as data only"
+ acts401.append("declaration_wording")
+ out401["datum_tile_out"] = _mb_copy_v401(null)
+ acts401.append("datum_tile_out")
+ out401["datum_bx_out"] = _mb_copy_v401(0)
+ acts401.append("datum_bx_out")
+ out401["datum_bz_out"] = _mb_copy_v401(0)
+ acts401.append("datum_bz_out")
+ out401["datum_h_out"] = _mb_copy_v401(0)
+ acts401.append("datum_h_out")
+ out401["datum_zi_out"] = _mb_copy_v401(-1)
+ acts401.append("datum_zi_out")
+ out401["datum_cw_out"] = _mb_copy_v401(0)
+ acts401.append("datum_cw_out")
+ out401["datum_ver_out"] = _mb_copy_v401(0)
+ acts401.append("datum_ver_out")
+ out401["datum_gen_out"] = _mb_copy_v401(null)
+ acts401.append("datum_gen_out")
+ out401["datum_ovl_out"] = _mb_copy_v401(null)
+ acts401.append("datum_ovl_out")
+ out401["datum_ovw_out"] = _mb_copy_v401(0)
+ acts401.append("datum_ovw_out")
+ out401["datum_field_names_out"] = _mb_copy_v401(["tile", "bx", "bz", "H", "zi", "cw", "ver", "gen", "ovl", "ovW"])
+ acts401.append("datum_field_names_out")
+ out401["declaration_names_out"] = _mb_copy_v401(["MB"])
+ acts401.append("declaration_names_out")
+ out401["next_wording"] = "following bound wording only; the mmGen generator from part-002:2189 onward stays unexecuted in this slice and no minimap tile record construction, generator step or ensure step is run or recorded"
+ acts401.append("next_wording")
+ out401["bad_field_out"] = null
+ out401["actions"] = acts401
+ return out401
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
