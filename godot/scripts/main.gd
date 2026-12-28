@@ -62875,6 +62875,212 @@ func _poly_plan_v380(rec380) -> Dictionary:
  out380["actions"] = acts380
  return out380
 
+func _drawroads_copy_v381(v381):
+ if typeof(v381) == TYPE_DICTIONARY:
+  return (v381 as Dictionary).duplicate(true)
+ if typeof(v381) == TYPE_ARRAY:
+  return (v381 as Array).duplicate(true)
+ return v381
+func _drawroads_fail_v381(failed381: Dictionary, pres381: Dictionary) -> Dictionary:
+ var out381f: Dictionary = failed381.duplicate(true)
+ var keys381: Array = ["p_present", "w_present", "roads_present"]
+ for k381 in keys381:
+  if pres381.has(k381):
+   out381f[k381] = pres381[k381]
+ out381f["actions"] = []
+ return out381f
+func _drawroads_plan_v381(rec381) -> Dictionary:
+# drawRoads helper alone at part-002:2023-2029 as one caller-record connected plan, batch 381, slice 273.
+# Prior bounds: the poly helper alone at :2018-2022 (batch 380, slice 272), the drawTrees helper alone at :2006-2015 (batch 379, slice 271), the treeIcon helper alone at :1980-2005 (batch 378, slice 270), the sprites helper alone at :1974-1979 (batch 377, slice 269), the treesIndexed helper alone at :1968-1972 (batch 376, slice 268), the treesExact helper alone at :1960-1967 (batch 375, slice 267), the forestBuild helper alone at :1948-1958 (batch 374, slice 266), the tdNat helper alone at :1938-1947 (batch 373, slice 265), the tdNatCells helper alone at :1929-1937 (batch 372, slice 264), the tdOld helper alone at :1923-1927 (batch 371, slice 263), the tdAdd helper alone at :1917-1922 (batch 370, slice 262), the tdInit helper alone at :1912-1916 (batch 369, slice 261), the GC and BK declarations alone at :1911 (batch 368, slice 260), the old tree helper alone at :1895-1910 (batch 367, slice 259), the trees section opening alone at :1891-1894 (batch 366, slice 258), the terrain drawing helper alone at :1877-1889 (batch 365, slice 257), the world blit helper alone at :1871-1876 (batch 364, slice 256), tileRun alone at :1866-1869 (batch 363, slice 255), and every earlier bound preserved. The drawn layers comment at :2017 remains a boundary note only from earlier bounds. Following bound: the city data comment at :2030, the RINGS0 and THRU0 declarations at :2031 and cityData from :2032 onward, never executed here.
+# Executor decision on grouping, settled before writing: the drawRoads helper at :2023-2029 stays alone as proposed, because it is one complete function declaration with no declaration line bound immediately before it apart from the already recorded poly helper at :2018-2022, on the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379 and 380 and the declarations-alone precedents of batches 360, 366 and 368; grouping with the RINGS0 and THRU0 declarations at :2031 is declined with this reason recorded before writing as the sole documented alternative, because they are the next declarations after the drawRoads closing apart from the city data comment at :2030 remaining a boundary note, but RINGS0 and THRU0 are the literal city ring and through street tables consumed by the city data and city drawing steps rather than the context, projection and world roads arguments drawRoads consumes for its casing, centre and dash strokes, with the following bound remaining the city data comment at :2030 and the RINGS0 and THRU0 declarations at :2031 with cityData from :2032 on the adopted alone scope (cityData from :2032 on the grouped scope).
+# Executor decision on binding substitutes, settled before writing: no substitute is taken for drawRoads, poly, drawTrees, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, RINGS0, THRU0, cityData, CP, window, V19, document, TAU, D2R, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name, and every production step stays wording only in literal order except the recorded caller substitutes g_in, p_in, w_in, roads_in and road_in and the chain fields s and dpr inside p_in and the chain field roads inside w_in consulted only at the literal points below; any such production name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349 and batch 331 precedents. Every modelling step is on recorded copies only and never modifies the caller record.
+# Argument modelling, settled before writing: the context substitute g_in is consulted at the literal round join and cap point at :2024 with presence and deep copy only and no closure, because the line join and line cap fields are set by drawRoads and no datum field inside the context is consulted by it. The projection substitute p_in is consulted at the literal first width point at :2025 on a dictionary receiver only, that projection receiver closure being one documented deviation in this slice, because the s and dpr fields hang off that chain; its chain fields s and dpr are consulted at their first literal width points with presence and deep copy only and no shape rule. The world substitute w_in is consulted at the literal first road loop receiver point at :2026 on a dictionary receiver only, that world receiver closure being the second documented deviation, because the roads field hangs off that chain. The roads substitute roads_in is consulted at the same literal first road loop point on an array receiver only, that roads receiver closure being the third documented deviation, because the road walks hang off that receiver. The representative road substitute road_in is consulted only at the literal poly call point at :2026 with presence and deep copy only and no closure and no shape rule, because no road point is walked or projected in this plan. No join or cap set, width maximum, poly call, stroke style set, line width set, stroke, dash set, dash clear or threshold branch selection is executed by this plan; all stay wording only below in literal order.
+# Computation modelling, settled before writing: the round join and cap setup, the casing and centre width maximums, the casing loop with its poly call, casing stroke style, casing width and stroke, the centre loop with its poly call, centre stroke style, centre width and stroke, and the dash branch with its threshold test, dash loop, poly call, two entry dash, dash stroke style, dash width, stroke and empty dash reset stay wording only in literal order with every literal constant recorded as data only at its literal point (the round join constant and the round cap constant at :2024, the casing factors 7.5 and 2.6 and the centre factors 5.2 and 1.3 at :2025, the flat flag true and the casing style at :2026, the centre style at :2027, the 0.9 threshold and the dash entries 2.5 and 5 with the dash style, the 0.8 dash width factor and the empty dash reset at :2028); no context field is set, no width is computed, no road is walked, no poly call runs, no stroke style or line width is assigned, no stroke is drawn, no dash is set or cleared and no threshold branch is chosen against caller substitutes or production values, apart from the wording inside the drawRoads helper itself. The following-bound wording records only that the city data comment at :2030, the RINGS0 and THRU0 declarations at :2031 and cityData from :2032 onward stay unexecuted in this slice.
+# Failed-template decision: the failed template keeps only the p_present, w_present and roads_present presence scalars registered to the consultation points with empty actions, reachable solely on the three documented receiver closures above (an absent or non-dictionary p_in at the first width point at :2025 with bad_field_out recorded as p_in, or an absent or non-dictionary w_in at the first road loop receiver point at :2026 with bad_field_out recorded as w_in, or an absent or non-array roads_in at the same receiver point at :2026 with bad_field_out recorded as roads_in), following the batch 369 chain pattern and the batch 348 and batch 349 failed-template shapes; the sole other failure-shaped return is the no_record branch for a non-dictionary caller record. No production read or write on drawRoads, poly, drawTrees, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, RINGS0, THRU0, cityData, CP, window, V19, document, TAU, D2R, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name beyond recorded caller data occurs, and nothing from the city data comment at :2030 onward is included. The sole documented deviations are the three receiver closures at :2025 and :2026, points where no caller value is consulted beyond presence and deep copy apart from the receiver points.
+ var failed381: Dictionary = {}
+ failed381["branch"] = "drawroads_failed"
+ failed381["ok"] = true
+ failed381["result"] = false
+ failed381["decl_wording"] = null
+ failed381["joinsetup_wording"] = null
+ failed381["g_present"] = null
+ failed381["g_in"] = null
+ failed381["datum_join_out"] = null
+ failed381["datum_cap_out"] = null
+ failed381["widths_wording"] = null
+ failed381["p_present"] = null
+ failed381["p_in"] = null
+ failed381["datum_wcs_out"] = null
+ failed381["ps_present"] = null
+ failed381["ps_in"] = null
+ failed381["datum_wcdpr_out"] = null
+ failed381["pdpr_present"] = null
+ failed381["pdpr_in"] = null
+ failed381["datum_wfs_out"] = null
+ failed381["datum_wfdpr_out"] = null
+ failed381["casingloop_wording"] = null
+ failed381["w_present"] = null
+ failed381["w_in"] = null
+ failed381["roads_present"] = null
+ failed381["roads_in"] = null
+ failed381["road_present"] = null
+ failed381["road_in"] = null
+ failed381["datum_flat_out"] = null
+ failed381["datum_casing_style_out"] = null
+ failed381["centreloop_wording"] = null
+ failed381["datum_centre_style_out"] = null
+ failed381["dashbranch_wording"] = null
+ failed381["datum_threshold_out"] = null
+ failed381["dashloop_wording"] = null
+ failed381["datum_dash0_out"] = null
+ failed381["datum_dash1_out"] = null
+ failed381["datum_dash_style_out"] = null
+ failed381["datum_dashwidth_out"] = null
+ failed381["datum_dashreset_out"] = null
+ failed381["close_wording"] = null
+ failed381["next_wording"] = null
+ failed381["bad_field_out"] = null
+ failed381["actions"] = []
+ if typeof(rec381) != TYPE_DICTIONARY:
+  var nr381: Dictionary = failed381.duplicate(true)
+  nr381["ok"] = false
+  nr381["branch"] = "no_record"
+  return nr381
+ var rd381: Dictionary = rec381 as Dictionary
+ var pres381: Dictionary = {}
+ var out381: Dictionary = failed381.duplicate(true)
+ out381["branch"] = "drawroads_recorded"
+ out381["result"] = true
+ out381["ok"] = true
+ var acts381: Array = []
+ out381["decl_wording"] = "drawRoads helper declaration wording only at part-002:2023-2029; the drawRoads binding is never executed against production values and no binding substitute is taken for it"
+ acts381.append("decl_wording")
+ out381["joinsetup_wording"] = "round join and cap setup wording only at the literal join and cap step at :2024; no production context field is set and both round constants are recorded as data only at that point"
+ acts381.append("joinsetup_wording")
+ var g_pres381: bool = rd381.has("g_in")
+ var g_val381 = null
+ if g_pres381:
+  g_val381 = _drawroads_copy_v381(rd381["g_in"])
+ out381["g_present"] = g_pres381
+ acts381.append("g_present")
+ out381["g_in"] = g_val381
+ acts381.append("g_in")
+ out381["datum_join_out"] = "round"
+ acts381.append("datum_join_out")
+ out381["datum_cap_out"] = "round"
+ acts381.append("datum_cap_out")
+ out381["widths_wording"] = "widths wording only at the literal casing and centre width step at :2025; no width maximum is computed against production values and the 7.5, 2.6, 5.2 and 1.3 factors are recorded as data only at that point"
+ acts381.append("widths_wording")
+ var p_pres381: bool = rd381.has("p_in")
+ pres381["p_present"] = p_pres381
+ out381["p_present"] = p_pres381
+ acts381.append("p_present")
+ if not p_pres381:
+  var ff381: Dictionary = _drawroads_fail_v381(failed381, pres381)
+  ff381["bad_field_out"] = "p_in"
+  return ff381
+ if typeof(rd381["p_in"]) != TYPE_DICTIONARY:
+  var ff381b: Dictionary = _drawroads_fail_v381(failed381, pres381)
+  ff381b["bad_field_out"] = "p_in"
+  return ff381b
+ var p381: Dictionary = rd381["p_in"] as Dictionary
+ out381["p_in"] = _drawroads_copy_v381(p381)
+ acts381.append("p_in")
+ out381["datum_wcs_out"] = 7.5
+ acts381.append("datum_wcs_out")
+ var ps_pres381: bool = p381.has("s")
+ var ps_val381 = null
+ if ps_pres381:
+  ps_val381 = _drawroads_copy_v381(p381["s"])
+ out381["ps_present"] = ps_pres381
+ acts381.append("ps_present")
+ out381["ps_in"] = ps_val381
+ acts381.append("ps_in")
+ out381["datum_wcdpr_out"] = 2.6
+ acts381.append("datum_wcdpr_out")
+ var pdpr_pres381: bool = p381.has("dpr")
+ var pdpr_val381 = null
+ if pdpr_pres381:
+  pdpr_val381 = _drawroads_copy_v381(p381["dpr"])
+ out381["pdpr_present"] = pdpr_pres381
+ acts381.append("pdpr_present")
+ out381["pdpr_in"] = pdpr_val381
+ acts381.append("pdpr_in")
+ out381["datum_wfs_out"] = 5.2
+ acts381.append("datum_wfs_out")
+ out381["datum_wfdpr_out"] = 1.3
+ acts381.append("datum_wfdpr_out")
+ out381["casingloop_wording"] = "casing road loop wording only at the literal first road loop step at :2026; no road is walked, no poly call runs and no casing stroke is drawn against production values"
+ acts381.append("casingloop_wording")
+ var w_pres381: bool = rd381.has("w_in")
+ pres381["w_present"] = w_pres381
+ out381["w_present"] = w_pres381
+ acts381.append("w_present")
+ if not w_pres381:
+  var fw381: Dictionary = _drawroads_fail_v381(failed381, pres381)
+  fw381["bad_field_out"] = "w_in"
+  return fw381
+ if typeof(rd381["w_in"]) != TYPE_DICTIONARY:
+  var fw381b: Dictionary = _drawroads_fail_v381(failed381, pres381)
+  fw381b["bad_field_out"] = "w_in"
+  return fw381b
+ var w381: Dictionary = rd381["w_in"] as Dictionary
+ out381["w_in"] = _drawroads_copy_v381(w381)
+ acts381.append("w_in")
+ var roads_pres381: bool = w381.has("roads")
+ pres381["roads_present"] = roads_pres381
+ out381["roads_present"] = roads_pres381
+ acts381.append("roads_present")
+ if not roads_pres381:
+  var fr381: Dictionary = _drawroads_fail_v381(failed381, pres381)
+  fr381["bad_field_out"] = "roads_in"
+  return fr381
+ if typeof(w381["roads"]) != TYPE_ARRAY:
+  var fr381b: Dictionary = _drawroads_fail_v381(failed381, pres381)
+  fr381b["bad_field_out"] = "roads_in"
+  return fr381b
+ out381["roads_in"] = _drawroads_copy_v381(w381["roads"])
+ acts381.append("roads_in")
+ var road_pres381: bool = rd381.has("road_in")
+ var road_val381 = null
+ if road_pres381:
+  road_val381 = _drawroads_copy_v381(rd381["road_in"])
+ out381["road_present"] = road_pres381
+ acts381.append("road_present")
+ out381["road_in"] = road_val381
+ acts381.append("road_in")
+ out381["datum_flat_out"] = true
+ acts381.append("datum_flat_out")
+ out381["datum_casing_style_out"] = "rgba(92,64,34,.88)"
+ acts381.append("datum_casing_style_out")
+ out381["centreloop_wording"] = "centre road loop wording only at the literal second road loop step at :2027; no road is walked, no poly call runs and no centre stroke is drawn against production values"
+ acts381.append("centreloop_wording")
+ out381["datum_centre_style_out"] = "#f4e7c5"
+ acts381.append("datum_centre_style_out")
+ out381["dashbranch_wording"] = "dash branch wording only at the literal dash threshold step at :2028; no scale threshold branch is selected against production values and the 0.9 threshold is recorded as data only at that point"
+ acts381.append("dashbranch_wording")
+ out381["datum_threshold_out"] = 0.9
+ acts381.append("datum_threshold_out")
+ out381["dashloop_wording"] = "dash road loop wording only at the literal dash loop step at :2028; no road is walked, no poly call runs, no dash is set, no stroke is drawn and no dash reset runs against production values"
+ acts381.append("dashloop_wording")
+ out381["datum_dash0_out"] = 2.5
+ acts381.append("datum_dash0_out")
+ out381["datum_dash1_out"] = 5
+ acts381.append("datum_dash1_out")
+ out381["datum_dash_style_out"] = "rgba(150,118,72,.55)"
+ acts381.append("datum_dash_style_out")
+ out381["datum_dashwidth_out"] = 0.8
+ acts381.append("datum_dashwidth_out")
+ out381["datum_dashreset_out"] = []
+ acts381.append("datum_dashreset_out")
+ out381["close_wording"] = "closing wording only at the literal helper closing brace; no production road drawing is returned or recorded"
+ acts381.append("close_wording")
+ out381["next_wording"] = "following bound wording only; the city data comment at part-002:2030, the RINGS0 and THRU0 declarations at :2031 and cityData from :2032 onward stay unexecuted in this slice and no city data or city drawing step is built or recorded"
+ acts381.append("next_wording")
+ out381["bad_field_out"] = null
+ out381["actions"] = acts381
+ return out381
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
