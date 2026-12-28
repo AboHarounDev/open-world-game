@@ -67682,6 +67682,141 @@ func _mmensure_plan_v403(rec403) -> Dictionary:
  out403["bad_field_out"] = null
  out403["actions"] = acts403
  return out403
+func _mmooverlay_copy_v404(v404):
+ if typeof(v404) == TYPE_DICTIONARY:
+  return (v404 as Dictionary).duplicate(true)
+ if typeof(v404) == TYPE_ARRAY:
+  return (v404 as Array).duplicate(true)
+ return v404
+func _mmooverlay_plan_v404(rec404) -> Dictionary:
+# mmOverlay helper alone at part-002:2211-2220 as one caller-record connected plan, batch 404, slice 296.
+# Prior bounds: the mmEnsure helper alone at :2201-2210 (batch 403, slice 295), the mmGen generator alone at :2189-2200 (batch 402, slice 294), the MB declaration alone at :2188 (batch 401, slice 293), the view helper alone at :2182-2185 (batch 400, slice 292), the drawWorld helper alone at :2171-2181 (batch 399, slice 291), the kash helper alone at :2168 (batch 398, slice 290), the NJ declaration alone at :2167 (batch 397, slice 289), the placeLabels helper alone at :2147-2166 (batch 396, slice 288), the drawVillages helper alone at :2136-2145 (batch 395, slice 287), the vilIcon helper alone at :2130-2135 (batch 394, slice 286), the drawCity helper alone at :2086-2129 (batch 393, slice 285), the lmIcon helper alone at :2074-2085 (batch 392, slice 284), the badge helper alone at :2073 (batch 391, slice 283), the horseHead helper alone at :2066-2072 (batch 390, slice 282), the domeIcon helper alone at :2061-2065 (batch 389, slice 281), the cityIcon helper alone at :2055-2060 (batch 388, slice 280), the circ helper alone at :2054 (batch 387, slice 279), the landmarks helper alone at :2042-2053 (batch 386, slice 278), the stables helper alone at :2039-2041 (batch 385, slice 277), the CP declaration alone at :2038 (batch 384, slice 276), the cityData helper alone at :2032-2037 (batch 383, slice 275), the RINGS0 and THRU0 declarations alone at :2031 (batch 382, slice 274), the drawRoads helper alone at :2023-2029 (batch 381, slice 273), the poly helper alone at :2018-2022 (batch 380, slice 272), the drawTrees helper alone at :2006-2015 (batch 379, slice 271), the treeIcon helper alone at :1980-2005 (batch 378, slice 270), the sprites helper alone at :1974-1979 (batch 377, slice 269), the treesIndexed helper alone at :1968-1972 (batch 376, slice 268) and every earlier bound preserved. Following bound: the ownedHorse helper from :2221 onward, never executed here.
+# Executor decision on grouping, settled before writing: the mmOverlay helper at :2211-2220 stays alone as proposed, because it is one complete function declaration spanning :2211-2220 with no declaration line bound immediately before it apart from the already recorded mmEnsure helper at :2201-2210 in batch 403, on the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 398, 399, 400, 402 and 403 and the declarations-alone precedents of batches 360, 366, 368, 382, 397 and 401; grouping with the ownedHorse helper at :2221 is declined with this reason recorded before writing as the sole documented alternative, because ownedHorse is the next declaration after the mmOverlay helper closes apart from ownedHorse itself, but ownedHorse is the separate owned horse lookup helper consuming the window horse list and its owned flag rather than the width and device ratio arguments, the MB overlay fields, the canvas creation and the gradient, ring, font and letter drawing steps that the mmOverlay helper consumes, with the following bound remaining the ownedHorse helper from :2221 on the adopted alone scope (the playerArrow helper from :2222 on the grouped scope).
+# Executor decision on binding substitutes, settled before writing: no substitute is taken for mmOverlay, ownedHorse, playerArrow, mmEnsure, mmGen, MB, MMP, MMP_ZOOM, PL, M, Math, Object, now, document, TAU, FONT, GOLD_L, window, V19, view, drawWorld, terrNew, terrRun, toCanvas, treesExact, treesIndexed, kash, NJ, placeLabels, drawVillages, vilIcon, drawCity, lmIcon, badge, horseHead, domeIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, LIB, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, D2R, GOLD, NAVY, INK, BROWN, HALO, SEA_FILL, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, lerp, sst, bump or any exported name, and every production step stays wording only in literal order except the recorded caller substitutes w_in and dpr_in consulted only at the literal points below; the production MB overlay fields, document, canvas context methods, Math, TAU, FONT and GOLD_L names at their points stay wording only with no call run and no receiver read, and any such production name and any parameter or local name without the caller suffix in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349, batch 331, batch 360, batch 366, batch 368, batch 382 and batch 397 precedents and the batch 400 view, batch 402 mmGen and batch 403 mmEnsure precedents for presence-only parameter substitutes. Every modelling step is on recorded copies only and never modifies the caller record.
+# Argument modelling, settled before writing: w_in is consulted at the literal width comparison point in the cache guard at :2212, by presence and deep copy only with no shape, numeric or finiteness rule and with no receiver closure settled in this slice, because the literal body only reads the width value in that comparison, in the canvas size and centre derivation at :2213 and in the overlay width store at :2219 and never dereferences it as a receiver and never calls it; dpr_in is consulted at the literal ring radius point at :2216, by presence and deep copy only with the same rules, because the literal body only reads the device ratio value in the ring radius and line width at :2216, in the font size at :2217 and in the letter line width and height at :2218 and never dereferences it as a receiver and never calls it, following the batch 400 view, batch 402 mmGen and batch 403 mmEnsure precedents. Every repeated mention stays wording only apart from the first consultation point of each substitute. A missing substitute record records presence false with a null datum and is not a failure, and no branch is chosen: the cache guard, the early return, the canvas creation, the gradient, the arc fills and strokes, the font setup, the letter drawing and the overlay store stay modelled as wording only in literal order and none is selected against caller substitutes or production values.
+# Computation modelling, settled before writing: the mmOverlay declaration with its parameter names recorded as data only, the cache guard at :2212, the canvas creation and centre derivation at :2213 with the centre divisor literal recorded as data only, the radial gradient at :2214 with the inner factor literal and the three stop offsets and stop colours recorded as data only, the filled arc at :2215, the ring stroke at :2216 with the inset factor, stroke colour and line width factor literals recorded as data only, the font setup at :2217 with the weight literal, the size factor literal, the alignment literal and the baseline literal recorded as data only, the letter stroke and fill at :2218 with the line width factor, stroke colour, letter and height factor literals recorded as data only, the overlay store and return at :2219, the helper close at :2220 and the following bound stay wording only in literal order; no guard is evaluated, no early return is taken, no canvas is created, no centre is computed, no gradient is created, no arc is drawn, no stroke or fill is run, no font is set up, no letter is drawn, no overlay is stored and no canvas is returned against production values, apart from the wording inside the mmOverlay helper itself. The following-bound wording records only that the ownedHorse helper from :2221 onward stays unexecuted in this slice.
+# Failed-template decision: with the caller substitutes above taken by presence and deep copy only and no documented receiver closure settled, there is no fail-closed consultation point in this scope, so the failed template is kept only as the base copied for the no-record branch, with its presence scalars staying null there, bad_field_out staying null on the recorded path, empty actions on the no-record return, and the sole failure-shaped return is the no_record branch for a non-dictionary caller record, following the batch 400 no-closure base pattern, the batch 402 presence-only generator pattern, the batch 403 presence-only helper pattern, the batch 401 no-substitute declarations-alone pattern and the batch 348 and batch 349 failed-template shapes. No production read or write on mmOverlay, ownedHorse, playerArrow, mmEnsure, mmGen, MB, MMP, MMP_ZOOM, PL, M, Math, Object, now, document, TAU, FONT, GOLD_L, window, V19, view, drawWorld, terrNew, terrRun, toCanvas, treesExact, treesIndexed, kash, NJ, placeLabels, drawVillages, vilIcon, drawCity, lmIcon, badge, horseHead, domeIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, LIB, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, D2R, GOLD, NAVY, INK, BROWN, HALO, SEA_FILL, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, lerp, sst, bump or any exported name beyond recorded caller data occurs, and nothing from the ownedHorse helper at :2221 onward is included. The sole documented deviation is none at any consultation point, because no caller value is dereferenced or called beyond presence and deep copy.
+ var failed404: Dictionary = {}
+ failed404["branch"] = "mmoverlay_failed"
+ failed404["ok"] = true
+ failed404["result"] = false
+ failed404["decl_wording"] = null
+ failed404["datum_param_names_out"] = null
+ failed404["guard_wording"] = null
+ failed404["w_present"] = null
+ failed404["w_in"] = null
+ failed404["canvas_wording"] = null
+ failed404["datum_centre_div_out"] = null
+ failed404["gradient_wording"] = null
+ failed404["datum_grad_inner_factor_out"] = null
+ failed404["datum_stop_offsets_out"] = null
+ failed404["datum_stop_colors_out"] = null
+ failed404["fillarc_wording"] = null
+ failed404["ring_wording"] = null
+ failed404["datum_ring_inset_factor_out"] = null
+ failed404["dpr_present"] = null
+ failed404["dpr_in"] = null
+ failed404["datum_ring_stroke_out"] = null
+ failed404["datum_ring_linewidth_factor_out"] = null
+ failed404["font_wording"] = null
+ failed404["datum_font_weight_out"] = null
+ failed404["datum_font_size_factor_out"] = null
+ failed404["datum_textalign_out"] = null
+ failed404["datum_textbaseline_out"] = null
+ failed404["letter_wording"] = null
+ failed404["datum_letter_linewidth_factor_out"] = null
+ failed404["datum_letter_stroke_out"] = null
+ failed404["datum_letter_out"] = null
+ failed404["datum_letter_y_factor_out"] = null
+ failed404["store_wording"] = null
+ failed404["end_wording"] = null
+ failed404["next_wording"] = null
+ failed404["bad_field_out"] = null
+ failed404["actions"] = []
+ if typeof(rec404) != TYPE_DICTIONARY:
+  var nr404: Dictionary = failed404.duplicate(true)
+  nr404["ok"] = false
+  nr404["branch"] = "no_record"
+  return nr404
+ var rd404: Dictionary = rec404 as Dictionary
+ var out404: Dictionary = failed404.duplicate(true)
+ out404["branch"] = "mmoverlay_recorded"
+ out404["result"] = true
+ out404["ok"] = true
+ var acts404: Array = []
+ out404["decl_wording"] = "mmOverlay helper declaration wording only at part-002:2211-2220; the mmOverlay helper binding is never executed against production values and no binding substitute is taken for it"
+ acts404.append("decl_wording")
+ out404["datum_param_names_out"] = ["W", "dpr"]
+ acts404.append("datum_param_names_out")
+ out404["guard_wording"] = "overlay cache guard wording only at the literal cache guard point at :2212; the production MB overlay cache and its width field stay wording only with no guard evaluated, no early return taken and no cached overlay returned against production values apart from the w_in substitute consulted at the width comparison point in this guard"
+ acts404.append("guard_wording")
+ var wpres404: bool = rd404.has("w_in")
+ var wval404 = null
+ if wpres404:
+  wval404 = _mmooverlay_copy_v404(rd404["w_in"])
+ out404["w_present"] = wpres404
+ acts404.append("w_present")
+ out404["w_in"] = wval404
+ acts404.append("w_in")
+ out404["canvas_wording"] = "canvas creation and centre derivation wording only at the literal canvas creation point at :2213; the production document canvas creation, the canvas context and the local canvas and centre names stay wording only with no canvas created, no context taken and no centre computed against caller substitutes or production values apart from the recorded centre divisor data point and the already consulted w_in substitute"
+ acts404.append("canvas_wording")
+ out404["datum_centre_div_out"] = 2
+ acts404.append("datum_centre_div_out")
+ out404["gradient_wording"] = "radial gradient wording only at the literal gradient creation point at :2214; the production canvas context gradient creation and its three stops stay wording only with no gradient created and no colour stop recorded against production values apart from the recorded inner factor, stop offset and stop colour data points"
+ acts404.append("gradient_wording")
+ out404["datum_grad_inner_factor_out"] = 0.62
+ acts404.append("datum_grad_inner_factor_out")
+ out404["datum_stop_offsets_out"] = [0, 0.85, 1]
+ acts404.append("datum_stop_offsets_out")
+ out404["datum_stop_colors_out"] = ["rgba(14,27,51,0)", "rgba(14,27,51,.18)", "rgba(14,27,51,.62)"]
+ acts404.append("datum_stop_colors_out")
+ out404["fillarc_wording"] = "filled arc wording only at the literal fill arc point at :2215; the production context fill style, generated gradient fill, path begin and full circle arc stay wording only with no style assigned, no path begun, no arc drawn and no fill run against production values"
+ acts404.append("fillarc_wording")
+ out404["ring_wording"] = "ring stroke wording only at the literal ring stroke point at :2216; the production context path, ring arc, stroke style and line width stay wording only with no arc drawn and no stroke run against production values apart from the recorded inset factor, ring stroke colour and ring line width factor data points and the dpr_in substitute consulted at the ring radius point in this step"
+ acts404.append("ring_wording")
+ out404["datum_ring_inset_factor_out"] = 1.2
+ acts404.append("datum_ring_inset_factor_out")
+ var dprpres404: bool = rd404.has("dpr_in")
+ var dprval404 = null
+ if dprpres404:
+  dprval404 = _mmooverlay_copy_v404(rd404["dpr_in"])
+ out404["dpr_present"] = dprpres404
+ acts404.append("dpr_present")
+ out404["dpr_in"] = dprval404
+ acts404.append("dpr_in")
+ out404["datum_ring_stroke_out"] = "rgba(240,207,120,.85)"
+ acts404.append("datum_ring_stroke_out")
+ out404["datum_ring_linewidth_factor_out"] = 1.6
+ acts404.append("datum_ring_linewidth_factor_out")
+ out404["font_wording"] = "font setup wording only at the literal font setup point at :2217; the production Math rounding, the production FONT name and the context text alignment and baseline stay wording only with no font built, no alignment assigned and no baseline assigned against production values apart from the recorded weight, size factor, alignment and baseline data points"
+ acts404.append("font_wording")
+ out404["datum_font_weight_out"] = "700 "
+ acts404.append("datum_font_weight_out")
+ out404["datum_font_size_factor_out"] = 11
+ acts404.append("datum_font_size_factor_out")
+ out404["datum_textalign_out"] = "center"
+ acts404.append("datum_textalign_out")
+ out404["datum_textbaseline_out"] = "middle"
+ acts404.append("datum_textbaseline_out")
+ out404["letter_wording"] = "letter stroke and fill wording only at the literal letter point at :2218; the production context line width, stroke style, letter stroke, the production GOLD_L fill style and the letter fill stay wording only with no letter stroked and no letter filled against production values apart from the recorded line width factor, stroke colour, letter and letter height factor data points"
+ acts404.append("letter_wording")
+ out404["datum_letter_linewidth_factor_out"] = 3
+ acts404.append("datum_letter_linewidth_factor_out")
+ out404["datum_letter_stroke_out"] = "rgba(14,27,51,.9)"
+ acts404.append("datum_letter_stroke_out")
+ out404["datum_letter_out"] = "ش"
+ acts404.append("datum_letter_out")
+ out404["datum_letter_y_factor_out"] = 12
+ acts404.append("datum_letter_y_factor_out")
+ out404["store_wording"] = "overlay store and return wording only at the literal store point at :2219; the production MB overlay and width fields, the local canvas name and the repeated width mention stay wording only apart from the w_in substitute already consulted at the guard point, with no overlay stored, no width field written and no canvas returned against production values"
+ acts404.append("store_wording")
+ out404["end_wording"] = "helper end wording only at the literal helper close point at :2220; the mmOverlay helper end stays wording only and nothing from the ownedHorse helper at :2221 onward is included"
+ acts404.append("end_wording")
+ out404["next_wording"] = "following bound wording only; the ownedHorse helper from part-002:2221 onward stays unexecuted in this slice and no owned horse lookup, player arrow or tile generation step is built or recorded"
+ acts404.append("next_wording")
+ out404["bad_field_out"] = null
+ out404["actions"] = acts404
+ return out404
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
