@@ -68698,6 +68698,101 @@ func _wmlayout_plan_v412(rec412) -> Dictionary:
  out412["bad_field_out"] = null
  out412["actions"] = acts412
  return out412
+func _wmrender_copy_v413(v413):
+ if typeof(v413) == TYPE_DICTIONARY:
+  return (v413 as Dictionary).duplicate(true)
+ if typeof(v413) == TYPE_ARRAY:
+  return (v413 as Array).duplicate(true)
+ return v413
+func _wmrender_plan_v413(rec413) -> Dictionary:
+# wmRender function alone at part-002:2262-2270 as one caller-record no-substitute plan, batch 413, slice 305.
+# Prior bounds: the wmLayout function alone at :2253-2261 (batch 412, slice 304), the clampView function alone at :2249-2252 (batch 411, slice 303), the fitView function alone at :2248 (batch 410, slice 302), the WV declaration alone at :2247 (batch 409, slice 301), the mmDraw function alone at :2231-2244 (batch 408, slice 300), the horseMark helper alone at :2230 (batch 407, slice 299), the playerArrow helper alone at :2222-2229 (batch 406, slice 298), the ownedHorse helper alone at :2221 (batch 405, slice 297), the mmOverlay helper alone at :2211-2220 (batch 404, slice 296), the mmEnsure helper alone at :2201-2210 (batch 403, slice 295), the mmGen generator alone at :2189-2200 (batch 402, slice 294), the MB declaration alone at :2188 (batch 401, slice 293), the view helper alone at :2182-2185 (batch 400, slice 292), the drawWorld helper alone at :2171-2181 (batch 399, slice 291), the kash helper alone at :2168 (batch 398, slice 290), the NJ declaration alone at :2167 (batch 397, slice 289), the placeLabels helper alone at :2147-2166 (batch 396, slice 288), the drawVillages helper alone at :2136-2145 (batch 395, slice 287), the vilIcon helper alone at :2130-2135 (batch 394, slice 286), the drawCity helper alone at :2086-2129 (batch 393, slice 285), the lmIcon helper alone at :2074-2085 (batch 392, slice 284), the badge helper alone at :2073 (batch 391, slice 283), the horseHead helper alone at :2066-2072 (batch 390, slice 282), the domeIcon helper alone at :2061-2065 (batch 389, slice 281), the cityIcon helper alone at :2055-2060 (batch 388, slice 280), the circ helper alone at :2054 (batch 387, slice 279), the landmarks helper alone at :2042-2053 (batch 386, slice 278), the stables helper alone at :2039-2041 (batch 385, slice 277), the CP declaration alone at :2038 (batch 384, slice 276), the cityData helper alone at :2032-2037 (batch 383, slice 275), the treesIndexed helper alone at :1968-1972 (batch 376, slice 268) and every earlier bound preserved. The blank line at :2245 and the world map comment at :2246 remain prior bound notes only, with the WV declaration at :2247 in batch 409, the fitView function at :2248 in batch 410, the clampView function at :2249-2252 in batch 411 and the wmLayout function at :2253-2261 in batch 412 already recorded between those notes and this function. Following bound: the compass function from :2271 onward, never executed here.
+# Executor decision on grouping, settled before writing: the wmRender function at :2262-2270 stays alone as proposed, because it is one complete function declaration spanning :2262-2270 with no declaration line bound immediately before it apart from the already recorded wmLayout function at :2253-2261 in batch 412, with the blank line at :2245 and the world map comment at :2246 remaining prior bound notes only, on the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 398, 399, 400, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411 and 412 and the declarations-alone precedents of batches 360, 366, 368, 382, 397, 401 and 409; grouping with the compass function at :2271-2286 is declined with this reason recorded before writing as the sole documented alternative, because compass is the next declaration after the wmRender function closes apart from compass itself, but compass is the separate drawing function consuming the cached compass guard, the device ratio parameter, the radius derivation, the canvas creation and sizing, the context and centre derivations, the path, arc, fill and stroke steps, the eight-point star loop, the centre dot, the font and text steps, the north letter steps, the compass stores and the return, rather than the composite canvas guard, the device ratio fallback, the width, height and context derivations, the view record construction, the initial scale and clip flag stores, the transform reset, the tree source selection, the world draw call, the render record construction, the render version assignment and the dirty assignment that wmRender holds, with the following bound remaining the compass function from :2271 on the adopted alone scope (the scaleBar function from :2287 on the grouped scope).
+# Executor decision on binding substitutes, settled before writing: no substitute is taken for wmRender, compass, scaleBar, wmLayout, wmDraw, clampView, fitView, WV, wmUI, mmDraw, horseMark, playerArrow, ownedHorse, mmOverlay, mmEnsure, mmGen, MB, MMP, MMP_ZOOM, PL, M, Math, Object, now, document, TAU, FONT, GOLD_L, NAVY, window, V19, view, Map, CFG, cl, WM, devicePixelRatio, innerWidth, innerHeight, drawWorld, treesExact, treesIndexed, terrNew, terrRun, toCanvas, kash, NJ, placeLabels, drawVillages, vilIcon, drawCity, lmIcon, domeIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, LIB, Float32Array, CITY, CITYV, NKIND, CROWN, WORLD, D2R, GOLD, INK, BROWN, HALO, SEA_FILL, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, lerp, sst, bump, badge, horseHead or any exported name, and every production step stays wording only in literal order; any such production name and any local name without a caller suffix (dpr, W, H, g, P, trees, cells, t) and any unapproved caller-shaped name (dpr_in, wv_in, wm_in, view_in, treesexact_in, treesindexed_in, drawworld_in, m_in, doc_in, math_in) in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, following the batch 349, batch 331, batch 360, batch 366, batch 368, batch 382 and batch 397 precedents and the batch 401, batch 405, batch 408, batch 409, batch 411 and batch 412 no-substitute precedents. No caller substitute is taken at all, because the wmRender function takes no parameters and reads no caller data: the only record check is the dictionary-record branch itself, every dictionary record including an empty one records the same literal data, and every modelling step is on recorded literal data only and never modifies the caller record. No receiver closure is settled in this slice and the sole documented deviation is none at any consultation point, because no substitute is taken for WV, WM, view, treesExact, treesIndexed, drawWorld, M, compass or scaleBar: the composite guard, the device ratio fallback, the width, height and context derivations, the view record construction, the initial scale and clip flag stores, the transform reset, the tree source selection, the world draw call, the render record construction, the render version assignment and the dirty assignment all stay wording only and are never modelled on a caller receiver.
+# Computation modelling, settled before writing: the wmRender declaration at :2262, the composite guard, the device ratio fallback and the width, height and context derivations at :2263 with the context tag literal and the fallback literal recorded as data only, the view record construction and the initial scale and clip flag stores at :2264 with the clip literal and the clip flag literal recorded as data only, the transform reset at :2265, the empty tree list start at :2266, the tree source selection at :2267 with the scale threshold, cell divisor, cell threshold count, source value and source scale threshold literals recorded as data only, the world draw call at :2268, the render record construction, the render version assignment and the dirty assignment at :2269 with the dirty literal recorded as data only, the function close at :2270, the blank line and world map comment bound notes at :2245-2246 and the following bound stay wording only in literal order; no guard is evaluated, no ratio, width, height or context is derived, no view record is built, no store is applied, no transform is reset, no tree list is started, no source is selected, no count or filter runs, no call runs, no record is built and no assignment is applied, and no canvas, context, view record, tree list, render record, version, flag or choice value is computed or invented outside the recorded data. The following-bound wording records only that the compass function from :2271 onward stays unexecuted in this slice.
+# Failed-template decision: with no consulted substitute and no documented receiver closure in this function-alone scope, there is no fail-closed consultation point, so the failed template is kept only as the base copied for the no-record branch, with no presence scalars to preserve, bad_field_out staying null on the recorded path, empty actions on the no-record return, and the sole failure-shaped return is the no_record branch for a non-dictionary caller record, following the batch 360 no-substitute pattern, the batch 368, batch 382 and batch 397 declarations-alone patterns, the batch 401, batch 405, batch 408, batch 409, batch 411 and batch 412 no-substitute patterns, the batch 400 no-closure base pattern and the batch 348 and batch 349 failed-template shapes. No production read or write on wmRender, compass, scaleBar, wmLayout, wmDraw, clampView, fitView, WV, wmUI, mmDraw, horseMark, playerArrow, ownedHorse, mmOverlay, mmEnsure, mmGen, MB, MMP, MMP_ZOOM, PL, M, Math, Object, now, document, TAU, FONT, GOLD_L, NAVY, window, V19, view, Map, CFG, cl, WM, devicePixelRatio, innerWidth, innerHeight, drawWorld, treesExact, treesIndexed, terrNew, terrRun, toCanvas, kash, NJ, placeLabels, drawVillages, vilIcon, drawCity, lmIcon, domeIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, LIB, Float32Array, CITY, CITYV, NKIND, CROWN, WORLD, D2R, GOLD, INK, BROWN, HALO, SEA_FILL, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, lerp, sst, bump, badge, horseHead or any exported name beyond recorded literal data occurs, and nothing from the compass function at :2271 onward is included apart from the bound notes at :2245-2246. The sole documented deviation is none at any consultation point, because no caller value is consulted at all beyond the dictionary-record branch itself.
+ var failed413: Dictionary = {}
+ failed413["branch"] = "wmrender_failed"
+ failed413["ok"] = true
+ failed413["result"] = false
+ failed413["decl_wording"] = null
+ failed413["guardderiv_wording"] = null
+ failed413["datum_ctx_tag_out"] = null
+ failed413["datum_dpr_fallback_out"] = null
+ failed413["viewrecord_wording"] = null
+ failed413["datum_view_clip_out"] = null
+ failed413["datum_cliplab_out"] = null
+ failed413["transform_wording"] = null
+ failed413["treesstart_wording"] = null
+ failed413["treesel_wording"] = null
+ failed413["datum_scale_threshold_out"] = null
+ failed413["datum_cell_divisor_out"] = null
+ failed413["datum_cell_threshold_out"] = null
+ failed413["datum_src_value_out"] = null
+ failed413["datum_src_scale_threshold_out"] = null
+ failed413["drawworld_wording"] = null
+ failed413["renderrec_wording"] = null
+ failed413["datum_dirty_out"] = null
+ failed413["end_wording"] = null
+ failed413["boundnotes_wording"] = null
+ failed413["next_wording"] = null
+ failed413["bad_field_out"] = null
+ failed413["actions"] = []
+ if typeof(rec413) != TYPE_DICTIONARY:
+  var nr413: Dictionary = failed413.duplicate(true)
+  nr413["ok"] = false
+  nr413["branch"] = "no_record"
+  return nr413
+ var out413: Dictionary = failed413.duplicate(true)
+ out413["branch"] = "wmrender_recorded"
+ out413["result"] = true
+ out413["ok"] = true
+ var acts413: Array = []
+ out413["decl_wording"] = "wmRender function declaration wording only at part-002:2262-2270; the wmRender binding is never executed against production values and no binding substitute is taken for it"
+ acts413.append("decl_wording")
+ out413["guardderiv_wording"] = "composite canvas guard and derivation wording only at the literal guard point at :2263; the production composite canvas guard, the device ratio fallback and the width, height and context derivations stay wording only with no guard evaluated and no ratio, width, height or context derived against production values apart from the recorded context tag and fallback datums"
+ acts413.append("guardderiv_wording")
+ out413["datum_ctx_tag_out"] = "2d"
+ acts413.append("datum_ctx_tag_out")
+ out413["datum_dpr_fallback_out"] = 1
+ acts413.append("datum_dpr_fallback_out")
+ out413["viewrecord_wording"] = "view record wording only at the literal view record point at :2264; the production view record construction with its width, height, device ratio, centre, scale and clip arguments and the initial scale and clip flag stores stay wording only with no view record built and no store applied against production values apart from the recorded clip and clip flag datums"
+ acts413.append("viewrecord_wording")
+ out413["datum_view_clip_out"] = false
+ acts413.append("datum_view_clip_out")
+ out413["datum_cliplab_out"] = true
+ acts413.append("datum_cliplab_out")
+ out413["transform_wording"] = "transform reset wording only at the literal reset point at :2265; the production transform reset stays wording only with no transform reset against production values"
+ acts413.append("transform_wording")
+ out413["treesstart_wording"] = "empty tree list start wording only at the literal start point at :2266; the production empty tree list start stays wording only with no tree list created against production values"
+ acts413.append("treesstart_wording")
+ out413["treesel_wording"] = "tree source selection wording only at the literal selection point at :2267; the production scale threshold guard, the cell count with its divisor and threshold count and the indexed filter with its source value and scale threshold stay wording only with no selection, count or filter run against production values apart from the recorded threshold, divisor, count and source datums"
+ acts413.append("treesel_wording")
+ out413["datum_scale_threshold_out"] = 0.16
+ acts413.append("datum_scale_threshold_out")
+ out413["datum_cell_divisor_out"] = 64
+ acts413.append("datum_cell_divisor_out")
+ out413["datum_cell_threshold_out"] = 140
+ acts413.append("datum_cell_threshold_out")
+ out413["datum_src_value_out"] = 2
+ acts413.append("datum_src_value_out")
+ out413["datum_src_scale_threshold_out"] = 0.5
+ acts413.append("datum_src_scale_threshold_out")
+ out413["drawworld_wording"] = "world draw wording only at the literal draw point at :2268; the production world draw call stays wording only with no call run against production values"
+ acts413.append("drawworld_wording")
+ out413["renderrec_wording"] = "render record wording only at the literal render record point at :2269; the production render record construction with its centre and scale fields, the render version assignment and the dirty assignment stay wording only with no record built and no assignment applied against production values apart from the recorded dirty datum"
+ acts413.append("renderrec_wording")
+ out413["datum_dirty_out"] = true
+ acts413.append("datum_dirty_out")
+ out413["end_wording"] = "function end wording only at the literal function close point at :2270; the wmRender function end stays wording only and nothing from the compass function at :2271 onward is included apart from the bound notes at :2245-2246"
+ acts413.append("end_wording")
+ out413["boundnotes_wording"] = "bound notes wording only at the blank line at :2245 and the world map comment at :2246; both stay prior bound notes only with no declaration executed before wmRender apart from the already recorded WV declaration in batch 409, fitView function in batch 410, clampView function in batch 411 and wmLayout function in batch 412 and no world map step recorded in this slice apart from the wmRender wording itself"
+ acts413.append("boundnotes_wording")
+ out413["next_wording"] = "following bound wording only; the compass function from part-002:2271 onward stays unexecuted in this slice and no compass or scaleBar step is built or recorded"
+ acts413.append("next_wording")
+ out413["bad_field_out"] = null
+ out413["actions"] = acts413
+ return out413
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
