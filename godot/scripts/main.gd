@@ -68978,6 +68978,213 @@ func _compass_plan_v414(rec414) -> Dictionary:
  out414["bad_field_out"] = null
  out414["actions"] = acts414
  return out414
+func _scalebar_copy_v415(v415):
+ if typeof(v415) == TYPE_DICTIONARY:
+  return (v415 as Dictionary).duplicate(true)
+ if typeof(v415) == TYPE_ARRAY:
+  return (v415 as Array).duplicate(true)
+ return v415
+func _scalebar_fail_v415(failed415: Dictionary, pres415: Dictionary) -> Dictionary:
+ var out415f: Dictionary = failed415.duplicate(true)
+ var keys415: Array = ["g_present"]
+ for k415 in keys415:
+  if pres415.has(k415):
+   out415f[k415] = pres415[k415]
+ out415f["actions"] = []
+ return out415f
+func _scalebar_plan_v415(rec415) -> Dictionary:
+# scaleBar function alone at part-002:2287-2295 as one caller-record connected plan, batch 415, slice 307.
+# Prior bounds: the compass function alone at :2271-2286 (batch 414, slice 306), the wmRender function alone at :2262-2270 (batch 413, slice 305), the wmLayout function alone at :2253-2261 (batch 412, slice 304), the clampView function alone at :2249-2252 (batch 411, slice 303), the fitView function alone at :2248 (batch 410, slice 302), the WV declaration alone at :2247 (batch 409, slice 301), the mmDraw function alone at :2231-2244 (batch 408, slice 300), the horseMark helper alone at :2230 (batch 407, slice 299), the playerArrow helper alone at :2222-2229 (batch 406, slice 298), the ownedHorse helper alone at :2221 (batch 405, slice 297), the mmOverlay helper alone at :2211-2220 (batch 404, slice 296), the mmEnsure helper alone at :2201-2210 (batch 403, slice 295), the mmGen generator alone at :2189-2200 (batch 402, slice 294), the MB declaration alone at :2188 (batch 401, slice 293), the view helper alone at :2182-2185 (batch 400, slice 292), the drawWorld helper alone at :2171-2181 (batch 399, slice 291), the kash helper alone at :2168 (batch 398, slice 290), the NJ declaration alone at :2167 (batch 397, slice 289), the placeLabels helper alone at :2147-2166 (batch 396, slice 288), the drawVillages helper alone at :2136-2145 (batch 395, slice 287), the vilIcon helper alone at :2130-2135 (batch 394, slice 286), the drawCity helper alone at :2086-2129 (batch 393, slice 285), the lmIcon helper alone at :2074-2085 (batch 392, slice 284), the badge helper alone at :2073 (batch 391, slice 283), the horseHead helper alone at :2066-2072 (batch 390, slice 282), the domeIcon helper alone at :2061-2065 (batch 389, slice 281), the cityIcon helper alone at :2055-2060 (batch 388, slice 280), the circ helper alone at :2054 (batch 387, slice 279), the landmarks helper alone at :2042-2053 (batch 386, slice 278), the stables helper alone at :2039-2041 (batch 385, slice 277), the CP declaration alone at :2038 (batch 384, slice 276), the cityData helper alone at :2032-2037 (batch 383, slice 275), the treesIndexed helper alone at :1968-1972 (batch 376, slice 268) and every earlier bound preserved. The blank line at :2245 and the world map comment at :2246 remain prior bound notes only, with the WV declaration at :2247 in batch 409, the fitView function at :2248 in batch 410, the clampView function at :2249-2252 in batch 411, the wmLayout function at :2253-2261 in batch 412, the wmRender function at :2262-2270 in batch 413 and the compass function at :2271-2286 in batch 414 already recorded between those notes and this function. Following bound: the wmDraw function from :2296 onward, never executed here.
+# Executor decision on grouping, settled before writing: the scaleBar function at :2287-2295 stays alone as proposed, because it is one complete function declaration spanning :2287-2295 with no declaration line bound immediately before it apart from the already recorded compass function at :2271-2286 in batch 414, with the blank line at :2245 and the world map comment at :2246 remaining prior bound notes only, on the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 398, 399, 400, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413 and 414 and the declarations-alone precedents of batches 360, 366, 368, 382, 397, 401 and 409; grouping with the wmDraw function at :2296-2308 is declined with this reason recorded before writing as the sole documented alternative, because wmDraw is the next declaration after the scaleBar function closes apart from wmDraw itself, but wmDraw is the separate draw function consuming the canvas lookup and guard, the context, width, height and device ratio derivations, the view record and projection factor, the transform reset, the sea fill, the terrain draw, the projection helpers, the owned horse lookup and mark, the player arrow, the compass call, the scale bar call, the loading notice and the dirty store, rather than the context, width, height and device ratio parameters, the scale derivation, the nice values, the chosen metre loop, the bar geometry derivations, the bar fill and stroke steps and the label steps that scaleBar holds, with the following bound remaining the wmDraw function from :2296 on the adopted alone scope (the wmTick function from :2309 on the grouped scope).
+# Executor decision on binding substitutes, settled before writing: no substitute is taken for scaleBar, wmDraw, wmTick, compass, wmRender, wmLayout, clampView, fitView, WV, wmUI, mmDraw, horseMark, playerArrow, ownedHorse, mmOverlay, mmEnsure, mmGen, MB, MMP, MMP_ZOOM, PL, M, Math, Object, now, document, TAU, FONT, GOLD_L, NAVY, HALO, window, V19, view, Map, CFG, cl, WM, devicePixelRatio, innerWidth, innerHeight, drawWorld, treesExact, treesIndexed, arD, SEA_FILL, terrNew, terrRun, toCanvas, kash, NJ, placeLabels, drawVillages, vilIcon, drawCity, lmIcon, domeIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, LIB, Float32Array, CITY, CITYV, NKIND, CROWN, WORLD, D2R, GOLD, INK, BROWN, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, lerp, sst, bump, badge, horseHead or any exported name, and every production step stays wording only in literal order except the recorded caller substitutes g_in, w_in, h_in and dpr_in consulted only at the literal points below; the production view scale field at :2288, the NAVY name, the FONT name and the arD call stay wording only with no value read, no call run and no substitute taken for WV, because WV is no parameter of this function, following the batch 411 clampView and batch 410 fitView wording-only global precedents; any such production name and any local name without a caller suffix (g, W, H, dpr, s, nice, m, q, L, x0, x1, y, i, e) and any unapproved caller-shaped name (wv_in, wm_in, s_in, nice_in, m_in, q_in, l_in, x0_in, x1_in, y_in, i_in, math_in, font_in, navy_in, ard_in) in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, following the batch 410 fitView precedent, the batch 400 view precedent, the batch 402 mmGen precedent, the batch 414 compass precedent and the batch 349, batch 331, batch 360, batch 366, batch 368, batch 382 and batch 397 precedents for every non-argument name.
+# Argument modelling, settled before writing: the device ratio substitute dpr_in is consulted first at the literal scale derivation point at :2288 by presence and deep copy only with no shape, numeric or finiteness rule and with no receiver closure, because the literal body only reads the device ratio value in the scale derivation and the threshold comparison and in the geometry and drawing arithmetic and never dereferences a property on it or calls a method on it, following the batch 414 compass precedent, the batch 410 fitView precedent and the batch 400 view precedent; the width substitute w_in is consulted at the literal right edge point at :2289 and the height substitute h_in at the literal baseline point at :2289, each by presence and deep copy only with no receiver closure for the same reason; the context substitute g_in is consulted first at the literal backing fill point at :2290 on a dictionary receiver only, that receiver closure being the sole documented deviation in this slice, because the fill style assignment, fill rectangle, segment fills, stroke rectangle, font and text settings and filled label dereference the context receiver unguardedly, following the batch 406 playerArrow precedent, the batch 391 badge precedent and the batch 390 horseHead precedent for a context receiver with presence-only leaf substitutes; every repeated context, width, height and device ratio mention stays wording only apart from the first consultation point of each substitute, an absent w_in, h_in or dpr_in records presence false with a null datum and is not a failure, and every modelling step is on recorded data only and never modifies the caller record.
+# Computation modelling, settled before writing: the scaleBar declaration with its parameter names recorded as data only, the scale derivation with the nice values, first nice value and threshold multiplier recorded as data only and the chosen metre loop wording only at its literal point with the argument substitute consulted at that derivation point, the bar geometry derivations wording only at their literal point with the right edge and baseline offset multipliers recorded as data only, the backing fill wording only at its literal point with the g_in receiver closure settled there and its fill, padding and size datums recorded as data only, the segment fills wording only at their literal point with the count, odd fill, divisor and height datums recorded as data only, the bar stroke wording only at its literal point with the line width and height datums recorded as data only, the font and text settings wording only at their literal point with the weight, size, alignment, baseline and direction datums recorded as data only, the metre label wording only at its literal point with the kilometre threshold, divisor, suffixes, vertical offset and centre divisor recorded as data only, the function close, the blank line and world map comment bound notes at :2245-2246 and the following bound stay wording only in literal order; no scale is derived, no metre is chosen, no length or coordinate is derived, no fill, stroke, font, text or label step runs, and no scale, metre, length, coordinate, segment, label or choice value is computed or invented outside the recorded data. The following-bound wording records only that the wmDraw function from :2296 onward stays unexecuted in this slice.
+# Failed-template decision: with the context substitute g_in taken fail-closed on a dictionary receiver at :2290, there is a fail-closed consultation point in this scope, so a separate failure helper copies the failed template with only the g_present presence carried into the failure return, following the batch 406 playerArrow pattern, the batch 391 badge pattern and the batch 390 horseHead pattern, and the sole failure-shaped returns are the scalebar_failed branch for an absent or non-dictionary g_in and the no_record branch for a non-dictionary caller record, with bad_field_out staying null on the recorded path and empty actions on either failure return. No scale derivation, metre choice, geometry derivation, backing fill, segment fill, bar stroke, font setting, text setting or label step against production or caller values occurs, and no production read or write on scaleBar, wmDraw, wmTick, compass, wmRender, wmLayout, clampView, fitView, WV, wmUI, mmDraw, horseMark, playerArrow, ownedHorse, mmOverlay, mmEnsure, mmGen, MB, MMP, MMP_ZOOM, PL, M, Math, Object, now, document, TAU, FONT, GOLD_L, NAVY, HALO, window, V19, view, Map, CFG, cl, WM, devicePixelRatio, innerWidth, innerHeight, drawWorld, treesExact, treesIndexed, arD, SEA_FILL or any exported name beyond recorded literal data and the recorded argument substitutes occurs, and nothing from the wmDraw function at :2296 onward is included apart from the bound notes at :2245-2246. The sole documented deviation is the g_in context receiver closure at :2290.
+ var failed415: Dictionary = {}
+ failed415["branch"] = "scalebar_failed"
+ failed415["ok"] = true
+ failed415["result"] = false
+ failed415["decl_wording"] = null
+ failed415["datum_param_names_out"] = null
+ failed415["scale_wording"] = null
+ failed415["datum_nice_values_out"] = null
+ failed415["datum_nice_first_out"] = null
+ failed415["datum_metre_threshold_mult_out"] = null
+ failed415["dpr_present"] = null
+ failed415["dpr_in"] = null
+ failed415["geometry_wording"] = null
+ failed415["datum_x1_offset_mult_out"] = null
+ failed415["datum_y_offset_mult_out"] = null
+ failed415["w_present"] = null
+ failed415["w_in"] = null
+ failed415["h_present"] = null
+ failed415["h_in"] = null
+ failed415["backing_wording"] = null
+ failed415["g_present"] = null
+ failed415["g_in"] = null
+ failed415["datum_backing_fill_out"] = null
+ failed415["datum_backing_pad_x_mult_out"] = null
+ failed415["datum_backing_pad_y_mult_out"] = null
+ failed415["datum_backing_w_add_mult_out"] = null
+ failed415["datum_backing_h_mult_out"] = null
+ failed415["segments_wording"] = null
+ failed415["datum_segment_count_out"] = null
+ failed415["datum_segment_odd_fill_out"] = null
+ failed415["datum_segment_div_out"] = null
+ failed415["datum_segment_h_mult_out"] = null
+ failed415["stroke_wording"] = null
+ failed415["datum_stroke_linewidth_mult_out"] = null
+ failed415["datum_stroke_h_mult_out"] = null
+ failed415["fonttext_wording"] = null
+ failed415["datum_font_weight_out"] = null
+ failed415["datum_font_size_mult_out"] = null
+ failed415["datum_text_align_out"] = null
+ failed415["datum_text_baseline_out"] = null
+ failed415["datum_text_direction_out"] = null
+ failed415["label_wording"] = null
+ failed415["datum_label_km_threshold_out"] = null
+ failed415["datum_label_km_div_out"] = null
+ failed415["datum_label_km_suffix_out"] = null
+ failed415["datum_label_m_suffix_out"] = null
+ failed415["datum_label_y_offset_mult_out"] = null
+ failed415["datum_label_centre_div_out"] = null
+ failed415["end_wording"] = null
+ failed415["boundnotes_wording"] = null
+ failed415["next_wording"] = null
+ failed415["bad_field_out"] = null
+ failed415["actions"] = []
+ if typeof(rec415) != TYPE_DICTIONARY:
+  var nr415: Dictionary = failed415.duplicate(true)
+  nr415["ok"] = false
+  nr415["branch"] = "no_record"
+  return nr415
+ var rd415: Dictionary = rec415 as Dictionary
+ var pres415: Dictionary = {}
+ var out415: Dictionary = failed415.duplicate(true)
+ out415["branch"] = "scalebar_recorded"
+ out415["result"] = true
+ out415["ok"] = true
+ var acts415: Array = []
+ out415["decl_wording"] = "scaleBar function declaration wording only at part-002:2287-2295; the scaleBar binding is never executed against production values and no binding substitute is taken for it"
+ acts415.append("decl_wording")
+ out415["datum_param_names_out"] = _scalebar_copy_v415(["g", "W", "H", "dpr"])
+ acts415.append("datum_param_names_out")
+ out415["scale_wording"] = "scale derivation wording only at the literal scale point at :2288; the production view scale derivation, the nice values list and the chosen metre loop stay wording only with no scale derived, no metre chosen and no threshold compared against production values apart from the recorded nice and threshold datums"
+ acts415.append("scale_wording")
+ out415["datum_nice_values_out"] = _scalebar_copy_v415([25, 50, 100, 250, 500, 1000, 2000])
+ acts415.append("datum_nice_values_out")
+ out415["datum_nice_first_out"] = 25
+ acts415.append("datum_nice_first_out")
+ out415["datum_metre_threshold_mult_out"] = 110
+ acts415.append("datum_metre_threshold_mult_out")
+ var dprpres415: bool = rd415.has("dpr_in")
+ var dprval415 = null
+ if dprpres415:
+  dprval415 = _scalebar_copy_v415(rd415["dpr_in"])
+ out415["dpr_present"] = dprpres415
+ acts415.append("dpr_present")
+ out415["dpr_in"] = dprval415
+ acts415.append("dpr_in")
+ out415["geometry_wording"] = "bar geometry wording only at the literal geometry point at :2289; the production length, right edge, left edge and baseline derivations stay wording only with no length or coordinate derived against production values apart from the recorded offset datums and the w_in, h_in and dpr_in substitutes"
+ acts415.append("geometry_wording")
+ out415["datum_x1_offset_mult_out"] = 16
+ acts415.append("datum_x1_offset_mult_out")
+ out415["datum_y_offset_mult_out"] = 20
+ acts415.append("datum_y_offset_mult_out")
+ var wpres415: bool = rd415.has("w_in")
+ var wval415 = null
+ if wpres415:
+  wval415 = _scalebar_copy_v415(rd415["w_in"])
+ out415["w_present"] = wpres415
+ acts415.append("w_present")
+ out415["w_in"] = wval415
+ acts415.append("w_in")
+ var hpres415: bool = rd415.has("h_in")
+ var hval415 = null
+ if hpres415:
+  hval415 = _scalebar_copy_v415(rd415["h_in"])
+ out415["h_present"] = hpres415
+ acts415.append("h_present")
+ out415["h_in"] = hval415
+ acts415.append("h_in")
+ out415["backing_wording"] = "backing fill wording only at the literal backing point at :2290; the production fill style assignment and fill rectangle stay wording only with no style assigned and no rectangle filled against production values and the g_in context receiver closure at this point is the sole documented deviation in this slice"
+ acts415.append("backing_wording")
+ var gpres415: bool = rd415.has("g_in")
+ pres415["g_present"] = gpres415
+ out415["g_present"] = gpres415
+ acts415.append("g_present")
+ if not gpres415:
+  var fmg415: Dictionary = _scalebar_fail_v415(failed415, pres415)
+  fmg415["bad_field_out"] = "g_in"
+  return fmg415
+ if typeof(rd415["g_in"]) != TYPE_DICTIONARY:
+  var fmg415b: Dictionary = _scalebar_fail_v415(failed415, pres415)
+  fmg415b["bad_field_out"] = "g_in"
+  return fmg415b
+ var gdict415: Dictionary = rd415["g_in"] as Dictionary
+ out415["g_in"] = _scalebar_copy_v415(gdict415)
+ acts415.append("g_in")
+ out415["datum_backing_fill_out"] = "rgba(246,236,210,.75)"
+ acts415.append("datum_backing_fill_out")
+ out415["datum_backing_pad_x_mult_out"] = 6
+ acts415.append("datum_backing_pad_x_mult_out")
+ out415["datum_backing_pad_y_mult_out"] = 16
+ acts415.append("datum_backing_pad_y_mult_out")
+ out415["datum_backing_w_add_mult_out"] = 12
+ acts415.append("datum_backing_w_add_mult_out")
+ out415["datum_backing_h_mult_out"] = 26
+ acts415.append("datum_backing_h_mult_out")
+ out415["segments_wording"] = "segment fills wording only at the literal segment point at :2291; the production alternating fill style assignments and segment rectangles stay wording only with no style assigned and no segment filled against production values apart from the recorded count, odd fill, divisor and height datums and the already consulted g_in substitute"
+ acts415.append("segments_wording")
+ out415["datum_segment_count_out"] = 4
+ acts415.append("datum_segment_count_out")
+ out415["datum_segment_odd_fill_out"] = "#f6ecd2"
+ acts415.append("datum_segment_odd_fill_out")
+ out415["datum_segment_div_out"] = 4
+ acts415.append("datum_segment_div_out")
+ out415["datum_segment_h_mult_out"] = 4
+ acts415.append("datum_segment_h_mult_out")
+ out415["stroke_wording"] = "bar stroke wording only at the literal stroke point at :2292; the production stroke style, line width and stroke rectangle stay wording only with no style or width assigned and no rectangle stroked against production values apart from the recorded line width and height datums"
+ acts415.append("stroke_wording")
+ out415["datum_stroke_linewidth_mult_out"] = 1
+ acts415.append("datum_stroke_linewidth_mult_out")
+ out415["datum_stroke_h_mult_out"] = 4
+ acts415.append("datum_stroke_h_mult_out")
+ out415["fonttext_wording"] = "font and text setting wording only at the literal setting point at :2293; the production font, text alignment, text baseline and text direction steps stay wording only with no font or text setting applied against production values apart from the recorded weight, size, alignment, baseline and direction datums"
+ acts415.append("fonttext_wording")
+ out415["datum_font_weight_out"] = "700"
+ acts415.append("datum_font_weight_out")
+ out415["datum_font_size_mult_out"] = 10
+ acts415.append("datum_font_size_mult_out")
+ out415["datum_text_align_out"] = "center"
+ acts415.append("datum_text_align_out")
+ out415["datum_text_baseline_out"] = "middle"
+ acts415.append("datum_text_baseline_out")
+ out415["datum_text_direction_out"] = "rtl"
+ acts415.append("datum_text_direction_out")
+ out415["label_wording"] = "metre label wording only at the literal label point at :2294; the production label branch, the Arabic digit call, the suffixes and the filled text stay wording only with no branch chosen, no digit converted and no text filled against production values apart from the recorded threshold, divisor, suffix, offset and centre datums"
+ acts415.append("label_wording")
+ out415["datum_label_km_threshold_out"] = 1000
+ acts415.append("datum_label_km_threshold_out")
+ out415["datum_label_km_div_out"] = 1000
+ acts415.append("datum_label_km_div_out")
+ out415["datum_label_km_suffix_out"] = " كم"
+ acts415.append("datum_label_km_suffix_out")
+ out415["datum_label_m_suffix_out"] = " م"
+ acts415.append("datum_label_m_suffix_out")
+ out415["datum_label_y_offset_mult_out"] = 7
+ acts415.append("datum_label_y_offset_mult_out")
+ out415["datum_label_centre_div_out"] = 2
+ acts415.append("datum_label_centre_div_out")
+ out415["end_wording"] = "function end wording only at the literal function close point at :2295; the scaleBar function end stays wording only and nothing from the wmDraw function at :2296 onward is included apart from the bound notes at :2245-2246"
+ acts415.append("end_wording")
+ out415["boundnotes_wording"] = "bound notes wording only at the blank line at :2245 and the world map comment at :2246; both stay prior bound notes only with no declaration executed before scaleBar apart from the already recorded WV declaration in batch 409, fitView function in batch 410, clampView function in batch 411, wmLayout function in batch 412, wmRender function in batch 413 and compass function in batch 414 and no world map step recorded in this slice apart from the scaleBar wording itself"
+ acts415.append("boundnotes_wording")
+ out415["next_wording"] = "following bound wording only; the wmDraw function from part-002:2296 onward stays unexecuted in this slice and no wmDraw, wmTick or map draw step is built or recorded"
+ acts415.append("next_wording")
+ out415["bad_field_out"] = null
+ out415["actions"] = acts415
+ return out415
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
