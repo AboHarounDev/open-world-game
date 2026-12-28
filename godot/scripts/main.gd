@@ -69733,6 +69733,106 @@ func _open_plan_v420(rec420) -> Dictionary:
  out420["bad_field_out"] = null
  out420["actions"] = acts420
  return out420
+func _close_copy_v421(v421):
+ if typeof(v421) == TYPE_DICTIONARY:
+  return (v421 as Dictionary).duplicate(true)
+ if typeof(v421) == TYPE_ARRAY:
+  return (v421 as Array).duplicate(true)
+ return v421
+func _close_plan_v421(rec421) -> Dictionary:
+# close function alone at part-002:2363-2368 as one caller-record connected plan, batch 421, slice 313.
+# Prior bounds: the open function alone at :2356-2362 (batch 420, slice 312), the wmUI function alone at :2317-2355 (batch 419, slice 311), the zoomAt function alone at :2315-2316 (batch 418, slice 310), the wmTick function alone at :2309-2314 (batch 417, slice 309), the wmDraw function alone at :2296-2308 (batch 416, slice 308), the scaleBar function alone at :2287-2295 (batch 415, slice 307), the compass function alone at :2271-2286 (batch 414, slice 306), the wmRender function alone at :2262-2270 (batch 413, slice 305), the wmLayout function alone at :2253-2261 (batch 412, slice 304), the clampView function alone at :2249-2252 (batch 411, slice 303), the fitView function alone at :2248 (batch 410, slice 302), the WV declaration alone at :2247 (batch 409, slice 301), the mmDraw function alone at :2231-2244 (batch 408, slice 300), the horseMark helper alone at :2230 (batch 407, slice 299), the playerArrow helper alone at :2222-2229 (batch 406, slice 298), the ownedHorse helper alone at :2221 (batch 405, slice 297), the mmOverlay helper alone at :2211-2220 (batch 404, slice 296), the mmEnsure helper alone at :2201-2210 (batch 403, slice 295), the mmGen generator alone at :2189-2200 (batch 402, slice 294), the MB declaration alone at :2188 (batch 401, slice 293), the view helper alone at :2182-2185 (batch 400, slice 292), the drawWorld helper alone at :2171-2181 (batch 399, slice 291), the kash helper alone at :2168 (batch 398, slice 290), the NJ declaration alone at :2167 (batch 397, slice 289), the placeLabels helper alone at :2147-2166 (batch 396, slice 288), the drawVillages helper alone at :2136-2145 (batch 395, slice 287), the vilIcon helper alone at :2130-2135 (batch 394, slice 286), the drawCity helper alone at :2086-2129 (batch 393, slice 285), the lmIcon helper alone at :2074-2085 (batch 392, slice 284), the badge helper alone at :2073 (batch 391, slice 283), the horseHead helper alone at :2066-2072 (batch 390, slice 282), the domeIcon helper alone at :2061-2065 (batch 389, slice 281), the cityIcon helper alone at :2055-2060 (batch 388, slice 280), the circ helper alone at :2054 (batch 387, slice 279), the landmarks helper alone at :2042-2053 (batch 386, slice 278), the stables helper alone at :2039-2041 (batch 385, slice 277), the CP declaration alone at :2038 (batch 384, slice 276), the cityData helper alone at :2032-2037 (batch 383, slice 275), the treesIndexed helper alone at :1968-1972 (batch 376, slice 268) and every earlier bound preserved. The blank line at :2245 and the world map comment at :2246 remain prior bound notes only, with the WV declaration at :2247 in batch 409, the fitView function at :2248 in batch 410, the clampView function at :2249-2252 in batch 411, the wmLayout function at :2253-2261 in batch 412, the wmRender function at :2262-2270 in batch 413, the compass function at :2271-2286 in batch 414, the scaleBar function at :2287-2295 in batch 415, the wmDraw function at :2296-2308 in batch 416, the wmTick function at :2309-2314 in batch 417, the zoomAt function at :2315-2316 in batch 418, the wmUI function at :2317-2355 in batch 419 and the open function at :2356-2362 in batch 420 already recorded between those notes and this function. Following bound: the work function from :2371 onward, never executed here.
+# Executor decision on grouping, settled before writing: the close function at :2363-2368 stays alone as proposed, because it is one complete function declaration spanning :2363-2368 with no declaration line bound immediately before it apart from the already recorded open function at :2356-2362 in batch 420, with the blank line at :2245 and the world map comment at :2246 remaining prior bound notes only, on the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 398, 399, 400, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 417, 418, 419 and 420 and the declarations-alone precedents of batches 360, 366, 368, 382, 397, 401 and 409; grouping with the work function at :2371-2383 is declined with this reason recorded before writing as the sole documented alternative, because work is the next declaration after the close function closes apart from work itself and with the blank line at :2369 and the background-executor comment at :2370 remaining bound notes on the grouped scope, but work is the separate background-executor function consuming the deadline derivation, the terrain-start guard and call, the wanted-tile loop with its near derivation and tile-run call, the terrain-run and terrain-finish steps, the forest-set guard and init call, the old-forest and natural-forest steps and the tile-trim call, rather than the map-open guard, the open-flag clearing, the last-view record store, the pointer-map and pinch clearing, the container class removal and attribute, the history-flag read and clearing and the guarded history-back step that close holds, with the following bound remaining the work function from :2371 on the adopted alone scope (the mmTick function from :2384 on the grouped scope).
+# Executor decision on binding substitutes, settled before writing: no substitute is taken for close, work, mmTick, open, wmUI, zoomAt, wmTick, wmDraw, scaleBar, compass, wmRender, wmLayout, clampView, fitView, WV, mmDraw, horseMark, playerArrow, ownedHorse, mmOverlay, mmEnsure, mmGen, MB, MMP, MMP_ZOOM, PL, M, Math, Object, now, document, window, V19, view, Map, CFG, cl, WM, devicePixelRatio, innerWidth, innerHeight, INV, history, drawWorld, treesExact, treesIndexed or any exported name, and every production step stays wording only in literal order except the single recorded caller substitute frompop_in consulted only at the literal history-back guard point below; any such production name and any local name without a caller suffix (e, had, fromPop, cx, cz, s) and any unapproved caller-shaped name (wm_in, wv_in, hist_in, container_in, ptr_in, pin_in, last_in, cx_in, cz_in, s_in, history_in, doc_in, open_in, fromPop_in, had_in, class_in, attr_in, map_in, clear_in, back_in) in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, following the batch 410 fitView precedent, the batch 414 compass precedent, the batch 417 wmTick precedent for the argument substitute and the batch 418 zoomAt precedent, and the batch 401, batch 405, batch 408, batch 409, batch 411, batch 412, batch 413, batch 416, batch 419 and batch 420 no-substitute precedents for every non-argument name. The only caller substitute taken is frompop_in for the fromPop argument, consulted by presence and deep copy only at the not-fromPop guard point at :2367, because the literal body only reads the fromPop value in that guard and never dereferences a property on it or calls a method on it; an absent frompop_in records presence false with a null datum and is not a failure, and every modelling step is on recorded data only and never modifies the caller record. No receiver closure is settled in this slice and the sole documented deviation is none at any consultation point, because no substitute is taken for WM, WV, the container element, history or the view state: the map-open guard, the open-flag clearing, the last-view record store, the pointer-map and pinch clearing, the container class removal and attribute, the history-flag read and clearing and the guarded history-back call all stay wording only and are never modelled on a caller receiver, and the fromPop substitute is never dereferenced or called in the literal body.
+# Computation modelling, settled before writing: the close declaration at :2363 with its parameter name fromPop recorded as data only, the map-open guard wording only at :2364, the open-flag clearing wording only at :2365 with the literal false assignment recorded as data only, the last-view record store wording only at :2365 with its record key names recorded as data only, the pointer-map clearing wording only at :2365, the pinch clearing wording only at :2365 with the literal null assignment recorded as data only, the container class removal and attribute wording only at :2366 with the container identifier, the removed class, the attribute name and the attribute value recorded as data only, the history-flag read and clearing and the guarded history-back step wording only at :2367 with its history-flag false assignment recorded as data only and with frompop_in consulted at its literal guard point by presence and deep copy only, the function close at :2368, the blank line and world map comment bound notes at :2245-2246 and the following bound stay wording only in literal order; no guard is evaluated, no flag is read or cleared, no view record is stored, no pointer map or pinch is cleared, no class or attribute is assigned, no history flag is read or cleared and no history-back call runs against production or caller values, and no flag, container, class, attribute, history record, view record, pointer map, pinch record, centre, scale or choice value is computed or invented outside the recorded data. The following-bound wording records only that the work function from :2371 onward stays unexecuted in this slice.
+# Failed-template decision: with the single presence-only frompop_in consultation and no documented receiver closure in this function-alone scope, there is no fail-closed consultation point, so the failed template is kept only as the base copied for the no-record branch, with no presence scalars to preserve beyond the recorded frompop presence datum, bad_field_out staying null on the recorded path, empty actions on the no-record return, and the sole failure-shaped return is the no_record branch for a non-dictionary caller record, following the batch 416 wmDraw pattern, the batch 419 wmUI pattern, the batch 420 open pattern, the batch 417 wmTick argument-substitute pattern, the batch 411 clampView pattern, the batch 400 no-closure base pattern and the batch 348 and 349 failed-template shapes. No production read or write on close, work, mmTick, open, wmUI, zoomAt, wmTick, wmDraw, scaleBar, compass, wmRender, wmLayout, clampView, fitView, WV, mmDraw, horseMark, playerArrow, ownedHorse, mmOverlay, mmEnsure, mmGen, MB, MMP, MMP_ZOOM, PL, M, Math, Object, now, document, SEA_FILL, GOLD_L, FONT, HALO, window, V19, view, Map, CFG, cl, WM, devicePixelRatio, innerWidth, innerHeight, INV, history, drawWorld, treesExact, treesIndexed or any exported name beyond recorded literal data occurs, and nothing from the work function at :2371 onward is included apart from the bound notes at :2245-2246. The sole documented deviation is none at any consultation point, because the fromPop substitute is consulted by presence and deep copy only and is never dereferenced or called.
+ var failed421: Dictionary = {}
+ failed421["branch"] = "close_failed"
+ failed421["ok"] = true
+ failed421["result"] = false
+ failed421["decl_wording"] = null
+ failed421["datum_param_names_out"] = null
+ failed421["guard_wording"] = null
+ failed421["flagclear_wording"] = null
+ failed421["datum_open_false_out"] = null
+ failed421["lastview_wording"] = null
+ failed421["datum_lastview_keys_out"] = null
+ failed421["ptrclear_wording"] = null
+ failed421["datum_pinch_null_out"] = null
+ failed421["container_wording"] = null
+ failed421["datum_container_id_out"] = null
+ failed421["datum_class_out"] = null
+ failed421["datum_attribute_name_out"] = null
+ failed421["datum_attribute_value_out"] = null
+ failed421["hist_wording"] = null
+ failed421["datum_hist_false_out"] = null
+ failed421["frompop_present"] = null
+ failed421["frompop_in"] = null
+ failed421["end_wording"] = null
+ failed421["boundnotes_wording"] = null
+ failed421["next_wording"] = null
+ failed421["bad_field_out"] = null
+ failed421["actions"] = []
+ if typeof(rec421) != TYPE_DICTIONARY:
+  var nr421: Dictionary = failed421.duplicate(true)
+  nr421["ok"] = false
+  nr421["branch"] = "no_record"
+  return nr421
+ var rd421: Dictionary = rec421 as Dictionary
+ var out421: Dictionary = failed421.duplicate(true)
+ out421["branch"] = "close_recorded"
+ out421["result"] = true
+ out421["ok"] = true
+ var acts421: Array = []
+ out421["decl_wording"] = "close function declaration wording only at part-002:2363-2368; the close binding is never executed against production values and no binding substitute is taken for it"
+ acts421.append("decl_wording")
+ out421["datum_param_names_out"] = _close_copy_v421(["fromPop"])
+ acts421.append("datum_param_names_out")
+ out421["guard_wording"] = "map-open guard wording only at the literal guard point at :2364; the production map-open flag guard stays wording only with no guard evaluated and no flag read against production values"
+ acts421.append("guard_wording")
+ out421["flagclear_wording"] = "open-flag clearing wording only at the literal clearing point at :2365; the production open-flag clearing stays wording only with no flag cleared against production values apart from the recorded false assignment datum"
+ acts421.append("flagclear_wording")
+ out421["datum_open_false_out"] = false
+ acts421.append("datum_open_false_out")
+ out421["lastview_wording"] = "last-view record store wording only at the literal store point at :2365; the production last-view record store from the centre and scale stays wording only with no record stored and no centre or scale value read against production values apart from the recorded record key names datum"
+ acts421.append("lastview_wording")
+ out421["datum_lastview_keys_out"] = _close_copy_v421(["cx", "cz", "s"])
+ acts421.append("datum_lastview_keys_out")
+ out421["ptrclear_wording"] = "pointer-map and pinch clearing wording only at the literal clearing point at :2365; the production pointer-map clearing and pinch clearing stay wording only with no pointer map or pinch cleared against production values apart from the recorded pinch null assignment datum"
+ acts421.append("ptrclear_wording")
+ out421["datum_pinch_null_out"] = null
+ acts421.append("datum_pinch_null_out")
+ out421["container_wording"] = "container class removal and attribute wording only at the literal assignment point at :2366; the production container class removal and attribute assignment stay wording only with no class or attribute assigned against production values apart from the recorded container identifier, removed class, attribute name and attribute value datums"
+ acts421.append("container_wording")
+ out421["datum_container_id_out"] = "wmap"
+ acts421.append("datum_container_id_out")
+ out421["datum_class_out"] = "on"
+ acts421.append("datum_class_out")
+ out421["datum_attribute_name_out"] = "aria-hidden"
+ acts421.append("datum_attribute_name_out")
+ out421["datum_attribute_value_out"] = "true"
+ acts421.append("datum_attribute_value_out")
+ out421["hist_wording"] = "history-flag read and clearing and guarded history-back wording only at the literal history point at :2367; the production history-flag read and clearing and the guarded history-back step stay wording only with no history flag read or cleared, no back step run and no history value read against production values apart from the recorded history-flag false assignment datum and the recorded fromPop substitute at its literal guard point"
+ acts421.append("hist_wording")
+ out421["datum_hist_false_out"] = false
+ acts421.append("datum_hist_false_out")
+ var frompoppres421: bool = rd421.has("frompop_in")
+ var frompopval421 = null
+ if frompoppres421:
+  frompopval421 = _close_copy_v421(rd421["frompop_in"])
+ out421["frompop_present"] = frompoppres421
+ acts421.append("frompop_present")
+ out421["frompop_in"] = frompopval421
+ acts421.append("frompop_in")
+ out421["end_wording"] = "function end wording only at the literal function close point at :2368; the close function end stays wording only and nothing from the work function at :2371 onward is included apart from the bound notes at :2245-2246"
+ acts421.append("end_wording")
+ out421["boundnotes_wording"] = "bound notes wording only at the blank line at :2245 and the world map comment at :2246; both stay prior bound notes only with no declaration executed before close apart from the already recorded WV declaration in batch 409, fitView function in batch 410, clampView function in batch 411, wmLayout function in batch 412, wmRender function in batch 413, compass function in batch 414, scaleBar function in batch 415, wmDraw function in batch 416, wmTick function in batch 417, zoomAt function in batch 418, wmUI function in batch 419 and open function in batch 420 and no map step recorded in this slice apart from the close wording itself"
+ acts421.append("boundnotes_wording")
+ out421["next_wording"] = "following bound wording only; the work function from part-002:2371 onward stays unexecuted in this slice and no work, mmTick or background-executor step is built or recorded"
+ acts421.append("next_wording")
+ out421["bad_field_out"] = null
+ out421["actions"] = acts421
+ return out421
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
