@@ -66026,6 +66026,199 @@ func _drawcity_plan_v393(rec393) -> Dictionary:
  out393["actions"] = acts393
  return out393
 
+func _vilicon_copy_v394(v394):
+ if typeof(v394) == TYPE_DICTIONARY:
+  return (v394 as Dictionary).duplicate(true)
+ if typeof(v394) == TYPE_ARRAY:
+  return (v394 as Array).duplicate(true)
+ return v394
+func _vilicon_fail_v394(failed394: Dictionary, pres394: Dictionary) -> Dictionary:
+ var out394f: Dictionary = failed394.duplicate(true)
+ var keys394: Array = ["k_present", "x_present", "y_present", "g_present"]
+ for k394 in keys394:
+  if pres394.has(k394):
+   out394f[k394] = pres394[k394]
+ out394f["actions"] = []
+ return out394f
+func _vilicon_plan_v394(rec394) -> Dictionary:
+# vilIcon helper alone at part-002:2130-2135 as one caller-record connected plan, batch 394, slice 286.
+# Prior bounds: the drawCity helper alone at :2086-2129 (batch 393, slice 285), the lmIcon helper alone at :2074-2085 (batch 392, slice 284), the badge helper alone at :2073 (batch 391, slice 283), the horseHead helper alone at :2066-2072 (batch 390, slice 282), the domeIcon helper alone at :2061-2065 (batch 389, slice 281), the cityIcon helper alone at :2055-2060 (batch 388, slice 280), the circ helper alone at :2054 (batch 387, slice 279), the landmarks helper alone at :2042-2053 (batch 386, slice 278), the stables helper alone at :2039-2041 (batch 385, slice 277), the CP declaration alone at :2038 (batch 384, slice 276), the cityData helper alone at :2032-2037 (batch 383, slice 275), the RINGS0 and THRU0 declarations alone at :2031 (batch 382, slice 274), the drawRoads helper alone at :2023-2029 (batch 381, slice 273), the poly helper alone at :2018-2022 (batch 380, slice 272), the drawTrees helper alone at :2006-2015 (batch 379, slice 271), the treeIcon helper alone at :1980-2005 (batch 378, slice 270), the sprites helper alone at :1974-1979 (batch 377, slice 269), the treesIndexed helper alone at :1968-1972 (batch 376, slice 268) and every earlier bound preserved. Following bound: the drawVillages helper from :2136 onward, never executed here.
+# Executor decision on grouping, settled before writing: the vilIcon helper at :2130-2135 stays alone as proposed, because it is one complete function declaration spanning :2130-2135 with no declaration line bound immediately before it apart from the already recorded drawCity helper at :2086-2129 in batch 393, on the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392 and 393 and the declarations-alone precedents of batches 360, 366, 368 and 382; grouping with the drawVillages helper at :2136-2145 is declined with this reason recorded before writing as the sole documented alternative, because drawVillages is the next complete function declaration after the vilIcon helper closes apart from drawVillages itself, but drawVillages is the separate villages drawing helper consuming a context, a projection and labels with its village loop, visibility guard, circles and label pushes rather than the context, position and size arguments the vilIcon helper consumes, with the following bound remaining the drawVillages helper from :2136 on the adopted alone scope (the names comment at :2146 and the placeLabels helper from :2147 on the grouped scope).
+# Executor decision on binding substitutes, settled before writing: no substitute is taken for vilIcon, drawVillages, placeLabels, drawCity, lmIcon, badge, horseHead, domeIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, GOLD, GOLD_L, NAVY, INK, BROWN, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name, and every production step stays wording only in literal order except the recorded caller substitutes k_in, x_in, y_in and g_in consulted only at the literal points below; the production INK name at the house stroke colour point and the production Math name at the line width point stay wording only with no datum recorded for them, and any such production name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349 and batch 331 precedents. Every modelling step is on recorded copies only and never modifies the caller record.
+# Argument modelling, settled before writing: the size substitute k_in is consulted first at the literal per-house size point s = k * sc at :2132, the position substitutes x_in and y_in are consulted at the literal house origin points hx = x + ox * k and hy = y + oy * k at :2132, each with presence and deep copy only and no shape or numeric rule; the repeated k mentions in the origin derivations and at the line width point stay wording only, and the destructured ox, oy and sc loop entries come from the literal houses table recorded as data only. The context substitute g_in is consulted at the literal house fill colour setting point at :2133 on a dictionary receiver only, that receiver closure being a documented deviation in this slice, because the house and roof colour settings and every later drawing call dereference the context receiver unguardedly; the repeated context receiver at every later call stays wording only. A missing k, x or y record records presence false with a null datum and is not a failure, and no branch is chosen and no loop entry is chosen against production values.
+# Computation modelling, settled before writing: the vilIcon declaration, the houses table with every literal entry recorded as data only at :2131, the houses loop and per-house size and origin derivations, the house fill colour setting with its literal recorded as data only and its g_in substitute consulted only, the house stroke colour setting, the line width setting with its floor and factor literals recorded as data only, the house path begin, rectangle with its four factor literals recorded as data only, fill and stroke, the roof fill colour setting with its literal recorded as data only, the roof path begin, move, two lines and path close with their factor literals recorded as data only, the roof fill and stroke, the loop close, the helper end and the following bound stay wording only in literal order; no houses entry is derived, no size or origin is computed, no context field is set, no path is begun, no rectangle, move or line is drawn, no path is closed, no fill or stroke runs, no line width is fixed, no maximum is computed and no loop runs against caller substitutes or production values, apart from the wording inside the vilIcon helper itself. The following-bound wording records only that the drawVillages helper from :2136 onward stays unexecuted in this slice.
+# Failed-template decision: the failed template keeps only the k_present, x_present, y_present and g_present presence scalars registered to their consultation points with empty actions, reachable solely on the one documented receiver closure above (an absent or non-dictionary g_in at the literal house fill colour setting point at :2133 with bad_field_out recorded as g_in), following the batch 369 chain pattern, the batch 372 and batch 374 multi-presence chain patterns and the batch 348 and batch 349 failed-template shapes; the sole other failure-shaped return is the no_record branch for a non-dictionary caller record. No production read or write on vilIcon, drawVillages, placeLabels, drawCity, lmIcon, badge, horseHead, domeIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, GOLD, GOLD_L, NAVY, INK, BROWN, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name beyond recorded caller data occurs, and nothing from the drawVillages helper at :2136 onward is included. The documented deviation is the one receiver closure at :2133, a point where no caller value is consulted beyond presence and deep copy apart from the receiver point.
+ var failed394: Dictionary = {}
+ failed394["branch"] = "vilicon_failed"
+ failed394["ok"] = true
+ failed394["result"] = false
+ failed394["decl_wording"] = null
+ failed394["datum_houses_out"] = null
+ failed394["loop_wording"] = null
+ failed394["k_present"] = null
+ failed394["k_in"] = null
+ failed394["x_present"] = null
+ failed394["x_in"] = null
+ failed394["y_present"] = null
+ failed394["y_in"] = null
+ failed394["housefill_wording"] = null
+ failed394["datum_house_fill_out"] = null
+ failed394["g_present"] = null
+ failed394["g_in"] = null
+ failed394["strokestyle_wording"] = null
+ failed394["linewidth_wording"] = null
+ failed394["datum_linewidth_floor_out"] = null
+ failed394["datum_linewidth_factor_out"] = null
+ failed394["beginpath_wording"] = null
+ failed394["rect_wording"] = null
+ failed394["datum_rect_xfactor_out"] = null
+ failed394["datum_rect_yfactor_out"] = null
+ failed394["datum_rect_wfactor_out"] = null
+ failed394["datum_rect_hfactor_out"] = null
+ failed394["fill_wording"] = null
+ failed394["stroke_wording"] = null
+ failed394["rooffill_wording"] = null
+ failed394["datum_roof_fill_out"] = null
+ failed394["roofbeginpath_wording"] = null
+ failed394["moveto_wording"] = null
+ failed394["datum_move_xfactor_out"] = null
+ failed394["datum_move_yfactor_out"] = null
+ failed394["lineto1_wording"] = null
+ failed394["datum_line1_yfactor_out"] = null
+ failed394["lineto2_wording"] = null
+ failed394["datum_line2_xfactor_out"] = null
+ failed394["datum_line2_yfactor_out"] = null
+ failed394["closepath_wording"] = null
+ failed394["roof_fill_wording"] = null
+ failed394["roof_stroke_wording"] = null
+ failed394["end_wording"] = null
+ failed394["next_wording"] = null
+ failed394["bad_field_out"] = null
+ failed394["actions"] = []
+ if typeof(rec394) != TYPE_DICTIONARY:
+  var nr394: Dictionary = failed394.duplicate(true)
+  nr394["ok"] = false
+  nr394["branch"] = "no_record"
+  return nr394
+ var rd394: Dictionary = rec394 as Dictionary
+ var pres394: Dictionary = {}
+ var out394: Dictionary = failed394.duplicate(true)
+ out394["branch"] = "vilicon_recorded"
+ out394["result"] = true
+ out394["ok"] = true
+ var acts394: Array = []
+ out394["decl_wording"] = "vilIcon helper declaration wording only at part-002:2130; the vilIcon binding is never executed against production values and no binding substitute is taken for it"
+ acts394.append("decl_wording")
+ out394["datum_houses_out"] = [[-0.95, 0.25, 0.8], [0.9, 0.35, 0.75], [0, -0.45, 0.95]]
+ acts394.append("datum_houses_out")
+ out394["loop_wording"] = "houses loop wording only at the literal houses loop point at :2132; the destructured ox, oy and sc entries stay wording only from the literal houses table recorded as data only, no loop runs and no house entry is chosen against production values"
+ acts394.append("loop_wording")
+ var kpres394: bool = rd394.has("k_in")
+ pres394["k_present"] = kpres394
+ var kval394 = null
+ if kpres394:
+  kval394 = _vilicon_copy_v394(rd394["k_in"])
+ out394["k_present"] = kpres394
+ acts394.append("k_present")
+ out394["k_in"] = kval394
+ acts394.append("k_in")
+ var xpres394: bool = rd394.has("x_in")
+ pres394["x_present"] = xpres394
+ var xval394 = null
+ if xpres394:
+  xval394 = _vilicon_copy_v394(rd394["x_in"])
+ out394["x_present"] = xpres394
+ acts394.append("x_present")
+ out394["x_in"] = xval394
+ acts394.append("x_in")
+ var ypres394: bool = rd394.has("y_in")
+ pres394["y_present"] = ypres394
+ var yval394 = null
+ if ypres394:
+  yval394 = _vilicon_copy_v394(rd394["y_in"])
+ out394["y_present"] = ypres394
+ acts394.append("y_present")
+ out394["y_in"] = yval394
+ acts394.append("y_in")
+ out394["housefill_wording"] = "house fill colour setting wording only at the literal house fill colour setting point at :2133; no context field is set against production values apart from the g_in substitute consulted at this point"
+ acts394.append("housefill_wording")
+ out394["datum_house_fill_out"] = "#f2e4c4"
+ acts394.append("datum_house_fill_out")
+ var gpres394: bool = rd394.has("g_in")
+ pres394["g_present"] = gpres394
+ out394["g_present"] = gpres394
+ acts394.append("g_present")
+ if not gpres394:
+  var fmg394: Dictionary = _vilicon_fail_v394(failed394, pres394)
+  fmg394["bad_field_out"] = "g_in"
+  return fmg394
+ if typeof(rd394["g_in"]) != TYPE_DICTIONARY:
+  var fmg394b: Dictionary = _vilicon_fail_v394(failed394, pres394)
+  fmg394b["bad_field_out"] = "g_in"
+  return fmg394b
+ var gdict394: Dictionary = rd394["g_in"] as Dictionary
+ out394["g_in"] = _vilicon_copy_v394(gdict394)
+ acts394.append("g_in")
+ out394["strokestyle_wording"] = "house stroke colour setting wording only at the literal house stroke colour setting point at :2133; the production INK name stays wording only with no datum recorded for it and no context field is set against production values"
+ acts394.append("strokestyle_wording")
+ out394["linewidth_wording"] = "line width setting wording only at the literal line width setting point at :2133; the production Math name stays wording only with no datum recorded for it, the repeated k mention stays wording only, no line width is fixed and no maximum is computed against production values"
+ acts394.append("linewidth_wording")
+ out394["datum_linewidth_floor_out"] = 0.9
+ acts394.append("datum_linewidth_floor_out")
+ out394["datum_linewidth_factor_out"] = 0.13
+ acts394.append("datum_linewidth_factor_out")
+ out394["beginpath_wording"] = "house path begin wording only at the literal house path begin point at :2133; no path is begun against production values and the repeated context receiver stays wording only"
+ acts394.append("beginpath_wording")
+ out394["rect_wording"] = "house rectangle wording only at the literal house rectangle point at :2133; the s, hx and hy derivations stay wording only from the k, x and y substitutes consulted at :2132, no rectangle is drawn and no fill or stroke runs against production values"
+ acts394.append("rect_wording")
+ out394["datum_rect_xfactor_out"] = 0.6
+ acts394.append("datum_rect_xfactor_out")
+ out394["datum_rect_yfactor_out"] = 0.15
+ acts394.append("datum_rect_yfactor_out")
+ out394["datum_rect_wfactor_out"] = 1.2
+ acts394.append("datum_rect_wfactor_out")
+ out394["datum_rect_hfactor_out"] = 0.85
+ acts394.append("datum_rect_hfactor_out")
+ out394["fill_wording"] = "house fill wording only at the literal house fill point at :2133; no fill runs against production values"
+ acts394.append("fill_wording")
+ out394["stroke_wording"] = "house stroke wording only at the literal house stroke point at :2133; no stroke runs against production values"
+ acts394.append("stroke_wording")
+ out394["rooffill_wording"] = "roof fill colour setting wording only at the literal roof fill colour setting point at :2134; no context field is set against production values and the repeated context receiver stays wording only"
+ acts394.append("rooffill_wording")
+ out394["datum_roof_fill_out"] = "#b4583a"
+ acts394.append("datum_roof_fill_out")
+ out394["roofbeginpath_wording"] = "roof path begin wording only at the literal roof path begin point at :2134; no path is begun against production values and the repeated context receiver stays wording only"
+ acts394.append("roofbeginpath_wording")
+ out394["moveto_wording"] = "roof move wording only at the literal roof move point at :2134; no point is moved against production values"
+ acts394.append("moveto_wording")
+ out394["datum_move_xfactor_out"] = 0.78
+ acts394.append("datum_move_xfactor_out")
+ out394["datum_move_yfactor_out"] = 0.12
+ acts394.append("datum_move_yfactor_out")
+ out394["lineto1_wording"] = "roof first line wording only at the literal roof first line point at :2134; no point is lined against production values"
+ acts394.append("lineto1_wording")
+ out394["datum_line1_yfactor_out"] = 0.85
+ acts394.append("datum_line1_yfactor_out")
+ out394["lineto2_wording"] = "roof second line wording only at the literal roof second line point at :2134; no point is lined against production values"
+ acts394.append("lineto2_wording")
+ out394["datum_line2_xfactor_out"] = 0.78
+ acts394.append("datum_line2_xfactor_out")
+ out394["datum_line2_yfactor_out"] = 0.12
+ acts394.append("datum_line2_yfactor_out")
+ out394["closepath_wording"] = "roof path close wording only at the literal roof path close point at :2134; no path is closed against production values"
+ acts394.append("closepath_wording")
+ out394["roof_fill_wording"] = "roof fill wording only at the literal roof fill point at :2134; no fill runs against production values"
+ acts394.append("roof_fill_wording")
+ out394["roof_stroke_wording"] = "roof stroke wording only at the literal roof stroke point at :2134 together with the literal loop close point at the end of :2134; no stroke runs and no loop iteration runs against production values"
+ acts394.append("roof_stroke_wording")
+ out394["end_wording"] = "helper end wording only at the literal helper close point at :2135; the vilIcon helper has no return statement and no helper return value is produced against production values"
+ acts394.append("end_wording")
+ out394["next_wording"] = "following bound wording only; the drawVillages helper from :2136 onward stays unexecuted in this slice and no drawVillages helper, village drawing step or placeLabels step is built or recorded"
+ acts394.append("next_wording")
+ out394["bad_field_out"] = null
+ out394["actions"] = acts394
+ return out394
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
