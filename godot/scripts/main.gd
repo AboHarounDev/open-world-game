@@ -66871,6 +66871,117 @@ func _nj_plan_v397(rec397) -> Dictionary:
  out397["actions"] = acts397
  return out397
 
+func _kash_copy_v398(v398):
+ if typeof(v398) == TYPE_DICTIONARY:
+  return (v398 as Dictionary).duplicate(true)
+ if typeof(v398) == TYPE_ARRAY:
+  return (v398 as Array).duplicate(true)
+ return v398
+func _kash_fail_v398(failed398: Dictionary, pres398: Dictionary) -> Dictionary:
+ var out398f: Dictionary = failed398.duplicate(true)
+ var keys398: Array = ["s_present"]
+ for k398 in keys398:
+  if pres398.has(k398):
+   out398f[k398] = pres398[k398]
+ out398f["actions"] = []
+ return out398f
+func _kash_plan_v398(rec398) -> Dictionary:
+# kash helper alone at part-002:2168 as one caller-record connected plan, batch 398, slice 290.
+# Prior bounds: the NJ declaration alone at :2167 (batch 397, slice 289), the placeLabels helper alone at :2147-2166 (batch 396, slice 288), the drawVillages helper alone at :2136-2145 (batch 395, slice 287), the vilIcon helper alone at :2130-2135 (batch 394, slice 286), the drawCity helper alone at :2086-2129 (batch 393, slice 285), the lmIcon helper alone at :2074-2085 (batch 392, slice 284), the badge helper alone at :2073 (batch 391, slice 283), the horseHead helper alone at :2066-2072 (batch 390, slice 282), the domeIcon helper alone at :2061-2065 (batch 389, slice 281), the cityIcon helper alone at :2055-2060 (batch 388, slice 280), the circ helper alone at :2054 (batch 387, slice 279), the landmarks helper alone at :2042-2053 (batch 386, slice 278), the stables helper alone at :2039-2041 (batch 385, slice 277), the CP declaration alone at :2038 (batch 384, slice 276), the cityData helper alone at :2032-2037 (batch 383, slice 275), the RINGS0 and THRU0 declarations alone at :2031 (batch 382, slice 274), the drawRoads helper alone at :2023-2029 (batch 381, slice 273), the poly helper alone at :2018-2022 (batch 380, slice 272), the drawTrees helper alone at :2006-2015 (batch 379, slice 271), the treeIcon helper alone at :1980-2005 (batch 378, slice 270), the sprites helper alone at :1974-1979 (batch 377, slice 269), the treesIndexed helper alone at :1968-1972 (batch 376, slice 268) and every earlier bound preserved. Following bound: the blank line at :2169, the world panel comment at :2170 and the drawWorld helper from :2171 onward, never executed here.
+# Executor decision on grouping, settled before writing: the kash helper at :2168 stays alone as proposed, because it is one complete function declaration spanning the single line at :2168 with no declaration line bound immediately before it apart from the already recorded NJ declaration at :2167 in batch 397, on the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395 and 396 and the declarations-alone precedents of batches 360, 366, 368, 382 and 397; grouping with the world panel comment at :2170 and the drawWorld helper at :2171-2181 is declined with this reason recorded before writing as the sole documented alternative, because drawWorld is the next complete function declaration after the kash helper closes apart from drawWorld itself, but drawWorld is the separate world panel composition helper consuming a context, a projection and a tree list with its terrain, roads, trees, villages and city calls, its region and sea label pushes and its placeLabels call rather than the one text argument with its word split, short word guard, joining point scan and slice joins the kash helper consumes, with the following bound remaining the blank line at :2169, the world panel comment at :2170 and the drawWorld helper from :2171 on the adopted alone scope (the view helper from :2182 on the grouped scope).
+# Executor decision on binding substitutes, settled before writing: no substitute is taken for kash, drawWorld, view, NJ, placeLabels, drawVillages, vilIcon, drawCity, lmIcon, badge, horseHead, domeIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, GOLD, GOLD_L, NAVY, INK, BROWN, FONT, HALO, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name, and every production step stays wording only in literal order except the recorded caller substitute s_in consulted only at the literal split point below; the production NJ name at the joining inclusion test and the production Math name at the scan start point stay wording only with no datum recorded for them beyond the literal numbers recorded as data, and any such production name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349 and batch 331 precedents. Every modelling step is on recorded copies only and never modifies the caller record.
+# Argument modelling, settled before writing: the text substitute s_in is consulted first at the literal split point at :2168 on a string receiver only, that receiver closure being a documented deviation in this slice, because the split call dereferences the text receiver unguardedly, following the string receiver precedent of batch 291 and the receiver closure patterns of batches 369, 387 and 394; an absent or non-string s_in fails closed at that consultation with bad_field_out recorded as s_in and the s_present scalar kept, and a present string is recorded as data by deep copy at that point; the repeated word variable mentions in the guard, scan, joining test, slice joins and final join stay wording only, and no word, segment, joining point or branch choice is chosen against caller substitutes or production values.
+# Computation modelling, settled before writing: the kash declaration, the split step with its single space separator recorded as data only, the map step, the short word guard with its literal length threshold recorded as data only, the joining point scan with its half length divisor and its stop bound recorded as data only, the joining inclusion test, the slice joins with the tatweel joiner recorded as data only, the final join with its separator recorded as data only, the helper end and the following bound stay wording only in literal order; no split, map, guard test, scan, inclusion test, slice join or final join runs, no loop runs and no shaped word is produced against caller substitutes or production values, apart from the wording inside the kash helper itself. The following-bound wording records only that the blank line at :2169, the world panel comment at :2170 and the drawWorld helper from :2171 onward stay unexecuted in this slice.
+# Failed-template decision: the failed template keeps only the s_present presence scalar registered to its consultation point with empty actions, reachable solely on the one documented string receiver closure above (an absent or non-string s_in at the literal split point at :2168 with bad_field_out recorded as s_in), following the batch 369 chain pattern, the batch 387 and batch 394 receiver closure patterns, the batch 291 string receiver precedent and the batch 348 and batch 349 failed-template shapes; the sole other failure-shaped return is the no_record branch for a non-dictionary caller record. No production read or write on kash, drawWorld, view, NJ, placeLabels, drawVillages, vilIcon, drawCity, lmIcon, badge, horseHead, domeIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, GOLD, GOLD_L, NAVY, INK, BROWN, FONT, HALO, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name beyond recorded caller data occurs, and nothing from the blank line at :2169 onward is included. The documented deviation is the one string receiver closure at :2168, a point where no caller value is consulted beyond presence and deep copy apart from the receiver point.
+ var failed398: Dictionary = {}
+ failed398["branch"] = "kash_failed"
+ failed398["ok"] = true
+ failed398["result"] = false
+ failed398["decl_wording"] = null
+ failed398["split_wording"] = null
+ failed398["s_present"] = null
+ failed398["s_in"] = null
+ failed398["datum_split_out"] = null
+ failed398["map_wording"] = null
+ failed398["guard_wording"] = null
+ failed398["datum_guard_len_out"] = null
+ failed398["scan_wording"] = null
+ failed398["datum_scan_divisor_out"] = null
+ failed398["datum_scan_bound_out"] = null
+ failed398["joinpoint_wording"] = null
+ failed398["datum_join_last_out"] = null
+ failed398["slicejoin_wording"] = null
+ failed398["datum_tatweel_out"] = null
+ failed398["join_wording"] = null
+ failed398["datum_joinsep_out"] = null
+ failed398["end_wording"] = null
+ failed398["next_wording"] = null
+ failed398["bad_field_out"] = null
+ failed398["actions"] = []
+ if typeof(rec398) != TYPE_DICTIONARY:
+  var nr398: Dictionary = failed398.duplicate(true)
+  nr398["ok"] = false
+  nr398["branch"] = "no_record"
+  return nr398
+ var rd398: Dictionary = rec398 as Dictionary
+ var pres398: Dictionary = {}
+ var out398: Dictionary = failed398.duplicate(true)
+ out398["branch"] = "kash_recorded"
+ out398["result"] = true
+ out398["ok"] = true
+ var acts398: Array = []
+ out398["decl_wording"] = "kash helper declaration wording only at part-002:2168; the kash binding is never executed against production values and no binding substitute is taken for it"
+ acts398.append("decl_wording")
+ out398["split_wording"] = "word split wording only at the literal split point at :2168; no text is split against caller substitutes or production values apart from the s_in substitute consulted at this point"
+ acts398.append("split_wording")
+ var spres398: bool = rd398.has("s_in")
+ pres398["s_present"] = spres398
+ out398["s_present"] = spres398
+ acts398.append("s_present")
+ if not spres398:
+  var fms398: Dictionary = _kash_fail_v398(failed398, pres398)
+  fms398["bad_field_out"] = "s_in"
+  return fms398
+ if typeof(rd398["s_in"]) != TYPE_STRING:
+  var fms398b: Dictionary = _kash_fail_v398(failed398, pres398)
+  fms398b["bad_field_out"] = "s_in"
+  return fms398b
+ out398["s_in"] = _kash_copy_v398(rd398["s_in"])
+ acts398.append("s_in")
+ out398["datum_split_out"] = " "
+ acts398.append("datum_split_out")
+ out398["map_wording"] = "word map wording only at the literal map point at :2168; every mapped word stays wording only and no word is mapped against caller substitutes or production values"
+ acts398.append("map_wording")
+ out398["guard_wording"] = "short word guard wording only at the literal guard point at :2168; no word length is tested against caller substitutes or production values and no word is returned unchanged by this slice"
+ acts398.append("guard_wording")
+ out398["datum_guard_len_out"] = 4
+ acts398.append("datum_guard_len_out")
+ out398["scan_wording"] = "joining point scan wording only at the literal scan point at :2168; the production Math name stays wording only and no scan index is derived against caller substitutes or production values"
+ acts398.append("scan_wording")
+ out398["datum_scan_divisor_out"] = 2
+ acts398.append("datum_scan_divisor_out")
+ out398["datum_scan_bound_out"] = 0
+ acts398.append("datum_scan_bound_out")
+ out398["joinpoint_wording"] = "joining point test wording only at the literal test point at :2168; the production NJ name stays wording only and no inclusion test runs and no joining point is chosen against caller substitutes or production values"
+ acts398.append("joinpoint_wording")
+ out398["datum_join_last_out"] = 1
+ acts398.append("datum_join_last_out")
+ out398["slicejoin_wording"] = "slice join wording only at the literal slice join point at :2168; no word segment is sliced and no shaped word is produced against caller substitutes or production values"
+ acts398.append("slicejoin_wording")
+ out398["datum_tatweel_out"] = "ــ"
+ acts398.append("datum_tatweel_out")
+ out398["join_wording"] = "final join wording only at the literal final join point at :2168; no shaped word is joined against caller substitutes or production values"
+ acts398.append("join_wording")
+ out398["datum_joinsep_out"] = "  "
+ acts398.append("datum_joinsep_out")
+ out398["end_wording"] = "helper end wording only at the literal helper close point at :2168; no shaped text return value is produced against production values"
+ acts398.append("end_wording")
+ out398["next_wording"] = "following bound wording only; the blank line at :2169, the world panel comment at :2170 and the drawWorld helper from :2171 onward stay unexecuted in this slice and no split, guard, scan, slice join, final join or loop is run or recorded"
+ acts398.append("next_wording")
+ out398["bad_field_out"] = null
+ out398["actions"] = acts398
+ return out398
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
