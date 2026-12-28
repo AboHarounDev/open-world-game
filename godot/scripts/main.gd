@@ -63702,6 +63702,257 @@ func _stables_plan_v385(rec385) -> Dictionary:
  out385["actions"] = acts385
  return out385
 
+func _landmarks_copy_v386(v386):
+ if typeof(v386) == TYPE_DICTIONARY:
+  return (v386 as Dictionary).duplicate(true)
+ if typeof(v386) == TYPE_ARRAY:
+  return (v386 as Array).duplicate(true)
+ return v386
+func _landmarks_fail_v386(failed386: Dictionary, pres386: Dictionary) -> Dictionary:
+ var out386f: Dictionary = failed386.duplicate(true)
+ var keys386: Array = ["hill_present", "st_present", "city_present"]
+ for k386 in keys386:
+  if pres386.has(k386):
+   out386f[k386] = pres386[k386]
+ out386f["actions"] = []
+ return out386f
+func _landmarks_plan_v386(rec386) -> Dictionary:
+# landmarks helper alone at part-002:2042-2053 as one caller-record connected plan, batch 386, slice 278.
+# Prior bounds: the stables helper alone at :2039-2041 (batch 385, slice 277), the CP declaration alone at :2038 (batch 384, slice 276), the cityData helper alone at :2032-2037 (batch 383, slice 275), the RINGS0 and THRU0 declarations alone at :2031 (batch 382, slice 274), the drawRoads helper alone at :2023-2029 (batch 381, slice 273), the poly helper alone at :2018-2022 (batch 380, slice 272), the drawTrees helper alone at :2006-2015 (batch 379, slice 271), the treeIcon helper alone at :1980-2005 (batch 378, slice 270), the sprites helper alone at :1974-1979 (batch 377, slice 269), the treesIndexed helper alone at :1968-1972 (batch 376, slice 268), the treesExact helper alone at :1960-1967 (batch 375, slice 267), the forestBuild helper alone at :1948-1958 (batch 374, slice 266), the tdNat helper alone at :1938-1947 (batch 373, slice 265), the tdNatCells helper alone at :1929-1937 (batch 372, slice 264), the tdOld helper alone at :1923-1927 (batch 371, slice 263), the tdAdd helper alone at :1917-1922 (batch 370, slice 262), the tdInit helper alone at :1912-1916 (batch 369, slice 261), the GC and BK declarations alone at :1911 (batch 368, slice 260), the old tree helper alone at :1895-1910 (batch 367, slice 259), the trees section opening alone at :1891-1894 (batch 366, slice 258), the terrain drawing helper alone at :1877-1889 (batch 365, slice 257), the world blit helper alone at :1871-1876 (batch 364, slice 256), tileRun alone at :1866-1869 (batch 363, slice 255), and every earlier bound preserved. Following bound: the circ helper from :2054 onward, never executed here.
+# Executor decision on grouping, settled before writing: the landmarks helper at :2042-2053 stays alone as proposed, because it is one complete function declaration with no declaration line bound immediately before it apart from the already recorded stables helper at :2039-2041 in batch 385, on the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 383, 384 and 385 and the declarations-alone precedents of batches 360, 366, 368 and 382; grouping with the circ helper at :2054 is declined with this reason recorded before writing as the sole documented alternative, because circ is the next complete function declaration after the landmarks helper closes apart from circ itself, but circ is the separate circle path helper consuming a context, a projection and a centre and radius rather than the hill record, the city position, the polar point helper and the stables record with its label and entry steps the landmarks helper consumes, with the following bound remaining the circ helper from :2054 on the adopted alone scope (the cityIcon helper from :2055 on the grouped scope).
+# Executor decision on binding substitutes, settled before writing: no substitute is taken for landmarks, circ, cityIcon, domeIcon, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name, and every production step stays wording only in literal order except the recorded caller substitutes hill_in, st_in and city_in and the chain fields x and z inside hill_in at the palace entry point, x and z inside city_in at the market entry point, and s and main inside st_in at the first stable entry point, consulted only at the literal points below; any such production name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349 and batch 331 precedents. Every modelling step is on recorded copies only and never modifies the caller record.
+# Argument modelling, settled before writing: the hill record substitute hill_in is consulted first at the literal hill record read point at :2043 on a dictionary receiver only, that receiver closure being a documented deviation in this slice, because the hill record field reads in the palace entry dereference the hill receiver unguardedly; inside it the x field is consulted at the literal palace x point and the z field at the literal palace z point, each with presence and deep copy only and no further closure. The stables record substitute st_in is consulted at the literal stables call result point at :2043 on a dictionary receiver only, that receiver closure being a documented deviation in this slice, because the stables record reads in both stable entries dereference the stables receiver unguardedly; inside it the s field is consulted at the literal first stable s point and the main field at the literal first stable main index point, each with presence and deep copy only and no further closure, and the repeated stables record fields and the one minus main index expression in the second stable entry stay wording only. The city position substitute city_in is consulted at the literal market x point at :2046 on a dictionary receiver only, that receiver closure being a documented deviation in this slice, because the city position field reads in the market and plaza entries dereference the city receiver unguardedly; inside it the x field is consulted at the literal market x point and the z field at the literal market z point, each with presence and deep copy only and no further closure, and the repeated city position fields in the plaza entry stay wording only. The polar point calls in the mosque, barracks and fort entries stay wording only with their literal argument pairs recorded as data only at their points, and the repeated polar point call for the second component of each such entry stays wording only. A missing x, z, s or main record inside hill_in, city_in or st_in records presence false with a null datum and is not a failure, and no branch is chosen.
+# Computation modelling, settled before writing: the landmarks declaration, the hill record read, the stables call, the landmark record list open, the ten literal entries in order (palace, market, plaza, mosque, both barracks entries, both fort entries and both stable entries), the landmark record list return and the following bound stay wording only in literal order with every literal entry recorded as data only at its literal point (the palace key, name and big flag; the market key, name, big flag and z offset 18; the plaza key, name and offsets minus 30 and minus 6; the mosque key, name and polar arguments 92.5 and 165; the barracks keys, names and polar arguments 132 and 10 and 132 and 170; the fort keys, names and polar arguments 132 and 260 and 132 and 280; the first stable key, name and main flag 1; and the second stable key, name and index base 1); no hill record is read on production values, no stables call runs, no polar point call runs, no landmark record is constructed, no landmark position is computed, no landmark record list is built or returned and no branch is chosen against caller substitutes or production values, apart from the wording inside the landmarks helper itself. The following-bound wording records only that the circ helper from :2054 onward stays unexecuted in this slice.
+# Failed-template decision: the failed template keeps only the hill_present, st_present and city_present presence scalars registered to their consultation points with empty actions, reachable solely on the three documented receiver closures above (an absent or non-dictionary hill_in at the literal hill record read point at :2043 with bad_field_out recorded as hill_in, an absent or non-dictionary st_in at the literal stables call result point at :2043 with bad_field_out recorded as st_in, and an absent or non-dictionary city_in at the literal market x point at :2046 with bad_field_out recorded as city_in), following the batch 369 chain pattern and the batch 348 and batch 349 failed-template shapes; the sole other failure-shaped return is the no_record branch for a non-dictionary caller record. No production read or write on landmarks, circ, cityIcon, domeIcon, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name beyond recorded caller data occurs, and nothing from the circ helper at :2054 onward is included. The documented deviations are the three receiver closures at :2043, :2043 and :2046, points where no caller value is consulted beyond presence and deep copy apart from the receiver point.
+ var failed386: Dictionary = {}
+ failed386["branch"] = "landmarks_failed"
+ failed386["ok"] = true
+ failed386["result"] = false
+ failed386["decl_wording"] = null
+ failed386["hillread_wording"] = null
+ failed386["hill_present"] = null
+ failed386["hill_in"] = null
+ failed386["stablescall_wording"] = null
+ failed386["st_present"] = null
+ failed386["st_in"] = null
+ failed386["list_wording"] = null
+ failed386["palace_wording"] = null
+ failed386["hx_present"] = null
+ failed386["hx_in"] = null
+ failed386["hz_present"] = null
+ failed386["hz_in"] = null
+ failed386["datum_palace_out"] = null
+ failed386["market_wording"] = null
+ failed386["city_present"] = null
+ failed386["city_in"] = null
+ failed386["cx_present"] = null
+ failed386["cx_in"] = null
+ failed386["cz_present"] = null
+ failed386["cz_in"] = null
+ failed386["datum_market_out"] = null
+ failed386["plaza_wording"] = null
+ failed386["datum_plaza_out"] = null
+ failed386["mosque_wording"] = null
+ failed386["datum_mosque_out"] = null
+ failed386["barracks1_wording"] = null
+ failed386["datum_barracks1_out"] = null
+ failed386["barracks2_wording"] = null
+ failed386["datum_barracks2_out"] = null
+ failed386["fort1_wording"] = null
+ failed386["datum_fort1_out"] = null
+ failed386["fort2_wording"] = null
+ failed386["datum_fort2_out"] = null
+ failed386["stable1_wording"] = null
+ failed386["s_present"] = null
+ failed386["s_in"] = null
+ failed386["main_present"] = null
+ failed386["main_in"] = null
+ failed386["datum_stable1_out"] = null
+ failed386["stable2_wording"] = null
+ failed386["datum_stable2_out"] = null
+ failed386["listret_wording"] = null
+ failed386["next_wording"] = null
+ failed386["bad_field_out"] = null
+ failed386["actions"] = []
+ if typeof(rec386) != TYPE_DICTIONARY:
+  var nr386: Dictionary = failed386.duplicate(true)
+  nr386["ok"] = false
+  nr386["branch"] = "no_record"
+  return nr386
+ var rd386: Dictionary = rec386 as Dictionary
+ var pres386: Dictionary = {}
+ var out386: Dictionary = failed386.duplicate(true)
+ out386["branch"] = "landmarks_recorded"
+ out386["result"] = true
+ out386["ok"] = true
+ var acts386: Array = []
+ out386["decl_wording"] = "landmarks helper declaration wording only at part-002:2042-2053; the landmarks binding is never executed against production values and no binding substitute is taken for it"
+ acts386.append("decl_wording")
+ out386["hillread_wording"] = "hill record read wording only at the literal hill record read point at :2043; the world hill chain stays wording only and no production hill record is read"
+ acts386.append("hillread_wording")
+ var hillpres386: bool = rd386.has("hill_in")
+ pres386["hill_present"] = hillpres386
+ out386["hill_present"] = hillpres386
+ acts386.append("hill_present")
+ if not hillpres386:
+  var fm386: Dictionary = _landmarks_fail_v386(failed386, pres386)
+  fm386["bad_field_out"] = "hill_in"
+  return fm386
+ if typeof(rd386["hill_in"]) != TYPE_DICTIONARY:
+  var fm386b: Dictionary = _landmarks_fail_v386(failed386, pres386)
+  fm386b["bad_field_out"] = "hill_in"
+  return fm386b
+ var hill386: Dictionary = rd386["hill_in"] as Dictionary
+ out386["hill_in"] = _landmarks_copy_v386(hill386)
+ acts386.append("hill_in")
+ out386["stablescall_wording"] = "stables call wording only at the literal stables call point at :2043; the stables helper call stays wording only and no production stables record is obtained"
+ acts386.append("stablescall_wording")
+ var stpres386: bool = rd386.has("st_in")
+ pres386["st_present"] = stpres386
+ out386["st_present"] = stpres386
+ acts386.append("st_present")
+ if not stpres386:
+  var fm386s: Dictionary = _landmarks_fail_v386(failed386, pres386)
+  fm386s["bad_field_out"] = "st_in"
+  return fm386s
+ if typeof(rd386["st_in"]) != TYPE_DICTIONARY:
+  var fm386sb: Dictionary = _landmarks_fail_v386(failed386, pres386)
+  fm386sb["bad_field_out"] = "st_in"
+  return fm386sb
+ var st386: Dictionary = rd386["st_in"] as Dictionary
+ out386["st_in"] = _landmarks_copy_v386(st386)
+ acts386.append("st_in")
+ out386["list_wording"] = "landmark record list opening wording only at the literal return list opening point at :2044; no landmark record list is built against production values"
+ acts386.append("list_wording")
+ out386["palace_wording"] = "palace entry wording only at the literal palace entry point; the hill record first and second fields and the literal palace entry stay wording only and no landmark record is constructed"
+ acts386.append("palace_wording")
+ var hx386: bool = false
+ var hx_in386 = null
+ if typeof(hill386) == TYPE_DICTIONARY:
+  var hill386d: Dictionary = hill386 as Dictionary
+  hx386 = hill386d.has("x")
+  if hx386:
+   hx_in386 = _landmarks_copy_v386(hill386d["x"])
+ out386["hx_present"] = hx386
+ acts386.append("hx_present")
+ out386["hx_in"] = hx_in386
+ acts386.append("hx_in")
+ var hz386: bool = false
+ var hz_in386 = null
+ if typeof(hill386) == TYPE_DICTIONARY:
+  var hill386e: Dictionary = hill386 as Dictionary
+  hz386 = hill386e.has("z")
+  if hz386:
+   hz_in386 = _landmarks_copy_v386(hill386e["z"])
+ out386["hz_present"] = hz386
+ acts386.append("hz_present")
+ out386["hz_in"] = hz_in386
+ acts386.append("hz_in")
+ out386["datum_palace_out"] = ["palace", "القصر", 1]
+ acts386.append("datum_palace_out")
+ out386["market_wording"] = "market entry wording only at the literal market entry point; the city position first and second fields and the z offset stay wording only and no landmark record is constructed"
+ acts386.append("market_wording")
+ var citypres386: bool = rd386.has("city_in")
+ pres386["city_present"] = citypres386
+ out386["city_present"] = citypres386
+ acts386.append("city_present")
+ if not citypres386:
+  var fm386c: Dictionary = _landmarks_fail_v386(failed386, pres386)
+  fm386c["bad_field_out"] = "city_in"
+  return fm386c
+ if typeof(rd386["city_in"]) != TYPE_DICTIONARY:
+  var fm386cb: Dictionary = _landmarks_fail_v386(failed386, pres386)
+  fm386cb["bad_field_out"] = "city_in"
+  return fm386cb
+ var city386: Dictionary = rd386["city_in"] as Dictionary
+ out386["city_in"] = _landmarks_copy_v386(city386)
+ acts386.append("city_in")
+ var cx386: bool = false
+ var cx_in386 = null
+ if typeof(city386) == TYPE_DICTIONARY:
+  var city386d: Dictionary = city386 as Dictionary
+  cx386 = city386d.has("x")
+  if cx386:
+   cx_in386 = _landmarks_copy_v386(city386d["x"])
+ out386["cx_present"] = cx386
+ acts386.append("cx_present")
+ out386["cx_in"] = cx_in386
+ acts386.append("cx_in")
+ var cz386: bool = false
+ var cz_in386 = null
+ if typeof(city386) == TYPE_DICTIONARY:
+  var city386e: Dictionary = city386 as Dictionary
+  cz386 = city386e.has("z")
+  if cz386:
+   cz_in386 = _landmarks_copy_v386(city386e["z"])
+ out386["cz_present"] = cz386
+ acts386.append("cz_present")
+ out386["cz_in"] = cz_in386
+ acts386.append("cz_in")
+ out386["datum_market_out"] = ["market", "السوق", 1, 18]
+ acts386.append("datum_market_out")
+ out386["plaza_wording"] = "plaza entry wording only at the literal plaza entry point; the repeated city position fields and the literal offsets stay wording only and no landmark record is constructed"
+ acts386.append("plaza_wording")
+ out386["datum_plaza_out"] = ["plaza", "الساحة", -30, -6]
+ acts386.append("datum_plaza_out")
+ out386["mosque_wording"] = "mosque entry wording only at the literal mosque entry point; both polar point calls and the literal polar arguments stay wording only and no landmark record is constructed"
+ acts386.append("mosque_wording")
+ out386["datum_mosque_out"] = ["mosque", "الجامع", 92.5, 165]
+ acts386.append("datum_mosque_out")
+ out386["barracks1_wording"] = "first barracks entry wording only at the literal first barracks entry point; both polar point calls and the literal polar arguments stay wording only and no landmark record is constructed"
+ acts386.append("barracks1_wording")
+ out386["datum_barracks1_out"] = ["barracks", "الثكنة", 132, 10]
+ acts386.append("datum_barracks1_out")
+ out386["barracks2_wording"] = "second barracks entry wording only at the literal second barracks entry point; both polar point calls and the literal polar arguments stay wording only and no landmark record is constructed"
+ acts386.append("barracks2_wording")
+ out386["datum_barracks2_out"] = ["barracks", "الثكنة", 132, 170]
+ acts386.append("datum_barracks2_out")
+ out386["fort1_wording"] = "first fort entry wording only at the literal first fort entry point; both polar point calls and the literal polar arguments stay wording only and no landmark record is constructed"
+ acts386.append("fort1_wording")
+ out386["datum_fort1_out"] = ["fort", "الحصن", 132, 260]
+ acts386.append("datum_fort1_out")
+ out386["fort2_wording"] = "second fort entry wording only at the literal second fort entry point; both polar point calls and the literal polar arguments stay wording only and no landmark record is constructed"
+ acts386.append("fort2_wording")
+ out386["datum_fort2_out"] = ["fort", "الحصن", 132, 280]
+ acts386.append("datum_fort2_out")
+ out386["stable1_wording"] = "first stable entry wording only at the literal first stable entry point; the stables record list and main index reads and the literal stable entry stay wording only and no landmark record is constructed"
+ acts386.append("stable1_wording")
+ var s386: bool = false
+ var s_in386 = null
+ if typeof(st386) == TYPE_DICTIONARY:
+  var st386d: Dictionary = st386 as Dictionary
+  s386 = st386d.has("s")
+  if s386:
+   s_in386 = _landmarks_copy_v386(st386d["s"])
+ out386["s_present"] = s386
+ acts386.append("s_present")
+ out386["s_in"] = s_in386
+ acts386.append("s_in")
+ var main386: bool = false
+ var main_in386 = null
+ if typeof(st386) == TYPE_DICTIONARY:
+  var st386e: Dictionary = st386 as Dictionary
+  main386 = st386e.has("main")
+  if main386:
+   main_in386 = _landmarks_copy_v386(st386e["main"])
+ out386["main_present"] = main386
+ acts386.append("main_present")
+ out386["main_in"] = main_in386
+ acts386.append("main_in")
+ out386["datum_stable1_out"] = ["stable", "إسطبل الخيل", 1]
+ acts386.append("datum_stable1_out")
+ out386["stable2_wording"] = "second stable entry wording only at the literal second stable entry point; the repeated stables record reads and the one minus main index expression stay wording only and no landmark record is constructed"
+ acts386.append("stable2_wording")
+ out386["datum_stable2_out"] = ["stable", "الإسطبل", 1]
+ acts386.append("datum_stable2_out")
+ out386["listret_wording"] = "landmark record list return wording only at the literal landmark record list return point; no landmark record list is constructed and no landmark record list is returned against production values"
+ acts386.append("listret_wording")
+ out386["next_wording"] = "following bound wording only; the circ helper at part-002:2054 and cityIcon from :2055 onward stay unexecuted in this slice and no circ helper, cityIcon helper, domeIcon helper or city drawing step is built or recorded"
+ acts386.append("next_wording")
+ out386["bad_field_out"] = null
+ out386["actions"] = acts386
+ return out386
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
