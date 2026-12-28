@@ -67224,6 +67224,155 @@ func _drawworld_plan_v399(rec399) -> Dictionary:
  out399["bad_field_out"] = null
  out399["actions"] = acts399
  return out399
+func _view_copy_v400(v400):
+ if typeof(v400) == TYPE_DICTIONARY:
+  return (v400 as Dictionary).duplicate(true)
+ if typeof(v400) == TYPE_ARRAY:
+  return (v400 as Array).duplicate(true)
+ return v400
+func _view_plan_v400(rec400) -> Dictionary:
+# view helper alone at part-002:2182-2185 as one caller-record connected plan, batch 400, slice 292.
+# Prior bounds: the drawWorld helper alone at :2171-2181 (batch 399, slice 291), the kash helper alone at :2168 (batch 398, slice 290), the NJ declaration alone at :2167 (batch 397, slice 289), the placeLabels helper alone at :2147-2166 (batch 396, slice 288), the drawVillages helper alone at :2136-2145 (batch 395, slice 287), the vilIcon helper alone at :2130-2135 (batch 394, slice 286), the drawCity helper alone at :2086-2129 (batch 393, slice 285), the lmIcon helper alone at :2074-2085 (batch 392, slice 284), the badge helper alone at :2073 (batch 391, slice 283), the horseHead helper alone at :2066-2072 (batch 390, slice 282), the domeIcon helper alone at :2061-2065 (batch 389, slice 281), the cityIcon helper alone at :2055-2060 (batch 388, slice 280), the circ helper alone at :2054 (batch 387, slice 279), the landmarks helper alone at :2042-2053 (batch 386, slice 278), the stables helper alone at :2039-2041 (batch 385, slice 277), the CP declaration alone at :2038 (batch 384, slice 276), the cityData helper alone at :2032-2037 (batch 383, slice 275), the RINGS0 and THRU0 declarations alone at :2031 (batch 382, slice 274), the drawRoads helper alone at :2023-2029 (batch 381, slice 273), the poly helper alone at :2018-2022 (batch 380, slice 272), the drawTrees helper alone at :2006-2015 (batch 379, slice 271), the treeIcon helper alone at :1980-2005 (batch 378, slice 270), the sprites helper alone at :1974-1979 (batch 377, slice 269), the treesIndexed helper alone at :1968-1972 (batch 376, slice 268) and every earlier bound preserved. Following bound: the blank line at :2186, the minimap comment at :2187 and the MB declaration from :2188 onward, never executed here.
+# Executor decision on grouping, settled before writing: the view helper at :2182-2185 stays alone as proposed, because it is one complete function declaration spanning :2182-2185 with no declaration line bound immediately before it apart from the already recorded drawWorld helper at :2171-2181 in batch 399 as a prior bound note only, on the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 398 and 399 and the declarations-alone precedents of batches 360, 366, 368, 382 and 397; grouping with the blank line at :2186, the minimap comment at :2187 and the MB declaration at :2188 is declined with this reason recorded before writing as the sole documented alternative, because MB is the next declaration after the view helper closes apart from MB itself, but MB is the separate minimap tile record declaration consuming tile, bounds, zoom, canvas width, version, generator and overlay fields rather than the width, height, device pixel ratio, centre, scale and mini flag with its half-size derivations and its return record that the view helper consumes, with the following bound remaining the blank line at :2186, the minimap comment at :2187 and the MB declaration from :2188 on the adopted alone scope (the mmGen generator from :2189 on the grouped scope).
+# Executor decision on binding substitutes, settled before writing: no substitute is taken for view, MB, mmGen, mmEnsure, drawWorld, kash, NJ, placeLabels, drawVillages, vilIcon, drawCity, lmIcon, badge, horseHead, domeIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, drawTrees, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, GOLD, GOLD_L, NAVY, INK, BROWN, FONT, HALO, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name, and every production step stays wording only in literal order except the recorded caller substitutes w_in, h_in, dpr_in, cx_in, cz_in, s_in and mini_in consulted only at the literal points below; any such production name and any width, height, ratio, centre, scale, mini, half-size or closure parameter name without the caller suffix in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349 and batch 331 precedents. Every modelling step is on recorded copies only and never modifies the caller record.
+# Argument modelling, settled before writing: w_in and s_in are consulted in literal order at the first half-size point at :2183, h_in at the second half-size point at :2183, and dpr_in, mini_in, cx_in and cz_in in literal shorthand order at the return record point at :2184, each by presence and deep copy only with no shape, numeric or finiteness rule and with no receiver closure settled in this slice, because the literal body only reads those values arithmetically, stores them as shorthand record fields and captures them in the two projection closures and never dereferences a property on them or calls a method on them, following the presence-only scalar consults for tx_in and tz_in in batch 361 and for the scalar arguments in batch 387; every repeated mention stays wording only, an absent substitute records presence false with a null datum and is not a failure, and no branch, bound or projection choice is chosen against caller substitutes or production values. The documented deviation is none at any consultation point, because no caller value is consulted beyond presence and deep copy.
+# Computation modelling, settled before writing: the view declaration with its parameter names recorded as data only, the first half-size derivation with its divisor literal recorded as data only, the second half-size derivation with its divisor literal recorded as data only, the return record with its key names recorded as data only, the bounds derivations, the first projection closure with its half literal recorded as data only, the second projection closure with its half literal recorded as data only, the helper end and the following bound stay wording only in literal order; no half-size value is computed, no bounds value is computed, no return record is built and no projection closure is created or called against caller substitutes or production values, and no width, height, centre, scale, bound or projection value is invented outside the recorded data. The following-bound wording records only that the blank line at :2186, the minimap comment at :2187 and the MB declaration from :2188 onward stay unexecuted in this slice.
+# Failed-template decision: with the caller substitutes above taken by presence and deep copy only and no documented receiver closure settled, there is no fail-closed consultation point in this scope, so the failed template is kept only as the base copied for the no-record branch, with its presence scalars staying null there, bad_field_out staying null on the recorded path, empty actions on the no-record return, and the sole failure-shaped return is the no_record branch for a non-dictionary caller record, following the batch 397 no-closure base pattern, the batch 361 and batch 387 presence-only scalar consults and the batch 348 and batch 349 failed-template shapes. No production read or write on view, MB, mmGen, mmEnsure, drawWorld, kash, NJ, placeLabels, drawVillages, vilIcon, drawCity, lmIcon, badge, horseHead, domeIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, drawTrees, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, GOLD, GOLD_L, NAVY, INK, BROWN, FONT, HALO, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name beyond recorded caller data occurs, and nothing from the blank line at :2186 onward is included. The documented deviation is none at any consultation point.
+ var failed400: Dictionary = {}
+ failed400["branch"] = "view_failed"
+ failed400["ok"] = true
+ failed400["result"] = false
+ failed400["decl_wording"] = null
+ failed400["datum_param_names_out"] = null
+ failed400["halfw_wording"] = null
+ failed400["w_present"] = null
+ failed400["w_in"] = null
+ failed400["datum_halfw_div_out"] = null
+ failed400["s_present"] = null
+ failed400["s_in"] = null
+ failed400["halfh_wording"] = null
+ failed400["h_present"] = null
+ failed400["h_in"] = null
+ failed400["datum_halfh_div_out"] = null
+ failed400["return_wording"] = null
+ failed400["datum_return_keys_out"] = null
+ failed400["dpr_present"] = null
+ failed400["dpr_in"] = null
+ failed400["mini_present"] = null
+ failed400["mini_in"] = null
+ failed400["cx_present"] = null
+ failed400["cx_in"] = null
+ failed400["cz_present"] = null
+ failed400["cz_in"] = null
+ failed400["bounds_wording"] = null
+ failed400["projx_wording"] = null
+ failed400["datum_projx_half_out"] = null
+ failed400["projy_wording"] = null
+ failed400["datum_projy_half_out"] = null
+ failed400["end_wording"] = null
+ failed400["next_wording"] = null
+ failed400["bad_field_out"] = null
+ failed400["actions"] = []
+ if typeof(rec400) != TYPE_DICTIONARY:
+  var nr400: Dictionary = failed400.duplicate(true)
+  nr400["ok"] = false
+  nr400["branch"] = "no_record"
+  return nr400
+ var rd400: Dictionary = rec400 as Dictionary
+ var out400: Dictionary = failed400.duplicate(true)
+ out400["branch"] = "view_recorded"
+ out400["result"] = true
+ out400["ok"] = true
+ var acts400: Array = []
+ out400["decl_wording"] = "view helper declaration wording only at part-002:2182-2185; the view binding is never executed against production values and no binding substitute is taken for it"
+ acts400.append("decl_wording")
+ out400["datum_param_names_out"] = _view_copy_v400(["W", "H", "dpr", "cx", "cz", "s", "mini"])
+ acts400.append("datum_param_names_out")
+ out400["halfw_wording"] = "first half size derivation wording only at the literal first half size point at :2183; no half width value is computed against caller substitutes or production values and the local first half size name stays wording only"
+ acts400.append("halfw_wording")
+ var wpres400: bool = rd400.has("w_in")
+ var wval400 = null
+ if wpres400:
+  wval400 = _view_copy_v400(rd400["w_in"])
+ out400["w_present"] = wpres400
+ acts400.append("w_present")
+ out400["w_in"] = wval400
+ acts400.append("w_in")
+ out400["datum_halfw_div_out"] = 2
+ acts400.append("datum_halfw_div_out")
+ var spres400: bool = rd400.has("s_in")
+ var sval400 = null
+ if spres400:
+  sval400 = _view_copy_v400(rd400["s_in"])
+ out400["s_present"] = spres400
+ acts400.append("s_present")
+ out400["s_in"] = sval400
+ acts400.append("s_in")
+ out400["halfh_wording"] = "second half size derivation wording only at the literal second half size point at :2183; the repeated scale mention stays wording only apart from the s_in substitute consulted at the first derivation point, no half height value is computed against caller substitutes or production values and the local second half size name stays wording only"
+ acts400.append("halfh_wording")
+ var hpres400: bool = rd400.has("h_in")
+ var hval400 = null
+ if hpres400:
+  hval400 = _view_copy_v400(rd400["h_in"])
+ out400["h_present"] = hpres400
+ acts400.append("h_present")
+ out400["h_in"] = hval400
+ acts400.append("h_in")
+ out400["datum_halfh_div_out"] = 2
+ acts400.append("datum_halfh_div_out")
+ out400["return_wording"] = "return record wording only at the literal return record point at :2184; no return record is built against caller substitutes or production values and no projection closure is created at this point"
+ acts400.append("return_wording")
+ out400["datum_return_keys_out"] = _view_copy_v400(["W", "H", "dpr", "s", "mini", "cx", "cz", "x0", "x1", "z0", "z1", "X", "Y"])
+ acts400.append("datum_return_keys_out")
+ var dprpres400: bool = rd400.has("dpr_in")
+ var dprval400 = null
+ if dprpres400:
+  dprval400 = _view_copy_v400(rd400["dpr_in"])
+ out400["dpr_present"] = dprpres400
+ acts400.append("dpr_present")
+ out400["dpr_in"] = dprval400
+ acts400.append("dpr_in")
+ var minipres400: bool = rd400.has("mini_in")
+ var minival400 = null
+ if minipres400:
+  minival400 = _view_copy_v400(rd400["mini_in"])
+ out400["mini_present"] = minipres400
+ acts400.append("mini_present")
+ out400["mini_in"] = minival400
+ acts400.append("mini_in")
+ var cxpres400: bool = rd400.has("cx_in")
+ var cxval400 = null
+ if cxpres400:
+  cxval400 = _view_copy_v400(rd400["cx_in"])
+ out400["cx_present"] = cxpres400
+ acts400.append("cx_present")
+ out400["cx_in"] = cxval400
+ acts400.append("cx_in")
+ var czpres400: bool = rd400.has("cz_in")
+ var czval400 = null
+ if czpres400:
+  czval400 = _view_copy_v400(rd400["cz_in"])
+ out400["cz_present"] = czpres400
+ acts400.append("cz_present")
+ out400["cz_in"] = czval400
+ acts400.append("cz_in")
+ out400["bounds_wording"] = "bounds derivations wording only at the literal bounds point in the return record at :2184; the four bound derivations and the repeated centre and half size mentions stay wording only, no bound value is computed against caller substitutes or production values"
+ acts400.append("bounds_wording")
+ out400["projx_wording"] = "first projection closure wording only at the literal first projection closure point at :2184; the closure parameter and its centre, scale and half width mentions stay wording only apart from the substitutes already consulted, no projection is computed and no closure is created or called against caller substitutes or production values"
+ acts400.append("projx_wording")
+ out400["datum_projx_half_out"] = 2
+ acts400.append("datum_projx_half_out")
+ out400["projy_wording"] = "second projection closure wording only at the literal second projection closure point at :2184; the closure parameter and its centre, scale and half height mentions stay wording only apart from the substitutes already consulted, no projection is computed and no closure is created or called against caller substitutes or production values"
+ acts400.append("projy_wording")
+ out400["datum_projy_half_out"] = 2
+ acts400.append("datum_projy_half_out")
+ out400["end_wording"] = "helper end wording only at the literal helper close point at :2185; the helper end stays wording only and no projection result is produced against production values beyond the recorded data in this slice"
+ acts400.append("end_wording")
+ out400["next_wording"] = "following bound wording only; the blank line at part-002:2186, the minimap comment at :2187 and the MB declaration from :2188 onward stay unexecuted in this slice and no minimap tile record, generator or ensure step is built or recorded"
+ acts400.append("next_wording")
+ out400["bad_field_out"] = null
+ out400["actions"] = acts400
+ return out400
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
