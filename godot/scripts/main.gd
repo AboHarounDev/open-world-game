@@ -64133,6 +64133,205 @@ func _circ_plan_v387(rec387) -> Dictionary:
  out387["actions"] = acts387
  return out387
 
+func _cityicon_copy_v388(v388):
+ if typeof(v388) == TYPE_DICTIONARY:
+  return (v388 as Dictionary).duplicate(true)
+ if typeof(v388) == TYPE_ARRAY:
+  return (v388 as Array).duplicate(true)
+ return v388
+func _cityicon_fail_v388(failed388: Dictionary, pres388: Dictionary) -> Dictionary:
+ var out388f: Dictionary = failed388.duplicate(true)
+ var keys388: Array = ["g_present"]
+ for k388 in keys388:
+  if pres388.has(k388):
+   out388f[k388] = pres388[k388]
+ out388f["actions"] = []
+ return out388f
+func _cityicon_plan_v388(rec388) -> Dictionary:
+# cityIcon helper alone at part-002:2055-2060 as one caller-record connected plan, batch 388, slice 280.
+# Prior bounds: the circ helper alone at :2054 (batch 387, slice 279), the landmarks helper alone at :2042-2053 (batch 386, slice 278), the stables helper alone at :2039-2041 (batch 385, slice 277), the CP declaration alone at :2038 (batch 384, slice 276), the cityData helper alone at :2032-2037 (batch 383, slice 275), the RINGS0 and THRU0 declarations alone at :2031 (batch 382, slice 274), the drawRoads helper alone at :2023-2029 (batch 381, slice 273), the poly helper alone at :2018-2022 (batch 380, slice 272), the drawTrees helper alone at :2006-2015 (batch 379, slice 271), the treeIcon helper alone at :1980-2005 (batch 378, slice 270), the sprites helper alone at :1974-1979 (batch 377, slice 269), the treesIndexed helper alone at :1968-1972 (batch 376, slice 268), the treesExact helper alone at :1960-1967 (batch 375, slice 267), the forestBuild helper alone at :1948-1958 (batch 374, slice 266), the tdNat helper alone at :1938-1947 (batch 373, slice 265), the tdNatCells helper alone at :1929-1937 (batch 372, slice 264), the tdOld helper alone at :1923-1927 (batch 371, slice 263), the tdAdd helper alone at :1917-1922 (batch 370, slice 262), the tdInit helper alone at :1912-1916 (batch 369, slice 261), the GC and BK declarations alone at :1911 (batch 368, slice 260), the old tree helper alone at :1895-1910 (batch 367, slice 259), the trees section opening alone at :1891-1894 (batch 366, slice 258), the terrain drawing helper alone at :1877-1889 (batch 365, slice 257), the world blit helper alone at :1871-1876 (batch 364, slice 256), tileRun alone at :1866-1869 (batch 363, slice 255), and every earlier bound preserved. Following bound: the domeIcon helper from :2061 onward, never executed here.
+# Executor decision on grouping, settled before writing: the cityIcon helper at :2055-2060 stays alone as proposed, because it is one complete function declaration spanning :2055-2060 with no declaration line bound immediately before it apart from the already recorded circ helper at :2054 in batch 387, on the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 383, 384, 385, 386 and 387 and the declarations-alone precedents of batches 360, 366, 368 and 382; grouping with the domeIcon helper at :2061-2065 is declined with this reason recorded before writing as the sole documented alternative, because domeIcon is the next complete function declaration after the cityIcon helper closes apart from domeIcon itself, but domeIcon is the separate dome drawing helper consuming a context, a position and a size with its gold fill, dark stroke, rectangle and quadratic dome path rather than the context, position, radius and device pixel ratio arguments the cityIcon helper consumes, with the following bound remaining the domeIcon helper from :2061 on the adopted alone scope (the horseHead helper from :2066 on the grouped scope).
+# Executor decision on binding substitutes, settled before writing: no substitute is taken for cityIcon, domeIcon, horseHead, badge, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, GOLD, GOLD_L, NAVY, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name, and every production step stays wording only in literal order except the recorded caller substitutes g_in, x_in, y_in and r_in consulted only at the literal points below; the device pixel ratio argument is never referenced in the body at :2056-2060, so no substitute is consulted for it at any point and it stays wording only in the declaration; any such production name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349 and batch 331 precedents. Every modelling step is on recorded copies only and never modifies the caller record.
+# Argument modelling, settled before writing: the context substitute g_in is consulted first at the literal fill colour setting point at :2056 on a dictionary receiver only, that receiver closure being a documented deviation in this slice, because the context field settings and drawing calls dereference the context receiver unguardedly; the repeated context receiver at every later setting and call stays wording only. The centre substitutes x_in and y_in are consulted at the literal first arc centre points at :2056 and the radius substitute r_in at the literal first line width point at :2056, each with presence and deep copy only; the repeated centre and radius mentions at the second arc, the spike loop offsets and the dome icon call stay wording only, and the loop counter and spike angle are internal locals staying wording only. A missing x, y or r record records presence false with a null datum and is not a failure, and no branch is chosen.
+# Computation modelling, settled before writing: the cityIcon declaration, the fill and stroke colour settings, the two line widths with their floor and factor literals recorded as data only, the two path begins, the two arcs with the arc start literal recorded as data only, the first fill and stroke, the gold stroke colour setting, the second scaled arc and stroke, the spike loop with its count, angle offset, fill colour, path begin, cosine and sine offset arc, radius floor and factor literals and fill all recorded as data only at their points, the dome icon call with its offset and size factor literals recorded as data only, the helper end and the following bound stay wording only in literal order; no context field is set, no path is begun, no arc is drawn, no fill or stroke runs, no line width is fixed, no loop iteration runs, no trigonometry call runs, no spike angle or offset is computed and no dome icon helper call runs against caller substitutes or production values, apart from the wording inside the cityIcon helper itself. The following-bound wording records only that the domeIcon helper from :2061 onward stays unexecuted in this slice.
+# Failed-template decision: the failed template keeps only the g_present presence scalar registered to its consultation point with empty actions, reachable solely on the one documented receiver closure above (an absent or non-dictionary g_in at the literal fill colour setting point at :2056 with bad_field_out recorded as g_in), following the batch 369 chain pattern and the batch 348 and batch 349 failed-template shapes; the sole other failure-shaped return is the no_record branch for a non-dictionary caller record. No production read or write on cityIcon, domeIcon, horseHead, badge, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, GOLD, GOLD_L, NAVY, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name beyond recorded caller data occurs, and nothing from the domeIcon helper at :2061 onward is included. The documented deviation is the one receiver closure at :2056, a point where no caller value is consulted beyond presence and deep copy apart from the receiver point.
+ var failed388: Dictionary = {}
+ failed388["branch"] = "cityicon_failed"
+ failed388["ok"] = true
+ failed388["result"] = false
+ failed388["decl_wording"] = null
+ failed388["fillstyle_wording"] = null
+ failed388["g_present"] = null
+ failed388["g_in"] = null
+ failed388["datum_fill_out"] = null
+ failed388["strokestyle_wording"] = null
+ failed388["datum_stroke_out"] = null
+ failed388["linewidth1_wording"] = null
+ failed388["datum_lw1_floor_out"] = null
+ failed388["r_present"] = null
+ failed388["r_in"] = null
+ failed388["datum_lw1_factor_out"] = null
+ failed388["beginpath1_wording"] = null
+ failed388["arc1_wording"] = null
+ failed388["x_present"] = null
+ failed388["x_in"] = null
+ failed388["y_present"] = null
+ failed388["y_in"] = null
+ failed388["datum_arc_start_out"] = null
+ failed388["fillstroke1_wording"] = null
+ failed388["goldstroke_wording"] = null
+ failed388["linewidth2_wording"] = null
+ failed388["datum_lw2_floor_out"] = null
+ failed388["datum_lw2_factor_out"] = null
+ failed388["beginpath2_wording"] = null
+ failed388["arc2_wording"] = null
+ failed388["datum_ring_factor_out"] = null
+ failed388["stroke2_wording"] = null
+ failed388["spikeloop_wording"] = null
+ failed388["datum_spike_count_out"] = null
+ failed388["spikeangle_wording"] = null
+ failed388["datum_spike_offset_out"] = null
+ failed388["spikefill_wording"] = null
+ failed388["datum_spike_fill_out"] = null
+ failed388["spikebegin_wording"] = null
+ failed388["spikearc_wording"] = null
+ failed388["datum_spike_radius_floor_out"] = null
+ failed388["datum_spike_radius_factor_out"] = null
+ failed388["spikefillcall_wording"] = null
+ failed388["domecall_wording"] = null
+ failed388["datum_dome_y_offset_out"] = null
+ failed388["datum_dome_size_factor_out"] = null
+ failed388["end_wording"] = null
+ failed388["next_wording"] = null
+ failed388["bad_field_out"] = null
+ failed388["actions"] = []
+ if typeof(rec388) != TYPE_DICTIONARY:
+  var nr388: Dictionary = failed388.duplicate(true)
+  nr388["ok"] = false
+  nr388["branch"] = "no_record"
+  return nr388
+ var rd388: Dictionary = rec388 as Dictionary
+ var pres388: Dictionary = {}
+ var out388: Dictionary = failed388.duplicate(true)
+ out388["branch"] = "cityicon_recorded"
+ out388["result"] = true
+ out388["ok"] = true
+ var acts388: Array = []
+ out388["decl_wording"] = "cityIcon helper declaration wording only at part-002:2055; the cityIcon binding is never executed against production values and no binding substitute is taken for it"
+ acts388.append("decl_wording")
+ out388["fillstyle_wording"] = "fill colour setting wording only at the literal fill colour setting point at :2056; no context field is set against production values"
+ acts388.append("fillstyle_wording")
+ var gpres388: bool = rd388.has("g_in")
+ pres388["g_present"] = gpres388
+ out388["g_present"] = gpres388
+ acts388.append("g_present")
+ if not gpres388:
+  var fmg388: Dictionary = _cityicon_fail_v388(failed388, pres388)
+  fmg388["bad_field_out"] = "g_in"
+  return fmg388
+ if typeof(rd388["g_in"]) != TYPE_DICTIONARY:
+  var fmg388b: Dictionary = _cityicon_fail_v388(failed388, pres388)
+  fmg388b["bad_field_out"] = "g_in"
+  return fmg388b
+ var gdict388: Dictionary = rd388["g_in"] as Dictionary
+ out388["g_in"] = _cityicon_copy_v388(gdict388)
+ acts388.append("g_in")
+ out388["datum_fill_out"] = "#ead9b2"
+ acts388.append("datum_fill_out")
+ out388["strokestyle_wording"] = "stroke colour setting wording only at the literal stroke colour setting point at :2056; no context field is set against production values"
+ acts388.append("strokestyle_wording")
+ out388["datum_stroke_out"] = "#4e3d2a"
+ acts388.append("datum_stroke_out")
+ out388["linewidth1_wording"] = "first line width wording only at the literal first line width point at :2056; the radius-scaled maximum stays wording only and no line width is fixed"
+ acts388.append("linewidth1_wording")
+ out388["datum_lw1_floor_out"] = 2
+ acts388.append("datum_lw1_floor_out")
+ var rpres388: bool = rd388.has("r_in")
+ var rval388 = null
+ if rpres388:
+  rval388 = _cityicon_copy_v388(rd388["r_in"])
+ out388["r_present"] = rpres388
+ acts388.append("r_present")
+ out388["r_in"] = rval388
+ acts388.append("r_in")
+ out388["datum_lw1_factor_out"] = 0.22
+ acts388.append("datum_lw1_factor_out")
+ out388["beginpath1_wording"] = "first path begin wording only at the literal first path begin point at :2056; no circle path is begun on production values"
+ acts388.append("beginpath1_wording")
+ out388["arc1_wording"] = "first arc wording only at the literal first arc point at :2056; no arc is drawn against production values and no arc argument is computed"
+ acts388.append("arc1_wording")
+ var xpres388: bool = rd388.has("x_in")
+ var xval388 = null
+ if xpres388:
+  xval388 = _cityicon_copy_v388(rd388["x_in"])
+ out388["x_present"] = xpres388
+ acts388.append("x_present")
+ out388["x_in"] = xval388
+ acts388.append("x_in")
+ var ypres388: bool = rd388.has("y_in")
+ var yval388 = null
+ if ypres388:
+  yval388 = _cityicon_copy_v388(rd388["y_in"])
+ out388["y_present"] = ypres388
+ acts388.append("y_present")
+ out388["y_in"] = yval388
+ acts388.append("y_in")
+ out388["datum_arc_start_out"] = 0
+ acts388.append("datum_arc_start_out")
+ out388["fillstroke1_wording"] = "first fill and stroke wording only at the literal first fill and stroke point at :2056; no fill or stroke runs against production values"
+ acts388.append("fillstroke1_wording")
+ out388["goldstroke_wording"] = "gold stroke colour setting wording only at the literal gold stroke colour setting point at :2057; the gold production name stays wording only and no context field is set against production values"
+ acts388.append("goldstroke_wording")
+ out388["linewidth2_wording"] = "second line width wording only at the literal second line width point at :2057; the scaled maximum stays wording only and no line width is fixed and the repeated radius stays wording only"
+ acts388.append("linewidth2_wording")
+ out388["datum_lw2_floor_out"] = 1
+ acts388.append("datum_lw2_floor_out")
+ out388["datum_lw2_factor_out"] = 0.08
+ acts388.append("datum_lw2_factor_out")
+ out388["beginpath2_wording"] = "second path begin wording only at the literal second path begin point at :2057; no circle path is begun on production values"
+ acts388.append("beginpath2_wording")
+ out388["arc2_wording"] = "second arc wording only at the literal second arc point at :2057; the scaled radius arc stays wording only and no arc is drawn and the repeated centre and radius stay wording only"
+ acts388.append("arc2_wording")
+ out388["datum_ring_factor_out"] = 0.78
+ acts388.append("datum_ring_factor_out")
+ out388["stroke2_wording"] = "second stroke wording only at the literal second stroke point at :2057; no stroke runs against production values"
+ acts388.append("stroke2_wording")
+ out388["spikeloop_wording"] = "spike loop wording only at the literal spike loop point at :2058; no loop iteration runs against production values and the loop counter stays wording only"
+ acts388.append("spikeloop_wording")
+ out388["datum_spike_count_out"] = 8
+ acts388.append("datum_spike_count_out")
+ out388["spikeangle_wording"] = "spike angle wording only at the literal spike angle point at :2058; the offset angle expression stays wording only and no angle is computed"
+ acts388.append("spikeangle_wording")
+ out388["datum_spike_offset_out"] = 0.5
+ acts388.append("datum_spike_offset_out")
+ out388["spikefill_wording"] = "spike fill colour setting wording only at the literal spike fill colour setting point at :2058; no context field is set against production values"
+ acts388.append("spikefill_wording")
+ out388["datum_spike_fill_out"] = "#4e3d2a"
+ acts388.append("datum_spike_fill_out")
+ out388["spikebegin_wording"] = "spike path begin wording only at the literal spike path begin point at :2058; no spike path is begun on production values"
+ acts388.append("spikebegin_wording")
+ out388["spikearc_wording"] = "spike arc wording only at the literal spike arc point at :2058; the cosine and sine offsets and the scaled spike radius stay wording only and no arc is drawn and the repeated centre and radius stay wording only"
+ acts388.append("spikearc_wording")
+ out388["datum_spike_radius_floor_out"] = 1.4
+ acts388.append("datum_spike_radius_floor_out")
+ out388["datum_spike_radius_factor_out"] = 0.2
+ acts388.append("datum_spike_radius_factor_out")
+ out388["spikefillcall_wording"] = "spike fill wording only at the literal spike fill point at :2058; no fill runs against production values"
+ acts388.append("spikefillcall_wording")
+ out388["domecall_wording"] = "dome icon call wording only at the literal dome icon call point at :2059; no dome icon helper call runs against production values and the repeated context and centre stay wording only"
+ acts388.append("domecall_wording")
+ out388["datum_dome_y_offset_out"] = 0.15
+ acts388.append("datum_dome_y_offset_out")
+ out388["datum_dome_size_factor_out"] = 0.55
+ acts388.append("datum_dome_size_factor_out")
+ out388["end_wording"] = "helper end wording only at the literal helper close point at :2060; the cityIcon helper has no return statement and no helper return value is produced against production values"
+ acts388.append("end_wording")
+ out388["next_wording"] = "following bound wording only; the domeIcon helper at part-002:2061-2065 and horseHead from :2066 onward stay unexecuted in this slice and no domeIcon helper, horseHead helper or dome drawing step is built or recorded"
+ acts388.append("next_wording")
+ out388["bad_field_out"] = null
+ out388["actions"] = acts388
+ return out388
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
