@@ -62000,6 +62000,207 @@ func _treesindexed_plan_v376(rec376) -> Dictionary:
  out376["actions"] = acts376
  return out376
 
+func _sprites_copy_v377(v377):
+ if typeof(v377) == TYPE_DICTIONARY:
+  return (v377 as Dictionary).duplicate(true)
+ if typeof(v377) == TYPE_ARRAY:
+  return (v377 as Array).duplicate(true)
+ return v377
+func _sprites_fail_v377(failed377: Dictionary, pres377: Dictionary) -> Dictionary:
+ var out377f: Dictionary = failed377.duplicate(true)
+ var keys377: Array = ["m_present", "cv_present"]
+ for k377 in keys377:
+  if pres377.has(k377):
+   out377f[k377] = pres377[k377]
+ out377f["actions"] = []
+ return out377f
+func _sprites_plan_v377(rec377) -> Dictionary:
+ # sprites helper alone at part-002:1974-1979 as one caller-record connected plan, batch 377, slice 269.
+ # Prior bounds: the treesIndexed helper alone at :1968-1972 (batch 376, slice 268), the treesExact helper alone at :1960-1967 (batch 375, slice 267), the forestBuild helper alone at :1948-1958 (batch 374, slice 266), the tdNat helper alone at :1938-1947 (batch 373, slice 265), the tdNatCells helper alone at :1929-1937 (batch 372, slice 264), the tdOld helper alone at :1923-1927 (batch 371, slice 263), the tdAdd helper alone at :1917-1922 (batch 370, slice 262), the tdInit helper alone at :1912-1916 (batch 369, slice 261), the GC and BK declarations alone at :1911 (batch 368, slice 260), the old tree helper alone at :1895-1910 (batch 367, slice 259), the trees section opening alone at :1891-1894 (batch 366, slice 258), the terrain drawing helper alone at :1877-1889 (batch 365, slice 257), the world blit helper alone at :1871-1876 (batch 364, slice 256), tileRun alone at :1866-1869 (batch 363, slice 255), and every earlier bound preserved. The tree symbols comment at :1973, the sprites comment boundary at :1973, the comment at :1959, the nature comment at :1928, the world canvas section comment at :1870 and the detailed tiles comment at :1854 remain boundary notes only. Following bound: the treeIcon helper from :1980 onward, never executed here.
+ # Executor decision on grouping, settled before writing: the sprites helper at :1974-1979 stays alone as proposed, because it is one complete function declaration with no declaration line bound immediately before it apart from the comment at :1973 and the already recorded treesIndexed helper at :1968-1972, on the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372, 373, 374, 375 and 376 and the declarations-alone precedents of batches 360, 366 and 368; grouping with the treeIcon helper at :1980-2005 is declined with this reason recorded before writing as the sole documented alternative, because sprites calls treeIcon once per canvas it builds but treeIcon is the separate per category icon drawing step with its own context, category and radius arguments and its five drawing branches, not the sprite cache read, size table or canvas creation loop that sprites itself runs, with the following bound remaining the treeIcon helper from :1980 on the adopted alone scope (the drawTrees helper from :2006 on the grouped scope).
+ # Executor decision on binding substitutes, settled before writing: no substitute is taken for sprites, treeIcon, drawTrees, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, NKIND, CROWN, CFG, window, V19, document, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name, and every production step stays wording only in literal order except the recorded caller substitutes m_in, dpr_in, sz_elem_in, cv_in, cat_in, off_in and rad_in and the chain fields consulted only at the literal points below; any such production name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349 and batch 331 precedents. Every modelling step is on recorded copies only and never modifies the caller record.
+ # Argument modelling, settled before writing: the cache chain is consulted once per link on a dictionary receiver only at the literal sprite cache read point, m_in first at the cache record read point, then its sprites and spDpr fields inside it, each with presence and deep copy only and no shape rule, that m_in receiver closure being a documented deviation in this slice, because the cache datum hangs off that chain. The dpr substitute dpr_in is consulted at the literal stored dpr comparison point with presence and deep copy only. The size entry substitute sz_elem_in is consulted at the literal radius derivation point, the canvas substitute cv_in at the literal canvas creation point, the category substitute cat_in at the literal tree icon call point, and the offset substitute off_in and radius substitute rad_in at the literal canvas record return point, each with presence and deep copy only and no shape, numeric or bounds rule. The cv_in dictionary receiver is consulted only at the literal offset field width read point and only when cv_in is present, a present non-dictionary cv_in failing closed there as the second documented deviation, while an absent cv_in records the offset fields absent without failure.
+ # Computation modelling, settled before writing: the sprite cache read, the sprite cache fast return, the size list creation, the empty built list creation, the per category loop, the per size map callback, the radius and pad derivation, the canvas creation and sizing, the context creation and translate, the tree icon call, the canvas record return, the cache store and the return and closing steps stay wording only in literal order with the five literal size values and the literal five category count recorded as data only at their literal points; no cache read runs, no fast return runs, no size list is built, no canvas or context is created, no translate is applied, no treeIcon call runs, no canvas record is built, no cache store runs and no list is returned against caller substitutes or production values, apart from the wording inside the sprites helper itself. The following-bound wording records only that the treeIcon helper from :1980 onward stays unexecuted in this slice.
+ # Failed-template decision: the failed template keeps only the presence scalars registered to the consultation point with empty actions, reachable solely on the two documented receiver closures above (an absent or non-dictionary m_in at the sprite cache read point with bad_field_out recorded as m_in, or a present non-dictionary cv_in at the offset field width read point with bad_field_out recorded as cv_in), following the batch 369 chain pattern and the batch 372 chain pattern and the batch 348 and batch 349 failed-template shapes; the sole other failure-shaped return is the no_record branch for a non-dictionary caller record. No production read or write on sprites, treeIcon, drawTrees, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, NKIND, CROWN, CFG, window, V19, document, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name beyond recorded caller data occurs, and nothing from the treeIcon helper at :1980 onward is included. The sole documented deviations are the two receiver closures above, at points where no caller value is consulted beyond presence and deep copy apart from the width receiver point.
+ var failed377: Dictionary = {}
+ failed377["branch"] = "sprites_failed"
+ failed377["ok"] = true
+ failed377["result"] = false
+ failed377["decl_wording"] = null
+ failed377["cacheread_wording"] = null
+ failed377["m_present"] = null
+ failed377["m_in"] = null
+ failed377["sprites_present"] = null
+ failed377["sprites_in"] = null
+ failed377["spdpr_present"] = null
+ failed377["spdpr_in"] = null
+ failed377["dpr_present"] = null
+ failed377["dpr_in"] = null
+ failed377["fastret_wording"] = null
+ failed377["szlist_wording"] = null
+ failed377["datum_sz_out"] = null
+ failed377["all_wording"] = null
+ failed377["catloop_wording"] = null
+ failed377["datum_catcount_out"] = null
+ failed377["map_wording"] = null
+ failed377["radius_wording"] = null
+ failed377["sz_elem_present"] = null
+ failed377["sz_elem_in"] = null
+ failed377["canvas_wording"] = null
+ failed377["cv_present"] = null
+ failed377["cv_in"] = null
+ failed377["context_wording"] = null
+ failed377["treeicon_wording"] = null
+ failed377["cat_present"] = null
+ failed377["cat_in"] = null
+ failed377["returnrec_wording"] = null
+ failed377["off_present"] = null
+ failed377["off_in"] = null
+ failed377["rad_present"] = null
+ failed377["rad_in"] = null
+ failed377["cachestore_wording"] = null
+ failed377["return_wording"] = null
+ failed377["close_wording"] = null
+ failed377["next_wording"] = null
+ failed377["bad_field_out"] = null
+ failed377["actions"] = []
+ if typeof(rec377) != TYPE_DICTIONARY:
+  var nr377: Dictionary = failed377.duplicate(true)
+  nr377["ok"] = false
+  nr377["branch"] = "no_record"
+  return nr377
+ var rd377: Dictionary = rec377 as Dictionary
+ var pres377: Dictionary = {}
+ var out377: Dictionary = failed377.duplicate(true)
+ out377["branch"] = "sprites_recorded"
+ out377["result"] = true
+ out377["ok"] = true
+ var acts377: Array = []
+ out377["decl_wording"] = "sprites helper declaration wording only at part-002:1974-1979; the sprites binding is never executed against production values and no binding substitute is taken for it"
+ acts377.append("decl_wording")
+ out377["cacheread_wording"] = "sprite cache read wording only at the literal sprite cache read step; no production cache record is read and the chain links are re-recorded as caller data only through the recorded substitutes"
+ acts377.append("cacheread_wording")
+ var m_pres377: bool = rd377.has("m_in")
+ pres377["m_present"] = m_pres377
+ out377["m_present"] = m_pres377
+ acts377.append("m_present")
+ if not m_pres377:
+  var ffm377: Dictionary = _sprites_fail_v377(failed377, pres377)
+  ffm377["bad_field_out"] = "m_in"
+  return ffm377
+ if typeof(rd377["m_in"]) != TYPE_DICTIONARY:
+  var ffm377b: Dictionary = _sprites_fail_v377(failed377, pres377)
+  ffm377b["bad_field_out"] = "m_in"
+  return ffm377b
+ var m377: Dictionary = rd377["m_in"] as Dictionary
+ out377["m_in"] = _sprites_copy_v377(m377)
+ acts377.append("m_in")
+ var sp_pres377: bool = m377.has("sprites")
+ var sp_val377 = null
+ if sp_pres377:
+   sp_val377 = _sprites_copy_v377(m377["sprites"])
+ out377["sprites_present"] = sp_pres377
+ acts377.append("sprites_present")
+ out377["sprites_in"] = sp_val377
+ acts377.append("sprites_in")
+ var spdpr_pres377: bool = m377.has("spDpr")
+ var spdpr_val377 = null
+ if spdpr_pres377:
+   spdpr_val377 = _sprites_copy_v377(m377["spDpr"])
+ out377["spdpr_present"] = spdpr_pres377
+ acts377.append("spdpr_present")
+ out377["spdpr_in"] = spdpr_val377
+ acts377.append("spdpr_in")
+ var dpr_pres377: bool = rd377.has("dpr_in")
+ var dpr_val377 = null
+ if dpr_pres377:
+   dpr_val377 = _sprites_copy_v377(rd377["dpr_in"])
+ out377["dpr_present"] = dpr_pres377
+ acts377.append("dpr_present")
+ out377["dpr_in"] = dpr_val377
+ acts377.append("dpr_in")
+ out377["fastret_wording"] = "fast return wording only at the literal sprite cache fast return step; no stored sprite list is tested for presence, no stored dpr is compared with the argument and no cached list is returned"
+ acts377.append("fastret_wording")
+ out377["szlist_wording"] = "size list wording only at the literal size list creation step; no production size list is returned and the five literal size values are recorded as data only there"
+ acts377.append("szlist_wording")
+ out377["datum_sz_out"] = [3.4, 4.6, 6.2, 8.4, 11.5]
+ acts377.append("datum_sz_out")
+ out377["all_wording"] = "built list creation wording only at the literal empty built list step; no production built list is created and no canvas record is accumulated here"
+ acts377.append("all_wording")
+ out377["catloop_wording"] = "category loop wording only at the literal per category loop step; no category index runs and the literal five count is recorded as data only there"
+ acts377.append("catloop_wording")
+ out377["datum_catcount_out"] = 5
+ acts377.append("datum_catcount_out")
+ out377["map_wording"] = "size map callback wording only at the literal per size map step; no size entry is mapped and no canvas record is built there"
+ acts377.append("map_wording")
+ out377["radius_wording"] = "radius derivation wording only at the literal radius and pad derivation step; no radius or pad value is computed from a size entry and the device ratio"
+ acts377.append("radius_wording")
+ var szelem_pres377: bool = rd377.has("sz_elem_in")
+ var szelem_val377 = null
+ if szelem_pres377:
+   szelem_val377 = _sprites_copy_v377(rd377["sz_elem_in"])
+ out377["sz_elem_present"] = szelem_pres377
+ acts377.append("sz_elem_present")
+ out377["sz_elem_in"] = szelem_val377
+ acts377.append("sz_elem_in")
+ out377["canvas_wording"] = "canvas creation wording only at the literal canvas creation and sizing step; no document canvas is created and no canvas size is assigned"
+ acts377.append("canvas_wording")
+ var cv_pres377: bool = rd377.has("cv_in")
+ var cv_val377 = null
+ if cv_pres377:
+   cv_val377 = _sprites_copy_v377(rd377["cv_in"])
+ out377["cv_present"] = cv_pres377
+ acts377.append("cv_present")
+ out377["cv_in"] = cv_val377
+ acts377.append("cv_in")
+ pres377["cv_present"] = cv_pres377
+ out377["context_wording"] = "canvas context wording only at the literal context creation and translate step; no context is obtained and no translation is applied"
+ acts377.append("context_wording")
+ out377["treeicon_wording"] = "tree icon call wording only at the literal tree icon call step; the treeIcon helper itself stays unexecuted in this slice and no icon is drawn"
+ acts377.append("treeicon_wording")
+ var cat_pres377: bool = rd377.has("cat_in")
+ var cat_val377 = null
+ if cat_pres377:
+   cat_val377 = _sprites_copy_v377(rd377["cat_in"])
+ out377["cat_present"] = cat_pres377
+ acts377.append("cat_present")
+ out377["cat_in"] = cat_val377
+ acts377.append("cat_in")
+ out377["returnrec_wording"] = "canvas record return wording only at the literal canvas record return step; no canvas record is built and no offset or radius field is derived"
+ acts377.append("returnrec_wording")
+ if cv_pres377:
+  if typeof(cv_val377) != TYPE_DICTIONARY:
+   var ffcv377: Dictionary = _sprites_fail_v377(failed377, pres377)
+   ffcv377["bad_field_out"] = "cv_in"
+   return ffcv377
+ var off_pres377: bool = rd377.has("off_in")
+ var off_val377 = null
+ if off_pres377:
+   off_val377 = _sprites_copy_v377(rd377["off_in"])
+ out377["off_present"] = off_pres377
+ acts377.append("off_present")
+ out377["off_in"] = off_val377
+ acts377.append("off_in")
+ var rad_pres377: bool = rd377.has("rad_in")
+ var rad_val377 = null
+ if rad_pres377:
+   rad_val377 = _sprites_copy_v377(rd377["rad_in"])
+ out377["rad_present"] = rad_pres377
+ acts377.append("rad_present")
+ out377["rad_in"] = rad_val377
+ acts377.append("rad_in")
+ out377["cachestore_wording"] = "sprite cache store wording only at the literal cache store step; no built list is stored on the cache record and no stored dpr is assigned"
+ acts377.append("cachestore_wording")
+ out377["return_wording"] = "return wording only at the literal return step; no built sprite list is returned and no canvas record leaves this plan"
+ acts377.append("return_wording")
+ out377["close_wording"] = "closing wording only at the literal helper closing brace; no production sprite list is returned or recorded"
+ acts377.append("close_wording")
+ out377["next_wording"] = "following bound wording only; the treeIcon helper from part-002:1980 onward stays unexecuted in this slice and no tree icon drawing, drawTrees step or sprite drawing is built or recorded"
+ acts377.append("next_wording")
+ out377["bad_field_out"] = null
+ out377["actions"] = acts377
+ return out377
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
