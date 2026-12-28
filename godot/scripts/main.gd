@@ -68609,6 +68609,95 @@ func _clampview_plan_v411(rec411) -> Dictionary:
  out411["bad_field_out"] = null
  out411["actions"] = acts411
  return out411
+func _wmlayout_copy_v412(v412):
+ if typeof(v412) == TYPE_DICTIONARY:
+  return (v412 as Dictionary).duplicate(true)
+ if typeof(v412) == TYPE_ARRAY:
+  return (v412 as Array).duplicate(true)
+ return v412
+func _wmlayout_plan_v412(rec412) -> Dictionary:
+# wmLayout function alone at part-002:2253-2261 as one caller-record no-substitute plan, batch 412, slice 304.
+# Prior bounds: the clampView function alone at :2249-2252 (batch 411, slice 303), the fitView function alone at :2248 (batch 410, slice 302), the WV declaration alone at :2247 (batch 409, slice 301), the mmDraw function alone at :2231-2244 (batch 408, slice 300), the horseMark helper alone at :2230 (batch 407, slice 299), the playerArrow helper alone at :2222-2229 (batch 406, slice 298), the ownedHorse helper alone at :2221 (batch 405, slice 297), the mmOverlay helper alone at :2211-2220 (batch 404, slice 296), the mmEnsure helper alone at :2201-2210 (batch 403, slice 295), the mmGen generator alone at :2189-2200 (batch 402, slice 294), the MB declaration alone at :2188 (batch 401, slice 293), the view helper alone at :2182-2185 (batch 400, slice 292), the drawWorld helper alone at :2171-2181 (batch 399, slice 291), the kash helper alone at :2168 (batch 398, slice 290), the NJ declaration alone at :2167 (batch 397, slice 289), the placeLabels helper alone at :2147-2166 (batch 396, slice 288), the drawVillages helper alone at :2136-2145 (batch 395, slice 287), the vilIcon helper alone at :2130-2135 (batch 394, slice 286), the drawCity helper alone at :2086-2129 (batch 393, slice 285), the lmIcon helper alone at :2074-2085 (batch 392, slice 284), the badge helper alone at :2073 (batch 391, slice 283), the horseHead helper alone at :2066-2072 (batch 390, slice 282), the domeIcon helper alone at :2061-2065 (batch 389, slice 281), the cityIcon helper alone at :2055-2060 (batch 388, slice 280), the circ helper alone at :2054 (batch 387, slice 279), the landmarks helper alone at :2042-2053 (batch 386, slice 278), the stables helper alone at :2039-2041 (batch 385, slice 277), the CP declaration alone at :2038 (batch 384, slice 276), the cityData helper alone at :2032-2037 (batch 383, slice 275), the RINGS0 and THRU0 declarations alone at :2031 (batch 382, slice 274), the drawRoads helper alone at :2023-2029 (batch 381, slice 273), the poly helper alone at :2018-2022 (batch 380, slice 272), the drawTrees helper alone at :2006-2015 (batch 379, slice 271), the treeIcon helper alone at :1980-2005 (batch 378, slice 270), the sprites helper alone at :1974-1979 (batch 377, slice 269), the treesIndexed helper alone at :1968-1972 (batch 376, slice 268) and every earlier bound preserved. The blank line at :2245 and the world map comment at :2246 remain prior bound notes only, with the WV declaration at :2247 in batch 409, the fitView function at :2248 in batch 410 and the clampView function at :2249-2252 in batch 411 already recorded between those notes and this function. Following bound: the wmRender function from :2262 onward, never executed here.
+# Executor decision on grouping, settled before writing: the wmLayout function at :2253-2261 stays alone as proposed, because it is one complete function declaration spanning :2253-2261 with no declaration line bound immediately before it apart from the already recorded clampView function at :2249-2252 in batch 411, with the blank line at :2245 and the world map comment at :2246 remaining prior bound notes only, on the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 398, 399, 400, 402, 403, 404, 405, 406, 407, 408, 409, 410 and 411 and the declarations-alone precedents of batches 360, 366, 368, 382, 397, 401 and 409; grouping with the wmRender function at :2262-2270 is declined with this reason recorded before writing as the sole documented alternative, because wmRender is the next declaration after the wmLayout function closes apart from wmRender itself, but wmRender is the separate render function consuming the composite canvas guard, the device ratio fallback, the width, height and context derivations, the view record construction, the initial scale and clip flag stores, the transform reset, the tree source selection, the world draw call, the render record construction, the render version assignment and the dirty assignment, rather than the canvas element lookup, the early-return guard, the interface step, the device ratio and inner-size derivations, the canvas resizing, the composite canvas creation and sizing, the saved initial scale, the fitView call, the initialise-or-restore branch, the maximum-scale assignment and the clamp, render and draw calls that wmLayout holds, with the following bound remaining the wmRender function from :2262 on the adopted alone scope (the compass function from :2271 on the grouped scope).
+# Executor decision on binding substitutes, settled before writing: no substitute is taken for clampView, wmLayout, wmRender, wmDraw, WV, fitView, wmUI, compass, mmDraw, horseMark, playerArrow, ownedHorse, mmOverlay, mmEnsure, mmGen, MB, MMP, MMP_ZOOM, PL, M, Math, Object, now, document, TAU, FONT, GOLD_L, NAVY, window, V19, view, Map, CFG, cl, WM, devicePixelRatio, innerWidth, innerHeight, drawWorld, terrNew, terrRun, toCanvas, treesExact, treesIndexed, kash, NJ, placeLabels, drawVillages, vilIcon, drawCity, lmIcon, domeIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, LIB, Float32Array, CITY, CITYV, NKIND, CROWN, WORLD, D2R, GOLD, INK, BROWN, HALO, SEA_FILL, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, lerp, sst, bump, badge, horseHead or any exported name, and every production step stays wording only in literal order; any such production name and any local name without a caller suffix (cv, dpr, W, H, sm, s0, smax, cx, cz, s, init, last) and any unapproved caller-shaped name (cv_in, dpr_in, w_in, h_in, sm_in, wv_in, wm_in, doc_in, math_in, fitview_in) in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, following the batch 349, batch 331, batch 360, batch 366, batch 368, batch 382 and batch 397 precedents and the batch 401, batch 405, batch 408, batch 409 and batch 411 no-substitute precedents. No caller substitute is taken at all, because the wmLayout function takes no parameters and reads no caller data: the only record check is the dictionary-record branch itself, every dictionary record including an empty one records the same literal data, and every modelling step is on recorded literal data only and never modifies the caller record. No receiver closure is settled in this slice and the sole documented deviation is none at any consultation point, because no substitute is taken for WV, WM, document, Math, fitView, clampView, wmRender, wmDraw or wmUI: the canvas lookup, the early-return guard, the interface step, the device ratio and inner-size derivations, the canvas resizing, the composite creation and sizing, the saved initial scale, the fitView call, the initialise-or-restore branch, the maximum assignment and the clamp, render and draw calls all stay wording only and are never modelled on a caller receiver.
+# Computation modelling, settled before writing: the wmLayout declaration at :2253, the canvas lookup, the early-return guard and the interface step at :2254 with the canvas id literal recorded as data only, the device ratio derivation at :2255 with the fallback literal and the cap literal recorded as data only, the inner size derivations at :2255, the canvas resize at :2256, the composite create-or-reuse and sizing at :2257 with the canvas tag literal recorded as data only, the saved initial scale, the fitView call and the conditional restore at :2258, the initialise-or-restore branch at :2259, the maximum assignment at :2260 with the base literal and the multiplier literal recorded as data only, the clamp, render and draw calls at :2260, the function close at :2261, the blank line and world map comment bound notes at :2245-2246 and the following bound stay wording only in literal order; no canvas is looked up, no guard is evaluated, no interface step runs, no ratio or size is derived, no canvas is resized, created or sized, no scale is saved or restored, no branch is evaluated, no maximum is assigned and no call runs, and no canvas, size, scale, centre, flag or choice value is computed or invented outside the recorded data. The following-bound wording records only that the wmRender function from :2262 onward stays unexecuted in this slice.
+# Failed-template decision: with no consulted substitute and no documented receiver closure in this function-alone scope, there is no fail-closed consultation point, so the failed template is kept only as the base copied for the no-record branch, with no presence scalars to preserve, bad_field_out staying null on the recorded path, empty actions on the no-record return, and the sole failure-shaped return is the no_record branch for a non-dictionary caller record, following the batch 360 no-substitute pattern, the batch 368, batch 382 and batch 397 declarations-alone patterns, the batch 401, batch 405, batch 408, batch 409 and batch 411 no-substitute patterns, the batch 400 no-closure base pattern and the batch 348 and batch 349 failed-template shapes. No production read or write on clampView, wmLayout, wmRender, wmDraw, WV, fitView, wmUI, compass, mmDraw, horseMark, playerArrow, ownedHorse, mmOverlay, mmEnsure, mmGen, MB, MMP, MMP_ZOOM, PL, M, Math, Object, now, document, TAU, FONT, GOLD_L, NAVY, window, V19, view, Map, CFG, cl, WM, devicePixelRatio, innerWidth, innerHeight, drawWorld, terrNew, terrRun, toCanvas, treesExact, treesIndexed, kash, NJ, placeLabels, drawVillages, vilIcon, drawCity, lmIcon, domeIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, LIB, Float32Array, CITY, CITYV, NKIND, CROWN, WORLD, D2R, GOLD, INK, BROWN, HALO, SEA_FILL, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, lerp, sst, bump, badge, horseHead or any exported name beyond recorded literal data occurs, and nothing from the wmRender function at :2262 onward is included apart from the bound notes at :2245-2246. The sole documented deviation is none at any consultation point, because no caller value is consulted at all beyond the dictionary-record branch itself.
+ var failed412: Dictionary = {}
+ failed412["branch"] = "wmlayout_failed"
+ failed412["ok"] = true
+ failed412["result"] = false
+ failed412["decl_wording"] = null
+ failed412["canvaslookup_wording"] = null
+ failed412["datum_canvas_id_out"] = null
+ failed412["dprderiv_wording"] = null
+ failed412["datum_dpr_fallback_out"] = null
+ failed412["datum_dpr_cap_out"] = null
+ failed412["sizederiv_wording"] = null
+ failed412["resize_wording"] = null
+ failed412["composite_wording"] = null
+ failed412["datum_canvas_tag_out"] = null
+ failed412["fitview_wording"] = null
+ failed412["initrestore_wording"] = null
+ failed412["maxassign_wording"] = null
+ failed412["datum_max_base_out"] = null
+ failed412["datum_max_mult_out"] = null
+ failed412["calls_wording"] = null
+ failed412["end_wording"] = null
+ failed412["boundnotes_wording"] = null
+ failed412["next_wording"] = null
+ failed412["bad_field_out"] = null
+ failed412["actions"] = []
+ if typeof(rec412) != TYPE_DICTIONARY:
+  var nr412: Dictionary = failed412.duplicate(true)
+  nr412["ok"] = false
+  nr412["branch"] = "no_record"
+  return nr412
+ var out412: Dictionary = failed412.duplicate(true)
+ out412["branch"] = "wmlayout_recorded"
+ out412["result"] = true
+ out412["ok"] = true
+ var acts412: Array = []
+ out412["decl_wording"] = "wmLayout function declaration wording only at part-002:2253-2261; the wmLayout binding is never executed against production values and no binding substitute is taken for it"
+ acts412.append("decl_wording")
+ out412["canvaslookup_wording"] = "canvas lookup wording only at the literal canvas lookup point at :2254; the production canvas element lookup, the early-return guard and the interface step call stay wording only with no canvas looked up, no guard evaluated and no interface step run against production values apart from the recorded canvas id datum"
+ acts412.append("canvaslookup_wording")
+ out412["datum_canvas_id_out"] = "wC"
+ acts412.append("datum_canvas_id_out")
+ out412["dprderiv_wording"] = "device ratio derivation wording only at the literal device ratio point at :2255; the production device ratio fallback, the minimum cap and the ratio store stay wording only with no ratio derived against production values apart from the recorded fallback and cap datums"
+ acts412.append("dprderiv_wording")
+ out412["datum_dpr_fallback_out"] = 1
+ acts412.append("datum_dpr_fallback_out")
+ out412["datum_dpr_cap_out"] = 2
+ acts412.append("datum_dpr_cap_out")
+ out412["sizederiv_wording"] = "inner size derivation wording only at the literal inner size point at :2255; the production rounded width and rounded height derivations stay wording only with no width or height derived against production values"
+ acts412.append("sizederiv_wording")
+ out412["resize_wording"] = "canvas resize wording only at the literal canvas resize point at :2256; the production size comparison guard and the canvas resize assignments stay wording only with no canvas resized against production values"
+ acts412.append("resize_wording")
+ out412["composite_wording"] = "composite canvas wording only at the literal composite point at :2257; the production create-or-reuse selection, the composite sizing assignments and the layout width and height stores stay wording only with no composite canvas created or sized against production values apart from the recorded canvas tag datum"
+ acts412.append("composite_wording")
+ out412["datum_canvas_tag_out"] = "canvas"
+ acts412.append("datum_canvas_tag_out")
+ out412["fitview_wording"] = "saved scale and fit wording only at the literal saved scale point at :2258; the production saved initial scale name, the fitView call with the inner width and height and the conditional restore stay wording only with no scale saved, no fit call run and no restore applied against production values"
+ acts412.append("fitview_wording")
+ out412["initrestore_wording"] = "initialise-or-restore wording only at the literal branch point at :2259; the production initialise-or-restore branch, the initialise flag assignment and the last view restore assignments stay wording only with no branch evaluated and no flag or view value assigned against production values"
+ acts412.append("initrestore_wording")
+ out412["maxassign_wording"] = "maximum assignment wording only at the literal maximum point at :2260; the production maximum scale assignment and the base and multiplier mentions stay wording only with no maximum assigned against production values apart from the recorded base and multiplier datums"
+ acts412.append("maxassign_wording")
+ out412["datum_max_base_out"] = 4
+ acts412.append("datum_max_base_out")
+ out412["datum_max_mult_out"] = 8
+ acts412.append("datum_max_mult_out")
+ out412["calls_wording"] = "clamp, render and draw calls wording only at the literal calls point at :2260; the production clamp call, render call and draw call stay wording only with no call run against production values"
+ acts412.append("calls_wording")
+ out412["end_wording"] = "function end wording only at the literal function close point at :2261; the wmLayout function end stays wording only and nothing from the wmRender function at :2262 onward is included apart from the bound notes at :2245-2246"
+ acts412.append("end_wording")
+ out412["boundnotes_wording"] = "bound notes wording only at the blank line at :2245 and the world map comment at :2246; both stay prior bound notes only with no declaration executed before wmLayout apart from the already recorded WV declaration in batch 409, fitView function in batch 410 and clampView function in batch 411 and no world map step recorded in this slice apart from the wmLayout wording itself"
+ acts412.append("boundnotes_wording")
+ out412["next_wording"] = "following bound wording only; the wmRender function from part-002:2262 onward stays unexecuted in this slice and no render or compass step is built or recorded"
+ acts412.append("next_wording")
+ out412["bad_field_out"] = null
+ out412["actions"] = acts412
+ return out412
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
