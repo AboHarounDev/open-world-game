@@ -64332,6 +64332,190 @@ func _cityicon_plan_v388(rec388) -> Dictionary:
  out388["actions"] = acts388
  return out388
 
+func _domeicon_copy_v389(v389):
+ if typeof(v389) == TYPE_DICTIONARY:
+  return (v389 as Dictionary).duplicate(true)
+ if typeof(v389) == TYPE_ARRAY:
+  return (v389 as Array).duplicate(true)
+ return v389
+func _domeicon_fail_v389(failed389: Dictionary, pres389: Dictionary) -> Dictionary:
+ var out389f: Dictionary = failed389.duplicate(true)
+ var keys389: Array = ["g_present"]
+ for k389 in keys389:
+  if pres389.has(k389):
+   out389f[k389] = pres389[k389]
+ out389f["actions"] = []
+ return out389f
+func _domeicon_plan_v389(rec389) -> Dictionary:
+# domeIcon helper alone at part-002:2061-2065 as one caller-record connected plan, batch 389, slice 281.
+# Prior bounds: the cityIcon helper alone at :2055-2060 (batch 388, slice 280), the circ helper alone at :2054 (batch 387, slice 279), the landmarks helper alone at :2042-2053 (batch 386, slice 278), the stables helper alone at :2039-2041 (batch 385, slice 277), the CP declaration alone at :2038 (batch 384, slice 276), the cityData helper alone at :2032-2037 (batch 383, slice 275), the RINGS0 and THRU0 declarations alone at :2031 (batch 382, slice 274), the drawRoads helper alone at :2023-2029 (batch 381, slice 273), the poly helper alone at :2018-2022 (batch 380, slice 272), the drawTrees helper alone at :2006-2015 (batch 379, slice 271), the treeIcon helper alone at :1980-2005 (batch 378, slice 270), the sprites helper alone at :1974-1979 (batch 377, slice 269), the treesIndexed helper alone at :1968-1972 (batch 376, slice 268), the treesExact helper alone at :1960-1967 (batch 375, slice 267), the forestBuild helper alone at :1948-1958 (batch 374, slice 266), the tdNat helper alone at :1938-1947 (batch 373, slice 265), the tdNatCells helper alone at :1929-1937 (batch 372, slice 264), the tdOld helper alone at :1923-1927 (batch 371, slice 263), the tdAdd helper alone at :1917-1922 (batch 370, slice 262), the tdInit helper alone at :1912-1916 (batch 369, slice 261), the GC and BK declarations alone at :1911 (batch 368, slice 260), the old tree helper alone at :1895-1910 (batch 367, slice 259), the trees section opening alone at :1891-1894 (batch 366, slice 258), the terrain drawing helper alone at :1877-1889 (batch 365, slice 257), the world blit helper alone at :1871-1876 (batch 364, slice 256), tileRun alone at :1866-1869 (batch 363, slice 255), and every earlier bound preserved. Following bound: the horseHead helper from :2066 onward, never executed here.
+# Executor decision on grouping, settled before writing: the domeIcon helper at :2061-2065 stays alone as proposed, because it is one complete function declaration spanning :2061-2065 with no declaration line bound immediately before it apart from the already recorded cityIcon helper at :2055-2060 in batch 388, on the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 383, 384, 385, 386, 387 and 388 and the declarations-alone precedents of batches 360, 366, 368 and 382; grouping with the horseHead helper at :2066-2072 is declined with this reason recorded before writing as the sole documented alternative, because horseHead is the next complete function declaration after the domeIcon helper closes apart from horseHead itself, but horseHead is the separate horse-head drawing helper consuming a context, a position, a size, a fill colour and a stroke colour with its save, translate and scale steps and its own path drawing rather than the context, position and size arguments the domeIcon helper consumes, with the following bound remaining the horseHead helper from :2066 on the adopted alone scope (the badge helper from :2073 on the grouped scope).
+# Executor decision on binding substitutes, settled before writing: no substitute is taken for domeIcon, horseHead, badge, lmIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, GOLD, GOLD_L, NAVY, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name, and every production step stays wording only in literal order except the recorded caller substitutes g_in, x_in, y_in and k_in consulted only at the literal points below; the gold-light production name at the fill colour setting point stays wording only with no datum recorded for it, and any such production name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349 and batch 331 precedents. Every modelling step is on recorded copies only and never modifies the caller record.
+# Argument modelling, settled before writing: the context substitute g_in is consulted first at the literal fill colour setting point at :2062 on a dictionary receiver only, that receiver closure being a documented deviation in this slice, because the context field settings and drawing calls dereference the context receiver unguardedly; the repeated context receiver at every later setting and call stays wording only. The size substitute k_in is consulted at the literal line width point at :2062, and the centre substitutes x_in and y_in are consulted at the literal rectangle point at :2063, each with presence and deep copy only; the repeated centre and size mentions at the later rectangle components, at the move-to point and at the two quadratic curve points stay wording only. A missing x, y or k record records presence false with a null datum and is not a failure, and no branch is chosen.
+# Computation modelling, settled before writing: the domeIcon declaration, the fill and stroke colour settings, the line width with its floor and factor literals recorded as data only, the first path begin, the rectangle with its four offset and factor literals recorded as data only, the first fill and stroke, the second path begin, the move-to with its two offset literals recorded as data only, the two quadratic curves with their control and end offset literals recorded as data only, the path close, the second fill and stroke, the helper end and the following bound stay wording only in literal order; no context field is set, no path is begun, no rectangle is drawn, no curve is drawn, no path is closed, no fill or stroke runs, no line width is fixed and no dome point is computed against caller substitutes or production values, apart from the wording inside the domeIcon helper itself. The following-bound wording records only that the horseHead helper from :2066 onward stays unexecuted in this slice.
+# Failed-template decision: the failed template keeps only the g_present presence scalar registered to its consultation point with empty actions, reachable solely on the one documented receiver closure above (an absent or non-dictionary g_in at the literal fill colour setting point at :2062 with bad_field_out recorded as g_in), following the batch 369 chain pattern and the batch 348 and batch 349 failed-template shapes; the sole other failure-shaped return is the no_record branch for a non-dictionary caller record. No production read or write on domeIcon, horseHead, badge, lmIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, GOLD, GOLD_L, NAVY, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name beyond recorded caller data occurs, and nothing from the horseHead helper at :2066 onward is included. The documented deviation is the one receiver closure at :2062, a point where no caller value is consulted beyond presence and deep copy apart from the receiver point.
+ var failed389: Dictionary = {}
+ failed389["branch"] = "domeicon_failed"
+ failed389["ok"] = true
+ failed389["result"] = false
+ failed389["decl_wording"] = null
+ failed389["fillstyle_wording"] = null
+ failed389["g_present"] = null
+ failed389["g_in"] = null
+ failed389["strokestyle_wording"] = null
+ failed389["datum_stroke_out"] = null
+ failed389["linewidth_wording"] = null
+ failed389["datum_lw_floor_out"] = null
+ failed389["k_present"] = null
+ failed389["k_in"] = null
+ failed389["datum_lw_factor_out"] = null
+ failed389["beginpath1_wording"] = null
+ failed389["rect_wording"] = null
+ failed389["x_present"] = null
+ failed389["x_in"] = null
+ failed389["y_present"] = null
+ failed389["y_in"] = null
+ failed389["datum_rect_x_offset_out"] = null
+ failed389["datum_rect_y_offset_out"] = null
+ failed389["datum_rect_w_factor_out"] = null
+ failed389["datum_rect_h_factor_out"] = null
+ failed389["fillstroke1_wording"] = null
+ failed389["beginpath2_wording"] = null
+ failed389["moveto_wording"] = null
+ failed389["datum_move_x_offset_out"] = null
+ failed389["datum_move_y_offset_out"] = null
+ failed389["quad1_wording"] = null
+ failed389["datum_quad1_ctrl_x_offset_out"] = null
+ failed389["datum_quad1_ctrl_y_offset_out"] = null
+ failed389["datum_quad1_end_y_offset_out"] = null
+ failed389["quad2_wording"] = null
+ failed389["datum_quad2_ctrl_x_offset_out"] = null
+ failed389["datum_quad2_ctrl_y_offset_out"] = null
+ failed389["datum_quad2_end_x_offset_out"] = null
+ failed389["datum_quad2_end_y_offset_out"] = null
+ failed389["closepath_wording"] = null
+ failed389["fillstroke2_wording"] = null
+ failed389["end_wording"] = null
+ failed389["next_wording"] = null
+ failed389["bad_field_out"] = null
+ failed389["actions"] = []
+ if typeof(rec389) != TYPE_DICTIONARY:
+  var nr389: Dictionary = failed389.duplicate(true)
+  nr389["ok"] = false
+  nr389["branch"] = "no_record"
+  return nr389
+ var rd389: Dictionary = rec389 as Dictionary
+ var pres389: Dictionary = {}
+ var out389: Dictionary = failed389.duplicate(true)
+ out389["branch"] = "domeicon_recorded"
+ out389["result"] = true
+ out389["ok"] = true
+ var acts389: Array = []
+ out389["decl_wording"] = "domeIcon helper declaration wording only at part-002:2061; the domeIcon binding is never executed against production values and no binding substitute is taken for it"
+ acts389.append("decl_wording")
+ out389["fillstyle_wording"] = "fill colour setting wording only at the literal fill colour setting point at :2062; the gold-light production name stays wording only and no context field is set against production values"
+ acts389.append("fillstyle_wording")
+ var gpres389: bool = rd389.has("g_in")
+ pres389["g_present"] = gpres389
+ out389["g_present"] = gpres389
+ acts389.append("g_present")
+ if not gpres389:
+  var fmg389: Dictionary = _domeicon_fail_v389(failed389, pres389)
+  fmg389["bad_field_out"] = "g_in"
+  return fmg389
+ if typeof(rd389["g_in"]) != TYPE_DICTIONARY:
+  var fmg389b: Dictionary = _domeicon_fail_v389(failed389, pres389)
+  fmg389b["bad_field_out"] = "g_in"
+  return fmg389b
+ var gdict389: Dictionary = rd389["g_in"] as Dictionary
+ out389["g_in"] = _domeicon_copy_v389(gdict389)
+ acts389.append("g_in")
+ out389["strokestyle_wording"] = "stroke colour setting wording only at the literal stroke colour setting point at :2062; no context field is set against production values"
+ acts389.append("strokestyle_wording")
+ out389["datum_stroke_out"] = "#4a3214"
+ acts389.append("datum_stroke_out")
+ out389["linewidth_wording"] = "line width wording only at the literal line width point at :2062; the size-scaled maximum stays wording only and no line width is fixed"
+ acts389.append("linewidth_wording")
+ out389["datum_lw_floor_out"] = 1
+ acts389.append("datum_lw_floor_out")
+ var kpres389: bool = rd389.has("k_in")
+ var kval389 = null
+ if kpres389:
+  kval389 = _domeicon_copy_v389(rd389["k_in"])
+ out389["k_present"] = kpres389
+ acts389.append("k_present")
+ out389["k_in"] = kval389
+ acts389.append("k_in")
+ out389["datum_lw_factor_out"] = 0.14
+ acts389.append("datum_lw_factor_out")
+ out389["beginpath1_wording"] = "first path begin wording only at the literal first path begin point at :2063; no rectangle path is begun on production values"
+ acts389.append("beginpath1_wording")
+ out389["rect_wording"] = "rectangle wording only at the literal rectangle point at :2063; no rectangle is drawn against production values and no rectangle corner is computed"
+ acts389.append("rect_wording")
+ var xpres389: bool = rd389.has("x_in")
+ var xval389 = null
+ if xpres389:
+  xval389 = _domeicon_copy_v389(rd389["x_in"])
+ out389["x_present"] = xpres389
+ acts389.append("x_present")
+ out389["x_in"] = xval389
+ acts389.append("x_in")
+ var ypres389: bool = rd389.has("y_in")
+ var yval389 = null
+ if ypres389:
+  yval389 = _domeicon_copy_v389(rd389["y_in"])
+ out389["y_present"] = ypres389
+ acts389.append("y_present")
+ out389["y_in"] = yval389
+ acts389.append("y_in")
+ out389["datum_rect_x_offset_out"] = 0.8
+ acts389.append("datum_rect_x_offset_out")
+ out389["datum_rect_y_offset_out"] = 0.1
+ acts389.append("datum_rect_y_offset_out")
+ out389["datum_rect_w_factor_out"] = 1.6
+ acts389.append("datum_rect_w_factor_out")
+ out389["datum_rect_h_factor_out"] = 0.75
+ acts389.append("datum_rect_h_factor_out")
+ out389["fillstroke1_wording"] = "first fill and stroke wording only at the literal first fill and stroke point at :2063; no fill or stroke runs against production values"
+ acts389.append("fillstroke1_wording")
+ out389["beginpath2_wording"] = "second path begin wording only at the literal second path begin point at :2064; no dome path is begun on production values"
+ acts389.append("beginpath2_wording")
+ out389["moveto_wording"] = "move-to wording only at the literal move-to point at :2064; the dome start point stays wording only and no path point is computed"
+ acts389.append("moveto_wording")
+ out389["datum_move_x_offset_out"] = 0.62
+ acts389.append("datum_move_x_offset_out")
+ out389["datum_move_y_offset_out"] = 0.1
+ acts389.append("datum_move_y_offset_out")
+ out389["quad1_wording"] = "first quadratic curve wording only at the literal first quadratic curve point at :2064; the control and end points stay wording only and no curve is drawn"
+ acts389.append("quad1_wording")
+ out389["datum_quad1_ctrl_x_offset_out"] = 0.62
+ acts389.append("datum_quad1_ctrl_x_offset_out")
+ out389["datum_quad1_ctrl_y_offset_out"] = 0.95
+ acts389.append("datum_quad1_ctrl_y_offset_out")
+ out389["datum_quad1_end_y_offset_out"] = 1.15
+ acts389.append("datum_quad1_end_y_offset_out")
+ out389["quad2_wording"] = "second quadratic curve wording only at the literal second quadratic curve point at :2064; the control and end points stay wording only and no curve is drawn and the repeated centre and size stay wording only"
+ acts389.append("quad2_wording")
+ out389["datum_quad2_ctrl_x_offset_out"] = 0.62
+ acts389.append("datum_quad2_ctrl_x_offset_out")
+ out389["datum_quad2_ctrl_y_offset_out"] = 0.95
+ acts389.append("datum_quad2_ctrl_y_offset_out")
+ out389["datum_quad2_end_x_offset_out"] = 0.62
+ acts389.append("datum_quad2_end_x_offset_out")
+ out389["datum_quad2_end_y_offset_out"] = 0.1
+ acts389.append("datum_quad2_end_y_offset_out")
+ out389["closepath_wording"] = "path close wording only at the literal path close point at :2064; no path is closed on production values"
+ acts389.append("closepath_wording")
+ out389["fillstroke2_wording"] = "second fill and stroke wording only at the literal second fill and stroke point at :2064; no fill or stroke runs against production values"
+ acts389.append("fillstroke2_wording")
+ out389["end_wording"] = "helper end wording only at the literal helper close point at :2065; the domeIcon helper has no return statement and no helper return value is produced against production values"
+ acts389.append("end_wording")
+ out389["next_wording"] = "following bound wording only; the horseHead helper at part-002:2066-2072 and badge from :2073 onward stay unexecuted in this slice and no horseHead helper, badge helper or horse-head drawing step is built or recorded"
+ acts389.append("next_wording")
+ out389["bad_field_out"] = null
+ out389["actions"] = acts389
+ return out389
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
