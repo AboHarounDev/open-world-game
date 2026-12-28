@@ -63527,6 +63527,181 @@ func _cp_plan_v384(rec384) -> Dictionary:
  out384["actions"] = acts384
  return out384
 
+func _stables_copy_v385(v385):
+ if typeof(v385) == TYPE_DICTIONARY:
+  return (v385 as Dictionary).duplicate(true)
+ if typeof(v385) == TYPE_ARRAY:
+  return (v385 as Array).duplicate(true)
+ return v385
+func _stables_fail_v385(failed385: Dictionary, pres385: Dictionary) -> Dictionary:
+ var out385f: Dictionary = failed385.duplicate(true)
+ var keys385: Array = ["city_present"]
+ for k385 in keys385:
+  if pres385.has(k385):
+   out385f[k385] = pres385[k385]
+ out385f["actions"] = []
+ return out385f
+func _stables_plan_v385(rec385) -> Dictionary:
+# stables helper alone at part-002:2039-2041 as one caller-record connected plan, batch 385, slice 277.
+# Prior bounds: the CP declaration alone at :2038 (batch 384, slice 276), the cityData helper alone at :2032-2037 (batch 383, slice 275), the RINGS0 and THRU0 declarations alone at :2031 (batch 382, slice 274), the drawRoads helper alone at :2023-2029 (batch 381, slice 273), the poly helper alone at :2018-2022 (batch 380, slice 272), the drawTrees helper alone at :2006-2015 (batch 379, slice 271), the treeIcon helper alone at :1980-2005 (batch 378, slice 270), the sprites helper alone at :1974-1979 (batch 377, slice 269), the treesIndexed helper alone at :1968-1972 (batch 376, slice 268), the treesExact helper alone at :1960-1967 (batch 375, slice 267), the forestBuild helper alone at :1948-1958 (batch 374, slice 266), the tdNat helper alone at :1938-1947 (batch 373, slice 265), the tdNatCells helper alone at :1929-1937 (batch 372, slice 264), the tdOld helper alone at :1923-1927 (batch 371, slice 263), the tdAdd helper alone at :1917-1922 (batch 370, slice 262), the tdInit helper alone at :1912-1916 (batch 369, slice 261), the GC and BK declarations alone at :1911 (batch 368, slice 260), the old tree helper alone at :1895-1910 (batch 367, slice 259), the trees section opening alone at :1891-1894 (batch 366, slice 258), the terrain drawing helper alone at :1877-1889 (batch 365, slice 257), the world blit helper alone at :1871-1876 (batch 364, slice 256), tileRun alone at :1866-1869 (batch 363, slice 255), and every earlier bound preserved. Following bound: the landmarks helper from :2042 onward, never executed here.
+# Executor decision on grouping, settled before writing: the stables helper at :2039-2041 stays alone as proposed, because it is one complete function declaration with no declaration line bound immediately before it apart from the already recorded CP declaration at :2038 in batch 384, on the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 383 and 384 and the declarations-alone precedents of batches 360, 366, 368 and 382; grouping with the landmarks helper at :2042-2053 is declined with this reason recorded before writing as the sole documented alternative, because landmarks is the next complete function declaration after the stables helper closes apart from landmarks itself, but landmarks is the separate landmark record list builder consuming the hill record, the city position, the polar point helper and the stables record with its label and entry steps rather than the city position and the V19 horse list with its find and distance comparison steps the stables helper consumes, with the following bound remaining the landmarks helper from :2042 on the adopted alone scope (the circ helper from :2054 on the grouped scope).
+# Executor decision on binding substitutes, settled before writing: no substitute is taken for stables, landmarks, circ, cityIcon, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name, and every production step stays wording only in literal order except the recorded caller substitutes city_in, horses_in and horse_in and the chain fields x and z inside city_in and x and z inside horse_in consulted only at the literal points below; any such production name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349 and batch 331 precedents. Every modelling step is on recorded copies only and never modifies the caller record.
+# Argument modelling, settled before writing: the city position substitute city_in is consulted first at the literal city position read point in the first stable pair on a dictionary receiver only, that single receiver closure being the documented deviation in this slice, because the city position field reads in both pairs dereference the city receiver unguardedly; inside it the x field is consulted at the literal first component point and the z field at the literal second component point of the first pair, each with presence and deep copy only and no further closure, and the repeated city position fields in the second pair stay wording only. The horse list substitute horses_in is consulted at the literal horse list read point inside the guarded try step with presence and deep copy only and no closure, because the whole V19 list chain is guarded and no field inside the list is consulted by the stables helper itself. The horse substitute horse_in is consulted at the literal find result point with presence and deep copy only; inside it the x field is consulted at the literal first distance comparison first component point and the z field at its second component point, each with presence and deep copy only, and the repeated horse position fields in the second distance comparison stay wording only; an absent or non-dictionary horse record records those chain presences false without failure. A missing x or z record inside city_in or horse_in records presence false with a null datum and is not a failure, and no branch is chosen.
+# Computation modelling, settled before writing: the first stable pair, the second stable pair, the main index initialisation, the horse list search, the find step with its unowned predicate and first element fallback, the two distance comparisons, the main index assignment and the point pairs with main index return stay wording only in literal order with every literal entry recorded as data only at its literal point (the first pair offsets minus 40 and 128 at the first pair point, the second pair offsets 40 and 128 at the second pair point, the main initialisation zero at the main initialisation point and the main assignment one at the main assignment point); no stable point is computed, no city position is read on production values, no horse list search or find runs, no distance is computed, no comparison runs, no main index is set, no point pair is constructed and no point pairs with main index record is returned against caller substitutes or production values, apart from the wording inside the stables helper itself. The following-bound wording records only that the landmarks helper from :2042 onward stays unexecuted in this slice.
+# Failed-template decision: the failed template keeps only the city_present presence scalar registered to the consultation point with empty actions, reachable solely on the single documented receiver closure above (an absent or non-dictionary city_in at the literal city position read point in the first stable pair at :2039 with bad_field_out recorded as city_in), following the batch 369 chain pattern and the batch 348 and batch 349 failed-template shapes; the sole other failure-shaped return is the no_record branch for a non-dictionary caller record. No production read or write on stables, landmarks, circ, cityIcon, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name beyond recorded caller data occurs, and nothing from the landmarks helper at :2042 onward is included. The sole documented deviation is the single receiver closure at :2039, a point where no caller value is consulted beyond presence and deep copy apart from the receiver point.
+ var failed385: Dictionary = {}
+ failed385["branch"] = "stables_failed"
+ failed385["ok"] = true
+ failed385["result"] = false
+ failed385["decl_wording"] = null
+ failed385["firstpair_wording"] = null
+ failed385["city_present"] = null
+ failed385["city_in"] = null
+ failed385["cx_present"] = null
+ failed385["cx_in"] = null
+ failed385["cz_present"] = null
+ failed385["cz_in"] = null
+ failed385["datum_first_out"] = null
+ failed385["secondpair_wording"] = null
+ failed385["datum_second_out"] = null
+ failed385["maininit_wording"] = null
+ failed385["datum_main0_out"] = null
+ failed385["search_wording"] = null
+ failed385["horses_present"] = null
+ failed385["horses_in"] = null
+ failed385["find_wording"] = null
+ failed385["horse_present"] = null
+ failed385["horse_in"] = null
+ failed385["dist1_wording"] = null
+ failed385["hx_present"] = null
+ failed385["hx_in"] = null
+ failed385["hz_present"] = null
+ failed385["hz_in"] = null
+ failed385["dist2_wording"] = null
+ failed385["mainset_wording"] = null
+ failed385["datum_main1_out"] = null
+ failed385["pairret_wording"] = null
+ failed385["next_wording"] = null
+ failed385["bad_field_out"] = null
+ failed385["actions"] = []
+ if typeof(rec385) != TYPE_DICTIONARY:
+  var nr385: Dictionary = failed385.duplicate(true)
+  nr385["ok"] = false
+  nr385["branch"] = "no_record"
+  return nr385
+ var rd385: Dictionary = rec385 as Dictionary
+ var pres385: Dictionary = {}
+ var out385: Dictionary = failed385.duplicate(true)
+ out385["branch"] = "stables_recorded"
+ out385["result"] = true
+ out385["ok"] = true
+ var acts385: Array = []
+ out385["decl_wording"] = "stables helper declaration wording only at part-002:2039-2041; the stables binding is never executed against production values and no binding substitute is taken for it"
+ acts385.append("decl_wording")
+ out385["firstpair_wording"] = "first stable pair wording only at the literal first stable pair point; the city position first and second fields and the pair offsets stay wording only and no stable point is computed"
+ acts385.append("firstpair_wording")
+ var citypres385: bool = rd385.has("city_in")
+ pres385["city_present"] = citypres385
+ out385["city_present"] = citypres385
+ acts385.append("city_present")
+ if not citypres385:
+  var fm385: Dictionary = _stables_fail_v385(failed385, pres385)
+  fm385["bad_field_out"] = "city_in"
+  return fm385
+ if typeof(rd385["city_in"]) != TYPE_DICTIONARY:
+  var fm385b: Dictionary = _stables_fail_v385(failed385, pres385)
+  fm385b["bad_field_out"] = "city_in"
+  return fm385b
+ var city385: Dictionary = rd385["city_in"] as Dictionary
+ out385["city_in"] = _stables_copy_v385(city385)
+ acts385.append("city_in")
+ var cxpres385: bool = false
+ var cxval385 = null
+ if typeof(city385) == TYPE_DICTIONARY:
+  var city385d: Dictionary = city385 as Dictionary
+  cxpres385 = city385d.has("x")
+  if cxpres385:
+   cxval385 = _stables_copy_v385(city385d["x"])
+ out385["cx_present"] = cxpres385
+ acts385.append("cx_present")
+ out385["cx_in"] = cxval385
+ acts385.append("cx_in")
+ var czpres385: bool = false
+ var czval385 = null
+ if typeof(city385) == TYPE_DICTIONARY:
+  var city385e: Dictionary = city385 as Dictionary
+  czpres385 = city385e.has("z")
+  if czpres385:
+   czval385 = _stables_copy_v385(city385e["z"])
+ out385["cz_present"] = czpres385
+ acts385.append("cz_present")
+ out385["cz_in"] = czval385
+ acts385.append("cz_in")
+ out385["datum_first_out"] = [-40, 128]
+ acts385.append("datum_first_out")
+ out385["secondpair_wording"] = "second stable pair wording only at the literal second stable pair point; the repeated city position fields and the pair offsets stay wording only and no stable point is computed"
+ acts385.append("secondpair_wording")
+ out385["datum_second_out"] = [40, 128]
+ acts385.append("datum_second_out")
+ out385["maininit_wording"] = "main index initialisation wording only at the literal main index initialisation point; no production main index is set apart from the literal zero recorded as data only there"
+ acts385.append("maininit_wording")
+ out385["datum_main0_out"] = 0
+ acts385.append("datum_main0_out")
+ out385["search_wording"] = "horse list search wording only at the literal horse list read point inside the guarded try step; the window V19 list chain stays wording only and no production horse list is read"
+ acts385.append("search_wording")
+ var horsespres385: bool = rd385.has("horses_in")
+ var horsesval385 = null
+ if horsespres385:
+  horsesval385 = _stables_copy_v385(rd385["horses_in"])
+ out385["horses_present"] = horsespres385
+ acts385.append("horses_present")
+ out385["horses_in"] = horsesval385
+ acts385.append("horses_in")
+ out385["find_wording"] = "find step wording only at the literal find step; the unowned predicate and the first element fallback stay wording only and no production horse is found"
+ acts385.append("find_wording")
+ var horsepres385: bool = rd385.has("horse_in")
+ var horseval385 = null
+ if horsepres385:
+  horseval385 = _stables_copy_v385(rd385["horse_in"])
+ out385["horse_present"] = horsepres385
+ acts385.append("horse_present")
+ out385["horse_in"] = horseval385
+ acts385.append("horse_in")
+ out385["dist1_wording"] = "first distance comparison wording only at the literal first distance step; the horse position fields and the second stable pair stay wording only and no distance is computed"
+ acts385.append("dist1_wording")
+ var hd385: Dictionary = {}
+ if horsepres385 and typeof(horseval385) == TYPE_DICTIONARY:
+  hd385 = horseval385 as Dictionary
+ var hxpres385: bool = hd385.has("x")
+ var hxval385 = null
+ if hxpres385:
+  hxval385 = _stables_copy_v385(hd385["x"])
+ out385["hx_present"] = hxpres385
+ acts385.append("hx_present")
+ out385["hx_in"] = hxval385
+ acts385.append("hx_in")
+ var hzpres385: bool = hd385.has("z")
+ var hzval385 = null
+ if hzpres385:
+  hzval385 = _stables_copy_v385(hd385["z"])
+ out385["hz_present"] = hzpres385
+ acts385.append("hz_present")
+ out385["hz_in"] = hzval385
+ acts385.append("hz_in")
+ out385["dist2_wording"] = "second distance comparison wording only at the literal second distance step; the repeated horse position fields and the first stable pair stay wording only and no distance is computed and no comparison runs"
+ acts385.append("dist2_wording")
+ out385["mainset_wording"] = "main index assignment wording only at the literal main index assignment point; no production main index is set apart from the literal one recorded as data only there"
+ acts385.append("mainset_wording")
+ out385["datum_main1_out"] = 1
+ acts385.append("datum_main1_out")
+ out385["pairret_wording"] = "point pairs with main index return wording only at the literal return point; no stable point pair is constructed and no point pairs with main index record is returned against production values"
+ acts385.append("pairret_wording")
+ out385["next_wording"] = "following bound wording only; the landmarks helper at part-002:2042-2053 and circ from :2054 onward stay unexecuted in this slice and no landmarks helper, circ helper, cityIcon helper or city step is built or recorded"
+ acts385.append("next_wording")
+ out385["bad_field_out"] = null
+ out385["actions"] = acts385
+ return out385
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
