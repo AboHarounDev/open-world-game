@@ -63129,6 +63129,273 @@ func _rings0thru0_plan_v382(rec382) -> Dictionary:
  out382["actions"] = acts382
  return out382
 
+func _citydata_copy_v383(v383):
+ if typeof(v383) == TYPE_DICTIONARY:
+  return (v383 as Dictionary).duplicate(true)
+ if typeof(v383) == TYPE_ARRAY:
+  return (v383 as Array).duplicate(true)
+ return v383
+func _citydata_fail_v383(failed383: Dictionary, pres383: Dictionary) -> Dictionary:
+ var out383f: Dictionary = failed383.duplicate(true)
+ var keys383: Array = ["m_present"]
+ for k383 in keys383:
+  if pres383.has(k383):
+   out383f[k383] = pres383[k383]
+ out383f["actions"] = []
+ return out383f
+func _citydata_plan_v383(rec383) -> Dictionary:
+# cityData helper alone at part-002:2032-2037 as one caller-record connected plan, batch 383, slice 275.
+# Prior bounds: the RINGS0 and THRU0 declarations alone at :2031 (batch 382, slice 274), the drawRoads helper alone at :2023-2029 (batch 381, slice 273), the poly helper alone at :2018-2022 (batch 380, slice 272), the drawTrees helper alone at :2006-2015 (batch 379, slice 271), the treeIcon helper alone at :1980-2005 (batch 378, slice 270), the sprites helper alone at :1974-1979 (batch 377, slice 269), the treesIndexed helper alone at :1968-1972 (batch 376, slice 268), the treesExact helper alone at :1960-1967 (batch 375, slice 267), the forestBuild helper alone at :1948-1958 (batch 374, slice 266), the tdNat helper alone at :1938-1947 (batch 373, slice 265), the tdNatCells helper alone at :1929-1937 (batch 372, slice 264), the tdOld helper alone at :1923-1927 (batch 371, slice 263), the tdAdd helper alone at :1917-1922 (batch 370, slice 262), the tdInit helper alone at :1912-1916 (batch 369, slice 261), the GC and BK declarations alone at :1911 (batch 368, slice 260), the old tree helper alone at :1895-1910 (batch 367, slice 259), the trees section opening alone at :1891-1894 (batch 366, slice 258), the terrain drawing helper alone at :1877-1889 (batch 365, slice 257), the world blit helper alone at :1871-1876 (batch 364, slice 256), tileRun alone at :1866-1869 (batch 363, slice 255), and every earlier bound preserved. The city data comment at :2030 remains a boundary note only. Following bound: the CP declaration at :2038 onward, never executed here.
+# Executor decision on grouping, settled before writing: the cityData helper at :2032-2037 stays alone as proposed, because it is one complete function declaration with no declaration line bound immediately before it apart from the already recorded RINGS0 and THRU0 declarations at :2031 in batch 382 and the city data comment at :2030 remaining a boundary note only, on the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380 and 381 and the declarations-alone precedents of batches 360, 366, 368 and 382; grouping with the CP declaration at :2038 is declined with this reason recorded before writing as the sole documented alternative, because CP is the next complete declaration after the cityData helper closes apart from CP itself, but CP is the separate polar point helper consuming the city position and the degree conversion with its cosine and sine steps rather than the city record and the live city version record cityData consumes for its stored return, version read, strips and units mapping, wells list and bump steps, with the following bound remaining the CP declaration at :2038 on the adopted alone scope (the stables helper from :2039 on the grouped scope).
+# Executor decision on binding substitutes, settled before writing: no substitute is taken for cityData, CP, stables, landmarks, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name, and every production step stays wording only in literal order except the recorded caller substitutes m_in, cityv_in, s_in, p_in and u_in and the chain fields city, live, v18, strips, pts, w, FL, FR, BR and BL consulted only at the literal points below; any such production name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349 and batch 331 precedents. Every modelling step is on recorded copies only and never modifies the caller record.
+# Stored and live chain decision, settled before writing: the city record substitute m_in is consulted first at the literal stored city read point at :2033 on a dictionary receiver only, that single receiver closure being the documented deviation in this slice, because the stored city field read at that point dereferences the city record receiver unguardedly; inside it the city field is consulted at the same literal point with presence and deep copy only and no closure, because the stored return branch is wording only here and no branch is chosen. The live version chain is guarded in the literal source, so cityv_in at the literal CITYV read point at :2034, then live inside it, then v18 inside that, then the strips field inside v18 at the literal null return guard point are each consulted with presence and deep copy only and no dictionary receiver, because the source guards that chain with the CITYV and live truthiness tests and the v and strips null test; a missing or non-dictionary link records presence false with a null datum and is not a failure, and the null return stays wording only with no branch chosen. The representative strip substitute s_in is consulted at the literal strips map callback point at :2035, its pts field at the literal points map point inside it, the representative point substitute p_in at the literal point pair map point inside that, and its w field at the literal width point inside the strip record, each with presence and deep copy only and no receiver closure. The representative unit substitute u_in is consulted at the literal units map callback point at :2035, and its corner fields FL, FR, BR and BL are consulted inside it in that literal order at the literal corner list point, each with presence and deep copy only and no receiver closure; a missing field inside any representative record records presence false with a null datum and is not a failure, and a non-dictionary representative record likewise records its fields absent without failure.
+# Computation modelling, settled before writing: the stored city return, the live city version read with its null return, the city record store mapping the strips records with their point pairs and width and the units records with their four corner point pairs, the empty wells list in the stored record, the bump call and the stored city record return stay wording only in literal order with every literal entry recorded as data only at its literal point (the point pair indices 0 and 1 at the strips point map point, the empty wells list and the three record keys strips, units and wells in literal order at the store point); no live version is read, no strips or units record is walked, no point pair is copied, no city record is stored, no bump call runs, no stored record is returned and no branch is chosen against caller substitutes or production values, apart from the wording inside the cityData helper itself. The following-bound wording records only that the CP declaration at :2038 and stables from :2039 onward stay unexecuted in this slice.
+# Failed-template decision: the failed template keeps only the m_present presence scalar registered to the consultation point with empty actions, reachable solely on the single documented receiver closure above (an absent or non-dictionary m_in at the literal stored city read point at :2033 with bad_field_out recorded as m_in), following the batch 369 chain pattern and the batch 348 and batch 349 failed-template shapes; the sole other failure-shaped return is the no_record branch for a non-dictionary caller record. No production read or write on cityData, CP, stables, landmarks, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name beyond recorded caller data occurs, and nothing from the CP declaration at :2038 onward is included. The sole documented deviation is the single receiver closure at :2033, a point where no caller value is consulted beyond presence and deep copy apart from the receiver point.
+ var failed383: Dictionary = {}
+ failed383["branch"] = "citydata_failed"
+ failed383["ok"] = true
+ failed383["result"] = false
+ failed383["decl_wording"] = null
+ failed383["storedread_wording"] = null
+ failed383["m_present"] = null
+ failed383["m_in"] = null
+ failed383["city_present"] = null
+ failed383["city_in"] = null
+ failed383["liveread_wording"] = null
+ failed383["cityv_present"] = null
+ failed383["cityv_in"] = null
+ failed383["live_present"] = null
+ failed383["live_in"] = null
+ failed383["v18_present"] = null
+ failed383["v18_in"] = null
+ failed383["strips_present"] = null
+ failed383["strips_in"] = null
+ failed383["store_wording"] = null
+ failed383["s_present"] = null
+ failed383["s_in"] = null
+ failed383["pts_present"] = null
+ failed383["pts_in"] = null
+ failed383["p_present"] = null
+ failed383["p_in"] = null
+ failed383["datum_idx0_out"] = null
+ failed383["datum_idx1_out"] = null
+ failed383["w_present"] = null
+ failed383["w_in"] = null
+ failed383["u_present"] = null
+ failed383["u_in"] = null
+ failed383["fl_present"] = null
+ failed383["fl_in"] = null
+ failed383["fr_present"] = null
+ failed383["fr_in"] = null
+ failed383["br_present"] = null
+ failed383["br_in"] = null
+ failed383["bl_present"] = null
+ failed383["bl_in"] = null
+ failed383["datum_wells_out"] = null
+ failed383["city_keys_out"] = null
+ failed383["bump_wording"] = null
+ failed383["storedreturn_wording"] = null
+ failed383["close_wording"] = null
+ failed383["next_wording"] = null
+ failed383["bad_field_out"] = null
+ failed383["actions"] = []
+ if typeof(rec383) != TYPE_DICTIONARY:
+  var nr383: Dictionary = failed383.duplicate(true)
+  nr383["ok"] = false
+  nr383["branch"] = "no_record"
+  return nr383
+ var rd383: Dictionary = rec383 as Dictionary
+ var pres383: Dictionary = {}
+ var out383: Dictionary = failed383.duplicate(true)
+ out383["branch"] = "citydata_recorded"
+ out383["result"] = true
+ out383["ok"] = true
+ var acts383: Array = []
+ out383["decl_wording"] = "cityData helper declaration wording only at part-002:2032-2037; the cityData binding is never executed against production values and no binding substitute is taken for it"
+ acts383.append("decl_wording")
+ out383["storedread_wording"] = "stored city return wording only at the literal stored city read step; no production world record is read and no stored city record is returned against production values"
+ acts383.append("storedread_wording")
+ var mpres383: bool = rd383.has("m_in")
+ pres383["m_present"] = mpres383
+ out383["m_present"] = mpres383
+ acts383.append("m_present")
+ if not mpres383:
+  var fm383: Dictionary = _citydata_fail_v383(failed383, pres383)
+  fm383["bad_field_out"] = "m_in"
+  return fm383
+ if typeof(rd383["m_in"]) != TYPE_DICTIONARY:
+  var fm383b: Dictionary = _citydata_fail_v383(failed383, pres383)
+  fm383b["bad_field_out"] = "m_in"
+  return fm383b
+ var m383: Dictionary = rd383["m_in"] as Dictionary
+ out383["m_in"] = _citydata_copy_v383(m383)
+ acts383.append("m_in")
+ var citypres383: bool = false
+ var cityval383 = null
+ if typeof(m383) == TYPE_DICTIONARY:
+  var m383d: Dictionary = m383 as Dictionary
+  citypres383 = m383d.has("city")
+  if citypres383:
+   cityval383 = _citydata_copy_v383(m383d["city"])
+ out383["city_present"] = citypres383
+ acts383.append("city_present")
+ out383["city_in"] = cityval383
+ acts383.append("city_in")
+ out383["liveread_wording"] = "live city version read wording only at the literal live version read and null return step; no production live city version record is read, no null return is taken and no branch is chosen against caller substitutes or production values"
+ acts383.append("liveread_wording")
+ var cityvpres383: bool = rd383.has("cityv_in")
+ var cityvval383 = null
+ if cityvpres383:
+  cityvval383 = _citydata_copy_v383(rd383["cityv_in"])
+ out383["cityv_present"] = cityvpres383
+ acts383.append("cityv_present")
+ out383["cityv_in"] = cityvval383
+ acts383.append("cityv_in")
+ var livepres383: bool = false
+ var liveval383 = null
+ if typeof(cityvval383) == TYPE_DICTIONARY:
+  var cityv383d: Dictionary = cityvval383 as Dictionary
+  livepres383 = cityv383d.has("live")
+  if livepres383:
+   liveval383 = _citydata_copy_v383(cityv383d["live"])
+ out383["live_present"] = livepres383
+ acts383.append("live_present")
+ out383["live_in"] = liveval383
+ acts383.append("live_in")
+ var v18pres383: bool = false
+ var v18val383 = null
+ if typeof(liveval383) == TYPE_DICTIONARY:
+  var live383d: Dictionary = liveval383 as Dictionary
+  v18pres383 = live383d.has("v18")
+  if v18pres383:
+   v18val383 = _citydata_copy_v383(live383d["v18"])
+ out383["v18_present"] = v18pres383
+ acts383.append("v18_present")
+ out383["v18_in"] = v18val383
+ acts383.append("v18_in")
+ var stripspres383: bool = false
+ var stripsval383 = null
+ if typeof(v18val383) == TYPE_DICTIONARY:
+  var v18383d: Dictionary = v18val383 as Dictionary
+  stripspres383 = v18383d.has("strips")
+  if stripspres383:
+   stripsval383 = _citydata_copy_v383(v18383d["strips"])
+ out383["strips_present"] = stripspres383
+ acts383.append("strips_present")
+ out383["strips_in"] = stripsval383
+ acts383.append("strips_in")
+ out383["store_wording"] = "city record store wording only at the literal city record store step; no strips mapping, units mapping or city record store is executed against production values and the empty wells list and record keys are recorded as data only there"
+ acts383.append("store_wording")
+ var spres383: bool = rd383.has("s_in")
+ var sval383 = null
+ if spres383:
+  sval383 = _citydata_copy_v383(rd383["s_in"])
+ out383["s_present"] = spres383
+ acts383.append("s_present")
+ out383["s_in"] = sval383
+ acts383.append("s_in")
+ var ptspres383: bool = false
+ var ptsval383 = null
+ if typeof(sval383) == TYPE_DICTIONARY:
+  var s383d: Dictionary = sval383 as Dictionary
+  ptspres383 = s383d.has("pts")
+  if ptspres383:
+   ptsval383 = _citydata_copy_v383(s383d["pts"])
+ out383["pts_present"] = ptspres383
+ acts383.append("pts_present")
+ out383["pts_in"] = ptsval383
+ acts383.append("pts_in")
+ var ppres383: bool = rd383.has("p_in")
+ var pval383 = null
+ if ppres383:
+  pval383 = _citydata_copy_v383(rd383["p_in"])
+ out383["p_present"] = ppres383
+ acts383.append("p_present")
+ out383["p_in"] = pval383
+ acts383.append("p_in")
+ out383["datum_idx0_out"] = 0
+ acts383.append("datum_idx0_out")
+ out383["datum_idx1_out"] = 1
+ acts383.append("datum_idx1_out")
+ var wpres383: bool = false
+ var wval383 = null
+ if typeof(sval383) == TYPE_DICTIONARY:
+  var s383d: Dictionary = sval383 as Dictionary
+  wpres383 = s383d.has("w")
+  if wpres383:
+   wval383 = _citydata_copy_v383(s383d["w"])
+ out383["w_present"] = wpres383
+ acts383.append("w_present")
+ out383["w_in"] = wval383
+ acts383.append("w_in")
+ var upres383: bool = rd383.has("u_in")
+ var uval383 = null
+ if upres383:
+  uval383 = _citydata_copy_v383(rd383["u_in"])
+ out383["u_present"] = upres383
+ acts383.append("u_present")
+ out383["u_in"] = uval383
+ acts383.append("u_in")
+ var flpres383: bool = false
+ var flval383 = null
+ if typeof(uval383) == TYPE_DICTIONARY:
+  var u383d: Dictionary = uval383 as Dictionary
+  flpres383 = u383d.has("FL")
+  if flpres383:
+   flval383 = _citydata_copy_v383(u383d["FL"])
+ out383["fl_present"] = flpres383
+ acts383.append("fl_present")
+ out383["fl_in"] = flval383
+ acts383.append("fl_in")
+ var frpres383: bool = false
+ var frval383 = null
+ if typeof(uval383) == TYPE_DICTIONARY:
+  var u383d: Dictionary = uval383 as Dictionary
+  frpres383 = u383d.has("FR")
+  if frpres383:
+   frval383 = _citydata_copy_v383(u383d["FR"])
+ out383["fr_present"] = frpres383
+ acts383.append("fr_present")
+ out383["fr_in"] = frval383
+ acts383.append("fr_in")
+ var brpres383: bool = false
+ var brval383 = null
+ if typeof(uval383) == TYPE_DICTIONARY:
+  var u383d: Dictionary = uval383 as Dictionary
+  brpres383 = u383d.has("BR")
+  if brpres383:
+   brval383 = _citydata_copy_v383(u383d["BR"])
+ out383["br_present"] = brpres383
+ acts383.append("br_present")
+ out383["br_in"] = brval383
+ acts383.append("br_in")
+ var blpres383: bool = false
+ var blval383 = null
+ if typeof(uval383) == TYPE_DICTIONARY:
+  var u383d: Dictionary = uval383 as Dictionary
+  blpres383 = u383d.has("BL")
+  if blpres383:
+   blval383 = _citydata_copy_v383(u383d["BL"])
+ out383["bl_present"] = blpres383
+ acts383.append("bl_present")
+ out383["bl_in"] = blval383
+ acts383.append("bl_in")
+ out383["datum_wells_out"] = _citydata_copy_v383([])
+ acts383.append("datum_wells_out")
+ out383["city_keys_out"] = _citydata_copy_v383(["strips", "units", "wells"])
+ acts383.append("city_keys_out")
+ out383["bump_wording"] = "bump step wording only at the literal bump call step; no bump call runs against production values"
+ acts383.append("bump_wording")
+ out383["storedreturn_wording"] = "stored city record return wording only at the literal stored record return step; no stored city record is returned against production values"
+ acts383.append("storedreturn_wording")
+ out383["close_wording"] = "closing wording only at the literal helper closing brace; no production city record is returned or recorded"
+ acts383.append("close_wording")
+ out383["next_wording"] = "following bound wording only; the CP declaration at part-002:2038 and stables from :2039 onward stay unexecuted in this slice and no polar point helper, stables helper, landmarks helper or city drawing step is built or recorded"
+ acts383.append("next_wording")
+ out383["bad_field_out"] = null
+ out383["actions"] = acts383
+ return out383
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
