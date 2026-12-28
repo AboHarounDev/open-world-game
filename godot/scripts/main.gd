@@ -67596,6 +67596,92 @@ func _mmgen_plan_v402(rec402) -> Dictionary:
  out402["bad_field_out"] = null
  out402["actions"] = acts402
  return out402
+func _mmensure_copy_v403(v403):
+ if typeof(v403) == TYPE_DICTIONARY:
+  return (v403 as Dictionary).duplicate(true)
+ if typeof(v403) == TYPE_ARRAY:
+  return (v403 as Array).duplicate(true)
+ return v403
+func _mmensure_plan_v403(rec403) -> Dictionary:
+# mmEnsure helper alone at part-002:2201-2210 as one caller-record connected plan, batch 403, slice 295.
+# Prior bounds: the mmGen generator alone at :2189-2200 (batch 402, slice 294), the MB declaration alone at :2188 (batch 401, slice 293), the view helper alone at :2182-2185 (batch 400, slice 292), the drawWorld helper alone at :2171-2181 (batch 399, slice 291), the kash helper alone at :2168 (batch 398, slice 290), the NJ declaration alone at :2167 (batch 397, slice 289), the placeLabels helper alone at :2147-2166 (batch 396, slice 288), the drawVillages helper alone at :2136-2145 (batch 395, slice 287), the vilIcon helper alone at :2130-2135 (batch 394, slice 286), the drawCity helper alone at :2086-2129 (batch 393, slice 285), the lmIcon helper alone at :2074-2085 (batch 392, slice 284), the badge helper alone at :2073 (batch 391, slice 283), the horseHead helper alone at :2066-2072 (batch 390, slice 282), the domeIcon helper alone at :2061-2065 (batch 389, slice 281), the cityIcon helper alone at :2055-2060 (batch 388, slice 280), the circ helper alone at :2054 (batch 387, slice 279), the landmarks helper alone at :2042-2053 (batch 386, slice 278), the stables helper alone at :2039-2041 (batch 385, slice 277), the CP declaration alone at :2038 (batch 384, slice 276), the cityData helper alone at :2032-2037 (batch 383, slice 275), the RINGS0 and THRU0 declarations alone at :2031 (batch 382, slice 274), the drawRoads helper alone at :2023-2029 (batch 381, slice 273), the poly helper alone at :2018-2022 (batch 380, slice 272), the drawTrees helper alone at :2006-2015 (batch 379, slice 271), the treeIcon helper alone at :1980-2005 (batch 378, slice 270), the sprites helper alone at :1974-1979 (batch 377, slice 269), the treesIndexed helper alone at :1968-1972 (batch 376, slice 268) and every earlier bound preserved. The blank line at :2186 and the minimap comment at :2187 remain prior bound notes only. Following bound: the mmOverlay helper from :2211 onward, never executed here.
+# Executor decision on grouping, settled before writing: the mmEnsure helper at :2201-2210 stays alone as proposed, because it is one complete function declaration spanning :2201-2210 with no declaration line bound immediately before it apart from the already recorded mmGen generator at :2189-2200 in batch 402 and the blank line at :2186 and the minimap comment at :2187 remaining prior bound notes only, on the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 398, 399, 400 and 402 and the declarations-alone precedents of batches 360, 366, 368, 382, 397 and 401; grouping with the mmOverlay helper at :2211-2220 is declined with this reason recorded before writing as the sole documented alternative, because mmOverlay is the next declaration after the mmEnsure helper closes apart from mmOverlay itself, but mmOverlay is the separate minimap overlay helper consuming the MB overlay fields, its width and device ratio arguments, its canvas creation and its gradient, ring, font and letter drawing steps rather than the end time argument, the mmC canvas, the panel record, the zoom table, the player record, the MB record and the world version that the mmEnsure helper consumes, with the following bound remaining the mmOverlay helper from :2211 on the adopted alone scope (the ownedHorse helper from :2221 on the grouped scope).
+# Executor decision on binding substitutes, settled before writing: no substitute is taken for mmEnsure, mmOverlay, ownedHorse, mmGen, MB, view, MMP, MMP_ZOOM, PL, M, drawWorld, terrNew, terrRun, toCanvas, treesExact, treesIndexed, kash, NJ, placeLabels, drawVillages, vilIcon, drawCity, lmIcon, badge, horseHead, domeIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, LIB, Math, Float32Array, Map, Object, CITY, CITYV, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, GOLD, GOLD_L, NAVY, INK, BROWN, FONT, HALO, SEA_FILL, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name, and every production step stays wording only in literal order except the recorded caller substitute tend_in consulted only at the literal point below; the production canvas lookup, MMP, MMP_ZOOM, MB, PL, M, Math, mmGen, Object and now names at their points stay wording only with no call run and no receiver read, and any such production name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349, batch 331, batch 360, batch 366, batch 368, batch 382 and batch 397 precedents and the batch 400 view and batch 402 mmGen precedents for presence-only parameter substitutes. Every modelling step is on recorded copies only and never modifies the caller record.
+# Argument modelling, settled before writing: tend_in is consulted at the literal time budget comparison point at :2208, by presence and deep copy only with no shape, numeric or finiteness rule and with no receiver closure settled in this slice, because the literal body only reads the end time value in that single comparison inside the stepping loop and never dereferences it as a receiver and never calls it, following the batch 400 view and batch 402 mmGen precedents; the end time argument is mentioned at no other point in the body. A missing tend_in record records presence false with a null datum and is not a failure, and no branch is chosen: the canvas guard, the need condition, the generator creation guard, the generator presence guard, the sync condition, the done branch and the time budget break stay modelled as wording only in literal order and none is selected against caller substitutes or production values.
+# Computation modelling, settled before writing: the mmEnsure declaration with its parameter name recorded as data only, the canvas lookup and early return guard at :2202, the derivations at :2203 with the half size factor literal recorded as data only, the need condition at :2204 with the need factor literal recorded as data only, the generator creation guard at :2205, the generator presence guard at :2206, the sync condition at :2207, the stepping loop at :2208, the presence guard close at :2209, the helper close at :2210 and the following bound stay wording only in literal order; no canvas is looked up, no early return is taken, no derivation is computed, no need or sync condition is evaluated, no generator is created or stepped, no record is assigned and no time budget is checked against production values, apart from the wording inside the mmEnsure helper itself. The following-bound wording records only that the mmOverlay helper from :2211 onward stays unexecuted in this slice.
+# Failed-template decision: with the caller substitute above taken by presence and deep copy only and no documented receiver closure settled, there is no fail-closed consultation point in this scope, so the failed template is kept only as the base copied for the no-record branch, with its presence scalar staying null there, bad_field_out staying null on the recorded path, empty actions on the no-record return, and the sole failure-shaped return is the no_record branch for a non-dictionary caller record, following the batch 400 no-closure base pattern, the batch 402 presence-only generator pattern, the batch 401 no-substitute declarations-alone pattern and the batch 348 and batch 349 failed-template shapes. No production read or write on mmEnsure, mmOverlay, ownedHorse, mmGen, MB, view, MMP, MMP_ZOOM, PL, M, drawWorld, terrNew, terrRun, toCanvas, treesExact, treesIndexed, kash, NJ, placeLabels, drawVillages, vilIcon, drawCity, lmIcon, badge, horseHead, domeIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, LIB, Math, Float32Array, Map, Object, CITY, CITYV, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, GOLD, GOLD_L, NAVY, INK, BROWN, FONT, HALO, SEA_FILL, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name beyond recorded caller data occurs, and nothing from the mmOverlay helper at :2211 onward is included. The sole documented deviation is none at any consultation point, because no caller value is dereferenced or called beyond presence and deep copy.
+ var failed403: Dictionary = {}
+ failed403["branch"] = "mmensure_failed"
+ failed403["ok"] = true
+ failed403["result"] = false
+ failed403["decl_wording"] = null
+ failed403["datum_param_names_out"] = null
+ failed403["canvaslookup_wording"] = null
+ failed403["deriv_wording"] = null
+ failed403["datum_h_factor_out"] = null
+ failed403["needcond_wording"] = null
+ failed403["datum_need_h_factor_out"] = null
+ failed403["gencreate_wording"] = null
+ failed403["genpresence_wording"] = null
+ failed403["synccond_wording"] = null
+ failed403["stepping_wording"] = null
+ failed403["tend_present"] = null
+ failed403["tend_in"] = null
+ failed403["genclose_wording"] = null
+ failed403["end_wording"] = null
+ failed403["next_wording"] = null
+ failed403["bad_field_out"] = null
+ failed403["actions"] = []
+ if typeof(rec403) != TYPE_DICTIONARY:
+  var nr403: Dictionary = failed403.duplicate(true)
+  nr403["ok"] = false
+  nr403["branch"] = "no_record"
+  return nr403
+ var rd403: Dictionary = rec403 as Dictionary
+ var out403: Dictionary = failed403.duplicate(true)
+ out403["branch"] = "mmensure_recorded"
+ out403["result"] = true
+ out403["ok"] = true
+ var acts403: Array = []
+ out403["decl_wording"] = "mmEnsure helper declaration wording only at part-002:2201-2210; the mmEnsure helper binding is never executed against production values and no binding substitute is taken for it"
+ acts403.append("decl_wording")
+ out403["datum_param_names_out"] = _mmensure_copy_v403(["tEnd"])
+ acts403.append("datum_param_names_out")
+ out403["canvaslookup_wording"] = "canvas lookup and early return guard wording only at the literal canvas lookup point at :2202; the production canvas lookup name and the production MMP, MMP_ZOOM, MB, PL and M names stay wording only with no canvas looked up, no early return taken and no canvas width read against production values"
+ acts403.append("canvaslookup_wording")
+ out403["deriv_wording"] = "derivations wording only at the literal derivations point at :2203; the canvas width, panel zoom index and zoom table half size derivations stay wording only with no derivation computed against caller substitutes or production values and the local derivation names stay wording only apart from the recorded half size factor data point"
+ acts403.append("deriv_wording")
+ out403["datum_h_factor_out"] = 1.35
+ acts403.append("datum_h_factor_out")
+ out403["needcond_wording"] = "need condition wording only at the literal need condition point at :2204; the production MB tile, zoom index, panel width, centre, version and generator fields, the player centre and the world version stay wording only with no need condition evaluated and no branch chosen against caller substitutes or production values apart from the recorded need factor data point"
+ acts403.append("needcond_wording")
+ out403["datum_need_h_factor_out"] = 0.22
+ acts403.append("datum_need_h_factor_out")
+ out403["gencreate_wording"] = "generator creation guard wording only at the literal generator creation point at :2205; the production mmGen name and the production MB generator field stay wording only with no generator created and no guard branch chosen against caller substitutes or production values"
+ acts403.append("gencreate_wording")
+ out403["genpresence_wording"] = "generator presence guard wording only at the literal generator presence point at :2206; the production MB generator field stays wording only with no presence guard evaluated and no branch entered against production values"
+ acts403.append("genpresence_wording")
+ out403["synccond_wording"] = "sync condition wording only at the literal sync condition point at :2207; the production MB tile, zoom index and panel width fields stay wording only with no sync condition evaluated and no branch chosen against production values"
+ acts403.append("synccond_wording")
+ out403["stepping_wording"] = "generator stepping loop wording only at the literal stepping loop point at :2208; the production MB generator stepping, the done record assignment, the generator clearing and the time budget break stay wording only with no generator stepped, no record assigned and no time budget checked against production values apart from the tend_in substitute consulted at the time budget comparison point in this loop"
+ acts403.append("stepping_wording")
+ var tendpres403: bool = rd403.has("tend_in")
+ var tendval403 = null
+ if tendpres403:
+  tendval403 = _mmensure_copy_v403(rd403["tend_in"])
+ out403["tend_present"] = tendpres403
+ acts403.append("tend_present")
+ out403["tend_in"] = tendval403
+ acts403.append("tend_in")
+ out403["genclose_wording"] = "generator presence close wording only at the literal presence guard close point at :2209; the presence guard end stays wording only and no stepping result is produced against production values beyond the recorded data in this slice"
+ acts403.append("genclose_wording")
+ out403["end_wording"] = "helper end wording only at the literal helper close point at :2210; the mmEnsure helper end stays wording only and nothing from the mmOverlay helper at :2211 onward is included"
+ acts403.append("end_wording")
+ out403["next_wording"] = "following bound wording only; the mmOverlay helper from part-002:2211 onward stays unexecuted in this slice and no overlay step, owned horse step or tile generation is built or recorded"
+ acts403.append("next_wording")
+ out403["bad_field_out"] = null
+ out403["actions"] = acts403
+ return out403
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
