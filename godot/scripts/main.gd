@@ -69395,6 +69395,103 @@ func _wmtick_plan_v417(rec417) -> Dictionary:
  out417["bad_field_out"] = null
  out417["actions"] = acts417
  return out417
+func _zoomat_copy_v418(v418):
+ if typeof(v418) == TYPE_DICTIONARY:
+  return (v418 as Dictionary).duplicate(true)
+ if typeof(v418) == TYPE_ARRAY:
+  return (v418 as Array).duplicate(true)
+ return v418
+func _zoomat_plan_v418(rec418) -> Dictionary:
+# zoomAt function alone at part-002:2315-2316 as one caller-record connected plan, batch 418, slice 310.
+# Prior bounds: the wmTick function alone at :2309-2314 (batch 417, slice 309), the wmDraw function alone at :2296-2308 (batch 416, slice 308), the scaleBar function alone at :2287-2295 (batch 415, slice 307), the compass function alone at :2271-2286 (batch 414, slice 306), the wmRender function alone at :2262-2270 (batch 413, slice 305), the wmLayout function alone at :2253-2261 (batch 412, slice 304), the clampView function alone at :2249-2252 (batch 411, slice 303), the fitView function alone at :2248 (batch 410, slice 302), the WV declaration alone at :2247 (batch 409, slice 301), the mmDraw function alone at :2231-2244 (batch 408, slice 300), the horseMark helper alone at :2230 (batch 407, slice 299), the playerArrow helper alone at :2222-2229 (batch 406, slice 298), the ownedHorse helper alone at :2221 (batch 405, slice 297), the mmOverlay helper alone at :2211-2220 (batch 404, slice 296), the mmEnsure helper alone at :2201-2210 (batch 403, slice 295), the mmGen generator alone at :2189-2200 (batch 402, slice 294), the MB declaration alone at :2188 (batch 401, slice 293), the view helper alone at :2182-2185 (batch 400, slice 292), the drawWorld helper alone at :2171-2181 (batch 399, slice 291), the kash helper alone at :2168 (batch 398, slice 290), the NJ declaration alone at :2167 (batch 397, slice 289), the placeLabels helper alone at :2147-2166 (batch 396, slice 288), the drawVillages helper alone at :2136-2145 (batch 395, slice 287), the vilIcon helper alone at :2130-2135 (batch 394, slice 286), the drawCity helper alone at :2086-2129 (batch 393, slice 285), the lmIcon helper alone at :2074-2085 (batch 392, slice 284), the badge helper alone at :2073 (batch 391, slice 283), the horseHead helper alone at :2066-2072 (batch 390, slice 282), the domeIcon helper alone at :2061-2065 (batch 389, slice 281), the cityIcon helper alone at :2055-2060 (batch 388, slice 280), the circ helper alone at :2054 (batch 387, slice 279), the landmarks helper alone at :2042-2053 (batch 386, slice 278), the stables helper alone at :2039-2041 (batch 385, slice 277), the CP declaration alone at :2038 (batch 384, slice 276), the cityData helper alone at :2032-2037 (batch 383, slice 275), the treesIndexed helper alone at :1968-1972 (batch 376, slice 268) and every earlier bound preserved. The blank line at :2245 and the world map comment at :2246 remain prior bound notes only, with the WV declaration at :2247 in batch 409, the fitView function at :2248 in batch 410, the clampView function at :2249-2252 in batch 411, the wmLayout function at :2253-2261 in batch 412, the wmRender function at :2262-2270 in batch 413, the compass function at :2271-2286 in batch 414, the scaleBar function at :2287-2295 in batch 415, the wmDraw function at :2296-2308 in batch 416 and the wmTick function at :2309-2314 in batch 417 already recorded between those notes and this function. Following bound: the wmUI function from :2317 onward, never executed here.
+# Executor decision on grouping, settled before writing: the zoomAt function at :2315-2316 stays alone as proposed, because it is one complete function declaration spanning :2315-2316 with no declaration line bound immediately before it apart from the already recorded wmTick function at :2309-2314 in batch 417, with the blank line at :2245 and the world map comment at :2246 remaining prior bound notes only, on the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 398, 399, 400, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416 and 417 and the declarations-alone precedents of batches 360, 366, 368, 382, 397, 401 and 409; grouping with the wmUI function at :2317-2355 is declined with this reason recorded before writing as the sole documented alternative, because wmUI is the next declaration after the zoomAt function closes apart from wmUI itself, but wmUI is the separate interface builder consuming the already-built guard, the style element creation and its text, the legend and button construction, the pointer and wheel handlers and the double-tap zoom handling, rather than the current scale clamp against its minimum and maximum, the inner size derivations, the focus point derivations, the centre and scale assignments and the clamp call that zoomAt holds, with the following bound remaining the wmUI function from :2317 on the adopted alone scope (the open function from :2356 on the grouped scope).
+# Executor decision on binding substitutes, settled before writing: no substitute is taken for zoomAt, wmUI, open, wmTick, wmDraw, scaleBar, compass, wmRender, wmLayout, clampView, fitView, WV, mmDraw, horseMark, playerArrow, ownedHorse, mmOverlay, mmEnsure, mmGen, MB, MMP, MMP_ZOOM, PL, M, Math, Object, now, document, SEA_FILL, GOLD_L, FONT, HALO, window, V19, view, Map, CFG, cl, WM, devicePixelRatio, innerWidth, innerHeight, drawWorld, treesExact, treesIndexed or any exported name, and every production step stays wording only in literal order except the recorded caller substitutes f_in, sx_in and sy_in consulted only at the literal points below; any such production name and any local name without a caller suffix (f, sx, sy, b, ns, W, H, wx, wz) and any unapproved caller-shaped name (wv_in, wm_in, s_in, b_in, ns_in, cx_in, cz_in, wx_in, wz_in, min_in, max_in, cl_in, factor_in) in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, following the batch 410 fitView precedent, the batch 417 wmTick precedent, the batch 400 view precedent and the batch 414 compass precedent for every argument name, and the batch 401, batch 405, batch 408, batch 409, batch 411, batch 412, batch 413 and batch 416 no-substitute precedents for every non-argument name. No receiver closure is settled in this slice and the sole documented deviation is none at any consultation point, because no substitute is taken for WV, cl, innerWidth, innerHeight or clampView: the current scale read, the clamped new scale derivation, the inner size reads, the focus derivations, the centre and scale assignments and the clamp call all stay wording only and are never modelled on a caller receiver, and no argument substitute is dereferenced or called in the literal body.
+# Argument modelling, settled before writing: f_in is consulted first at the literal current-scale product point at :2315, sx_in is consulted next at the literal first focus point at :2316 and sy_in is consulted next at the literal second focus point at :2316, each by presence and deep copy only with no shape, numeric or finiteness rule and with no receiver closure, because the literal body only reads the three argument values arithmetically in the product and focus derivations and never dereferences a property on them or calls a method on them, following the batch 410 fitView precedent and the batch 417 wmTick precedent; every repeated argument mention stays wording only apart from the substitutes consulted at those first points, an absent substitute records presence false with a null datum and is not a failure, and every modelling step is on recorded data only and never modifies the caller record.
+# Computation modelling, settled before writing: the zoomAt declaration at :2315 with its parameter names f, sx and sy recorded as data only, the current scale and clamped new scale derivations wording only at :2315 with the initial-scale factor 0.85 recorded as data only and f_in consulted at its literal point by presence and deep copy only, the inner size derivations wording only at :2315, the focus point derivations wording only at :2316 with sx_in and sy_in consulted at their literal points by presence and deep copy only, the centre and scale assignments wording only at :2316, the clamp call wording only at :2316, the function close at :2316, the blank line and world map comment bound notes at :2245-2246 and the following bound stay wording only in literal order; no scale is read or clamped, no inner size is read, no focus point is derived, no centre or scale is assigned and no clamp runs, and no factor, focus point, current scale, initial scale, maximum scale, inner size, focus world point, centre or scale value is computed or invented outside the recorded data. The following-bound wording records only that the wmUI function from :2317 onward stays unexecuted in this slice.
+# Failed-template decision: with the caller substitutes above taken by presence and deep copy only and no documented receiver closure settled, there is no fail-closed consultation point in this scope, so the failed template is kept only as the base copied for the no-record branch, with its presence scalars staying null there, bad_field_out staying null on the recorded path, empty actions on the no-record return, and the sole failure-shaped return is the no_record branch for a non-dictionary caller record, following the batch 410 fitView pattern, the batch 417 wmTick pattern, the batch 414 compass pattern, the batch 400 no-closure base pattern, the batch 401, batch 405, batch 408, batch 409, batch 411, batch 412, batch 413 and batch 416 no-substitute patterns and the batch 348 and batch 349 failed-template shapes. No production read or write on zoomAt, wmUI, open, wmTick, wmDraw, scaleBar, compass, wmRender, wmLayout, clampView, fitView, WV, mmDraw, horseMark, playerArrow, ownedHorse, mmOverlay, mmEnsure, mmGen, MB, MMP, MMP_ZOOM, PL, M, Math, Object, now, document, SEA_FILL, GOLD_L, FONT, HALO, window, V19, view, Map, CFG, cl, WM, devicePixelRatio, innerWidth, innerHeight, drawWorld, treesExact, treesIndexed or any exported name beyond recorded literal data and the recorded argument substitutes occurs, and nothing from the wmUI function at :2317 onward is included apart from the bound notes at :2245-2246. The sole documented deviation is none at any consultation point, because the three argument values are consulted by presence and deep copy only and are never dereferenced or called.
+ var failed418: Dictionary = {}
+ failed418["branch"] = "zoomat_failed"
+ failed418["ok"] = true
+ failed418["result"] = false
+ failed418["decl_wording"] = null
+ failed418["datum_param_names_out"] = null
+ failed418["scale_wording"] = null
+ failed418["datum_s0_factor_out"] = null
+ failed418["f_present"] = null
+ failed418["f_in"] = null
+ failed418["inner_wording"] = null
+ failed418["focus_wording"] = null
+ failed418["sx_present"] = null
+ failed418["sx_in"] = null
+ failed418["sy_present"] = null
+ failed418["sy_in"] = null
+ failed418["assign_wording"] = null
+ failed418["clampcall_wording"] = null
+ failed418["end_wording"] = null
+ failed418["boundnotes_wording"] = null
+ failed418["next_wording"] = null
+ failed418["bad_field_out"] = null
+ failed418["actions"] = []
+ if typeof(rec418) != TYPE_DICTIONARY:
+  var nr418: Dictionary = failed418.duplicate(true)
+  nr418["ok"] = false
+  nr418["branch"] = "no_record"
+  return nr418
+ var rd418: Dictionary = rec418 as Dictionary
+ var out418: Dictionary = failed418.duplicate(true)
+ out418["branch"] = "zoomat_recorded"
+ out418["result"] = true
+ out418["ok"] = true
+ var acts418: Array = []
+ out418["decl_wording"] = "zoomAt function declaration wording only at part-002:2315-2316; the zoomAt binding is never executed against production values and no binding substitute is taken for it"
+ acts418.append("decl_wording")
+ out418["datum_param_names_out"] = _zoomat_copy_v418(["f", "sx", "sy"])
+ acts418.append("datum_param_names_out")
+ out418["scale_wording"] = "current scale and clamped new scale derivations wording only at the literal scale point at :2315; the production current scale read, the factor product and the clamp against the initial scale factor and the maximum scale stay wording only with no scale read, no product derived and no clamp run against production values apart from the recorded initial-scale factor datum and the f substitute at its literal point"
+ acts418.append("scale_wording")
+ out418["datum_s0_factor_out"] = 0.85
+ acts418.append("datum_s0_factor_out")
+ var fpres418: bool = rd418.has("f_in")
+ var fval418 = null
+ if fpres418:
+  fval418 = _zoomat_copy_v418(rd418["f_in"])
+ out418["f_present"] = fpres418
+ acts418.append("f_present")
+ out418["f_in"] = fval418
+ acts418.append("f_in")
+ out418["inner_wording"] = "inner size derivations wording only at the literal inner size point at :2315; the production inner width and inner height reads stay wording only with no inner size read against production values"
+ acts418.append("inner_wording")
+ out418["focus_wording"] = "focus point derivations wording only at the literal focus point at :2316; the production focus world point derivations from the centre, centre offsets and current scale stay wording only with no focus point derived against production values apart from the recorded sx and sy substitutes at their literal points"
+ acts418.append("focus_wording")
+ var sxpres418: bool = rd418.has("sx_in")
+ var sxval418 = null
+ if sxpres418:
+  sxval418 = _zoomat_copy_v418(rd418["sx_in"])
+ out418["sx_present"] = sxpres418
+ acts418.append("sx_present")
+ out418["sx_in"] = sxval418
+ acts418.append("sx_in")
+ var sypres418: bool = rd418.has("sy_in")
+ var syval418 = null
+ if sypres418:
+  syval418 = _zoomat_copy_v418(rd418["sy_in"])
+ out418["sy_present"] = sypres418
+ acts418.append("sy_present")
+ out418["sy_in"] = syval418
+ acts418.append("sy_in")
+ out418["assign_wording"] = "centre and scale assignments wording only at the literal assignment point at :2316; the production scale assignment, the centre assignments from the focus world points and the new scale stay wording only with no centre or scale assigned against production values"
+ acts418.append("assign_wording")
+ out418["clampcall_wording"] = "clamp call wording only at the literal clamp call point at :2316; the production clamp call stays wording only with no clamp run against production values"
+ acts418.append("clampcall_wording")
+ out418["end_wording"] = "function end wording only at the literal function close point at :2316; the zoomAt function end stays wording only and nothing from the wmUI function at :2317 onward is included apart from the bound notes at :2245-2246"
+ acts418.append("end_wording")
+ out418["boundnotes_wording"] = "bound notes wording only at the blank line at :2245 and the world map comment at :2246; both stay prior bound notes only with no declaration executed before zoomAt apart from the already recorded WV declaration in batch 409, fitView function in batch 410, clampView function in batch 411, wmLayout function in batch 412, wmRender function in batch 413, compass function in batch 414, scaleBar function in batch 415, wmDraw function in batch 416 and wmTick function in batch 417 and no world map step recorded in this slice apart from the zoomAt wording itself"
+ acts418.append("boundnotes_wording")
+ out418["next_wording"] = "following bound wording only; the wmUI function from part-002:2317 onward stays unexecuted in this slice and no wmUI, open or map interface step is built or recorded"
+ acts418.append("next_wording")
+ out418["bad_field_out"] = null
+ out418["actions"] = acts418
+ return out418
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
