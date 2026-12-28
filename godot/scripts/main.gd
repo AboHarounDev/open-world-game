@@ -68335,6 +68335,107 @@ func _mmdraw_plan_v408(rec408) -> Dictionary:
  out408["bad_field_out"] = null
  out408["actions"] = acts408
  return out408
+func _wv_copy_v409(v409):
+ if typeof(v409) == TYPE_DICTIONARY:
+  return (v409 as Dictionary).duplicate(true)
+ if typeof(v409) == TYPE_ARRAY:
+  return (v409 as Array).duplicate(true)
+ return v409
+func _wv_plan_v409(rec409) -> Dictionary:
+# WV declaration alone at part-002:2247 as one caller-record no-substitute plan, batch 409, slice 301.
+# Prior bounds: the mmDraw function alone at :2231-2244 (batch 408, slice 300), the horseMark helper alone at :2230 (batch 407, slice 299), the playerArrow helper alone at :2222-2229 (batch 406, slice 298), the ownedHorse helper alone at :2221 (batch 405, slice 297), the mmOverlay helper alone at :2211-2220 (batch 404, slice 296), the mmEnsure helper alone at :2201-2210 (batch 403, slice 295), the mmGen generator alone at :2189-2200 (batch 402, slice 294), the MB declaration alone at :2188 (batch 401, slice 293), the view helper alone at :2182-2185 (batch 400, slice 292), the drawWorld helper alone at :2171-2181 (batch 399, slice 291), the kash helper alone at :2168 (batch 398, slice 290), the NJ declaration alone at :2167 (batch 397, slice 289), the placeLabels helper alone at :2147-2166 (batch 396, slice 288), the drawVillages helper alone at :2136-2145 (batch 395, slice 287), the vilIcon helper alone at :2130-2135 (batch 394, slice 286), the drawCity helper alone at :2086-2129 (batch 393, slice 285), the lmIcon helper alone at :2074-2085 (batch 392, slice 284), the badge helper alone at :2073 (batch 391, slice 283), the horseHead helper alone at :2066-2072 (batch 390, slice 282), the domeIcon helper alone at :2061-2065 (batch 389, slice 281), the cityIcon helper alone at :2055-2060 (batch 388, slice 280), the circ helper alone at :2054 (batch 387, slice 279), the landmarks helper alone at :2042-2053 (batch 386, slice 278), the stables helper alone at :2039-2041 (batch 385, slice 277), the CP declaration alone at :2038 (batch 384, slice 276), the cityData helper alone at :2032-2037 (batch 383, slice 275), the RINGS0 and THRU0 declarations alone at :2031 (batch 382, slice 274), the drawRoads helper alone at :2023-2029 (batch 381, slice 273), the poly helper alone at :2018-2022 (batch 380, slice 272), the drawTrees helper alone at :2006-2015 (batch 379, slice 271), the treeIcon helper alone at :1980-2005 (batch 378, slice 270), the sprites helper alone at :1974-1979 (batch 377, slice 269), the treesIndexed helper alone at :1968-1972 (batch 376, slice 268) and every earlier bound preserved. The blank line at :2245 and the world map comment at :2246 remain prior bound notes only. Following bound: the fitView function from :2248 onward, never executed here.
+# Executor decision on grouping, settled before writing: the WV declaration at :2247 stays alone as proposed, because it is one complete declaration on the single line at :2247 with no declaration line bound immediately before it apart from the already recorded mmDraw function at :2231-2244 in batch 408 and the blank line at :2245 and the world map comment at :2246 remaining prior bound notes only, on the declarations-alone precedents of batches 360, 366, 368, 382, 397 and 401 and the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 398, 399, 400, 402, 403, 404, 405, 406, 407 and 408; grouping with the fitView function at :2248 is declined with this reason recorded before writing as the sole documented alternative, because fitView is the next declaration after the WV declaration closes apart from fitView itself, but fitView is the separate view fitting function consuming the land bounds lookup, the fallback bounds record, the width and height arguments, the minimum derivations and the WV scale and centre assignments rather than the WV field initial values and pointer map creation that the WV declaration holds, with the following bound remaining the fitView function from :2248 on the adopted alone scope (the clampView function from :2249 on the grouped scope).
+# Executor decision on binding substitutes, settled before writing: no substitute is taken for WV, fitView, clampView, wmLayout, mmDraw, horseMark, playerArrow, ownedHorse, mmOverlay, mmEnsure, mmGen, MB, MMP, MMP_ZOOM, PL, M, Math, Object, now, document, TAU, FONT, GOLD_L, NAVY, window, V19, view, Map, CFG, cl, wmUI, wmRender, wmDraw, devicePixelRatio, innerWidth, innerHeight, drawWorld, terrNew, terrRun, toCanvas, treesExact, treesIndexed, kash, NJ, placeLabels, drawVillages, vilIcon, drawCity, lmIcon, domeIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, LIB, Float32Array, CITY, CITYV, NKIND, CROWN, WORLD, D2R, GOLD, INK, BROWN, HALO, SEA_FILL, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, lerp, sst, bump or any exported name, and every production step stays wording only in literal order; any such name and any local name without a caller suffix (cx, cz, s, s0, smax, init, cv, R, dirty, lastG, ptr, pin, tap, comp, compD, ui, renderVer, W, H, t) in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349, batch 331, batch 360, batch 366, batch 368, batch 382 and batch 397 precedents and the batch 401 and batch 405 no-substitute precedents. No caller substitute is taken at all, because the declaration line reads no caller data: the only record check is the dictionary-record branch itself, every dictionary record including an empty one records the same literal data, and every modelling step is on recorded literal data only and never modifies the caller record.
+# Declaration and computation modelling, settled before writing: the WV declaration stays wording only at its literal point, with the literal initial field values recorded as data only at their literal points in literal order (cx 0, cz 0, s 0, s0 0, smax 5, init false, cv null, R null, dirty true, lastG 0, pin null, tap null, comp null, compD 0, ui false, renderVer -1), the pointer map creation recorded as wording only with the Map kind recorded as data only at its literal point, the seventeen field names recorded as a fresh copy in literal order and the single declaration name recorded as a fresh copy; no world map state record construction, field assignment, pointer map creation, view fitting, bounds lookup, fallback record creation, minimum derivation or centre or scale assignment runs against production values, and no centre, scale, canvas, flag, pointer map or version value is invented outside the recorded literal data. The following-bound wording records only that the fitView function from :2248 onward stays unexecuted in this slice.
+# Failed-template decision: with no consulted substitute and no documented receiver closure in this declaration-alone scope, there is no fail-closed consultation point, so the failed template is kept only as the base copied for the no-record branch, with no presence scalars to preserve, bad_field_out staying null on the recorded path, empty actions on any failed return through that base, and the sole other failure-shaped return is the no_record branch for a non-dictionary caller record, following the batch 360 no-substitute pattern, the batch 368, batch 382 and batch 397 declarations-alone patterns, the batch 401 and batch 405 no-substitute patterns, the batch 400 no-closure base pattern and the batch 348 and batch 349 failed-template shapes. No world map state record construction, field assignment, pointer map creation, view fitting, bounds lookup or centre or scale assignment against production values occurs, and no production read or write on WV, fitView, clampView, wmLayout, mmDraw, horseMark, playerArrow, ownedHorse, mmOverlay, mmEnsure, mmGen, MB, MMP, MMP_ZOOM, PL, M, Math, Object, now, document, TAU, FONT, GOLD_L, NAVY, window, V19, view, Map, CFG, cl, wmUI, wmRender, wmDraw, devicePixelRatio, innerWidth, innerHeight, drawWorld, terrNew, terrRun, toCanvas, treesExact, treesIndexed, kash, NJ, placeLabels, drawVillages, vilIcon, drawCity, lmIcon, domeIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, LIB, Float32Array, CITY, CITYV, NKIND, CROWN, WORLD, D2R, GOLD, INK, BROWN, HALO, SEA_FILL, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, lerp, sst, bump or any exported name beyond recorded literal data occurs, and nothing from the fitView function at :2248 onward is included apart from the bound notes at :2245-2246. The sole documented deviation is none at any consultation point, because no caller value is consulted at all beyond the dictionary-record branch itself.
+ var failed409: Dictionary = {}
+ failed409["branch"] = "wv_failed"
+ failed409["ok"] = true
+ failed409["result"] = false
+ failed409["declaration_wording"] = null
+ failed409["datum_cx_out"] = null
+ failed409["datum_cz_out"] = null
+ failed409["datum_s_out"] = null
+ failed409["datum_s0_out"] = null
+ failed409["datum_smax_out"] = null
+ failed409["datum_init_out"] = null
+ failed409["datum_cv_out"] = null
+ failed409["datum_r_out"] = null
+ failed409["datum_dirty_out"] = null
+ failed409["datum_lastg_out"] = null
+ failed409["ptr_wording"] = null
+ failed409["datum_ptr_kind_out"] = null
+ failed409["datum_pin_out"] = null
+ failed409["datum_tap_out"] = null
+ failed409["datum_comp_out"] = null
+ failed409["datum_compd_out"] = null
+ failed409["datum_ui_out"] = null
+ failed409["datum_renderver_out"] = null
+ failed409["datum_field_names_out"] = null
+ failed409["declaration_names_out"] = null
+ failed409["boundnotes_wording"] = null
+ failed409["next_wording"] = null
+ failed409["bad_field_out"] = null
+ failed409["actions"] = []
+ if typeof(rec409) != TYPE_DICTIONARY:
+  var nr409: Dictionary = failed409.duplicate(true)
+  nr409["ok"] = false
+  nr409["branch"] = "no_record"
+  return nr409
+ var out409: Dictionary = failed409.duplicate(true)
+ out409["branch"] = "wv_recorded"
+ out409["result"] = true
+ out409["ok"] = true
+ var acts409: Array = []
+ out409["declaration_wording"] = "WV declaration wording only at part-002:2247; WV is never bound against production values and the literal initial field values are recorded as data only"
+ acts409.append("declaration_wording")
+ out409["datum_cx_out"] = _wv_copy_v409(0)
+ acts409.append("datum_cx_out")
+ out409["datum_cz_out"] = _wv_copy_v409(0)
+ acts409.append("datum_cz_out")
+ out409["datum_s_out"] = _wv_copy_v409(0)
+ acts409.append("datum_s_out")
+ out409["datum_s0_out"] = _wv_copy_v409(0)
+ acts409.append("datum_s0_out")
+ out409["datum_smax_out"] = _wv_copy_v409(5)
+ acts409.append("datum_smax_out")
+ out409["datum_init_out"] = _wv_copy_v409(false)
+ acts409.append("datum_init_out")
+ out409["datum_cv_out"] = _wv_copy_v409(null)
+ acts409.append("datum_cv_out")
+ out409["datum_r_out"] = _wv_copy_v409(null)
+ acts409.append("datum_r_out")
+ out409["datum_dirty_out"] = _wv_copy_v409(true)
+ acts409.append("datum_dirty_out")
+ out409["datum_lastg_out"] = _wv_copy_v409(0)
+ acts409.append("datum_lastg_out")
+ out409["ptr_wording"] = "pointer map creation wording only at the literal ptr point on the single line at :2247; the production Map creation stays wording only with no pointer map created against production values apart from the recorded Map kind datum"
+ acts409.append("ptr_wording")
+ out409["datum_ptr_kind_out"] = _wv_copy_v409("Map")
+ acts409.append("datum_ptr_kind_out")
+ out409["datum_pin_out"] = _wv_copy_v409(null)
+ acts409.append("datum_pin_out")
+ out409["datum_tap_out"] = _wv_copy_v409(null)
+ acts409.append("datum_tap_out")
+ out409["datum_comp_out"] = _wv_copy_v409(null)
+ acts409.append("datum_comp_out")
+ out409["datum_compd_out"] = _wv_copy_v409(0)
+ acts409.append("datum_compd_out")
+ out409["datum_ui_out"] = _wv_copy_v409(false)
+ acts409.append("datum_ui_out")
+ out409["datum_renderver_out"] = _wv_copy_v409(-1)
+ acts409.append("datum_renderver_out")
+ out409["datum_field_names_out"] = _wv_copy_v409(["cx", "cz", "s", "s0", "smax", "init", "cv", "R", "dirty", "lastG", "ptr", "pin", "tap", "comp", "compD", "ui", "renderVer"])
+ acts409.append("datum_field_names_out")
+ out409["declaration_names_out"] = _wv_copy_v409(["WV"])
+ acts409.append("declaration_names_out")
+ out409["boundnotes_wording"] = "bound notes wording only at the blank line at :2245 and the world map comment at :2246; both stay prior bound notes only with no declaration executed before WV and no world map step recorded in this slice apart from the WV declaration wording itself"
+ acts409.append("boundnotes_wording")
+ out409["next_wording"] = "following bound wording only; the fitView function from part-002:2248 onward stays unexecuted in this slice and no view fitting, clamp, layout or render step is built or recorded"
+ acts409.append("next_wording")
+ out409["bad_field_out"] = null
+ out409["actions"] = acts409
+ return out409
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
