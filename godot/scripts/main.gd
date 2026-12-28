@@ -67817,6 +67817,65 @@ func _mmooverlay_plan_v404(rec404) -> Dictionary:
  out404["bad_field_out"] = null
  out404["actions"] = acts404
  return out404
+func _ownedhorse_copy_v405(v405):
+ if typeof(v405) == TYPE_DICTIONARY:
+  return (v405 as Dictionary).duplicate(true)
+ if typeof(v405) == TYPE_ARRAY:
+  return (v405 as Array).duplicate(true)
+ return v405
+func _ownedhorse_plan_v405(rec405) -> Dictionary:
+# ownedHorse helper alone at part-002:2221 as one caller-record no-substitute plan, batch 405, slice 297.
+# Prior bounds: the mmOverlay helper alone at :2211-2220 (batch 404, slice 296), the mmEnsure helper alone at :2201-2210 (batch 403, slice 295), the mmGen generator alone at :2189-2200 (batch 402, slice 294), the MB declaration alone at :2188 (batch 401, slice 293), the view helper alone at :2182-2185 (batch 400, slice 292), the drawWorld helper alone at :2171-2181 (batch 399, slice 291), the kash helper alone at :2168 (batch 398, slice 290), the NJ declaration alone at :2167 (batch 397, slice 289), the placeLabels helper alone at :2147-2166 (batch 396, slice 288), the drawVillages helper alone at :2136-2145 (batch 395, slice 287), the vilIcon helper alone at :2130-2135 (batch 394, slice 286), the drawCity helper alone at :2086-2129 (batch 393, slice 285), the lmIcon helper alone at :2074-2085 (batch 392, slice 284), the badge helper alone at :2073 (batch 391, slice 283), the horseHead helper alone at :2066-2072 (batch 390, slice 282), the domeIcon helper alone at :2061-2065 (batch 389, slice 281), the cityIcon helper alone at :2055-2060 (batch 388, slice 280), the circ helper alone at :2054 (batch 387, slice 279), the landmarks helper alone at :2042-2053 (batch 386, slice 278), the stables helper alone at :2039-2041 (batch 385, slice 277), the CP declaration alone at :2038 (batch 384, slice 276), the cityData helper alone at :2032-2037 (batch 383, slice 275), the RINGS0 and THRU0 declarations alone at :2031 (batch 382, slice 274), the drawRoads helper alone at :2023-2029 (batch 381, slice 273), the poly helper alone at :2018-2022 (batch 380, slice 272), the drawTrees helper alone at :2006-2015 (batch 379, slice 271), the treeIcon helper alone at :1980-2005 (batch 378, slice 270), the sprites helper alone at :1974-1979 (batch 377, slice 269), the treesIndexed helper alone at :1968-1972 (batch 376, slice 268) and every earlier bound preserved. Following bound: the playerArrow helper from :2222 onward, never executed here.
+# Executor decision on grouping, settled before writing: the ownedHorse helper at :2221 stays alone as proposed, because it is one complete function declaration on the single line :2221 with no declaration line bound immediately before it apart from the already recorded mmOverlay helper at :2211-2220 in batch 404, on the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 398, 399, 400, 402, 403 and 404 and the declarations-alone precedents of batches 360, 366, 368, 382, 397 and 401; grouping with the playerArrow helper at :2222-2229 is declined with this reason recorded before writing as the sole documented alternative, because playerArrow is the next declaration after the ownedHorse helper closes apart from playerArrow itself, but playerArrow is the separate player arrow drawing helper consuming the drawing context, the point, the scale and device ratio arguments, the player facing, the full circle constant and the gold and navy colours rather than the window horse list and its owned find that the ownedHorse helper consumes, with the following bound remaining the playerArrow helper from :2222 on the adopted alone scope (the horseMark helper from :2230 on the grouped scope).
+# Executor decision on binding substitutes, settled before writing: no substitute is taken for ownedHorse, playerArrow, horseMark, mmOverlay, mmEnsure, mmGen, MB, MMP, MMP_ZOOM, PL, M, Math, Object, now, document, TAU, FONT, GOLD_L, NAVY, window, V19, view, drawWorld, terrNew, terrRun, toCanvas, treesExact, treesIndexed, kash, NJ, placeLabels, drawVillages, vilIcon, drawCity, lmIcon, badge, horseHead, domeIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, LIB, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, D2R, GOLD, INK, BROWN, HALO, SEA_FILL, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, lerp, sst, bump or any exported name, and every production step stays wording only in literal order; any such name and any local name without a caller suffix (L, list, H, m, owned, e, find) in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349, batch 331, batch 360, batch 366, batch 368, batch 382 and batch 397 precedents and the batch 401 no-substitute precedent. No caller substitute is taken at all, because the helper takes no parameters and reads no caller data: the only record check is the dictionary-record branch itself, every dictionary record including an empty one records the same literal data, and every modelling step is on recorded literal data only and never modifies the caller record.
+# Computation modelling, settled before writing: the ownedHorse declaration on the single line at :2221 stays wording only, the guarded try opening on that line stays wording only, the guarded window horse list lookup on that line stays wording only with the list path literal recorded as data only at its point, the owned find on that line stays wording only with the owned field literal recorded as data only at its point, the catch null return on that line stays wording only, the helper close on that line stays wording only, and the following bound stays wording only; no try is entered, no guard is evaluated, no window horse list is read, no find is run, no owned horse is chosen, no horse record is returned and no catch return is taken against caller substitutes or production values, apart from the wording inside the ownedHorse helper itself. The following-bound wording records only that the playerArrow helper from :2222 onward stays unexecuted in this slice.
+# Failed-template decision: with no consulted substitute and no documented receiver closure in this helper-alone scope, there is no fail-closed consultation point, so the failed template is kept only as the base copied for the no-record branch, with no presence scalars to preserve, bad_field_out staying null on the recorded path, empty actions on the no-record return, and the sole failure-shaped return is the no_record branch for a non-dictionary caller record, following the batch 360 no-substitute pattern, the batch 368, batch 382 and batch 397 declarations-alone patterns, the batch 401 no-substitute pattern, the batch 400 no-closure base pattern and the batch 348 and batch 349 failed-template shapes. No production read or write on ownedHorse, playerArrow, horseMark, mmOverlay, mmEnsure, mmGen, MB, MMP, MMP_ZOOM, PL, M, Math, Object, now, document, TAU, FONT, GOLD_L, NAVY, window, V19, view, drawWorld, terrNew, terrRun, toCanvas, treesExact, treesIndexed, kash, NJ, placeLabels, drawVillages, vilIcon, drawCity, lmIcon, badge, horseHead, domeIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, LIB, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, D2R, GOLD, INK, BROWN, HALO, SEA_FILL, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, lerp, sst, bump or any exported name beyond recorded literal data occurs, and nothing from the playerArrow helper at :2222 onward is included. The sole documented deviation is none at any consultation point, because no caller value is consulted at all beyond the dictionary-record branch itself.
+ var failed405: Dictionary = {}
+ failed405["branch"] = "ownedhorse_failed"
+ failed405["ok"] = true
+ failed405["result"] = false
+ failed405["decl_wording"] = null
+ failed405["try_wording"] = null
+ failed405["lookup_wording"] = null
+ failed405["datum_list_path_out"] = null
+ failed405["find_wording"] = null
+ failed405["datum_find_field_out"] = null
+ failed405["catch_wording"] = null
+ failed405["end_wording"] = null
+ failed405["next_wording"] = null
+ failed405["bad_field_out"] = null
+ failed405["actions"] = []
+ if typeof(rec405) != TYPE_DICTIONARY:
+  var nr405: Dictionary = failed405.duplicate(true)
+  nr405["ok"] = false
+  nr405["branch"] = "no_record"
+  return nr405
+ var out405: Dictionary = failed405.duplicate(true)
+ out405["branch"] = "ownedhorse_recorded"
+ out405["result"] = true
+ out405["ok"] = true
+ var acts405: Array = []
+ out405["decl_wording"] = "ownedHorse helper declaration wording only at part-002:2221; the ownedHorse helper binding is never executed against production values and no binding substitute is taken for it"
+ acts405.append("decl_wording")
+ out405["try_wording"] = "guarded try wording only at the literal try point on the single line at :2221; the try guard stays wording only with no try entered and no guarded body executed against production values apart from the lookup and find wording inside the helper on the same line"
+ acts405.append("try_wording")
+ out405["lookup_wording"] = "guarded window horse list lookup wording only at the literal lookup point on the single line at :2221; the production window, V19, H and list names and the guarded lookup stay wording only with no guard evaluated and no list read against production values apart from the recorded list path data point"
+ acts405.append("lookup_wording")
+ out405["datum_list_path_out"] = _ownedhorse_copy_v405(["window", "V19", "H", "list"])
+ acts405.append("datum_list_path_out")
+ out405["find_wording"] = "owned find wording only at the literal find point on the single line at :2221; the production list find call, its predicate element name and its owned field stay wording only with no find run, no predicate evaluated, no owned horse chosen and no horse record returned against production values apart from the recorded owned field data point"
+ acts405.append("find_wording")
+ out405["datum_find_field_out"] = _ownedhorse_copy_v405("owned")
+ acts405.append("datum_find_field_out")
+ out405["catch_wording"] = "catch return wording only at the literal catch point on the single line at :2221; the production catch name and its null return stay wording only with no exception caught and no catch return taken against production values"
+ acts405.append("catch_wording")
+ out405["end_wording"] = "helper end wording only at the literal helper close point on the single line at :2221; the ownedHorse helper end stays wording only and nothing from the playerArrow helper at :2222 onward is included"
+ acts405.append("end_wording")
+ out405["next_wording"] = "following bound wording only; the playerArrow helper from part-002:2222 onward stays unexecuted in this slice and no player arrow, horse mark or tile generation step is built or recorded"
+ acts405.append("next_wording")
+ out405["bad_field_out"] = null
+ out405["actions"] = acts405
+ return out405
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
