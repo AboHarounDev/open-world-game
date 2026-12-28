@@ -66982,6 +66982,248 @@ func _kash_plan_v398(rec398) -> Dictionary:
  out398["actions"] = acts398
  return out398
 
+func _drawworld_copy_v399(v399):
+ if typeof(v399) == TYPE_DICTIONARY:
+  return (v399 as Dictionary).duplicate(true)
+ if typeof(v399) == TYPE_ARRAY:
+  return (v399 as Array).duplicate(true)
+ return v399
+func _drawworld_fail_v399(failed399: Dictionary, pres399: Dictionary) -> Dictionary:
+ var out399f: Dictionary = failed399.duplicate(true)
+ var keys399: Array = ["p_present"]
+ for k399 in keys399:
+  if pres399.has(k399):
+   out399f[k399] = pres399[k399]
+ out399f["actions"] = []
+ return out399f
+func _drawworld_plan_v399(rec399) -> Dictionary:
+# drawWorld helper alone at part-002:2171-2181 as one caller-record connected plan, batch 399, slice 291.
+# Prior bounds: the kash helper alone at :2168 (batch 398, slice 290), the NJ declaration alone at :2167 (batch 397, slice 289), the placeLabels helper alone at :2147-2166 (batch 396, slice 288), the drawVillages helper alone at :2136-2145 (batch 395, slice 287), the vilIcon helper alone at :2130-2135 (batch 394, slice 286), the drawCity helper alone at :2086-2129 (batch 393, slice 285), the lmIcon helper alone at :2074-2085 (batch 392, slice 284), the badge helper alone at :2073 (batch 391, slice 283), the horseHead helper alone at :2066-2072 (batch 390, slice 282), the domeIcon helper alone at :2061-2065 (batch 389, slice 281), the cityIcon helper alone at :2055-2060 (batch 388, slice 280), the circ helper alone at :2054 (batch 387, slice 279), the landmarks helper alone at :2042-2053 (batch 386, slice 278), the stables helper alone at :2039-2041 (batch 385, slice 277), the CP declaration alone at :2038 (batch 384, slice 276), the cityData helper alone at :2032-2037 (batch 383, slice 275), the RINGS0 and THRU0 declarations alone at :2031 (batch 382, slice 274), the drawRoads helper alone at :2023-2029 (batch 381, slice 273), the poly helper alone at :2018-2022 (batch 380, slice 272), the drawTrees helper alone at :2006-2015 (batch 379, slice 271), the treeIcon helper alone at :1980-2005 (batch 378, slice 270), the sprites helper alone at :1974-1979 (batch 377, slice 269), the treesIndexed helper alone at :1968-1972 (batch 376, slice 268) and every earlier bound preserved. Following bound: the view helper from :2182 onward, never executed here.
+# Executor decision on grouping, settled before writing: the drawWorld helper at :2171-2181 stays alone as proposed, because it is one complete function declaration spanning :2171-2181 with no declaration line bound immediately before it apart from the already recorded kash helper at :2168 in batch 398 and the blank line at :2169 and the world panel comment at :2170 as prior bound notes only, on the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396 and 398 and the declarations-alone precedents of batches 360, 366, 368, 382 and 397; grouping with the view helper at :2182-2185 is declined with this reason recorded before writing as the sole documented alternative, because view is the next complete function declaration after the drawWorld helper closes apart from view itself, but view is the separate projection record helper consuming a width, a height, a device pixel ratio, a centre, a scale and a mini flag with its half-size derivations and its return record rather than the context, projection and tree list with its terrain, roads, trees, villages and city calls, its region and sea label pushes and its placeLabels call that the drawWorld helper consumes, with the following bound remaining the view helper from :2182 on the adopted alone scope (the blank line at :2186, the minimap comment at :2187 and the MB declaration from :2188 on the grouped scope).
+# Executor decision on binding substitutes, settled before writing: no substitute is taken for drawWorld, view, MB, kash, NJ, placeLabels, drawVillages, vilIcon, drawCity, lmIcon, badge, horseHead, domeIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, GOLD, GOLD_L, NAVY, INK, BROWN, FONT, HALO, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump, warn, drawTerrain or any exported name, and every production step stays wording only in literal order except the recorded caller substitutes g_in, p_in and treelist_in and the chain fields s, mini and s0 inside p_in consulted only at the literal points below; the production drawTerrain, drawRoads, drawTrees, drawVillages, drawCity, placeLabels, warn, kash, Math, cl and M names at their points stay wording only with no datum recorded for M and no call run, and any such production name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349 and batch 331 precedents. Every modelling step is on recorded copies only and never modifies the caller record.
+# Argument modelling, settled before writing: the context substitute g_in is consulted at the literal terrain call point at :2172 with presence and deep copy only and no receiver closure, because the context is never dereferenced directly in the drawWorld helper and is only passed to its callees, following the guarded labels precedent of batch 395; the repeated context mentions stay wording only. The projection substitute p_in is consulted at the literal trees guard point at :2174 on a dictionary receiver only, that receiver closure being the one documented deviation in this slice, because the literal scale read at :2174 is the first unguarded projection dereference and every later projection dereference hangs off that receiver; inside it the s field is consulted at the literal scale guard point at :2174, the mini field at the literal region guard point at :2178 and the s0 field at the literal fit derivation point at :2178, each with presence and deep copy only and no shape or numeric rule, and every repeated projection mention stays wording only. The tree list substitute treelist_in is consulted at the literal trees guard point at :2174 with presence and deep copy only and no closure, because that mention is a guarded truthiness operand and is only passed onward, following the same guarded precedent. No M substitute is taken, because the M.reg and M.seaLab production lists and their entries stay wording only in this slice on the drawCity and drawVillages no-production-list-substitute precedents, and the r.name, r.x, r.z, r.area, q.x and q.z mentions stay wording only with no map read. A missing g_in, s, treelist_in, mini or s0 record records presence false with a null datum and is not a failure, and no branch is chosen: the trees guard, the region guard, the fit guards and every try branch are modelled as wording only in literal order and none is selected against caller substitutes or production values.
+# Computation modelling, settled before writing: the drawWorld declaration, the terrain call, the roads try call with its warn label recorded as data only, the trees guard with its threshold literal recorded as data only, the trees try call with its warn label recorded as data only, the labels declaration, the villages try call with its warn label recorded as data only, the city try call with its warn label recorded as data only, the region guard, the fit derivation with its threshold literal recorded as data only, the region loop, the region label push with its size literals, its priority threshold and literals, its colour literal, its region literal, its weight literal and its at literal recorded as data only, the sea guard with its threshold literal recorded as data only, the sea loop, the sea label push with its text, size, priority, colour, region and weight literals recorded as data only, the region block close, the placeLabels try call with its warn label recorded as data only, the helper end and the following bound stay wording only in literal order; no terrain, roads, trees, villages, city or placeLabels call runs, no guard comparison runs, no fit division runs, no loop runs and no label is pushed against caller substitutes or production values, apart from the wording inside the drawWorld helper itself. The following-bound wording records only that the view helper from :2182 onward stays unexecuted in this slice.
+# Failed-template decision: the failed template keeps only the p_present presence scalar registered to its consultation point with empty actions, reachable solely on the one documented receiver closure above (an absent or non-dictionary p_in at the literal trees guard point at :2174 with bad_field_out recorded as p_in), following the batch 369 chain pattern, the batch 372 and batch 374 multi-presence chain patterns and the batch 348 and batch 349 failed-template shapes; the sole other failure-shaped return is the no_record branch for a non-dictionary caller record. No production read or write on drawWorld, view, MB, kash, NJ, placeLabels, drawVillages, vilIcon, drawCity, lmIcon, badge, horseHead, domeIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, GOLD, GOLD_L, NAVY, INK, BROWN, FONT, HALO, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump, warn, drawTerrain or any exported name beyond recorded caller data occurs, and nothing from the view helper at :2182 onward is included. The documented deviation is the one receiver closure at :2174, a point where no caller value is consulted beyond presence and deep copy apart from the receiver point.
+ var failed399: Dictionary = {}
+ failed399["branch"] = "drawworld_failed"
+ failed399["ok"] = true
+ failed399["result"] = false
+ failed399["decl_wording"] = null
+ failed399["terrain_wording"] = null
+ failed399["g_present"] = null
+ failed399["g_in"] = null
+ failed399["roads_wording"] = null
+ failed399["datum_warn_roads_out"] = null
+ failed399["treesguard_wording"] = null
+ failed399["p_present"] = null
+ failed399["p_in"] = null
+ failed399["ps_present"] = null
+ failed399["ps_in"] = null
+ failed399["datum_trees_threshold_out"] = null
+ failed399["treelist_present"] = null
+ failed399["treelist_in"] = null
+ failed399["treescall_wording"] = null
+ failed399["datum_warn_trees_out"] = null
+ failed399["labelsdecl_wording"] = null
+ failed399["villagescall_wording"] = null
+ failed399["datum_warn_villages_out"] = null
+ failed399["citycall_wording"] = null
+ failed399["datum_warn_city_out"] = null
+ failed399["regionguard_wording"] = null
+ failed399["pmini_present"] = null
+ failed399["pmini_in"] = null
+ failed399["fit_wording"] = null
+ failed399["ps0_present"] = null
+ failed399["ps0_in"] = null
+ failed399["datum_region_fit_out"] = null
+ failed399["regionloop_wording"] = null
+ failed399["regionpush_wording"] = null
+ failed399["datum_region_size_base_out"] = null
+ failed399["datum_region_size_factor_out"] = null
+ failed399["datum_region_size_min_out"] = null
+ failed399["datum_region_size_max_out"] = null
+ failed399["datum_region_pri_fit_out"] = null
+ failed399["datum_region_pri_low_out"] = null
+ failed399["datum_region_pri_high_out"] = null
+ failed399["datum_region_col_out"] = null
+ failed399["datum_region_region_out"] = null
+ failed399["datum_region_w_out"] = null
+ failed399["datum_region_at_out"] = null
+ failed399["seaguard_wording"] = null
+ failed399["datum_sea_fit_out"] = null
+ failed399["sealoop_wording"] = null
+ failed399["seapush_wording"] = null
+ failed399["datum_sea_text_out"] = null
+ failed399["datum_sea_size_out"] = null
+ failed399["datum_sea_pri_out"] = null
+ failed399["datum_sea_col_out"] = null
+ failed399["datum_sea_region_out"] = null
+ failed399["datum_sea_w_out"] = null
+ failed399["regionclose_wording"] = null
+ failed399["placelabels_wording"] = null
+ failed399["datum_warn_labels_out"] = null
+ failed399["end_wording"] = null
+ failed399["next_wording"] = null
+ failed399["bad_field_out"] = null
+ failed399["actions"] = []
+ if typeof(rec399) != TYPE_DICTIONARY:
+  var nr399: Dictionary = failed399.duplicate(true)
+  nr399["ok"] = false
+  nr399["branch"] = "no_record"
+  return nr399
+ var rd399: Dictionary = rec399 as Dictionary
+ var pres399: Dictionary = {}
+ var out399: Dictionary = failed399.duplicate(true)
+ out399["branch"] = "drawworld_recorded"
+ out399["result"] = true
+ out399["ok"] = true
+ var acts399: Array = []
+ out399["decl_wording"] = "drawWorld helper declaration wording only at part-002:2171; the drawWorld binding is never executed against production values and no binding substitute is taken for it"
+ acts399.append("decl_wording")
+ out399["terrain_wording"] = "terrain call wording only at the literal terrain call point at :2172; the production drawTerrain name stays wording only with no call run, and the context and projection arguments stay wording only apart from the g_in substitute consulted at this point, no terrain is drawn and no branch is chosen against caller substitutes or production values"
+ acts399.append("terrain_wording")
+ var gpres399: bool = rd399.has("g_in")
+ var gval399 = null
+ if gpres399:
+  gval399 = _drawworld_copy_v399(rd399["g_in"])
+ out399["g_present"] = gpres399
+ acts399.append("g_present")
+ out399["g_in"] = gval399
+ acts399.append("g_in")
+ out399["roads_wording"] = "roads call wording only at the literal roads try point at :2173; the production drawRoads and warn names stay wording only with no call run, no try branch is taken and no warning is recorded against production values"
+ acts399.append("roads_wording")
+ out399["datum_warn_roads_out"] = "roads"
+ acts399.append("datum_warn_roads_out")
+ out399["treesguard_wording"] = "trees guard wording only at the literal trees guard point at :2174; the threshold comparison stays wording only apart from the p_in and treelist_in substitutes consulted at this point, no guard branch is chosen against caller substitutes or production values"
+ acts399.append("treesguard_wording")
+ var ppres399: bool = rd399.has("p_in")
+ pres399["p_present"] = ppres399
+ out399["p_present"] = ppres399
+ acts399.append("p_present")
+ if not ppres399:
+  var fmp399: Dictionary = _drawworld_fail_v399(failed399, pres399)
+  fmp399["bad_field_out"] = "p_in"
+  return fmp399
+ if typeof(rd399["p_in"]) != TYPE_DICTIONARY:
+  var fmp399b: Dictionary = _drawworld_fail_v399(failed399, pres399)
+  fmp399b["bad_field_out"] = "p_in"
+  return fmp399b
+ var pdict399: Dictionary = rd399["p_in"] as Dictionary
+ out399["p_in"] = _drawworld_copy_v399(pdict399)
+ acts399.append("p_in")
+ var pspres399: bool = pdict399.has("s")
+ var psval399 = null
+ if pspres399:
+  psval399 = _drawworld_copy_v399(pdict399["s"])
+ out399["ps_present"] = pspres399
+ acts399.append("ps_present")
+ out399["ps_in"] = psval399
+ acts399.append("ps_in")
+ out399["datum_trees_threshold_out"] = 0.12
+ acts399.append("datum_trees_threshold_out")
+ var tlpres399: bool = rd399.has("treelist_in")
+ var tlval399 = null
+ if tlpres399:
+  tlval399 = _drawworld_copy_v399(rd399["treelist_in"])
+ out399["treelist_present"] = tlpres399
+ acts399.append("treelist_present")
+ out399["treelist_in"] = tlval399
+ acts399.append("treelist_in")
+ out399["treescall_wording"] = "trees call wording only at the literal trees try point at :2174; the production drawTrees and warn names stay wording only with no call run, no try branch is taken and no warning is recorded against production values"
+ acts399.append("treescall_wording")
+ out399["datum_warn_trees_out"] = "trees"
+ acts399.append("datum_warn_trees_out")
+ out399["labelsdecl_wording"] = "labels declaration wording only at the literal labels declaration point at :2175; no labels array is created against production values and the local labels name stays wording only"
+ acts399.append("labelsdecl_wording")
+ out399["villagescall_wording"] = "villages call wording only at the literal villages try point at :2176; the production drawVillages and warn names stay wording only with no call run, no try branch is taken and no warning is recorded against production values"
+ acts399.append("villagescall_wording")
+ out399["datum_warn_villages_out"] = "villages"
+ acts399.append("datum_warn_villages_out")
+ out399["citycall_wording"] = "city call wording only at the literal city try point at :2177; the production drawCity and warn names stay wording only with no call run, no try branch is taken and no warning is recorded against production values"
+ acts399.append("citycall_wording")
+ out399["datum_warn_city_out"] = "city"
+ acts399.append("datum_warn_city_out")
+ out399["regionguard_wording"] = "region guard wording only at the literal region guard point at :2178; the production M.reg mention stays wording only with no datum recorded for M, the mini field stays wording only apart from the pmini_in substitute consulted at this point, no region branch is chosen against caller substitutes or production values"
+ acts399.append("regionguard_wording")
+ var pminipres399: bool = pdict399.has("mini")
+ var pminival399 = null
+ if pminipres399:
+  pminival399 = _drawworld_copy_v399(pdict399["mini"])
+ out399["pmini_present"] = pminipres399
+ acts399.append("pmini_present")
+ out399["pmini_in"] = pminival399
+ acts399.append("pmini_in")
+ out399["fit_wording"] = "fit derivation wording only at the literal fit derivation point at :2178; the repeated projection s mention stays wording only apart from the ps0_in substitute consulted at this point, no division runs and no fit value is computed against caller substitutes or production values"
+ acts399.append("fit_wording")
+ var ps0pres399: bool = pdict399.has("s0")
+ var ps0val399 = null
+ if ps0pres399:
+  ps0val399 = _drawworld_copy_v399(pdict399["s0"])
+ out399["ps0_present"] = ps0pres399
+ acts399.append("ps0_present")
+ out399["ps0_in"] = ps0val399
+ acts399.append("ps0_in")
+ out399["datum_region_fit_out"] = 5
+ acts399.append("datum_region_fit_out")
+ out399["regionloop_wording"] = "region loop wording only at the literal region loop point at :2178; the production M.reg list and the r entry stay wording only with no datum recorded for M, no loop runs and no region entry is chosen against production values"
+ acts399.append("regionloop_wording")
+ out399["regionpush_wording"] = "region label push wording only at the literal region label push point at :2178; the production kash, Math and cl names stay wording only with no call run, the r.name, r.x, r.z and r.area mentions stay wording only, no label is pushed and no size or priority value is computed against caller substitutes or production values"
+ acts399.append("regionpush_wording")
+ out399["datum_region_size_base_out"] = 12
+ acts399.append("datum_region_size_base_out")
+ out399["datum_region_size_factor_out"] = 0.32
+ acts399.append("datum_region_size_factor_out")
+ out399["datum_region_size_min_out"] = 13
+ acts399.append("datum_region_size_min_out")
+ out399["datum_region_size_max_out"] = 21
+ acts399.append("datum_region_size_max_out")
+ out399["datum_region_pri_fit_out"] = 2
+ acts399.append("datum_region_pri_fit_out")
+ out399["datum_region_pri_low_out"] = 0.5
+ acts399.append("datum_region_pri_low_out")
+ out399["datum_region_pri_high_out"] = 5
+ acts399.append("datum_region_pri_high_out")
+ out399["datum_region_col_out"] = "#3c2a16"
+ acts399.append("datum_region_col_out")
+ out399["datum_region_region_out"] = 1
+ acts399.append("datum_region_region_out")
+ out399["datum_region_w_out"] = 700
+ acts399.append("datum_region_w_out")
+ out399["datum_region_at_out"] = 1
+ acts399.append("datum_region_at_out")
+ out399["seaguard_wording"] = "sea guard wording only at the literal sea guard point at :2179; no fit comparison runs and no sea branch is chosen against caller substitutes or production values"
+ acts399.append("seaguard_wording")
+ out399["datum_sea_fit_out"] = 3
+ acts399.append("datum_sea_fit_out")
+ out399["sealoop_wording"] = "sea loop wording only at the literal sea loop point at :2179; the production M.seaLab list and the q entry stay wording only with no datum recorded for M, no loop runs and no sea entry is chosen against production values"
+ acts399.append("sealoop_wording")
+ out399["seapush_wording"] = "sea label push wording only at the literal sea label push point at :2179; the production kash name stays wording only with no call run, the q.x and q.z mentions stay wording only, no label is pushed against caller substitutes or production values"
+ acts399.append("seapush_wording")
+ out399["datum_sea_text_out"] = "البحر"
+ acts399.append("datum_sea_text_out")
+ out399["datum_sea_size_out"] = 17
+ acts399.append("datum_sea_size_out")
+ out399["datum_sea_pri_out"] = 6
+ acts399.append("datum_sea_pri_out")
+ out399["datum_sea_col_out"] = "#d8e6ea"
+ acts399.append("datum_sea_col_out")
+ out399["datum_sea_region_out"] = 1
+ acts399.append("datum_sea_region_out")
+ out399["datum_sea_w_out"] = 700
+ acts399.append("datum_sea_w_out")
+ out399["regionclose_wording"] = "region block close wording only at the literal region block close point at :2179; no region block exit runs against production values"
+ acts399.append("regionclose_wording")
+ out399["placelabels_wording"] = "placeLabels call wording only at the literal placeLabels try point at :2180; the production placeLabels and warn names stay wording only with no call run, no try branch is taken and no warning is recorded against production values"
+ acts399.append("placelabels_wording")
+ out399["datum_warn_labels_out"] = "labels"
+ acts399.append("datum_warn_labels_out")
+ out399["end_wording"] = "helper end wording only at the literal helper close point at :2181; no return value is produced against production values"
+ acts399.append("end_wording")
+ out399["next_wording"] = "following bound wording only; the view helper from :2182 onward stays unexecuted in this slice and no terrain, roads, trees, villages, city, label push or placeLabels call is run or recorded"
+ acts399.append("next_wording")
+ out399["bad_field_out"] = null
+ out399["actions"] = acts399
+ return out399
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
