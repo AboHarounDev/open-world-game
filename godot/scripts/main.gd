@@ -63953,6 +63953,186 @@ func _landmarks_plan_v386(rec386) -> Dictionary:
  out386["actions"] = acts386
  return out386
 
+func _circ_copy_v387(v387):
+ if typeof(v387) == TYPE_DICTIONARY:
+  return (v387 as Dictionary).duplicate(true)
+ if typeof(v387) == TYPE_ARRAY:
+  return (v387 as Array).duplicate(true)
+ return v387
+func _circ_fail_v387(failed387: Dictionary, pres387: Dictionary) -> Dictionary:
+ var out387f: Dictionary = failed387.duplicate(true)
+ var keys387: Array = ["g_present", "p_present"]
+ for k387 in keys387:
+  if pres387.has(k387):
+   out387f[k387] = pres387[k387]
+ out387f["actions"] = []
+ return out387f
+func _circ_plan_v387(rec387) -> Dictionary:
+# circ helper alone at part-002:2054 as one caller-record connected plan, batch 387, slice 279.
+# Prior bounds: the landmarks helper alone at :2042-2053 (batch 386, slice 278), the stables helper alone at :2039-2041 (batch 385, slice 277), the CP declaration alone at :2038 (batch 384, slice 276), the cityData helper alone at :2032-2037 (batch 383, slice 275), the RINGS0 and THRU0 declarations alone at :2031 (batch 382, slice 274), the drawRoads helper alone at :2023-2029 (batch 381, slice 273), the poly helper alone at :2018-2022 (batch 380, slice 272), the drawTrees helper alone at :2006-2015 (batch 379, slice 271), the treeIcon helper alone at :1980-2005 (batch 378, slice 270), the sprites helper alone at :1974-1979 (batch 377, slice 269), the treesIndexed helper alone at :1968-1972 (batch 376, slice 268), the treesExact helper alone at :1960-1967 (batch 375, slice 267), the forestBuild helper alone at :1948-1958 (batch 374, slice 266), the tdNat helper alone at :1938-1947 (batch 373, slice 265), the tdNatCells helper alone at :1929-1937 (batch 372, slice 264), the tdOld helper alone at :1923-1927 (batch 371, slice 263), the tdAdd helper alone at :1917-1922 (batch 370, slice 262), the tdInit helper alone at :1912-1916 (batch 369, slice 261), the GC and BK declarations alone at :1911 (batch 368, slice 260), the old tree helper alone at :1895-1910 (batch 367, slice 259), the trees section opening alone at :1891-1894 (batch 366, slice 258), the terrain drawing helper alone at :1877-1889 (batch 365, slice 257), the world blit helper alone at :1871-1876 (batch 364, slice 256), tileRun alone at :1866-1869 (batch 363, slice 255), and every earlier bound preserved. Following bound: the cityIcon helper from :2055 onward, never executed here.
+# Executor decision on grouping, settled before writing: the circ helper at :2054 stays alone as proposed, because it is one complete function declaration on one literal line with no declaration line bound immediately before it apart from the already recorded landmarks helper at :2042-2053 in batch 386, on the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 383, 384, 385 and 386 and the declarations-alone precedents of batches 360, 366, 368 and 382; grouping with the cityIcon helper at :2055-2060 is declined with this reason recorded before writing as the sole documented alternative, because cityIcon is the next complete function declaration after the circ helper closes apart from cityIcon itself, but cityIcon is the separate city icon drawing helper consuming a context, a position, a radius and a device pixel ratio with its fill, stroke, ring, spike loop and dome icon call rather than the context, projection, centre and radius arguments the circ helper consumes, with the following bound remaining the cityIcon helper from :2055 on the adopted alone scope (the domeIcon helper from :2061 on the grouped scope).
+# Executor decision on binding substitutes, settled before writing: no substitute is taken for circ, cityIcon, domeIcon, horseHead, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, GOLD, GOLD_L, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name, and every production step stays wording only in literal order except the recorded caller substitutes g_in, p_in, x_in, z_in and r_in and the chain fields X, Y and s inside p_in consulted only at the literal points below; any such production name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349 and batch 331 precedents. Every modelling step is on recorded copies only and never modifies the caller record.
+# Argument modelling, settled before writing: the context substitute g_in is consulted first at the literal path begin point at :2054 on a dictionary receiver only, that receiver closure being a documented deviation in this slice, because the path begin call dereferences the context receiver unguardedly. The projection substitute p_in is consulted at the literal first projection point at :2054 on a dictionary receiver only, that receiver closure being a documented deviation in this slice, because the projection calls and the projection scale field dereference the projection receiver unguardedly; inside it the X field is consulted at the literal first projection point, the Y field at the literal second projection point and the s field at the literal radius scaling point, each with presence and deep copy only and no further closure, and the repeated projection receiver at the second projection point and at the radius scaling point stays wording only. The centre substitutes x_in and z_in are consulted at the literal first and second projection argument points and the radius substitute r_in at the literal radius multiplication point, each with presence and deep copy only. A missing X, Y, s, x, z or r record records presence false with a null datum and is not a failure, and no branch is chosen.
+# Computation modelling, settled before writing: the circ declaration, the path begin, the arc call opening, the first projection, the second projection, the clamped radius with its floor literal recorded as data only and its multiplication and maximum steps, the arc call with its arc start literal recorded as data only, the full turn span wording, the helper end and the following bound stay wording only in literal order (the radius floor 0.5 at the radius point and the arc start 0 at the arc start point being the only literal datums recorded); no path is begun, no projection call runs, no centre is projected, no radius multiplication or maximum clamp runs, no scaled radius is fixed, no arc is drawn or spanned and no branch is chosen against caller substitutes or production values, apart from the wording inside the circ helper itself. The following-bound wording records only that the cityIcon helper from :2055 onward stays unexecuted in this slice.
+# Failed-template decision: the failed template keeps only the g_present and p_present presence scalars registered to their consultation points with empty actions, reachable solely on the two documented receiver closures above (an absent or non-dictionary g_in at the literal path begin point at :2054 with bad_field_out recorded as g_in, and an absent or non-dictionary p_in at the literal first projection point at :2054 with bad_field_out recorded as p_in), following the batch 369 chain pattern and the batch 348 and batch 349 failed-template shapes; the sole other failure-shaped return is the no_record branch for a non-dictionary caller record. No production read or write on circ, cityIcon, domeIcon, horseHead, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, treesIndexed, treesExact, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, M, LIB, Math, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, GOLD, GOLD_L, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name beyond recorded caller data occurs, and nothing from the cityIcon helper at :2055 onward is included. The documented deviations are the two receiver closures at :2054 and :2054, points where no caller value is consulted beyond presence and deep copy apart from the receiver point.
+ var failed387: Dictionary = {}
+ failed387["branch"] = "circ_failed"
+ failed387["ok"] = true
+ failed387["result"] = false
+ failed387["decl_wording"] = null
+ failed387["beginpath_wording"] = null
+ failed387["g_present"] = null
+ failed387["g_in"] = null
+ failed387["arc_wording"] = null
+ failed387["projx_wording"] = null
+ failed387["p_present"] = null
+ failed387["p_in"] = null
+ failed387["x_present"] = null
+ failed387["x_in"] = null
+ failed387["px_present"] = null
+ failed387["px_in"] = null
+ failed387["projy_wording"] = null
+ failed387["py_present"] = null
+ failed387["py_in"] = null
+ failed387["z_present"] = null
+ failed387["z_in"] = null
+ failed387["radius_wording"] = null
+ failed387["datum_radius_floor_out"] = null
+ failed387["r_present"] = null
+ failed387["r_in"] = null
+ failed387["s_present"] = null
+ failed387["s_in"] = null
+ failed387["scale_wording"] = null
+ failed387["arccall_wording"] = null
+ failed387["datum_arc_start_out"] = null
+ failed387["tau_wording"] = null
+ failed387["end_wording"] = null
+ failed387["next_wording"] = null
+ failed387["bad_field_out"] = null
+ failed387["actions"] = []
+ if typeof(rec387) != TYPE_DICTIONARY:
+  var nr387: Dictionary = failed387.duplicate(true)
+  nr387["ok"] = false
+  nr387["branch"] = "no_record"
+  return nr387
+ var rd387: Dictionary = rec387 as Dictionary
+ var pres387: Dictionary = {}
+ var out387: Dictionary = failed387.duplicate(true)
+ out387["branch"] = "circ_recorded"
+ out387["result"] = true
+ out387["ok"] = true
+ var acts387: Array = []
+ out387["decl_wording"] = "circ helper declaration wording only at part-002:2054; the circ binding is never executed against production values and no binding substitute is taken for it"
+ acts387.append("decl_wording")
+ out387["beginpath_wording"] = "path begin wording only at the literal path begin point at :2054; the context path begin call stays wording only and no circle path is begun on production values"
+ acts387.append("beginpath_wording")
+ var gpres387: bool = rd387.has("g_in")
+ pres387["g_present"] = gpres387
+ out387["g_present"] = gpres387
+ acts387.append("g_present")
+ if not gpres387:
+  var fmg387: Dictionary = _circ_fail_v387(failed387, pres387)
+  fmg387["bad_field_out"] = "g_in"
+  return fmg387
+ if typeof(rd387["g_in"]) != TYPE_DICTIONARY:
+  var fmg387b: Dictionary = _circ_fail_v387(failed387, pres387)
+  fmg387b["bad_field_out"] = "g_in"
+  return fmg387b
+ var gdict387: Dictionary = rd387["g_in"] as Dictionary
+ out387["g_in"] = _circ_copy_v387(gdict387)
+ acts387.append("g_in")
+ out387["arc_wording"] = "arc call opening wording only at the literal arc call point at :2054; no arc is drawn against production values and no arc argument is computed"
+ acts387.append("arc_wording")
+ out387["projx_wording"] = "first projection wording only at the literal first projection point; the projection first call and its centre argument stay wording only and no centre is projected"
+ acts387.append("projx_wording")
+ var ppres387: bool = rd387.has("p_in")
+ pres387["p_present"] = ppres387
+ out387["p_present"] = ppres387
+ acts387.append("p_present")
+ if not ppres387:
+  var fmp387: Dictionary = _circ_fail_v387(failed387, pres387)
+  fmp387["bad_field_out"] = "p_in"
+  return fmp387
+ if typeof(rd387["p_in"]) != TYPE_DICTIONARY:
+  var fmp387b: Dictionary = _circ_fail_v387(failed387, pres387)
+  fmp387b["bad_field_out"] = "p_in"
+  return fmp387b
+ var pdict387: Dictionary = rd387["p_in"] as Dictionary
+ out387["p_in"] = _circ_copy_v387(pdict387)
+ acts387.append("p_in")
+ var xpres387: bool = rd387.has("x_in")
+ var xval387 = null
+ if xpres387:
+  xval387 = _circ_copy_v387(rd387["x_in"])
+ out387["x_present"] = xpres387
+ acts387.append("x_present")
+ out387["x_in"] = xval387
+ acts387.append("x_in")
+ var pxpres387: bool = false
+ var pxval387 = null
+ if pdict387.has("X"):
+  pxpres387 = true
+  pxval387 = _circ_copy_v387(pdict387["X"])
+ out387["px_present"] = pxpres387
+ acts387.append("px_present")
+ out387["px_in"] = pxval387
+ acts387.append("px_in")
+ out387["projy_wording"] = "second projection wording only at the literal second projection point; the projection second call and its centre argument stay wording only and the repeated projection receiver stays wording only and no centre is projected"
+ acts387.append("projy_wording")
+ var pypres387: bool = false
+ var pyval387 = null
+ if pdict387.has("Y"):
+  pypres387 = true
+  pyval387 = _circ_copy_v387(pdict387["Y"])
+ out387["py_present"] = pypres387
+ acts387.append("py_present")
+ out387["py_in"] = pyval387
+ acts387.append("py_in")
+ var zpres387: bool = rd387.has("z_in")
+ var zval387 = null
+ if zpres387:
+  zval387 = _circ_copy_v387(rd387["z_in"])
+ out387["z_present"] = zpres387
+ acts387.append("z_present")
+ out387["z_in"] = zval387
+ acts387.append("z_in")
+ out387["radius_wording"] = "clamped radius wording only at the literal radius point; the radius floor literal is recorded as data only at its point and no radius is fixed"
+ acts387.append("radius_wording")
+ out387["datum_radius_floor_out"] = 0.5
+ acts387.append("datum_radius_floor_out")
+ var rpres387: bool = rd387.has("r_in")
+ var rval387 = null
+ if rpres387:
+  rval387 = _circ_copy_v387(rd387["r_in"])
+ out387["r_present"] = rpres387
+ acts387.append("r_present")
+ out387["r_in"] = rval387
+ acts387.append("r_in")
+ var spres387: bool = false
+ var sval387 = null
+ if pdict387.has("s"):
+  spres387 = true
+  sval387 = _circ_copy_v387(pdict387["s"])
+ out387["s_present"] = spres387
+ acts387.append("s_present")
+ out387["s_in"] = sval387
+ acts387.append("s_in")
+ out387["scale_wording"] = "radius scaling and clamp wording only at the literal radius scaling point; the radius factor multiplication by the projection scale and the maximum clamp stay wording only and no scaled radius is computed or fixed"
+ acts387.append("scale_wording")
+ out387["arccall_wording"] = "arc call wording only at the literal arc call point; the projected centre arguments, the clamped scaled radius, the arc start and the full turn span stay wording only and no arc is drawn"
+ acts387.append("arccall_wording")
+ out387["datum_arc_start_out"] = 0
+ acts387.append("datum_arc_start_out")
+ out387["tau_wording"] = "full turn span wording only at the literal full turn constant point; no arc span is computed and no arc is drawn"
+ acts387.append("tau_wording")
+ out387["end_wording"] = "helper end wording only at the literal helper close point; the circ helper has no return statement and no helper return value is produced against production values"
+ acts387.append("end_wording")
+ out387["next_wording"] = "following bound wording only; the cityIcon helper at part-002:2055-2060 and domeIcon from :2061 onward stay unexecuted in this slice and no cityIcon helper, domeIcon helper, horseHead helper or city drawing step is built or recorded"
+ acts387.append("next_wording")
+ out387["bad_field_out"] = null
+ out387["actions"] = acts387
+ return out387
+
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
