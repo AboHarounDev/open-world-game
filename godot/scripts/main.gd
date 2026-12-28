@@ -67447,6 +67447,155 @@ func _mb_plan_v401(rec401) -> Dictionary:
  out401["bad_field_out"] = null
  out401["actions"] = acts401
  return out401
+func _mmgen_copy_v402(v402):
+ if typeof(v402) == TYPE_DICTIONARY:
+  return (v402 as Dictionary).duplicate(true)
+ if typeof(v402) == TYPE_ARRAY:
+  return (v402 as Array).duplicate(true)
+ return v402
+func _mmgen_plan_v402(rec402) -> Dictionary:
+# mmGen generator alone at part-002:2189-2200 as one caller-record connected plan, batch 402, slice 294.
+# Prior bounds: the MB declaration alone at :2188 (batch 401, slice 293), the view helper alone at :2182-2185 (batch 400, slice 292), the drawWorld helper alone at :2171-2181 (batch 399, slice 291), the kash helper alone at :2168 (batch 398, slice 290), the NJ declaration alone at :2167 (batch 397, slice 289), the placeLabels helper alone at :2147-2166 (batch 396, slice 288), the drawVillages helper alone at :2136-2145 (batch 395, slice 287), the vilIcon helper alone at :2130-2135 (batch 394, slice 286), the drawCity helper alone at :2086-2129 (batch 393, slice 285), the lmIcon helper alone at :2074-2085 (batch 392, slice 284), the badge helper alone at :2073 (batch 391, slice 283), the horseHead helper alone at :2066-2072 (batch 390, slice 282), the domeIcon helper alone at :2061-2065 (batch 389, slice 281), the cityIcon helper alone at :2055-2060 (batch 388, slice 280), the circ helper alone at :2054 (batch 387, slice 279), the landmarks helper alone at :2042-2053 (batch 386, slice 278), the stables helper alone at :2039-2041 (batch 385, slice 277), the CP declaration alone at :2038 (batch 384, slice 276), the cityData helper alone at :2032-2037 (batch 383, slice 275), the RINGS0 and THRU0 declarations alone at :2031 (batch 382, slice 274), the drawRoads helper alone at :2023-2029 (batch 381, slice 273), the poly helper alone at :2018-2022 (batch 380, slice 272), the drawTrees helper alone at :2006-2015 (batch 379, slice 271), the treeIcon helper alone at :1980-2005 (batch 378, slice 270), the sprites helper alone at :1974-1979 (batch 377, slice 269), the treesIndexed helper alone at :1968-1972 (batch 376, slice 268) and every earlier bound preserved. The blank line at :2186 and the minimap comment at :2187 remain prior bound notes only. Following bound: the mmEnsure helper from :2201 onward, never executed here.
+# Executor decision on grouping, settled before writing: the mmGen generator at :2189-2200 stays alone as proposed, because it is one complete generator function declaration spanning :2189-2200 with no declaration line bound immediately before it apart from the already recorded MB declaration at :2188 in batch 401 and the blank line at :2186 and the minimap comment at :2187 remaining prior bound notes only, on the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 398, 399 and 400 and the declarations-alone precedents of batches 360, 366, 368, 382, 397 and 401; grouping with the mmEnsure helper at :2201-2210 is declined with this reason recorded before writing as the sole documented alternative, because mmEnsure is the next declaration after the mmGen generator closes apart from mmEnsure itself, but mmEnsure is the separate minimap ensure helper consuming the mmC canvas, the panel template record, the zoom table, the player record, the MB record and the world version with its need guard and stepping loop rather than the zoom table entry, panel width, bounds centre and zoom index arguments that the mmGen generator consumes, with the following bound remaining the mmEnsure helper from :2201 on the adopted alone scope (the mmOverlay helper from :2211 on the grouped scope).
+# Executor decision on binding substitutes, settled before writing: no substitute is taken for mmGen, mmEnsure, mmOverlay, MB, view, MMP, MMP_ZOOM, PL, M, drawWorld, terrNew, terrRun, toCanvas, treesExact, treesIndexed, kash, NJ, placeLabels, drawVillages, vilIcon, drawCity, lmIcon, badge, horseHead, domeIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, LIB, Math, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, GOLD, GOLD_L, NAVY, INK, BROWN, FONT, HALO, SEA_FILL, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name, and every production step stays wording only in literal order except the recorded caller substitutes cw_in, zi_in, bx_in and bz_in consulted only at the literal points below; the production MMP_ZOOM, MMP, M, document, view, terrNew, terrRun, toCanvas, treesExact, treesIndexed and drawWorld names at their points stay wording only with no call run and no receiver read, and any such production name in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349, batch 331, batch 360, batch 366, batch 368, batch 382 and batch 397 precedents and the batch 400 view precedent for presence-only parameter substitutes. Every modelling step is on recorded copies only and never modifies the caller record.
+# Argument modelling, settled before writing: zi_in is consulted at the literal zoom entry point at :2190, cw_in at the literal scale derivation point at :2190, and bx_in and bz_in at the literal view call point at :2192, each by presence and deep copy only with no shape, numeric or finiteness rule and with no receiver closure settled in this slice, because the literal body only reads those values arithmetically, uses the zoom index as an index into the zoom table, passes the centre values onward and stores the parameter values in the return record, and never dereferences any of them as a receiver and never calls any of them, following the batch 400 view precedent; every repeated parameter mention at the later terrain, trees, world draw and return points stays wording only apart from the substitutes consulted at their first points. A missing zi_in, cw_in, bx_in or bz_in record records presence false with a null datum and is not a failure, and no branch is chosen: the guarded terrain job, the exact trees guard, the indexed trees alternative and every yield stay modelled as wording only in literal order and none is selected against caller substitutes or production values.
+# Computation modelling, settled before writing: the mmGen declaration with its parameter names recorded as data only, the derivations at :2190 with the half size factor literal, the scale divisor literal, the canvas size factor literal and the device ratio fallback literal recorded as data only, the canvas creation at :2191, the view call at :2192 with the clipLab literal and the lab literal recorded as data only, the guarded terrain job at :2193 with the grid literal, the step literal and the last argument literal recorded as data only, the first yield at :2194, the trees declaration at :2195, the exact trees guard at :2196 with its threshold literal recorded as data only and its second yield, the indexed trees alternative at :2197, the world draw at :2198, the return record at :2199 with its key names recorded as data only, the generator end at :2200 and the following bound stay wording only in literal order; no generator is constructed, no canvas is created, no view record is built, no terrain job runs, no yield is performed, no trees are selected, no world is drawn and no tile record is built against caller substitutes or production values, apart from the wording inside the mmGen generator itself. The following-bound wording records only that the mmEnsure helper from :2201 onward stays unexecuted in this slice.
+# Failed-template decision: with the caller substitutes above taken by presence and deep copy only and no documented receiver closure settled, there is no fail-closed consultation point in this scope, so the failed template is kept only as the base copied for the no-record branch, with its presence scalars staying null there, bad_field_out staying null on the recorded path, empty actions on the no-record return, and the sole failure-shaped return is the no_record branch for a non-dictionary caller record, following the batch 400 no-closure base pattern, the batch 401 no-substitute declarations-alone pattern and the batch 348 and batch 349 failed-template shapes. No production read or write on mmGen, mmEnsure, mmOverlay, MB, view, MMP, MMP_ZOOM, PL, M, drawWorld, terrNew, terrRun, toCanvas, treesExact, treesIndexed, kash, NJ, placeLabels, drawVillages, vilIcon, drawCity, lmIcon, badge, horseHead, domeIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, LIB, Math, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, window, V19, document, TAU, D2R, GOLD, GOLD_L, NAVY, INK, BROWN, FONT, HALO, SEA_FILL, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, now, lerp, sst, bump or any exported name beyond recorded caller data occurs, and nothing from the mmEnsure helper at :2201 onward is included. The sole documented deviation is none at any consultation point, because no caller value is dereferenced or called beyond presence and deep copy.
+ var failed402: Dictionary = {}
+ failed402["branch"] = "mmgen_failed"
+ failed402["ok"] = true
+ failed402["result"] = false
+ failed402["decl_wording"] = null
+ failed402["datum_param_names_out"] = null
+ failed402["deriv_wording"] = null
+ failed402["zi_present"] = null
+ failed402["zi_in"] = null
+ failed402["datum_h_factor_out"] = null
+ failed402["cw_present"] = null
+ failed402["cw_in"] = null
+ failed402["datum_s_div_out"] = null
+ failed402["datum_n_factor_out"] = null
+ failed402["datum_dpr_fallback_out"] = null
+ failed402["canvas_wording"] = null
+ failed402["viewcall_wording"] = null
+ failed402["bx_present"] = null
+ failed402["bx_in"] = null
+ failed402["bz_present"] = null
+ failed402["bz_in"] = null
+ failed402["datum_clip_lab_out"] = null
+ failed402["datum_lab_out"] = null
+ failed402["terrain_wording"] = null
+ failed402["datum_q_out"] = null
+ failed402["datum_terr_step_out"] = null
+ failed402["datum_terr_zero_out"] = null
+ failed402["yield_wording"] = null
+ failed402["treesdecl_wording"] = null
+ failed402["treeguard_wording"] = null
+ failed402["datum_zi_threshold_out"] = null
+ failed402["treealt_wording"] = null
+ failed402["drawworld_wording"] = null
+ failed402["return_wording"] = null
+ failed402["datum_return_keys_out"] = null
+ failed402["end_wording"] = null
+ failed402["next_wording"] = null
+ failed402["bad_field_out"] = null
+ failed402["actions"] = []
+ if typeof(rec402) != TYPE_DICTIONARY:
+  var nr402: Dictionary = failed402.duplicate(true)
+  nr402["ok"] = false
+  nr402["branch"] = "no_record"
+  return nr402
+ var rd402: Dictionary = rec402 as Dictionary
+ var out402: Dictionary = failed402.duplicate(true)
+ out402["branch"] = "mmgen_recorded"
+ out402["result"] = true
+ out402["ok"] = true
+ var acts402: Array = []
+ out402["decl_wording"] = "mmGen generator declaration wording only at part-002:2189-2200; the mmGen generator binding is never executed against production values and no binding substitute is taken for it"
+ acts402.append("decl_wording")
+ out402["datum_param_names_out"] = _mmgen_copy_v402(["cw", "zi", "bx", "bz"])
+ acts402.append("datum_param_names_out")
+ out402["deriv_wording"] = "root derivations wording only at the literal derivations point at :2190; the zoom entry, half size, scale, canvas size, device ratio and version derivations stay wording only apart from the zi_in and cw_in substitutes consulted at this point, no derivation is computed against caller substitutes or production values and the local derivation names stay wording only"
+ acts402.append("deriv_wording")
+ var zipres402: bool = rd402.has("zi_in")
+ var zival402 = null
+ if zipres402:
+  zival402 = _mmgen_copy_v402(rd402["zi_in"])
+ out402["zi_present"] = zipres402
+ acts402.append("zi_present")
+ out402["zi_in"] = zival402
+ acts402.append("zi_in")
+ out402["datum_h_factor_out"] = 1.35
+ acts402.append("datum_h_factor_out")
+ var cwpres402: bool = rd402.has("cw_in")
+ var cwval402 = null
+ if cwpres402:
+  cwval402 = _mmgen_copy_v402(rd402["cw_in"])
+ out402["cw_present"] = cwpres402
+ acts402.append("cw_present")
+ out402["cw_in"] = cwval402
+ acts402.append("cw_in")
+ out402["datum_s_div_out"] = 2
+ acts402.append("datum_s_div_out")
+ out402["datum_n_factor_out"] = 2
+ acts402.append("datum_n_factor_out")
+ out402["datum_dpr_fallback_out"] = 1
+ acts402.append("datum_dpr_fallback_out")
+ out402["canvas_wording"] = "canvas creation wording only at the literal canvas creation point at :2191; the production document name stays wording only with no canvas created and no context obtained against production values, and the canvas size mention stays wording only apart from the substitutes already consulted"
+ acts402.append("canvas_wording")
+ out402["viewcall_wording"] = "view call wording only at the literal view call point at :2192; the production view name stays wording only with no view record built against caller substitutes or production values, apart from the bx_in and bz_in substitutes consulted at this point, and the clipLab and lab assignments are recorded as data only at their points"
+ acts402.append("viewcall_wording")
+ var bxpres402: bool = rd402.has("bx_in")
+ var bxval402 = null
+ if bxpres402:
+  bxval402 = _mmgen_copy_v402(rd402["bx_in"])
+ out402["bx_present"] = bxpres402
+ acts402.append("bx_present")
+ out402["bx_in"] = bxval402
+ acts402.append("bx_in")
+ var bzpres402: bool = rd402.has("bz_in")
+ var bzval402 = null
+ if bzpres402:
+  bzval402 = _mmgen_copy_v402(rd402["bz_in"])
+ out402["bz_present"] = bzpres402
+ acts402.append("bz_present")
+ out402["bz_in"] = bzval402
+ acts402.append("bz_in")
+ out402["datum_clip_lab_out"] = false
+ acts402.append("datum_clip_lab_out")
+ out402["datum_lab_out"] = 0.95
+ acts402.append("datum_lab_out")
+ out402["terrain_wording"] = "guarded terrain job wording only at the literal guarded terrain job point at :2193; the production M, terrNew, terrRun and toCanvas names stay wording only with no terrain job run and no guard branch chosen against caller substitutes or production values, and the quick record mentions stay wording only"
+ acts402.append("terrain_wording")
+ out402["datum_q_out"] = 64
+ acts402.append("datum_q_out")
+ out402["datum_terr_step_out"] = 2.4
+ acts402.append("datum_terr_step_out")
+ out402["datum_terr_zero_out"] = 0
+ acts402.append("datum_terr_zero_out")
+ out402["yield_wording"] = "first yield wording only at the literal first yield point at :2194; no generator step is executed and no yield is performed against production values"
+ acts402.append("yield_wording")
+ out402["treesdecl_wording"] = "trees declaration wording only at the literal trees declaration point at :2195; the initial null mention stays wording only in this wording and no tree list is built against production values"
+ acts402.append("treesdecl_wording")
+ out402["treeguard_wording"] = "exact trees guard wording only at the literal exact trees guard point at :2196; the threshold comparison, the exact trees call and the second yield stay wording only apart from the zi_in substitute already consulted, no guard branch is chosen and no trees are selected against production values"
+ acts402.append("treeguard_wording")
+ out402["datum_zi_threshold_out"] = 1
+ acts402.append("datum_zi_threshold_out")
+ out402["treealt_wording"] = "indexed trees alternative wording only at the literal indexed trees alternative point at :2197; the production M and treesIndexed names stay wording only with no alternative branch chosen and no trees are selected against production values"
+ acts402.append("treealt_wording")
+ out402["drawworld_wording"] = "world draw wording only at the literal world draw point at :2198; the production drawWorld name stays wording only with no call run against production values and the context, view and trees mentions stay wording only apart from the substitutes already consulted"
+ acts402.append("drawworld_wording")
+ out402["return_wording"] = "return record wording only at the literal return record point at :2199; no return record is built against caller substitutes or production values and the repeated parameter mentions stay wording only apart from the substitutes already consulted"
+ acts402.append("return_wording")
+ out402["datum_return_keys_out"] = _mmgen_copy_v402(["tile", "bx", "bz", "H", "zi", "cw", "ver"])
+ acts402.append("datum_return_keys_out")
+ out402["end_wording"] = "generator end wording only at the literal generator close point at :2200; the generator end stays wording only and no tile record is produced against production values beyond the recorded data in this slice"
+ acts402.append("end_wording")
+ out402["next_wording"] = "following bound wording only; the mmEnsure helper from part-002:2201 onward stays unexecuted in this slice and no ensure step, overlay step or tile generation is built or recorded"
+ acts402.append("next_wording")
+ out402["bad_field_out"] = null
+ out402["actions"] = acts402
+ return out402
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
