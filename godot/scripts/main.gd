@@ -68108,6 +68108,126 @@ func _playerarrow_plan_v406(rec406) -> Dictionary:
  out406["bad_field_out"] = null
  out406["actions"] = acts406
  return out406
+func _horsemark_copy_v407(v407):
+ if typeof(v407) == TYPE_DICTIONARY:
+  return (v407 as Dictionary).duplicate(true)
+ if typeof(v407) == TYPE_ARRAY:
+  return (v407 as Array).duplicate(true)
+ return v407
+func _horsemark_plan_v407(rec407) -> Dictionary:
+# horseMark helper alone at part-002:2230 as one caller-record connected plan, batch 407, slice 299.
+# Prior bounds: the playerArrow helper alone at :2222-2229 (batch 406, slice 298), the ownedHorse helper alone at :2221 (batch 405, slice 297), the mmOverlay helper alone at :2211-2220 (batch 404, slice 296), the mmEnsure helper alone at :2201-2210 (batch 403, slice 295), the mmGen generator alone at :2189-2200 (batch 402, slice 294), the MB declaration alone at :2188 (batch 401, slice 293), the view helper alone at :2182-2185 (batch 400, slice 292), the drawWorld helper alone at :2171-2181 (batch 399, slice 291), the kash helper alone at :2168 (batch 398, slice 290), the NJ declaration alone at :2167 (batch 397, slice 289), the placeLabels helper alone at :2147-2166 (batch 396, slice 288), the drawVillages helper alone at :2136-2145 (batch 395, slice 287), the vilIcon helper alone at :2130-2135 (batch 394, slice 286), the drawCity helper alone at :2086-2129 (batch 393, slice 285), the lmIcon helper alone at :2074-2085 (batch 392, slice 284), the badge helper alone at :2073 (batch 391, slice 283), the horseHead helper alone at :2066-2072 (batch 390, slice 282), the domeIcon helper alone at :2061-2065 (batch 389, slice 281), the cityIcon helper alone at :2055-2060 (batch 388, slice 280), the circ helper alone at :2054 (batch 387, slice 279), the landmarks helper alone at :2042-2053 (batch 386, slice 278), the stables helper alone at :2039-2041 (batch 385, slice 277), the CP declaration alone at :2038 (batch 384, slice 276), the cityData helper alone at :2032-2037 (batch 383, slice 275), the RINGS0 and THRU0 declarations alone at :2031 (batch 382, slice 274), the drawRoads helper alone at :2023-2029 (batch 381, slice 273), the poly helper alone at :2018-2022 (batch 380, slice 272), the drawTrees helper alone at :2006-2015 (batch 379, slice 271), the treeIcon helper alone at :1980-2005 (batch 378, slice 270), the sprites helper alone at :1974-1979 (batch 377, slice 269), the treesIndexed helper alone at :1968-1972 (batch 376, slice 268) and every earlier bound preserved. Following bound: the mmDraw function from :2231 onward, never executed here.
+# Executor decision on grouping, settled before writing: the horseMark helper at :2230 stays alone as proposed, because it is one complete function declaration on the single line at :2230 with no declaration line bound immediately before it apart from the already recorded playerArrow helper at :2222-2229 in batch 406, on the function-alone precedents of batches 358, 359, 361, 362, 363, 364, 365, 367, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 398, 399, 400, 402, 403, 404, 405 and 406 and the declarations-alone precedents of batches 360, 366, 368, 382, 397 and 401; grouping with the mmDraw function at :2231-2244 is declined with this reason recorded before writing as the sole documented alternative, because mmDraw is the next declaration after the horseMark helper closes apart from mmDraw itself, but mmDraw is the separate minimap draw function consuming the canvas element lookup, the tile fields, the positioning and zoom derivations, the device ratio, the owned horse resolution and its mounted branch, and the overlay and player arrow calls rather than the badge and horseHead calls, their size expressions and colours that the horseMark helper consumes, with the following bound remaining the mmDraw function from :2231 on the adopted alone scope (the WV declaration from :2247 on the grouped scope).
+# Executor decision on binding substitutes, settled before writing: no substitute is taken for playerArrow, horseMark, mmDraw, ownedHorse, mmOverlay, mmEnsure, mmGen, MB, MMP, MMP_ZOOM, PL, M, Math, Object, now, document, TAU, FONT, GOLD_L, NAVY, window, V19, view, badge, horseHead, drawWorld, terrNew, terrRun, toCanvas, treesExact, treesIndexed, kash, NJ, placeLabels, drawVillages, vilIcon, drawCity, lmIcon, domeIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, LIB, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, D2R, GOLD, INK, BROWN, HALO, SEA_FILL, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, lerp, sst, bump or any exported name, and every production step stays wording only in literal order except the recorded caller substitutes g_in, x_in, y_in, k_in and dpr_in consulted only at the literal points below; the production badge and horseHead calls, the GOLD_L name and the size expressions stay wording only with no call run and no production value read, and any such production name and any parameter or local name without the caller suffix (g, x, y, k, dpr) in the caller record is therefore unconsulted garbage, proven by discarded values in the tests, on the batch 349, batch 331, batch 360, batch 366, batch 368, batch 382 and batch 397 precedents and the batch 399 drawWorld and batch 396 placeLabels precedents for a context passed to callees with presence-only substitutes. Every modelling step is on recorded copies only and never modifies the caller record.
+# Argument modelling, settled before writing: the context substitute g_in is consulted at the literal badge call point on the single line at :2230 with presence and deep copy only and no receiver closure, because the context is never dereferenced directly in the horseMark helper and is only passed to the badge and horseHead callees therein, following the batch 399 drawWorld and batch 396 placeLabels precedents; the repeated context mention at the later horseHead call stays wording only. The position substitutes x_in and y_in are consulted at the same literal badge call point at :2230 in declaration order, the scale substitute k_in at the literal badge radius expression point at :2230 and the device ratio substitute dpr_in at the same radius expression immediately after k_in at :2230, each with presence and deep copy only and no shape, numeric or finiteness rule and no receiver closure, because the literal body only reads those values as coordinates and numeric factors and never dereferences them as receivers and never calls them; the repeated x, y, k and dpr mentions at the badge device ratio argument and at the horseHead call points on the same line stay wording only apart from the first consultation point of each substitute. A missing g, x, y, k or dpr record records presence false with a null datum and is not a failure, and no branch is chosen.
+# Computation modelling, settled before writing: the horseMark declaration on the single line at :2230 with its parameter names recorded as data only, the badge call on that line with the radius factor literal and the background colour literal recorded as data only, the horseHead call on that line with the vertical offset factor literal, the head size factor literal and the two colour literals recorded as data only, the helper close on that line and the following bound stay wording only in literal order; no badge call runs, no horseHead call runs, no radius expression is evaluated, no offset expression is evaluated, no size expression is evaluated and no colour is selected against caller substitutes or production values, apart from the wording inside the horseMark helper itself. The following-bound wording records only that the mmDraw function from :2231 onward stays unexecuted in this slice.
+# Failed-template decision: with the caller substitutes above taken by presence and deep copy only and no documented receiver closure settled, there is no fail-closed consultation point in this scope, so the failed template is kept only as the base copied for the no-record branch, with its presence scalars staying null there, bad_field_out staying null on the recorded path, empty actions on the no-record return, and the sole failure-shaped return is the no_record branch for a non-dictionary caller record, following the batch 400 no-closure base pattern, the batch 402 presence-only generator pattern, the batch 403 presence-only helper pattern, the batch 404 presence-only helper pattern, the batch 399 drawWorld context-passed pattern and the batch 348 and batch 349 failed-template shapes, with no separate failure helper. No production read or write on playerArrow, horseMark, mmDraw, ownedHorse, mmOverlay, mmEnsure, mmGen, MB, MMP, MMP_ZOOM, PL, M, Math, Object, now, document, TAU, FONT, GOLD_L, NAVY, window, V19, view, badge, horseHead, drawWorld, terrNew, terrRun, toCanvas, treesExact, treesIndexed, kash, NJ, placeLabels, drawVillages, vilIcon, drawCity, lmIcon, domeIcon, cityIcon, circ, landmarks, stables, CP, cityData, RINGS0, THRU0, drawRoads, poly, drawTrees, treeIcon, sprites, forestBuild, tdNat, tdNatCells, tdOld, tdAdd, tdInit, GC, BK, LIB, Float32Array, Map, CITY, CITYV, NKIND, CROWN, CFG, WORLD, D2R, GOLD, INK, BROWN, HALO, SEA_FILL, cl, oldTree, treeHash, treeBank, treeExcluded, T33, S, VILLAGES, lerp, sst, bump or any exported name beyond recorded caller data occurs, and nothing from the mmDraw function at :2231 onward is included. The sole documented deviation is none at any consultation point, because no caller value is dereferenced or called beyond presence and deep copy.
+ var failed407: Dictionary = {}
+ failed407["branch"] = "horsemark_failed"
+ failed407["ok"] = true
+ failed407["result"] = false
+ failed407["decl_wording"] = null
+ failed407["datum_param_names_out"] = null
+ failed407["badgecall_wording"] = null
+ failed407["g_present"] = null
+ failed407["g_in"] = null
+ failed407["x_present"] = null
+ failed407["x_in"] = null
+ failed407["y_present"] = null
+ failed407["y_in"] = null
+ failed407["k_present"] = null
+ failed407["k_in"] = null
+ failed407["datum_badge_radius_factor_out"] = null
+ failed407["dpr_present"] = null
+ failed407["dpr_in"] = null
+ failed407["datum_badge_bg_out"] = null
+ failed407["horseheadcall_wording"] = null
+ failed407["datum_head_y_offset_factor_out"] = null
+ failed407["datum_head_size_factor_out"] = null
+ failed407["datum_head_fill_out"] = null
+ failed407["datum_head_stroke_out"] = null
+ failed407["end_wording"] = null
+ failed407["next_wording"] = null
+ failed407["bad_field_out"] = null
+ failed407["actions"] = []
+ if typeof(rec407) != TYPE_DICTIONARY:
+  var nr407: Dictionary = failed407.duplicate(true)
+  nr407["ok"] = false
+  nr407["branch"] = "no_record"
+  return nr407
+ var rd407: Dictionary = rec407 as Dictionary
+ var out407: Dictionary = failed407.duplicate(true)
+ out407["branch"] = "horsemark_recorded"
+ out407["result"] = true
+ out407["ok"] = true
+ var acts407: Array = []
+ out407["decl_wording"] = "horseMark helper declaration wording only at the literal single line at :2230; the horseMark helper binding is never executed against production values and no binding substitute is taken for it"
+ acts407.append("decl_wording")
+ out407["datum_param_names_out"] = ["g", "x", "y", "k", "dpr"]
+ acts407.append("datum_param_names_out")
+ out407["badgecall_wording"] = "badge call wording only at the literal badge call point on the single line at :2230; the production badge call and the production GOLD_L name stay wording only with no call run, no radius computed and no colour selected against production values apart from the consulted g_in, x_in, y_in, k_in and dpr_in substitutes and the recorded background colour datum"
+ acts407.append("badgecall_wording")
+ var gpres407: bool = rd407.has("g_in")
+ var gval407 = null
+ if gpres407:
+  gval407 = _horsemark_copy_v407(rd407["g_in"])
+ out407["g_present"] = gpres407
+ acts407.append("g_present")
+ out407["g_in"] = gval407
+ acts407.append("g_in")
+ var xpres407: bool = rd407.has("x_in")
+ var xval407 = null
+ if xpres407:
+  xval407 = _horsemark_copy_v407(rd407["x_in"])
+ out407["x_present"] = xpres407
+ acts407.append("x_present")
+ out407["x_in"] = xval407
+ acts407.append("x_in")
+ var ypres407: bool = rd407.has("y_in")
+ var yval407 = null
+ if ypres407:
+  yval407 = _horsemark_copy_v407(rd407["y_in"])
+ out407["y_present"] = ypres407
+ acts407.append("y_present")
+ out407["y_in"] = yval407
+ acts407.append("y_in")
+ var kpres407: bool = rd407.has("k_in")
+ var kval407 = null
+ if kpres407:
+  kval407 = _horsemark_copy_v407(rd407["k_in"])
+ out407["k_present"] = kpres407
+ acts407.append("k_present")
+ out407["k_in"] = kval407
+ acts407.append("k_in")
+ out407["datum_badge_radius_factor_out"] = 8.5
+ acts407.append("datum_badge_radius_factor_out")
+ var dprpres407: bool = rd407.has("dpr_in")
+ var dprval407 = null
+ if dprpres407:
+  dprval407 = _horsemark_copy_v407(rd407["dpr_in"])
+ out407["dpr_present"] = dprpres407
+ acts407.append("dpr_present")
+ out407["dpr_in"] = dprval407
+ acts407.append("dpr_in")
+ out407["datum_badge_bg_out"] = "#6b2f1a"
+ acts407.append("datum_badge_bg_out")
+ out407["horseheadcall_wording"] = "horseHead call wording only at the literal horseHead call point on the single line at :2230; the production horseHead call stays wording only with no call run, no offset or size computed and no colour selected against production values apart from the already consulted x_in, y_in, k_in and dpr_in substitutes and the recorded head colour datums"
+ acts407.append("horseheadcall_wording")
+ out407["datum_head_y_offset_factor_out"] = 0.3
+ acts407.append("datum_head_y_offset_factor_out")
+ out407["datum_head_size_factor_out"] = 5.6
+ acts407.append("datum_head_size_factor_out")
+ out407["datum_head_fill_out"] = "#f6e3ad"
+ acts407.append("datum_head_fill_out")
+ out407["datum_head_stroke_out"] = "#2a1408"
+ acts407.append("datum_head_stroke_out")
+ out407["end_wording"] = "helper end wording only at the literal helper close point on the single line at :2230; the horseMark helper end stays wording only and nothing from the mmDraw function at :2231 onward is included"
+ acts407.append("end_wording")
+ out407["next_wording"] = "following bound wording only; the mmDraw function from part-002:2231 onward stays unexecuted in this slice and no minimap draw, world map or tile generation step is built or recorded"
+ acts407.append("next_wording")
+ out407["bad_field_out"] = null
+ out407["actions"] = acts407
+ return out407
 func _fauna_fill_plan_v70(center: Vector2, rad: float, kinds: Array, seed_value: int, ok_at: Callable, solid_at: Callable, use_solid: bool) -> Dictionary:
  # Source fill() (part-002:1354-1356) as primitives: rngF(seed); per kind up
  # to 10 tries of ang = r()*6.283, rr = (0.25+0.7*r())*rad, requiring ok and
